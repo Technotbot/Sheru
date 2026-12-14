@@ -1,0 +1,287 @@
+class_name NPC
+extends CharacterBody3D
+## Every non-player character: pedestrians, gang members, police on foot and
+## story characters. Behaviour is chosen by `role`. Nobody dies: knocked-out
+## characters get up again (PG-13, melee-only Part I).
+
+signal defeated(npc: NPC)
+
+var cast_id := "passenger"
+var role := "ped"            # ped / goon / police / story / follower
+var faction := ""
+var model: CharacterModel
+var health := 50.0
+var max_health := 50.0
+var dead := false            # "knocked out" (kept as `dead` so damage code is shared)
+var knocked_time := 0.0
+var state := "walk"          # walk / idle / flee / chase / fight / follow / talk / cower
+var target: Node3D = null
+var flee_from_pos := Vector3.ZERO
+var flee_time := 0.0
+var speed_walk := 1.4
+var speed_run := 4.8
+var attack_cd := 0.0
+var attack_damage := 7.0
+var graph: RoadGraph
+var route_a := -1
+var route_b := -1
+var route_t := 0.0
+var side := 1.0
+var rng := RandomNumberGenerator.new()
+var hold_position := false
+var bust_timer := 0.0
+var protected := false       # story NPCs: never culled
+var face_target: Node3D = null
+var mission_tag := ""
+const GRAVITY := 18.0
+
+func setup(id: String, r: String, g: RoadGraph) -> void:
+	cast_id = id
+	role = r
+	graph = g
+	rng.randomize()
+
+func _ready() -> void:
+	add_to_group("npc")
+	add_to_group("damageable")
+	collision_layer = 2
+	collision_mask = 1 | 2 | 4
+	var cs := CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.33
+	cap.height = 1.75
+	cs.shape = cap
+	cs.position = Vector3(0, 0.88, 0)
+	add_child(cs)
+	model = CharacterModel.new()
+	add_child(model)
+	model.setup(cast_id)
+	side = 1.0 if rng.randf() < 0.5 else -1.0
+	match role:
+		"ped":
+			add_to_group("witness")
+			health = 35.0
+			speed_walk = rng.randf_range(1.1, 1.6)
+			_pick_route()
+		"goon":
+			add_to_group("hostile")
+			health = 55.0
+			state = "chase"
+			model.pose = "fight"
+			attack_damage = 7.0
+		"police":
+			add_to_group("police")
+			add_to_group("witness")
+			health = 90.0
+			state = "chase"
+			attack_damage = 6.0
+			speed_run = 5.4
+		"story", "follower":
+			protected = true
+			health = 999.0
+			state = "idle"
+	max_health = health
+
+func _physics_process(delta: float) -> void:
+	attack_cd = maxf(0.0, attack_cd - delta)
+	if not is_on_floor():
+		velocity.y -= GRAVITY * delta
+	else:
+		velocity.y = 0.0
+	if dead:
+		knocked_time -= delta
+		velocity.x = move_toward(velocity.x, 0, 20 * delta)
+		velocity.z = move_toward(velocity.z, 0, 20 * delta)
+		move_and_slide()
+		model.animate(0, delta)
+		if knocked_time <= 0.0 and role != "goon":
+			_get_up()
+		return
+	var want := Vector3.ZERO
+	match state:
+		"walk": want = _walk_route(delta)
+		"idle", "talk", "cower": want = Vector3.ZERO
+		"flee": want = _flee(delta)
+		"chase", "fight": want = _chase(delta)
+		"follow": want = _follow()
+	velocity.x = move_toward(velocity.x, want.x, 25 * delta)
+	velocity.z = move_toward(velocity.z, want.z, 25 * delta)
+	move_and_slide()
+	var flat := Vector3(velocity.x, 0, velocity.z)
+	if flat.length() > 0.2:
+		rotation.y = lerp_angle(rotation.y, atan2(-flat.x, -flat.z), minf(1.0, 10 * delta))
+	elif face_target and is_instance_valid(face_target):
+		var to := face_target.global_position - global_position
+		rotation.y = lerp_angle(rotation.y, atan2(-to.x, -to.z), minf(1.0, 6 * delta))
+	model.animate(flat.length(), delta)
+	if global_position.y < -3.0:
+		if protected:
+			global_position = graph.nodes[graph.nearest_node(global_position)] + Vector3(6, 0.5, 6)
+		else:
+			queue_free()
+
+# ------------------------------------------------------------ behaviours
+
+func _pick_route() -> void:
+	if graph == null:
+		return
+	route_a = graph.nearest_node(global_position)
+	route_b = graph.random_next(route_a, -1, rng)
+	route_t = 0.0
+
+func _walk_route(delta: float) -> Vector3:
+	if graph == null or route_a < 0 or route_b < 0:
+		return Vector3.ZERO
+	var target_p := graph.sidewalk_point(route_a, route_b, route_t, side)
+	var to := target_p - global_position
+	to.y = 0
+	if to.length() < 1.2:
+		var seg_len := graph.nodes[route_a].distance_to(graph.nodes[route_b])
+		route_t += 6.0 / maxf(seg_len, 1.0)
+		if route_t >= 1.0:
+			var nxt := graph.random_next(route_b, route_a, rng)
+			route_a = route_b
+			route_b = nxt
+			route_t = 0.0
+			side = 1.0 if rng.randf() < 0.5 else -1.0
+	return to.normalized() * speed_walk
+
+func _flee(delta: float) -> Vector3:
+	flee_time -= delta
+	if flee_time <= 0.0:
+		state = "walk"
+		_pick_route()
+		return Vector3.ZERO
+	var away := global_position - flee_from_pos
+	away.y = 0
+	return away.normalized() * speed_run
+
+func _chase(_delta: float) -> Vector3:
+	if target == null or not is_instance_valid(target):
+		target = get_tree().get_first_node_in_group("player")
+		if target == null:
+			return Vector3.ZERO
+	var tpos := target.global_position
+	var to := tpos - global_position
+	to.y = 0
+	var dist := to.length()
+	if role == "police":
+		if Wanted.stars <= 0:
+			state = "walk"
+			_pick_route()
+			return Vector3.ZERO
+		if dist < 45.0 and _can_see(target):
+			Wanted.report_seen(tpos)
+		var p := target as Player
+		if p and p.vehicle == null and dist < 1.8:
+			bust_timer += get_physics_process_delta_time()
+			if bust_timer > 1.6 and Vector3(p.velocity.x, 0, p.velocity.z).length() < 2.5:
+				p.die("busted")
+				bust_timer = 0.0
+		else:
+			bust_timer = maxf(0.0, bust_timer - get_physics_process_delta_time())
+	if target is Player and (target as Player).vehicle != null:
+		# can't punch a car: keep distance and watch
+		if dist < 6.0:
+			return Vector3.ZERO
+		return to.normalized() * speed_run
+	if dist > 1.5:
+		return to.normalized() * speed_run * (1.0 if dist > 3.0 else 0.6)
+	if attack_cd <= 0.0:
+		attack_cd = rng.randf_range(0.9, 1.6)
+		model.punch(rng.randf() < 0.25)
+		var t := target
+		get_tree().create_timer(0.15).timeout.connect(func():
+			if is_instance_valid(self) and not dead and is_instance_valid(t) and t.global_position.distance_to(global_position) < 2.1 and t.has_method("take_hit"):
+				t.take_hit(attack_damage, global_position, false, self)
+		)
+	return Vector3.ZERO
+
+func _follow() -> Vector3:
+	if target == null or not is_instance_valid(target):
+		return Vector3.ZERO
+	var to := target.global_position - global_position
+	to.y = 0
+	var d := to.length()
+	if d > 30.0:
+		global_position = target.global_position - to.normalized() * 2.0
+		return Vector3.ZERO
+	if d < 2.2:
+		return Vector3.ZERO
+	return to.normalized() * (speed_run if d > 6.0 else 2.6)
+
+func _can_see(t: Node3D) -> bool:
+	var space := get_world_3d().direct_space_state
+	var q := PhysicsRayQueryParameters3D.create(global_position + Vector3(0, 1.6, 0), t.global_position + Vector3(0, 1.2, 0), 1)
+	return space.intersect_ray(q).is_empty()
+
+# ------------------------------------------------------------ reactions
+
+func take_hit(dmg: float, from: Vector3, heavy: bool, attacker: Node = null) -> void:
+	if dead:
+		return
+	health -= dmg
+	var push := global_position - from
+	push.y = 0
+	velocity += push.normalized() * (6.0 if heavy else 3.0)
+	# stagger: a hit interrupts the next attack (no instant counter-punch)
+	attack_cd = maxf(attack_cd, 0.9 if heavy else 0.55)
+	if attacker and attacker.is_in_group("player"):
+		if role == "ped":
+			Events.crime_committed.emit("assault", global_position, self)
+		elif role == "police":
+			Events.crime_committed.emit("assault_police", global_position, self)
+		_alert_nearby(attacker)
+	if role == "ped" and not dead:
+		flee_from(attacker if attacker is Node3D else null)
+	if health <= 0.0:
+		knock_out()
+	elif role in ["goon", "police"]:
+		state = "chase"
+		if attacker is Node3D:
+			target = attacker
+
+func knock_out() -> void:
+	dead = true
+	knocked_time = 8.0
+	model.pose = "knocked"
+	remove_from_group("damageable")
+	defeated.emit(self)
+
+func _get_up() -> void:
+	dead = false
+	health = max_health * 0.5
+	model.pose = "stand"
+	add_to_group("damageable")
+	if role == "ped":
+		flee_from(null)
+
+func flee_from(n: Node) -> void:
+	if protected:
+		return
+	state = "flee"
+	flee_time = 6.0
+	flee_from_pos = n.global_position if n is Node3D else global_position + Vector3(1, 0, 0)
+
+func startle(from: Vector3) -> void:
+	if role != "ped" or dead:
+		return
+	var away := global_position - from
+	away.y = 0
+	velocity += away.normalized() * 4.0
+
+func _alert_nearby(attacker: Node) -> void:
+	for n in get_tree().get_nodes_in_group("npc"):
+		if n == self or n.dead:
+			continue
+		if n.global_position.distance_to(global_position) < 14.0:
+			if n.role == "ped":
+				n.flee_from(attacker)
+
+func set_follow(t: Node3D) -> void:
+	target = t
+	state = "follow"
+
+func set_idle_facing(t: Node3D) -> void:
+	state = "idle"
+	face_target = t

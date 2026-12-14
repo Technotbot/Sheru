@@ -1,0 +1,1011 @@
+{
+  "id": "P0",
+  "order": 0,
+  "chapter": 0,
+  "title": "Billion Trillion Ghop Ghop",
+  "auto_start": true,
+  "no_tadban": true,
+  "oneliner": "Kuch cheezein bikti nahi. Wapas li jaati hain.",
+  "_design": "Flash-forward prologue (story bible v2). Gives reel fans the white suit, the boli and the chant in minute one, then takes it away. Chase cannot be failed.",
+  "on_quit": [
+    {
+      "outfit": "default",
+      "actor": "player"
+    },
+    {
+      "glasses": "player",
+      "on": false
+    },
+    {
+      "weather": "clear"
+    },
+    {
+      "hour": 19.5
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "SPAWN_M01"
+    }
+  ],
+  "rewards": {
+    "flags": [
+      "prologue_done"
+    ]
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "fade": "out",
+          "fade_time": 0.01
+        },
+        {
+          "traffic": false
+        },
+        {
+          "hour": 21.5
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "outfit": "white_suit",
+          "actor": "player"
+        },
+        {
+          "vehicle": "white_car",
+          "class": "sedan",
+          "color": "#f4f2ec",
+          "anchor": "BOLI_HALL_CAR",
+          "face_anchor": "VAN_STOP_MD"
+        },
+        {
+          "teleport": "player",
+          "anchor": "BOLI_HALL_CAR",
+          "offset": [
+            2.6,
+            0
+          ],
+          "face_anchor": "BOLI_HALL_EXT"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "BOLI_HALL_CAR",
+          "offset": [
+            3.6,
+            2.2
+          ],
+          "face": "BOLI_HALL_EXT"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "BOLI_HALL_CAR",
+          "offset": [
+            3.4,
+            4.0
+          ],
+          "face": "BOLI_HALL_EXT"
+        },
+        {
+          "spawn": "guest1",
+          "cast": "crowd",
+          "anchor": "BOLI_CROWD",
+          "offset": [
+            0,
+            -3
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "guest2",
+          "cast": "rich_guest",
+          "anchor": "BOLI_CROWD",
+          "offset": [
+            1.5,
+            2
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "guest3",
+          "cast": "crowd",
+          "anchor": "BOLI_CROWD",
+          "offset": [
+            -1,
+            4
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "do": [
+            {
+              "fade": "in",
+              "fade_time": 1.5
+            },
+            {
+              "title": "Mumbai. Aaj raat.",
+              "sub": "Sone Ki Boli Hall"
+            }
+          ],
+          "shot": {
+            "type": "establishing",
+            "anchor": "BOLI_HALL_EXT",
+            "yaw": 2.4
+          },
+          "time": 4.0
+        },
+        {
+          "do": [
+            {
+              "hide_title": true
+            },
+            {
+              "slowmo": 0.5
+            }
+          ],
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "time": 3.0
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "do": [
+            {
+              "glasses": "player",
+              "on": false
+            }
+          ],
+          "time": 1.4
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player",
+            "side": -1
+          },
+          "do": [
+            {
+              "glasses": "player",
+              "on": true
+            },
+            {
+              "shake": 0.25
+            }
+          ],
+          "time": 1.6
+        },
+        {
+          "do": [
+            {
+              "slowmo": 1.0
+            }
+          ],
+          "shot": {
+            "type": "over_shoulder",
+            "a": "guest1",
+            "b": "player"
+          },
+          "line": {
+            "speaker": "crowd",
+            "text": "{sheru} Bhai aa gaye..."
+          }
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "panther"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Bhai, aaj kya khareedna hai? Chand? Taj? Pura Colaba?"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Ek purani cheez. Jo meri thi."
+          }
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "BOLI_HALL_EXT",
+      "radius": 3.0,
+      "on_foot": true,
+      "text": "Hall ke andar chalo"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "fade": "out",
+          "fade_time": 0.4
+        }
+      ],
+      "time": 0.5
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "guest1"
+        },
+        {
+          "despawn": "guest2"
+        },
+        {
+          "despawn": "guest3"
+        },
+        {
+          "teleport": "player",
+          "anchor": "AUCTION_DOOR",
+          "face_anchor": "AUCTION_STAGE_VIEW"
+        },
+        {
+          "teleport": "panther",
+          "anchor": "AUCTION_PANTHER"
+        },
+        {
+          "teleport": "sandu",
+          "anchor": "AUCTION_SANDU"
+        },
+        {
+          "spawn": "kala_don",
+          "anchor": "AUCTION_KALA",
+          "face": "AUCTION_STAGE_VIEW",
+          "pose": "sit"
+        },
+        {
+          "spawn": "fox_seth",
+          "anchor": "AUCTION_FOX",
+          "face": "AUCTION_STAGE_VIEW",
+          "pose": "sit"
+        },
+        {
+          "spawn": "boli_master",
+          "anchor": "AUCTION_HOST",
+          "face": "AUCTION_DOOR"
+        },
+        {
+          "spawn": "bidder1",
+          "cast": "rich_guest",
+          "anchor": "AUCTION_AISLE",
+          "offset": [
+            -4,
+            3
+          ],
+          "face": "AUCTION_STAGE_VIEW",
+          "pose": "sit"
+        },
+        {
+          "spawn": "bidder2",
+          "cast": "crowd",
+          "anchor": "AUCTION_AISLE",
+          "offset": [
+            4,
+            4
+          ],
+          "face": "AUCTION_STAGE_VIEW",
+          "pose": "sit"
+        },
+        {
+          "fade": "in",
+          "fade_time": 0.6
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "AUCTION_SEAT_SHERU",
+      "radius": 1.6,
+      "on_foot": true,
+      "text": "Apni seat lo"
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "do": [
+            {
+              "pose": "sit",
+              "actor": "player"
+            },
+            {
+              "face": "panther",
+              "target": "AUCTION_STAGE_VIEW"
+            }
+          ],
+          "shot": {
+            "type": "custom",
+            "anchor": "AUCTION_STAGE_VIEW",
+            "offset": [
+              -6,
+              4,
+              14
+            ],
+            "offset_end": [
+              -4,
+              3.2,
+              11
+            ],
+            "look": [
+              0,
+              1,
+              -2
+            ]
+          },
+          "line": {
+            "speaker": "boli_master",
+            "text": "Deviyon aur sajjano! Aaj ka aakhri lot... LOT 47!"
+          }
+        },
+        {
+          "shot": {
+            "type": "custom",
+            "anchor": "AUCTION_LOT",
+            "offset": [
+              3,
+              2,
+              6
+            ],
+            "offset_end": [
+              2,
+              1.5,
+              4.5
+            ],
+            "look": [
+              0,
+              0.5,
+              0
+            ]
+          },
+          "line": {
+            "speaker": "boli_master",
+            "text": "Ek... purani kaali-peeli taxi. Number 47. Zang lagi hui."
+          }
+        },
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "AUCTION_AISLE",
+            "dist": 12,
+            "height": 4,
+            "yaw": 3.1
+          },
+          "line": {
+            "speaker": "crowd",
+            "text": "Hahaha! Kabaad! Kabaadi bulao!"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "kala_don"
+          },
+          "line": {
+            "speaker": "kala_don",
+            "text": "Ek crore."
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "fox_seth"
+          },
+          "line": {
+            "speaker": "fox_seth",
+            "text": "Das crore. Darling, boli mein dil nahi, balance chahiye."
+          }
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "...Bhai?"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Shuru karte hain."
+          }
+        }
+      ]
+    },
+    {
+      "type": "boli",
+      "rounds": [
+        {
+          "rival": "kala_don",
+          "rival_line": "Pachaas crore.",
+          "prompt": "Boli lagao!",
+          "options": [
+            "Ek arab.",
+            "Sau crore. Aur ek cutting chai.",
+            "(chup-chaap chashma theek karo)"
+          ],
+          "reactions": [
+            {
+              "speaker": "crowd",
+              "text": "Ek ARAB?! Taxi ke liye?!"
+            },
+            {
+              "speaker": "boli_master",
+              "text": "Sau crore... aur chai bhi! Chai ka hisaab alag."
+            },
+            {
+              "speaker": "fox_seth",
+              "text": "Chup kyun hai? Darr gaya, darling? ...Ek arab maan lete hain."
+            }
+          ]
+        },
+        {
+          "rival": "fox_seth",
+          "rival_line": "Das arab! Game over, darling.",
+          "prompt": "Fox Seth ko jawab do!",
+          "options": [
+            "Das kharab.",
+            "Ek neel.",
+            "Padma. Aur aage bhi gin sakta hoon."
+          ],
+          "reactions": [
+            {
+              "speaker": "fox_seth",
+              "text": "Kharab? Yeh... yeh number hota bhi hai?"
+            },
+            {
+              "speaker": "boli_master",
+              "text": "NEEL! Kisi ne neel bola! Calculator laao!"
+            },
+            {
+              "speaker": "crowd",
+              "text": "Padma?! Bhai ginti ke bahar chala gaya!"
+            }
+          ]
+        },
+        {
+          "rival": "kala_don",
+          "rival_line": "Shankh. Aur upar se meri muskaan.",
+          "prompt": "Aakhri boli. Pura hall chup hai.",
+          "options": [
+            "Billion trillion ghop ghop dollar.",
+            "Billion trillion ghop ghop dollar. Cash."
+          ],
+          "reactions": [
+            {
+              "speaker": "narrator",
+              "text": "(Sannata. Ek sui bhi giri toh sunai degi.)"
+            },
+            {
+              "speaker": "narrator",
+              "text": "(Sannata. Kisi ka phone haath se gir gaya.)"
+            }
+          ]
+        }
+      ],
+      "pose": "sit",
+      "crowd_anchor": "AUCTION_AISLE"
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "boli_master"
+          },
+          "line": {
+            "speaker": "boli_master",
+            "text": "Billion trillion ghop ghop... going once... going twice..."
+          },
+          "do": [
+            {
+              "slowmo": 0.6
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "slowmo": 1.0
+            },
+            {
+              "sting": "tadban"
+            },
+            {
+              "shake": 0.5
+            }
+          ],
+          "line": {
+            "speaker": "boli_master",
+            "text": "SOLD! Lot 47, {sheru} Bhai ko!"
+          },
+          "time": 3.0
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "fox_seth"
+          },
+          "line": {
+            "speaker": "fox_seth",
+            "text": "Kabaad ke liye itna?"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Kuch cheezein bikti nahi. Wapas li jaati hain."
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "kala_don",
+            "side": -1
+          },
+          "line": {
+            "speaker": "kala_don",
+            "text": "Boli tum jeet gaye, {sheru}."
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "kala_don"
+          },
+          "line": {
+            "speaker": "kala_don",
+            "text": "Par asli maal... hum le gaye."
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player",
+            "side": -1
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Phone bajta hai. Video call. Unknown number.)"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "bagha",
+            "text": "Hello hello! Chhote, papa ko hi bolo."
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "chota_sheru",
+            "text": "Papa...!"
+          },
+          "do": [
+            {
+              "shake": 0.4
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "player"
+          },
+          "do": [
+            {
+              "pose": "stand",
+              "actor": "player"
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "Panther. Gaadi."
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Chalo."
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "fade": "out",
+          "fade_time": 0.3
+        }
+      ],
+      "time": 0.4
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "kala_don"
+        },
+        {
+          "despawn": "fox_seth"
+        },
+        {
+          "despawn": "boli_master"
+        },
+        {
+          "despawn": "bidder1"
+        },
+        {
+          "despawn": "bidder2"
+        },
+        {
+          "despawn": "sandu"
+        },
+        {
+          "hour": 22.5
+        },
+        {
+          "weather": "rain"
+        },
+        {
+          "traffic": true
+        },
+        {
+          "vehicle": "black_van",
+          "class": "van",
+          "color": "#141414",
+          "anchor": "VAN_START_P0",
+          "face_anchor": "VAN_STOP_MD"
+        },
+        {
+          "teleport": "player",
+          "anchor": "BOLI_HALL_CAR",
+          "offset": [
+            2.6,
+            0
+          ]
+        },
+        {
+          "seat": "player",
+          "in": "white_car"
+        },
+        {
+          "seat": "panther",
+          "in": "white_car"
+        },
+        {
+          "drive": "black_van",
+          "to": "VAN_STOP_MD",
+          "speed": 15,
+          "driver": "goon"
+        },
+        {
+          "fade": "in",
+          "fade_time": 0.5
+        }
+      ]
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "panther",
+          "text": "Kaali van. Seedha Marine Drive ki taraf."
+        },
+        {
+          "speaker": "sheru",
+          "text": "Nazar mat hatana."
+        }
+      ]
+    },
+    {
+      "type": "chase",
+      "target": "black_van",
+      "anchor": "VAN_STOP_MD",
+      "cannot_fail": true,
+      "lose_distance": 200,
+      "text": "Kaali van ka peecha karo!"
+    },
+    {
+      "type": "goto",
+      "anchor": "VAN_STOP_MD",
+      "radius": 30,
+      "in_vehicle": "any",
+      "stop": true,
+      "text": "Van ke paas ruko"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "traffic": false
+        },
+        {
+          "unseat": "player"
+        },
+        {
+          "teleport": "player",
+          "anchor": "PLAYER_MEETS_SULTAN",
+          "face_anchor": "SULTAN_SPOT"
+        },
+        {
+          "unseat": "panther",
+          "from": "white_car"
+        },
+        {
+          "teleport": "panther",
+          "anchor": "PLAYER_MEETS_SULTAN",
+          "offset": [
+            3,
+            3
+          ]
+        },
+        {
+          "spawn": "sultan",
+          "anchor": "SULTAN_SPOT",
+          "face": "player"
+        },
+        {
+          "spawn": "chota_sheru",
+          "anchor": "CUB_SPOT",
+          "face": "player"
+        },
+        {
+          "spawn": "bagha",
+          "anchor": "SULTAN_SPOT",
+          "offset": [
+            6,
+            -4
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "SULTAN_SPOT",
+            "dist": 18,
+            "height": 5,
+            "yaw": 4.3
+          },
+          "do": [
+            {
+              "flash": 1.0
+            },
+            {
+              "shake": 0.3
+            }
+          ],
+          "time": 2.5
+        },
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "sultan"
+          },
+          "line": {
+            "speaker": "sultan",
+            "text": "Tu {sheru} Bhai hai?"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "sultan"
+          },
+          "line": {
+            "speaker": "sultan",
+            "text": "Main tujhe tab se jaanta hoon... jab tu ₹47 ka tha."
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Bachche ko chhod. Hisaab mujhse kar."
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sultan",
+            "side": -1
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Woh ek dastana utaarta hai. Ungli mein sone ki angoothi. Us par... 'S'.)"
+          },
+          "do": [
+            {
+              "slowmo": 0.5
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "sultan"
+          },
+          "do": [
+            {
+              "slowmo": 1.0
+            },
+            {
+              "flash": 1.0
+            },
+            {
+              "shake": 0.6
+            }
+          ],
+          "line": {
+            "speaker": "sultan",
+            "text": "Hisaab... abhi baaki hai."
+          }
+        },
+        {
+          "do": [
+            {
+              "fade": "out",
+              "fade_time": 0.15
+            }
+          ],
+          "time": 1.2
+        },
+        {
+          "do": [
+            {
+              "despawn": "sultan"
+            },
+            {
+              "despawn": "chota_sheru"
+            },
+            {
+              "despawn": "bagha"
+            },
+            {
+              "despawn": "panther"
+            },
+            {
+              "despawn": "black_van"
+            },
+            {
+              "despawn": "white_car"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "Sab poochte hain {sheru} Bhai kaun hai."
+          },
+          "time": 3.2
+        },
+        {
+          "line": {
+            "speaker": "narrator",
+            "text": "Koi nahi poochta... {sheru} kaun tha."
+          },
+          "time": 3.4
+        },
+        {
+          "do": [
+            {
+              "title": "SHERU BHAI",
+              "sub": "Mumbai Origins"
+            }
+          ],
+          "time": 3.5
+        },
+        {
+          "do": [
+            {
+              "hide_title": true
+            }
+          ],
+          "time": 0.6
+        },
+        {
+          "do": [
+            {
+              "title": "KUCH SAAL PEHLE...",
+              "sub": "Jeb mein: ₹47"
+            }
+          ],
+          "time": 3.5
+        },
+        {
+          "do": [
+            {
+              "hide_title": true
+            },
+            {
+              "outfit": "default",
+              "actor": "player"
+            },
+            {
+              "glasses": "player",
+              "on": false
+            },
+            {
+              "weather": "clear"
+            },
+            {
+              "hour": 19.4
+            },
+            {
+              "traffic": true
+            },
+            {
+              "cash": 47
+            },
+            {
+              "teleport": "player",
+              "anchor": "SPAWN_M01",
+              "face_anchor": "MARINE_DRIVE_BREAKUP"
+            },
+            {
+              "fade": "in",
+              "fade_time": 1.2
+            }
+          ],
+          "time": 0.8
+        }
+      ]
+    }
+  ]
+}

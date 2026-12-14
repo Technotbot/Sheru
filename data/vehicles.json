@@ -1,0 +1,313 @@
+{
+ "_note": "Arcade handling profiles. Speeds m/s, mass kg, size [width, height, length] m. Brands are fictional.",
+ "classes": {
+  "bicycle": {
+   "name": "Cycle",
+   "wheels": 2,
+   "mass": 90,
+   "max_speed": 9,
+   "accel": 3.5,
+   "brake": 7,
+   "reverse": 2,
+   "steer": 1.9,
+   "grip": 7.0,
+   "size": [
+    0.6,
+    1.1,
+    1.8
+   ],
+   "seats": 1,
+   "engine": false,
+   "colors": [
+    "#2d4a7a",
+    "#7a2d2d",
+    "#2d6a3a"
+   ],
+   "two_wheeler": true
+  },
+  "scooter": {
+   "name": "Chetan Scooty",
+   "wheels": 2,
+   "mass": 140,
+   "max_speed": 20,
+   "accel": 6.5,
+   "brake": 10,
+   "reverse": 3,
+   "steer": 1.8,
+   "grip": 7.5,
+   "size": [
+    0.7,
+    1.2,
+    1.9
+   ],
+   "seats": 2,
+   "engine": true,
+   "colors": [
+    "#c23b3b",
+    "#2f6fb0",
+    "#e0e0e0",
+    "#1f1f1f",
+    "#d9a62e"
+   ],
+   "two_wheeler": true
+  },
+  "bike": {
+   "name": "Shakti 150",
+   "wheels": 2,
+   "mass": 160,
+   "max_speed": 27,
+   "accel": 8.0,
+   "brake": 11,
+   "reverse": 3,
+   "steer": 1.7,
+   "grip": 7.5,
+   "size": [
+    0.7,
+    1.2,
+    2.1
+   ],
+   "seats": 2,
+   "engine": true,
+   "colors": [
+    "#1f1f1f",
+    "#a01818",
+    "#1b3f8a"
+   ],
+   "two_wheeler": true
+  },
+  "auto": {
+   "name": "Rikshaw",
+   "wheels": 3,
+   "mass": 380,
+   "max_speed": 15,
+   "accel": 4.5,
+   "brake": 8,
+   "reverse": 3,
+   "steer": 1.6,
+   "grip": 6.0,
+   "size": [
+    1.4,
+    1.8,
+    2.7
+   ],
+   "seats": 3,
+   "engine": true,
+   "colors": [
+    "#e8c21b"
+   ],
+   "roof_color": "#1d1d1d"
+  },
+  "taxi": {
+   "name": "Kaali-Peeli Taxi",
+   "wheels": 4,
+   "mass": 950,
+   "max_speed": 25,
+   "accel": 6.0,
+   "brake": 10,
+   "reverse": 4,
+   "steer": 1.25,
+   "grip": 6.5,
+   "size": [
+    1.6,
+    1.5,
+    3.7
+   ],
+   "seats": 4,
+   "engine": true,
+   "colors": [
+    "#1b1b1b"
+   ],
+   "roof_color": "#f2c81a",
+   "taxi": true
+  },
+  "hatchback": {
+   "name": "Chhota Car",
+   "wheels": 4,
+   "mass": 900,
+   "max_speed": 33,
+   "accel": 6.5,
+   "brake": 10,
+   "reverse": 4,
+   "steer": 1.3,
+   "grip": 6.8,
+   "size": [
+    1.65,
+    1.5,
+    3.7
+   ],
+   "seats": 4,
+   "engine": true,
+   "colors": [
+    "#e8e8e8",
+    "#c0c0c0",
+    "#8a1c1c",
+    "#1e3c78",
+    "#2b2b2b",
+    "#d68a1a"
+   ]
+  },
+  "sedan": {
+   "name": "Sheher Sedan",
+   "wheels": 4,
+   "mass": 1150,
+   "max_speed": 32,
+   "accel": 6.8,
+   "brake": 11,
+   "reverse": 4,
+   "steer": 1.15,
+   "grip": 7.0,
+   "size": [
+    1.75,
+    1.45,
+    4.4
+   ],
+   "seats": 4,
+   "engine": true,
+   "colors": [
+    "#f0f0f0",
+    "#3a3a3a",
+    "#6b0f1a",
+    "#14365c",
+    "#7a7a7a"
+   ]
+  },
+  "suv": {
+   "name": "Jungle Jeep",
+   "wheels": 4,
+   "mass": 1700,
+   "max_speed": 30,
+   "accel": 7.6,
+   "brake": 10,
+   "reverse": 4,
+   "steer": 1.05,
+   "grip": 7.2,
+   "size": [
+    1.85,
+    1.9,
+    4.3
+   ],
+   "seats": 5,
+   "engine": true,
+   "colors": [
+    "#2d3a2a",
+    "#e6e6e6",
+    "#5a1010",
+    "#1a1a1a"
+   ]
+  },
+  "van": {
+   "name": "Maal Van",
+   "wheels": 4,
+   "mass": 1300,
+   "max_speed": 24,
+   "accel": 5.0,
+   "brake": 9,
+   "reverse": 4,
+   "steer": 1.05,
+   "grip": 6.5,
+   "size": [
+    1.6,
+    1.9,
+    3.9
+   ],
+   "seats": 2,
+   "engine": true,
+   "colors": [
+    "#e8e8e8",
+    "#c8b46a",
+    "#3a6a8a"
+   ]
+  },
+  "pickup": {
+   "name": "Chhota Haathi",
+   "wheels": 4,
+   "mass": 1400,
+   "max_speed": 22,
+   "accel": 4.5,
+   "brake": 8,
+   "reverse": 3,
+   "steer": 1.0,
+   "grip": 6.5,
+   "size": [
+    1.6,
+    1.9,
+    4.2
+   ],
+   "seats": 2,
+   "engine": true,
+   "colors": [
+    "#2a6ab0",
+    "#d0d0d0",
+    "#c0392b"
+   ]
+  },
+  "truck": {
+   "name": "Bharat Truck",
+   "wheels": 4,
+   "mass": 6000,
+   "max_speed": 19,
+   "accel": 3.0,
+   "brake": 6,
+   "reverse": 3,
+   "steer": 0.8,
+   "grip": 6.0,
+   "size": [
+    2.4,
+    3.2,
+    7.5
+   ],
+   "seats": 2,
+   "engine": true,
+   "colors": [
+    "#e07b1a",
+    "#2f7d4a",
+    "#b52a2a"
+   ]
+  },
+  "bus": {
+   "name": "City Bus",
+   "wheels": 4,
+   "mass": 9000,
+   "max_speed": 18,
+   "accel": 2.6,
+   "brake": 6,
+   "reverse": 3,
+   "steer": 0.75,
+   "grip": 6.0,
+   "size": [
+    2.5,
+    3.1,
+    11.0
+   ],
+   "seats": 1,
+   "engine": true,
+   "colors": [
+    "#c0262d"
+   ],
+   "roof_color": "#e8e8e8"
+  },
+  "police": {
+   "name": "Police Jeep",
+   "wheels": 4,
+   "mass": 1600,
+   "max_speed": 31,
+   "accel": 7.8,
+   "brake": 11,
+   "reverse": 4,
+   "steer": 1.1,
+   "grip": 7.4,
+   "size": [
+    1.8,
+    1.8,
+    4.2
+   ],
+   "seats": 4,
+   "engine": true,
+   "colors": [
+    "#f2f2f2"
+   ],
+   "roof_color": "#1f3f8f",
+   "police": true
+  }
+ }
+}

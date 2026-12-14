@@ -1,0 +1,54 @@
+{
+  "id": "M01",
+  "order": 1,
+  "chapter": 1,
+  "title": "Aakhri Date",
+  "auto_start": true,
+  "requires": ["P0"],
+  "oneliner": "Jeb mein ₹47 hai. Gin ke lo... ya gin ke khao.",
+  "on_quit": [{"cash": 47}],
+  "rewards": {"flags": ["met_meera"], "contacts": ["gajju"], "standing": {"kutta_gang": -5}},
+  "steps": [
+    {"type": "act", "do": [
+      {"cash": 347},
+      {"hour": 19.4}, {"weather": "clear"},
+      {"spawn": "meera", "anchor": "MEERA_SPOT", "face": "MARINE_DRIVE_BREAKUP", "pose": "sit"}
+    ]},
+    {"type": "cutscene", "beats": [
+      {"shot": {"type": "establishing", "anchor": "MARINE_DRIVE_BREAKUP", "yaw": 4.0}, "do": [{"title": "Marine Drive", "sub": "Chapter 1: Sadak Ka Sher"}], "time": 4.0},
+      {"do": [{"hide_title": true}], "shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "narrator", "text": "(Mutthi mein chaar sikke. Ek toota hua taxi badge.)"}},
+      {"shot": {"type": "closeup", "a": "player", "side": -1}, "line": {"speaker": "sheru", "text": "Abba ki aakhri chillar. Aaj iski zaroorat nahi padegi."}},
+      {"shot": {"type": "medium", "a": "player"}, "line": {"speaker": "sheru", "text": "Aaj sab theek hoga."}}
+    ]},
+    {"type": "goto", "anchor": "MARINE_DRIVE_BREAKUP", "radius": 3.5, "on_foot": true, "text": "Meera se milo (Marine Drive bench)"},
+    {"type": "cutscene", "beats": [
+      {"do": [{"face": "player", "target": "meera"}, {"face": "meera", "target": "player"}], "shot": {"type": "two_shot", "a": "player", "b": "meera"}, "line": {"speaker": "meera", "text": "Aa gaye? Bhutta laaye ho?"}},
+      {"do": [{"cash": 247}], "shot": {"type": "medium", "a": "player"}, "line": {"speaker": "sheru", "text": "Bhutta bhi. Gajra bhi. Aaj tera din hai."}},
+      {"do": [{"cash": 47}], "shot": {"type": "closeup", "a": "meera"}, "line": {"speaker": "meera", "text": "{sheru}... tum acche ho. Par acche hone se ghar nahi chalta."}},
+      {"shot": {"type": "over_shoulder", "a": "meera", "b": "player"}, "line": {"speaker": "sheru", "text": "Ghar chalega. Thoda time de."}},
+      {"shot": {"type": "over_shoulder", "a": "player", "b": "meera"}, "line": {"speaker": "meera", "text": "Time hi toh nahi hai. Papa ne {fox_seth} ke yahan baat pakki kar di."}},
+      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "...{fox_seth}."}},
+      {"shot": {"type": "closeup", "a": "meera", "side": -1}, "line": {"speaker": "meera", "text": "Sorry, {sheru}. Gajra... tum rakh lo."}},
+      {"do": [{"pose": "stand", "actor": "meera"}, {"walk": "meera", "to": "MEERA_EXIT", "time": 6}], "shot": {"type": "wide", "anchor": "MARINE_DRIVE_BREAKUP", "dist": 14, "height": 3, "yaw": 1.2}, "time": 3.5},
+      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Main Bhai nahi hoon. Abhi sirf {sheru} hoon."}},
+      {"do": [
+        {"despawn": "meera"},
+        {"spawn": "goon_a", "cast": "goon", "anchor": "GOONS_BENCH", "face": "player"},
+        {"spawn": "goon_b", "cast": "goon", "anchor": "GOONS_BENCH", "offset": [1.5, 1.5], "face": "player"}
+      ], "shot": {"type": "over_shoulder", "a": "player", "b": "goon_a"}, "line": {"speaker": "goon", "text": "Oye hero! Ladki gayi. Ab paisa bhi de de."}},
+      {"shot": {"type": "two_shot", "a": "goon_a", "b": "goon_b"}, "line": {"speaker": "goon", "text": "Dholu bhai ka ilaaka hai. Yahan baithne ka bhi kiraya lagta hai."}},
+      {"shot": {"type": "low_hero", "a": "player"}, "line": {"speaker": "sheru", "text": "Jeb mein ₹47 hai. Gin ke lo... ya gin ke khao."}},
+      {"do": [{"despawn": "goon_a"}, {"despawn": "goon_b"}], "time": 0.1}
+    ]},
+    {"type": "brawl", "text": "Dholu ke gundon ko sabak sikhao", "enemies": [
+      {"cast": "goon", "anchor": "GOONS_BENCH", "count": 2, "health": 40, "damage": 5}
+    ]},
+    {"type": "checkpoint"},
+    {"type": "cutscene", "beats": [
+      {"shot": {"type": "low_hero", "a": "player"}, "do": [{"slowmo": 0.5}], "time": 1.6},
+      {"do": [{"slowmo": 1.0}], "shot": {"type": "medium", "a": "player"}, "line": {"speaker": "sheru", "text": "Pehla din. Pehli ladai. Aur ₹47 abhi bhi mere hain."}},
+      {"shot": {"type": "wide", "anchor": "MARINE_DRIVE_TAXI_STAND", "dist": 22, "height": 6, "yaw": 0.5}, "line": {"speaker": "narrator", "text": "(Door taxi stand pe ek boodha taxi-wala sab dekh raha tha.)"}}
+    ]},
+    {"type": "objective", "text": "Taxi stand pe Gajju chacha se milo (naya marker)"}
+  ]
+}

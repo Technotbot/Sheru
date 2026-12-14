@@ -1,0 +1,7 @@
+{
+  "shops": {
+    "asha_chai":  {"anchor": "DADAR_TEA_STALL", "name": "Asha Tai Chai", "owner": "asha_tai", "sells": ["chai"], "requires_flag": "met_asha"},
+    "dadar_vada": {"anchor": "DADAR_VADA_PAV", "name": "Vada Pav Corner", "sells": ["vada_pav"]},
+    "chintu_repair": {"anchor": "CHINTU_SHOP", "name": "Chintu Mobile Repair", "owner": "chintu", "sells": [], "requires_flag": "met_chintu"}
+  }
+}

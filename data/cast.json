@@ -1,0 +1,307 @@
+{
+ "_note": "Characters are data. Missions and dialogue use cast IDs and {id} tokens only, so the whole cast can be renamed or restyled by switching config.active_cast_set. 'reel' = Sheru Bhai reel-inspired cast (needs creator licence before release). 'original' = fallback cast with new names and looks; it overrides only the fields it lists.",
+ "sets": {
+  "reel": {
+   "characters": {
+    "sheru": {
+     "name": "Sheru",
+     "title": "Sheru Bhai",
+     "species": "lion",
+     "body": "#e8dcc6",
+     "mane": "#f7f3ec",
+     "clothes": "#7d8590",
+     "pants": "#3b3f48",
+     "height": 1.85,
+     "eyes": "#c98f2c",
+     "mane_style": "long",
+     "suit_inner": "#ffffff",
+     "suit_chains": 3,
+     "lapel_pin": true,
+     "mouth_open": true,
+     "glasses_frame": "#d4a640",
+     "build": 1.15
+    },
+    "sandu": {
+     "name": "Sandu",
+     "species": "rhino",
+     "body": "#8d8f93",
+     "clothes": "#3c5a7a",
+     "pants": "#2c3e55",
+     "height": 2.0,
+     "build": 1.35
+    },
+    "raja": {
+     "name": "Raja Bhai",
+     "species": "lion",
+     "body": "#c99a5a",
+     "mane": "#7a3418",
+     "clothes": "#7a2020",
+     "pants": "#2a2a2a",
+     "height": 1.85
+    },
+    "panther": {
+     "name": "Kaala Panther",
+     "species": "panther",
+     "body": "#202022",
+     "clothes": "#16161a",
+     "pants": "#121215",
+     "height": 1.88,
+     "eyes": "#7fbf3a"
+    },
+    "chintu": {
+     "name": "Chintu",
+     "species": "monkey",
+     "body": "#8a6240",
+     "clothes": "#2c8a5a",
+     "pants": "#3a3a52",
+     "height": 1.5
+    },
+    "meera": {
+     "name": "Meera",
+     "species": "lioness",
+     "body": "#e2c08a",
+     "clothes": "#b23a6a",
+     "pants": "#5a2440",
+     "height": 1.75
+    },
+    "asha_tai": {
+     "name": "Asha Tai",
+     "species": "deer",
+     "body": "#b88a5c",
+     "clothes": "#2f7a6a",
+     "pants": "#2f7a6a",
+     "height": 1.6
+    },
+    "gajju": {
+     "name": "Gajju",
+     "species": "elephant",
+     "body": "#8e8a86",
+     "clothes": "#e8e2cf",
+     "pants": "#6b5a42",
+     "height": 2.0,
+     "build": 1.4
+    },
+    "dog_don": {
+     "name": "Dog Don",
+     "species": "dog",
+     "body": "#6b4a2e",
+     "clothes": "#9c3a26",
+     "pants": "#1f1f1f",
+     "height": 1.8
+    },
+    "dholu": {
+     "name": "Dholu",
+     "species": "dog",
+     "body": "#c9a06a",
+     "clothes": "#9c3a26",
+     "pants": "#2a2a2a",
+     "height": 1.85,
+     "build": 1.2
+    },
+    "tigu": {
+     "name": "Tigu",
+     "species": "tiger",
+     "body": "#e07b24",
+     "clothes": "#111111",
+     "pants": "#111111",
+     "height": 1.88
+    },
+    "bhainsa": {
+     "name": "Bhainsa Don",
+     "species": "buffalo",
+     "body": "#3a3533",
+     "clothes": "#2f5a35",
+     "pants": "#1f2a1f",
+     "height": 2.0,
+     "build": 1.4
+    },
+    "kala_don": {
+     "name": "Kala Don",
+     "species": "lion",
+     "body": "#262426",
+     "mane": "#0f0f10",
+     "clothes": "#c0c0c8",
+     "pants": "#16161a",
+     "height": 1.95,
+     "eyes": "#c23a2a"
+    },
+    "bagha": {
+     "name": "Bagha",
+     "species": "tiger",
+     "body": "#c86a1c",
+     "clothes": "#2a2a2e",
+     "pants": "#16161a",
+     "height": 1.95
+    },
+    "fox_seth": {
+     "name": "Fox Seth",
+     "species": "fox",
+     "body": "#d4702a",
+     "clothes": "#c9a227",
+     "pants": "#3b2f12",
+     "height": 1.78
+    },
+    "landlord": {
+     "name": "Malik Bakre",
+     "species": "goat",
+     "body": "#cfc6b6",
+     "clothes": "#6a5a3a",
+     "pants": "#3a3020",
+     "height": 1.65
+    },
+    "shopkeeper": {
+     "name": "Kirana Kaka",
+     "species": "bear",
+     "body": "#6a4a32",
+     "clothes": "#d8d0b0",
+     "pants": "#4a4a4a",
+     "height": 1.75
+    },
+    "passenger": {
+     "name": "Passenger",
+     "species": "deer",
+     "body": "#a07850",
+     "clothes": "#3a5a8a",
+     "pants": "#2a2a3a",
+     "height": 1.7
+    },
+    "goon": {
+     "name": "Kutta Gang goon",
+     "species": "dog",
+     "body": "#7a5a3a",
+     "clothes": "#9c3a26",
+     "pants": "#222222",
+     "height": 1.8
+    },
+    "officer": {
+     "name": "Havaldar",
+     "species": "bear",
+     "body": "#5a4030",
+     "clothes": "#c9b58a",
+     "pants": "#c9b58a",
+     "height": 1.85
+    },
+    "stranded": {
+     "name": "Auto driver",
+     "species": "goat",
+     "body": "#bfb6a6",
+     "clothes": "#7a6a4a",
+     "pants": "#3a3a3a",
+     "height": 1.65
+    },
+    "sultan": {
+     "name": "Naqaabposh",
+     "title": "Sultan",
+     "species": "masked",
+     "body": "#1a1a1c",
+     "clothes": "#1c1c20",
+     "pants": "#151518",
+     "coat": "#202024",
+     "ring": true,
+     "height": 1.95
+    },
+    "boli_master": {
+     "name": "Boli Baba",
+     "species": "deer",
+     "body": "#b88a5c",
+     "clothes": "#141416",
+     "pants": "#141416",
+     "height": 1.7
+    },
+    "chota_sheru": {
+     "name": "Chota Sheru",
+     "species": "lion",
+     "body": "#e0b468",
+     "mane": "#d08a3a",
+     "clothes": "#f2efe6",
+     "pants": "#d8cfbf",
+     "height": 0.95,
+     "eyes": "#d4901c"
+    },
+    "rich_guest": {
+     "name": "Mehmaan",
+     "species": "bear",
+     "body": "#7a5a3a",
+     "clothes": "#2a2a3a",
+     "pants": "#1a1a24",
+     "height": 1.8
+    },
+    "abba": {
+     "name": "Abba",
+     "species": "lion",
+     "body": "#e8dcc4",
+     "mane": "#9a8a70",
+     "clothes": "#e8d24a",
+     "pants": "#2a2a2a",
+     "height": 1.82
+    },
+    "crowd": {
+     "name": "Bheed",
+     "species": "bear",
+     "body": "#6a5a4a",
+     "clothes": "#3a3a4a",
+     "pants": "#222",
+     "height": 1.8
+    },
+    "customer": {
+     "name": "Customer",
+     "species": "goat",
+     "body": "#c8b89a",
+     "clothes": "#6a4a8a",
+     "pants": "#333",
+     "height": 1.7
+    }
+   }
+  },
+  "original": {
+   "characters": {
+    "sheru": {
+     "name": "Veer",
+     "title": "Veer Bhai",
+     "mane": "#b8641e",
+     "clothes": "#55606e",
+     "body": "#d9a656",
+     "build": 1.0
+    },
+    "sandu": {
+     "name": "Bhola",
+     "clothes": "#4a6a3a"
+    },
+    "raja": {
+     "name": "Kesar"
+    },
+    "panther": {
+     "name": "Shyam"
+    },
+    "chintu": {
+     "name": "Tingu"
+    },
+    "meera": {
+     "name": "Naina"
+    },
+    "dog_don": {
+     "name": "Moti Don"
+    },
+    "dholu": {
+     "name": "Bhuru"
+    },
+    "tigu": {
+     "name": "Cheetu"
+    },
+    "bhainsa": {
+     "name": "Bhaisaab"
+    },
+    "kala_don": {
+     "name": "Kaalia Don"
+    },
+    "fox_seth": {
+     "name": "Lomdi Seth"
+    },
+    "sultan": {
+     "name": "Naqaabposh",
+     "title": "Sultan"
+    }
+   }
+  }
+ }
+}
