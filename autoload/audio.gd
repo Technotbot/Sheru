@@ -8,7 +8,7 @@ extends Node
 ## vowels of the subtitle, with the timbre/pitch/rate set in data/voices.json.
 ## Line ids come from line_id() and tools/export_voice_script.py.
 
-const BUSES := ["Music", "SFX", "Voice", "Ambience"]
+const BUSES := ["Music", "Radio", "SFX", "Voice", "Ambience"]
 const POOL := 12
 
 var _streams := {}
@@ -19,6 +19,7 @@ var _next3d := 0
 var _layers := {}          # name -> {"p": AudioStreamPlayer, "target": db}
 var voices := {}
 var _voice_player: AudioStreamPlayer
+const BABBLE_PLACEHOLDER := false   # robotic placeholder voice, off since v0.3
 var _babble_q: Array = []  # [stream, pitch, gap] queue
 var _babble_t := 0.0
 var _syl: AudioStreamPlayer
@@ -32,6 +33,14 @@ func _ready() -> void:
 			AudioServer.set_bus_name(i, b)
 			AudioServer.set_bus_send(i, "Master")
 	apply_volumes()
+	_make_master_limiter()
+	for i in STEP_POOL:
+		var sp := AudioStreamPlayer3D.new()
+		sp.bus = "SFX"
+		setup_3d(sp, 3.0, 22.0)
+		add_child(sp)
+		_step_pool.append(sp)
+	CharacterModel.footstep_hook = _on_footstep
 	for i in POOL:
 		var p := AudioStreamPlayer.new()
 		p.bus = "SFX"
@@ -39,9 +48,7 @@ func _ready() -> void:
 		_pool2d.append(p)
 		var p3 := AudioStreamPlayer3D.new()
 		p3.bus = "SFX"
-		p3.unit_size = 6.0
-		p3.max_distance = 90.0
-		p3.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
+		setup_3d(p3, 6.0, 90.0)
 		add_child(p3)
 		_pool3d.append(p3)
 	_voice_player = AudioStreamPlayer.new()
@@ -60,12 +67,126 @@ func _ready() -> void:
 	Events.wanted_changed.connect(_on_wanted)
 	Events.cash_changed.connect(_on_cash)
 
+## Real-world 3D sound for a positional player: inverse-square falloff (6 dB
+## per doubling of distance, like real air), high frequencies dulled with
+## distance (air absorption), and optional Doppler for moving sources.
+static func setup_3d(p: AudioStreamPlayer3D, unit: float, max_d: float, doppler := false) -> void:
+	p.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_SQUARE_DISTANCE
+	p.unit_size = unit
+	p.max_distance = max_d
+	p.attenuation_filter_cutoff_hz = 6500.0
+	p.attenuation_filter_db = -14.0
+	p.panning_strength = 1.0
+	if doppler:
+		p.doppler_tracking = AudioStreamPlayer3D.DOPPLER_TRACKING_PHYSICS_STEP
+
+# Ducking: while someone speaks, background buses dip so the line is clear.
+const DUCK_DB := {"Ambience": -8.0, "Music": -9.0, "Radio": -7.0, "SFX": -3.0}
+var _base_db := {}
+var _duck := 0.0
+
+func _make_master_limiter() -> void:
+	var m := AudioServer.get_bus_index("Master")
+	for i in AudioServer.get_bus_effect_count(m):
+		if AudioServer.get_bus_effect(m, i) is AudioEffectHardLimiter:
+			return
+	var lim := AudioEffectHardLimiter.new()
+	lim.ceiling_db = -0.8
+	AudioServer.add_bus_effect(m, lim)
+
+# ------------------------------------------------------------ footsteps & crowds
+
+const STEP_POOL := 6
+var _step_pool: Array[AudioStreamPlayer3D] = []
+var _next_step := 0
+var _crowd_cd := 0.0
+
+## Heel strike from any CharacterModel. Only feet near the camera are heard
+## (cheap on phones); the surface comes from where they walk: carpet in the
+## auction hall, wooden floors in shops and rooms, wet stone in the rain.
+func _on_footstep(m: Node3D, run: float) -> void:
+	if not is_instance_valid(m) or not m.is_inside_tree():
+		return
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var pos := m.global_position
+	var d := cam.global_position.distance_to(pos)
+	if d > 20.0:
+		return
+	var surf := "step_%d" % randi_range(0, 2)
+	var w: Node = get_tree().get_first_node_in_group("world")
+	var kind: String = w.interior_kind(pos) if w and w.has_method("interior_kind") else ""
+	if kind == "hall":
+		surf = "step_carpet_%d" % randi_range(0, 1)
+	elif kind == "shop":
+		surf = "step_wood_%d" % randi_range(0, 1)
+	elif Clock.weather == "rain":
+		surf = "step_wet_%d" % randi_range(0, 1)
+	var s := stream(surf)
+	if s == null:
+		return
+	var sp := _step_pool[_next_step]
+	_next_step = (_next_step + 1) % STEP_POOL
+	sp.stream = s
+	sp.global_position = pos
+	var is_player := m.get_parent() != null and m.get_parent().is_in_group("player")
+	sp.volume_db = (-7.0 if is_player else -12.0) + run * 4.0 + randf_range(-1.5, 1.0)
+	sp.pitch_scale = randf_range(0.92, 1.08) * (0.9 if m.get("height") != null and float(m.height) > 2.0 else 1.0)
+	sp.play()
+
+## People nearby gasp when someone goes down in a fight (rate-limited).
+func crowd_react(pos: Vector3) -> void:
+	if _crowd_cd > 0.0:
+		return
+	var n := 0
+	for p: Node in get_tree().get_nodes_in_group("npc"):
+		if p is Node3D and (p as Node3D).global_position.distance_to(pos) < 14.0:
+			n += 1
+	if n < 3:
+		return
+	_crowd_cd = 6.0
+	play("crowd_gasp", pos, clampf(-12.0 + n * 0.8, -12.0, -3.0), randf_range(0.95, 1.05))
+
+func voice_playing() -> bool:
+	return _voice_player != null and _voice_player.playing
+
+## Length of a line's recorded/generated voice clip, 0 if there is none.
+func voice_length(speaker: String, raw_text: String) -> float:
+	var rec := "res://audio/voice/%s/%s.ogg" % [speaker, line_id(speaker, raw_text)]
+	if not ResourceLoader.exists(rec):
+		return 0.0
+	var s: AudioStream = load(rec)
+	return s.get_length() if s else 0.0
+
+## How long a spoken line should stay up: at least `fallback` (the reading-time
+## estimate), and never shorter than its voice clip plus a short breath, so a
+## generated voice is never cut off mid-word.
+func line_time(speaker: String, raw_text: String, fallback: float) -> float:
+	var v := voice_length(speaker, raw_text)
+	return maxf(fallback, v + 0.35) if v > 0.0 else fallback
+
 func apply_volumes() -> void:
-	var sfx := float(Settings.get_value("sfx_volume", 1.0))
-	var mus := float(Settings.get_value("music_volume", 0.8))
-	for b: String in ["SFX", "Voice", "Ambience"]:
-		AudioServer.set_bus_volume_db(AudioServer.get_bus_index(b), linear_to_db(maxf(sfx, 0.0001)))
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(maxf(mus, 0.0001)))
+	var map := {"Master": "master_volume", "Music": "music_volume", "Radio": "radio_volume",
+		"SFX": "sfx_volume", "Voice": "voice_volume", "Ambience": "ambience_volume"}
+	for b: String in map.keys():
+		var i := AudioServer.get_bus_index(b)
+		if i == -1:
+			continue
+		var v := float(Settings.get_value(map[b], 1.0))
+		_base_db[b] = linear_to_db(maxf(v, 0.0001))
+		AudioServer.set_bus_volume_db(i, float(_base_db[b]) + float(DUCK_DB.get(b, 0.0)) * _duck)
+		AudioServer.set_bus_mute(i, v <= 0.001)
+
+## "Mute when in background": silence everything while the app is not in
+## front (home button, notification shade, split-screen focus lost).
+func _notification(what: int) -> void:
+	var m := AudioServer.get_bus_index("Master")
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		if Settings.get_value("mute_background", true):
+			AudioServer.set_bus_mute(m, true)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_APPLICATION_RESUMED:
+		AudioServer.set_bus_mute(m, float(Settings.get_value("master_volume", 1.0)) <= 0.001)
 
 func stream(sname: String) -> AudioStream:
 	if _streams.has(sname):
@@ -135,9 +256,24 @@ func engine_player(parent: Node3D, kind: String) -> AudioStreamPlayer3D:
 	var p := AudioStreamPlayer3D.new()
 	p.stream = s
 	p.bus = "SFX"
-	p.unit_size = 5.0
-	p.max_distance = 60.0
+	# bigger engines carry further; all of them shift pitch as they pass (Doppler)
+	setup_3d(p, 7.0 if kind == "car" else 5.0, 95.0, true)
 	p.volume_db = -8.0
+	parent.add_child(p)
+	return p
+
+## Police siren loop on a vehicle: loud, carries far, Doppler as it passes.
+func siren_player(parent: Node3D) -> AudioStreamPlayer3D:
+	var s := stream("siren")
+	if s == null:
+		return null
+	if s is AudioStreamOggVorbis:
+		(s as AudioStreamOggVorbis).loop = true
+	var p := AudioStreamPlayer3D.new()
+	p.stream = s
+	p.bus = "SFX"
+	setup_3d(p, 14.0, 220.0, true)
+	p.volume_db = -6.0
 	parent.add_child(p)
 	return p
 
@@ -172,6 +308,10 @@ func say(speaker: String, raw_text: String, mood: String = "neutral", shown_text
 	if ResourceLoader.exists(rec):
 		_voice_player.stream = load(rec)
 		_voice_player.play()
+		return
+	# The pitched-syllable babble sounded robotic in playtests: lines without a
+	# recorded/generated voice file now play as subtitles only.
+	if not BABBLE_PLACEHOLDER:
 		return
 	var v := voice_of(speaker)
 	var timbre := str(v.get("timbre", "mid"))
@@ -218,6 +358,16 @@ func stop_voice() -> void:
 	_voice_player.stop()
 
 func _process(delta: float) -> void:
+	_crowd_cd = maxf(0.0, _crowd_cd - delta)
+	# duck the background under dialogue: fast attack, slow release
+	var want := 1.0 if voice_playing() else 0.0
+	var nd := move_toward(_duck, want, delta * (6.0 if want > _duck else 1.2))
+	if absf(nd - _duck) > 0.0001:
+		_duck = nd
+		for b: String in DUCK_DB.keys():
+			var bi := AudioServer.get_bus_index(b)
+			if bi != -1 and _base_db.has(b):
+				AudioServer.set_bus_volume_db(bi, float(_base_db[b]) + float(DUCK_DB[b]) * _duck)
 	for lname: String in _layers:
 		var L: Dictionary = _layers[lname]
 		var p: AudioStreamPlayer = L["p"]

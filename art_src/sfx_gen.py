@@ -169,6 +169,83 @@ def footstep(k):
     return mix(thump, scuff)
 
 
+def step_surface(kind, k):
+    """Footstep per surface: wood = hollow knock, carpet = soft muffled thud,
+    wet = slap plus a short spray of droplets."""
+    d = 0.16
+    n = int(SR * d)
+    if kind == "wood":
+        knock = biquad_bp(noise(d), 260 + 40 * k, 6) * env(n, 0.001, 0.05) * 2.2
+        tone = sine(np.linspace(190 + 20 * k, 150, n), d) * env(n, 0.002, 0.07) * 0.6
+        return mix(knock, tone, footstep(k) * 0.35)
+    if kind == "carpet":
+        return onepole_lp(pad(footstep(k), d), 700) * 1.8
+    # wet
+    slap = onepole_lp(hp(noise(d), 900), 5000) * env(n, 0.001, 0.035) * 0.9
+    drops = np.zeros(n)
+    for _ in range(7):
+        f = rng.uniform(1800, 4200)
+        drops = mix(drops, at(sine(f, 0.03) * env(int(SR * 0.03), 0.0005, 0.01) * rng.uniform(0.05, 0.18), rng.uniform(0.01, 0.1), d))
+    return mix(pad(footstep(k), d) * 0.7, slap, drops)
+
+
+def thud_wood():
+    """Wooden crate knocked over: hollow knock plus a short rattle."""
+    d = 0.45
+    knock = biquad_bp(noise(0.2), 220, 4) * env(int(SR * 0.2), 0.001, 0.07) * 3.0
+    body = sine(np.linspace(140, 90, int(SR * 0.2)), 0.2) * env(int(SR * 0.2), 0.002, 0.08)
+    rattle = mix(*[at(biquad_bp(noise(0.05), rng.uniform(400, 900), 6) * env(int(SR * 0.05), 0.001, 0.02) * 0.8, rng.uniform(0.05, 0.25)) for _ in range(4)])
+    return pad(mix(knock, body, rattle), d)
+
+
+def clang_bin():
+    """Municipal plastic/metal dustbin hit: dull boom with a ringing rim."""
+    d = 0.8
+    boom = sine(np.linspace(110, 70, int(SR * 0.4)), 0.4) * env(int(SR * 0.4), 0.001, 0.14) * 1.2
+    ring = mix(*[sine(f, d) * env(int(SR * d), 0.001, 0.22) * a for f, a in ((620, 0.25), (1310, 0.15), (2270, 0.08))])
+    hit = hp(noise(0.03), 1500) * env(int(SR * 0.03), 0.0005, 0.01) * 0.6
+    return mix(hit, boom, ring)
+
+
+def thud_box():
+    """Cardboard box / plastic stool / cone: soft thump."""
+    d = 0.3
+    return pad(onepole_lp(noise(0.15), 900) * env(int(SR * 0.15), 0.001, 0.05) * 1.6 + sine(np.linspace(160, 90, int(SR * 0.15)), 0.15) * env(int(SR * 0.15), 0.001, 0.05) * 0.5, d)
+
+
+def body_fall():
+    """A body hitting the ground: heavy low thump, cloth slap, a little grit."""
+    d = 0.6
+    thump = sine(np.linspace(90, 45, int(SR * 0.3)), 0.3) * env(int(SR * 0.3), 0.002, 0.1) * 1.6
+    slap = onepole_lp(noise(0.12), 2200) * env(int(SR * 0.12), 0.001, 0.04) * 0.9
+    grit = hp(noise(0.25), 3000) * env(int(SR * 0.25), 0.01, 0.08) * 0.15
+    return pad(mix(thump, slap, at(grit, 0.03)), d)
+
+
+def camera_click():
+    """Phone camera shutter: two quick mechanical-ish clicks."""
+    c = lambda: hp(noise(0.012), 2500) * env(int(SR * 0.012), 0.0003, 0.004)
+    return pad(mix(c(), at(c() * 0.8, 0.07)), 0.15)
+
+
+def car_door():
+    """Car door: latch click then a heavy thunk with a body resonance."""
+    d = 0.5
+    thunk = sine(np.linspace(95, 55, int(SR * 0.25)), 0.25) * env(int(SR * 0.25), 0.001, 0.07) * 1.3
+    body = onepole_lp(noise(0.25), 900) * env(int(SR * 0.25), 0.001, 0.05)
+    latch = hp(noise(0.015), 3000) * env(int(SR * 0.015), 0.0003, 0.005) * 0.5
+    return pad(mix(latch, at(mix(thunk, body), 0.02)), d)
+
+
+def shop_bell():
+    """Small brass shop-door bell: two bright partial-rich strikes."""
+    d = 1.2
+    def strike():
+        return mix(*[sine(f, d) * env(int(SR * d), 0.001, dec) * a for f, dec, a in
+                     ((2093, 0.5, 0.5), (3140, 0.3, 0.3), (5230, 0.15, 0.15), (2110, 0.6, 0.3))])
+    return mix(strike(), at(strike() * 0.7, 0.13, d))
+
+
 def gavel():
     out = np.zeros(int(SR * 1.2))
     for i, dl in enumerate((0.0, 0.32)):
@@ -391,6 +468,18 @@ def murmur_loop(d=6.0):
     return loopify(reverb(out, 0.5, 0.5)[: int(SR * d)])
 
 
+def shop_loop(d=8.0):
+    """Inside a shop: a few close voices, a fan hum, the odd clink of glass or coins."""
+    tt = t_(d)
+    talk = murmur_loop(d) * 0.35
+    fan = onepole_lp(noise(d), 300) * 0.25 * (1 + 0.15 * np.sin(2 * np.pi * 3.1 * tt)) + sine(50, d) * 0.03
+    clinks = np.zeros(int(SR * d))
+    for _ in range(6):
+        f = rng.uniform(2500, 4800)
+        clinks = mix(clinks, at(sine(f, 0.25) * env(int(SR * 0.25), 0.001, 0.08) * rng.uniform(0.05, 0.14), rng.uniform(0.2, d - 0.5), d))
+    return loopify(mix(talk[: int(SR * d)], fan, clinks))
+
+
 def engine_loop(d=1.0, base=38.0, two_stroke=False):
     # integer number of cycles in the loop so pitch-scaling stays seamless
     f = round(base * d) / d
@@ -470,6 +559,11 @@ def main():
         "mission_pass": mission_pass, "mission_fail": mission_fail, "wanted_up": wanted_up, "slowmo": slowmo,
         "bid_ding": bid_ding, "crowd_gasp": lambda: crowd_burst("gasp"), "crowd_laugh": lambda: crowd_burst("laugh"),
         "crowd_cheer": lambda: crowd_burst("cheer"),
+        "step_wood_0": lambda: step_surface("wood", 0), "step_wood_1": lambda: step_surface("wood", 1),
+        "step_carpet_0": lambda: step_surface("carpet", 0), "step_carpet_1": lambda: step_surface("carpet", 1),
+        "step_wet_0": lambda: step_surface("wet", 0), "step_wet_1": lambda: step_surface("wet", 1),
+        "thud_wood": thud_wood, "clang_bin": clang_bin, "thud_box": thud_box,
+        "body_fall": body_fall, "camera_click": camera_click, "car_door": car_door, "shop_bell": shop_bell,
     }
     for name, fn in one.items():
         if want(name):
@@ -477,7 +571,7 @@ def main():
     loops = {
         "rain": rain_loop, "city": city_loop, "sea": sea_loop, "murmur": murmur_loop, "wind": wind_loop, "room": room_loop,
         "engine_car": lambda: engine_loop(1.0, 38.0), "engine_rickshaw": lambda: engine_loop(1.0, 26.0, True),
-        "engine_bike": lambda: engine_loop(1.0, 52.0, True), "siren": siren_loop,
+        "engine_bike": lambda: engine_loop(1.0, 52.0, True), "siren": siren_loop, "shop": shop_loop,
     }
     for name, fn in loops.items():
         if want(name):

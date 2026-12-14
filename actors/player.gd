@@ -165,6 +165,7 @@ func take_hit(dmg: float, from: Vector3, heavy: bool, attacker: Node = null) -> 
 		return
 	if vehicle != null:
 		return
+	dmg *= Settings.difficulty_mult("player_damage")
 	Audio.play_varied("punch_heavy" if heavy else "punch_light", global_position)
 	if block_on:
 		# blocking only works against hits from the front, and tires you out
@@ -182,8 +183,7 @@ func take_hit(dmg: float, from: Vector3, heavy: bool, attacker: Node = null) -> 
 	var push := (global_position - from)
 	push.y = 0
 	velocity += push.normalized() * (5.0 if heavy else 2.5)
-	if Settings.get_value("vibration", true) and OS.has_feature("mobile"):
-		Input.vibrate_handheld(60)
+	Settings.vibrate(60)
 	if health <= 0.0:
 		health = 0.0
 		die("wasted")
@@ -242,6 +242,8 @@ func enter_vehicle(v: Node) -> void:
 		if not v.mission_owned:
 			Events.crime_committed.emit("vehicle_theft", global_position, v)
 	vehicle = v
+	if not v.is_two_wheeler() and not v.is_open_vehicle():
+		Audio.play_varied("car_door", v.global_position, -6.0)
 	add_collision_exception_with(v)
 	v.set_player_driver(self)
 	collision_layer = 0
@@ -259,14 +261,18 @@ func exit_vehicle(force: bool = false) -> void:
 		return
 	var v := vehicle
 	vehicle = null
+	if not v.is_two_wheeler() and not v.is_open_vehicle():
+		Audio.play_varied("car_door", v.global_position, -5.0)
 	v.clear_player_driver()
 	global_position = v.exit_position()
 	rotation.y = v.rotation.y
 	# while seated, the physics body sat inside the vehicle: keep ignoring that
 	# vehicle for a moment, or the first physics step shoves it away violently
+	var vid := v.get_instance_id()   # capture the id, not the node: it may be freed first
 	get_tree().create_timer(0.6, false, true).timeout.connect(func():
-		if is_instance_valid(v) and vehicle != v:
-			remove_collision_exception_with(v))
+		var vv := instance_from_id(vid) as Node
+		if vv != null and is_instance_valid(self) and vehicle != vv:
+			remove_collision_exception_with(vv))
 	collision_layer = 2
 	collision_mask = 1 | 2 | 4
 	model.pose = "stand"
@@ -275,6 +281,7 @@ func exit_vehicle(force: bool = false) -> void:
 	Events.player_exited_vehicle.emit(v)
 
 func _fell_in_sea() -> void:
+	Audio.play("splash", Vector3(global_position.x, 0.0, global_position.z), 0.0)
 	Events.toast.emit("Samundar mein kood gaya? Bhai, tairna nahi aata!")
 	health = maxf(10.0, health - 30.0)
 	var g: RoadGraph = get_tree().get_first_node_in_group("world").graph

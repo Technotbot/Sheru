@@ -105,7 +105,8 @@ func complete(id: String) -> void:
 	active_id = ""
 	Analytics.event("mission_complete", {"id": id, "t": GameState.play_time_sec})
 	Events.mission_completed.emit(id)
-	SaveSystem.save_game()
+	if Settings.get_value("autosave", true):
+		SaveSystem.save_game(0, true)
 	refresh_contacts()
 	var auto := next_auto_start()
 	if auto != "":

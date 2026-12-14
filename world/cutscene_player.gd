@@ -39,6 +39,7 @@ const MOOD_GESTURES := {"angry": ["point", "fist"], "surprised": ["shrug"], "hap
 func setup(w: Node) -> void:
 	world = w
 	cam = Camera3D.new()
+	cam.doppler_tracking = Camera3D.DOPPLER_TRACKING_PHYSICS_STEP   # passing cars and sirens bend in pitch
 	cam.name = "CineCam"
 	cam.far = 1600.0
 	cam.near = 0.05
@@ -65,7 +66,7 @@ func _process(delta: float) -> void:
 		look = _track.global_position + Vector3(0, 1.2, 0)
 	_cine_t += delta
 	# handheld: slow, layered drift (never a jitter), plus decaying impact shake
-	var hh := _handheld + _shake
+	var hh := (_handheld + _shake) if Settings.motion_ok() else 0.0
 	if hh > 0.0:
 		var t := _cine_t
 		pos += Vector3(sin(t * 1.3) * 0.6 + sin(t * 3.7) * 0.25, sin(t * 1.9 + 1.0) * 0.5 + sin(t * 4.3) * 0.2, sin(t * 1.1 + 2.0) * 0.3) * hh
@@ -76,10 +77,11 @@ func _process(delta: float) -> void:
 	cam.global_position = pos
 	if pos.distance_to(look) > 0.01:
 		cam.look_at(look, Vector3.UP)
-		if absf(_dutch) > 0.001:
+		if absf(_dutch) > 0.001 and Settings.motion_ok():
 			cam.rotate_object_local(Vector3(0, 0, 1), _dutch)
 	cam.fov = lerpf(_fov_from, _fov_to, e)
 	if _attrs:
+		_attrs.dof_blur_far_enabled = bool(Settings.get_value("cine_dof", true))
 		var fd := pos.distance_to(look)
 		if _focus and is_instance_valid(_focus):
 			fd = pos.distance_to(_head(_focus))
@@ -104,7 +106,7 @@ func play(beats: Array) -> void:
 			_set_shot(beat["shot"], _beat_duration(beat))
 		var line: Dictionary = beat.get("line", {})
 		if not line.is_empty():
-			world.hud.show_subtitle(str(line.get("speaker", "")), Registry.format_text(str(line.get("text", ""))), str(line.get("via", "")))
+			world.hud.show_subtitle(str(line.get("speaker", "")), Registry.format_text(str(line.get("text", ""))), str(line.get("via", "")), Registry.format_text(str(line.get("text_en", ""))))
 			var mood := str(line.get("mood", guess_mood(Registry.format_text(str(line.get("text", ""))))))
 			_set_talking(str(line.get("speaker", "")), true, mood)
 			_act_line(line, mood, _beat_duration(beat))
@@ -115,7 +117,7 @@ func play(beats: Array) -> void:
 		while waited < t and not skip_requested:
 			await get_tree().process_frame
 			waited += get_process_delta_time() / maxf(Engine.time_scale, 0.05)
-			if Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("attack"):
+			if Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("attack") or world.hud.take_line_skip():
 				if not line.is_empty() and waited > 0.6:
 					break
 		if not line.is_empty():
@@ -173,16 +175,18 @@ func _grade(on: bool) -> void:
 	var env: Environment = world.get("env")
 	if env == null:
 		return
+	# the grade sits on top of the player's display settings
+	var c := float(Settings.get_value("contrast", 1.0))
+	var sat := float(Settings.get_value("saturation", 1.0))
+	env.adjustment_enabled = true
+	env.adjustment_brightness = float(Settings.get_value("brightness", 1.0))
 	if on:
-		_env_saved = {"a": env.adjustment_enabled, "c": env.adjustment_contrast, "s": env.adjustment_saturation}
-		env.adjustment_enabled = true
-		env.adjustment_contrast = 1.08
-		env.adjustment_saturation = 1.12
-	elif not _env_saved.is_empty():
-		env.adjustment_enabled = bool(_env_saved["a"])
-		env.adjustment_contrast = float(_env_saved["c"])
-		env.adjustment_saturation = float(_env_saved["s"])
-		_env_saved = {}
+		env.adjustment_contrast = c * 1.08
+		env.adjustment_saturation = sat * 1.12
+	else:
+		env.adjustment_contrast = c
+		env.adjustment_saturation = sat
+	_env_saved = {}
 
 func _model_of(a: Variant) -> CharacterModel:
 	if a == null or not is_instance_valid(a):
@@ -245,13 +249,15 @@ func _qa_shot(dur: float) -> void:
 		img.save_png("%s/%04d_%s.png" % [dir, n, Missions.active_id])
 
 func _beat_duration(beat: Dictionary) -> float:
-	if beat.has("time"):
-		return float(beat["time"])
 	var line: Dictionary = beat.get("line", {})
+	if beat.has("time"):
+		if line.is_empty():
+			return float(beat["time"])
+		return Audio.line_time(str(line.get("speaker", "")), str(line.get("text", "")), float(beat["time"]))
 	if line.is_empty():
 		return 1.5
 	var n := Registry.format_text(str(line.get("text", ""))).length()
-	return clampf(1.0 + n * 0.055, 2.0, 6.5)
+	return Audio.line_time(str(line.get("speaker", "")), str(line.get("text", "")), clampf(1.0 + n * 0.055, 2.0, 6.5))
 
 func _set_talking(speaker: String, on: bool, mood: String = "neutral") -> void:
 	var a: Node = world.get_actor(speaker)
@@ -320,6 +326,48 @@ func _set_shot(s: Dictionary, dur: float) -> void:
 	var fa := _fwd(a)
 	var ra := fa.cross(Vector3.UP).normalized()
 	match type:
+		"insert":
+			# a detail on the set (envelope, photo on a table): look straight at the anchor
+			var ci := _center(s, a)
+			var yi := float(s.get("yaw", 0.0))
+			var di := float(s.get("dist", 1.2))
+			var hi := float(s.get("height", 0.6))
+			_from_pos = ci + Basis(Vector3.UP, yi) * Vector3(0, 0, di) + Vector3(0, hi, 0)
+			_to_pos = ci + Basis(Vector3.UP, yi) * Vector3(0, 0, di * 0.8) + Vector3(0, hi * 0.85, 0)
+			_from_look = ci
+			_to_look = ci
+		"insert_hand":
+			# extreme close-up on the right paw (rings, cash, phone screens)
+			var paw := ha - Vector3(0, 0.5, 0)
+			var mdl: Variant = a.get("model")
+			if mdl is CharacterModel and (mdl as CharacterModel).elbow_r:
+				(mdl as CharacterModel).settle()   # the cut lands on the finished gesture
+				paw = (mdl as CharacterModel).elbow_r.global_transform * Vector3(0, -0.38, 0)
+			var cm: CharacterModel = mdl as CharacterModel if mdl is CharacterModel else null
+			var focus := paw
+			if cm and cm.held:
+				focus = cm.held.global_position
+			if s.get("reverse", false):
+				# point of view down the forearm onto what they hold (a phone screen, a
+				# photo); lifted along the card's long edge so the paw stays below frame
+				var along := -fa
+				var lift := Vector3.UP
+				if cm and cm.elbow_r:
+					along = (cm.elbow_r.global_position - paw).normalized()
+				if cm and cm.held:
+					along = cm.held.global_basis.z.normalized()
+					lift = cm.held.global_basis.y.normalized()
+				if cm and cm.head:
+					along = (cm.head.global_position - focus).normalized()
+				var lh := 0.05
+				_from_pos = focus + along * 0.32 + lift * (lh + 0.02) + ra * 0.03 * side
+				_to_pos = focus + along * 0.27 + lift * lh + ra * 0.02 * side
+			else:
+				var near := float(s.get("near", 0.5))
+				_from_pos = paw + fa * (near + 0.25) + ra * 0.2 * side + Vector3(0, 0.1, 0)
+				_to_pos = paw + fa * near + ra * 0.12 * side + Vector3(0, 0.06, 0)
+			_from_look = focus
+			_to_look = focus
 		"closeup":
 			_from_pos = ha + fa * 1.9 + ra * 0.45 * side + Vector3(0, 0.05, 0)
 			_to_pos = ha + fa * 1.45 + ra * 0.35 * side

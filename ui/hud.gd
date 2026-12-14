@@ -41,6 +41,14 @@ var choice_box: VBoxContainer
 var touch: Control
 var speed_l: Label
 var _tap := false
+var sub_sb: StyleBoxFlat
+var fps_l: Label
+var cb_layer: CanvasLayer
+var cb_rect: ColorRect
+var _hud_on := true
+var skip_line_btn: Button
+var _line_skip := false
+const SUB_SIZES := {"small": 24, "medium": 30, "large": 37, "xl": 46}
 var tadban_on := false   # mission-passed card on screen: the next mission waits for it
 var _letterbox_on := false
 var _cash_shown := 0.0
@@ -60,6 +68,8 @@ func setup(w: Node) -> void:
 	Events.prompt.connect(func(t): prompt_l.text = t)
 	_on_wanted(Wanted.stars)
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	Settings.changed.connect(_apply_settings)
+	_apply_settings()
 
 func _build() -> void:
 	hud_items = Control.new()
@@ -102,6 +112,9 @@ func _build() -> void:
 	tl.add_child(clock_l)
 	zone_l = UIKit.label("", 18, Color(0.9, 0.9, 0.8))
 	tl.add_child(zone_l)
+	fps_l = UIKit.label("", 16, Color(0.7, 1.0, 0.7), 4)
+	fps_l.visible = false
+	tl.add_child(fps_l)
 	# objective + timer, top centre
 	objective_l = UIKit.label("", 26, Color(1, 0.95, 0.7), 8)
 	UIKit.place(objective_l, Control.PRESET_CENTER_TOP, Vector2(-450, 70), Vector2(900, 40))
@@ -149,6 +162,7 @@ func _build() -> void:
 	# subtitles
 	sub_panel = PanelContainer.new()
 	UIKit.place(sub_panel, Control.PRESET_CENTER_BOTTOM, Vector2(-520, -175), Vector2(1040, 100))
+	sub_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN   # long / large subtitles grow upward
 	sub_panel.visible = false
 	sub_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sb := StyleBoxFlat.new()
@@ -159,6 +173,7 @@ func _build() -> void:
 	sb.content_margin_top = 8
 	sb.content_margin_bottom = 10
 	sub_panel.add_theme_stylebox_override("panel", sb)
+	sub_sb = sb
 	var sv := VBoxContainer.new()
 	sub_panel.add_child(sv)
 	sub_name = UIKit.label("", 22, UIKit.GOLD, 4)
@@ -167,6 +182,13 @@ func _build() -> void:
 	sub_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub_text.custom_minimum_size = Vector2(990, 0)
 	sv.add_child(sub_text)
+	# "tap to skip lines": an invisible button over the subtitle box
+	skip_line_btn = Button.new()
+	skip_line_btn.flat = true
+	skip_line_btn.focus_mode = Control.FOCUS_NONE
+	skip_line_btn.visible = false
+	skip_line_btn.pressed.connect(func(): _line_skip = true)
+	sub_panel.add_child(skip_line_btn)
 	root.add_child(sub_panel)
 	# title card
 	title_box = VBoxContainer.new()
@@ -266,6 +288,8 @@ func _process(delta: float) -> void:
 	var zid := Registry.zone_at(p.global_position)
 	zone_l.text = str(Registry.zones.get(zid, {}).get("name", ""))
 	speed_l.text = ("%d km/h" % int(p.vehicle.speed() * 3.6)) if p.vehicle else ""
+	if fps_l.visible:
+		fps_l.text = "%d FPS" % Engine.get_frames_per_second()
 	var h := get_viewport().get_visible_rect().size.y
 	var target := h * 0.11 if _letterbox_on else 0.0
 	bar_top.offset_bottom = lerpf(bar_top.offset_bottom, target, minf(1.0, 6.0 * delta))
@@ -296,9 +320,58 @@ func _on_wanted(stars: int) -> void:
 # ------------------------------------------------------------ public API
 
 func set_hud_visible(v: bool) -> void:
+	_hud_on = v
 	hud_items.visible = v
-	objective_l.visible = v
+	objective_l.visible = v and bool(Settings.get_value("hints", true))
 	toast_box.visible = v
+
+## Display, subtitle and accessibility options from the Settings menu, live.
+func _apply_settings(_k: String = "", _v: Variant = null) -> void:
+	hud_items.modulate.a = clampf(float(Settings.get_value("hud_opacity", 1.0)), 0.3, 1.0)
+	minimap.visible = bool(Settings.get_value("minimap", true)) or minimap.full_map
+	minimap.rotate_with_camera = bool(Settings.get_value("minimap_rotate", true))
+	fps_l.visible = bool(Settings.get_value("show_fps", false))
+	objective_l.visible = _hud_on and bool(Settings.get_value("hints", true))
+	if sub_sb:
+		sub_sb.bg_color.a = clampf(float(Settings.get_value("subtitle_bg", 0.55)), 0.0, 1.0)
+	_apply_contrast(root, bool(Settings.get_value("high_contrast", false)))
+	skip_line_btn.visible = bool(Settings.get_value("subtitle_skip", false))
+	_apply_colorblind(str(Settings.get_value("colorblind", "off")))
+
+## High-contrast HUD: every label gets a thick solid outline (originals kept
+## in meta so turning it off restores the designed look).
+func _apply_contrast(n: Node, on: bool) -> void:
+	if n is Label:
+		var l := n as Label
+		if not l.has_meta("hc_outline"):
+			l.set_meta("hc_outline", l.get_theme_constant("outline_size"))
+		var base := int(l.get_meta("hc_outline"))
+		l.add_theme_constant_override("outline_size", maxi(base, 12) if on else base)
+		if on or base > 0:
+			l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1.0 if on else 0.85))
+	for c in n.get_children():
+		_apply_contrast(c, on)
+
+## Colour-blind filter: a full-screen daltonize pass over the game and HUD.
+func _apply_colorblind(mode: String) -> void:
+	var idx := {"protan": 1, "deutan": 2, "tritan": 3}.get(mode, 0) as int
+	if idx == 0:
+		if cb_layer:
+			cb_layer.visible = false
+		return
+	if cb_layer == null:
+		cb_layer = CanvasLayer.new()
+		cb_layer.layer = 90
+		add_child(cb_layer)
+		cb_rect = ColorRect.new()
+		cb_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+		cb_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var mat := ShaderMaterial.new()
+		mat.shader = preload("res://ui/colorblind.gdshader")
+		cb_rect.material = mat
+		cb_layer.add_child(cb_rect)
+	cb_layer.visible = true
+	(cb_rect.material as ShaderMaterial).set_shader_parameter("mode", idx)
 
 func set_letterbox(on: bool) -> void:
 	_letterbox_on = on
@@ -306,7 +379,16 @@ func set_letterbox(on: bool) -> void:
 func show_skip(on: bool) -> void:
 	skip_btn.visible = on
 
-func show_subtitle(speaker_id: String, text: String, via: String = "") -> void:
+func show_subtitle(speaker_id: String, text: String, via: String = "", text_en: String = "") -> void:
+	match str(Settings.get_value("subtitles", "hinglish")):
+		"off":
+			text = ""
+		"english":
+			if text_en != "":
+				text = text_en
+		"both":
+			if text_en != "" and text != "":
+				text = text + "\n" + text_en
 	sub_panel.visible = text != ""
 	var nm := ""
 	if speaker_id != "" and speaker_id != "narrator":
@@ -316,14 +398,23 @@ func show_subtitle(speaker_id: String, text: String, via: String = "") -> void:
 	if via == "phone" and nm != "":
 		nm += "  ☎ phone pe"
 	sub_name.text = nm
-	sub_name.visible = nm != ""
+	sub_name.visible = nm != "" and bool(Settings.get_value("speaker_names", true))
 	sub_name.add_theme_color_override("font_color", UIKit.speaker_color(speaker_id))
 	sub_text.text = text
-	sub_text.add_theme_font_size_override("font_size", 30 if speaker_id != "narrator" else 32)
+	var fs := int(SUB_SIZES.get(str(Settings.get_value("subtitle_size", "medium")), 30))
+	sub_text.add_theme_font_size_override("font_size", fs if speaker_id != "narrator" else fs + 2)
+	sub_name.add_theme_font_size_override("font_size", int(fs * 0.73))
 	sub_text.add_theme_color_override("font_color", Color.WHITE if speaker_id != "narrator" else Color(1, 0.93, 0.75))
 
 func hide_subtitle() -> void:
 	sub_panel.visible = false
+	_line_skip = false
+
+## True once after the player tapped the subtitle box (tap-to-skip setting).
+func take_line_skip() -> bool:
+	var t := _line_skip
+	_line_skip = false
+	return t
 
 func show_title(t: String, sub: String = "") -> void:
 	title_box.visible = true
@@ -344,6 +435,8 @@ func fade(to_black: bool, time: float = 0.6) -> void:
 
 func flash(strength: float = 1.0) -> void:
 	## Lightning / camera flash: brief white frame that fades out.
+	if Settings.get_value("flash_reduce", false):
+		strength *= 0.25   # accessibility: soft flashes only
 	var r := ColorRect.new()
 	r.color = Color(1, 1, 1, clampf(strength, 0.0, 1.0) * 0.85)
 	r.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -587,6 +680,7 @@ func hide_timing() -> void:
 
 func toggle_full_map() -> void:
 	minimap.full_map = not minimap.full_map
+	minimap.visible = minimap.full_map or bool(Settings.get_value("minimap", true))
 	if minimap.full_map:
 		var vs := get_viewport().get_visible_rect().size
 		var side := minf(vs.x, vs.y) * 0.86
@@ -614,6 +708,8 @@ func job_done(pay: int, on_double: Callable) -> void:
 		v.add_child(UIKit.button("Ad dekho, double karo", func():
 			box.queue_free()
 			on_double.call()))
+	var bid := box.get_instance_id()
 	get_tree().create_timer(6.0).timeout.connect(func():
-		if is_instance_valid(box):
-			box.queue_free())
+		var bb := instance_from_id(bid) as Node
+		if bb != null:
+			bb.queue_free())

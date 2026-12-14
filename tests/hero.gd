@@ -35,6 +35,8 @@ func _ready() -> void:
 	m.setup(OS.get_environment("HERO_ID") if OS.get_environment("HERO_ID") != "" else "sheru", "white_suit")
 	if OS.get_environment("HERO_POSE") != "":
 		m.pose = OS.get_environment("HERO_POSE")
+	if OS.get_environment("HERO_HOLD") != "":
+		m.hold(OS.get_environment("HERO_HOLD"))
 	m.animate(0.0, 0.016)
 	for i in 8:
 		m.animate(0.0, 0.1)
@@ -47,8 +49,21 @@ func _ready() -> void:
 		["three_q", h + Vector3(0.7, 0.05, -0.75), h, 32.0],
 		["profile", h + Vector3(1.0, 0.0, 0.0), h, 32.0],
 		["full", Vector3(0.8, 1.3, -3.6), Vector3(0, 1.1, 0), 40.0],
+		["mid", h + Vector3(0.6, -0.35, -1.7), h + Vector3(0, -0.35, 0), 34.0],
 		["glasses_off", h + Vector3(0.25, 0.02, -0.9), h, 30.0],
 	]
+	if m.elbow_r:
+		var paw := m.elbow_r.global_transform * Vector3(0, -0.38, 0)
+		var fa := Vector3(0, 0, -1)
+		var ra := Vector3(-1, 0, 0)
+		shots.append(["paw", paw + fa * 0.5 + ra * 0.12 + Vector3(0, 0.06, 0), paw, 34.0])
+		shots.append(["paw_rev", paw - fa * 0.3 + ra * 0.42 + Vector3(0, 0.4, 0), paw, 34.0])
+		var al := (m.elbow_r.global_position - paw).normalized()
+		var fc := m.held.global_position if m.held else paw
+		var hz := m.held.global_basis.z.normalized() if m.held else al
+		var hy := m.held.global_basis.y.normalized() if m.held else Vector3.UP
+		shots.append(["paw_pov", fc + hz * 0.34 + hy * 0.12, fc, 34.0])
+		shots.append(["paw_rev_l", paw - fa * 0.3 - ra * 0.42 + Vector3(0, 0.4, 0), paw, 34.0])
 
 func _process(_d: float) -> void:
 	frame += 1

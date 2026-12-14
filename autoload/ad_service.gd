@@ -48,9 +48,21 @@ func _init_plugin() -> void:
 		plugin.connect("rewarded_ad_failed_to_load", func(_a = null): _finish_rewarded(false))
 	_load_ads()
 
+## Ads requests carry the player's choice: non-personalised unless they opted in
+## (Settings > Privacy). Plugins expose this under different names.
+func _apply_consent() -> void:
+	if plugin == null:
+		return
+	var personal := bool(Settings.get_value("personalised_ads", false))
+	for m: String in ["set_non_personalized_ads", "setNonPersonalizedAds"]:
+		if plugin.has_method(m):
+			plugin.call(m, not personal)
+			return
+
 func _load_ads() -> void:
 	if plugin == null:
 		return
+	_apply_consent()
 	if plugin.has_method("load_interstitial"):
 		plugin.load_interstitial(str(cfg.get("admob_interstitial_android", "")))
 	if plugin.has_method("load_rewarded"):

@@ -79,8 +79,15 @@ for r in rows:
     by.setdefault(r["character"], 0)
     by[r["character"]] += 1
 md = ["# Voice guide", "", "Generated from `data/voices.json` by `tools/export_voice_script.py`. Every line a character speaks follows their brief, so each voice stays the same all game.", "",
-      "Recorded lines go in `audio/voice/<cast id>/<line id>.ogg` (mono, 44.1 kHz, Ogg Vorbis). Until a line is recorded, the game plays the character's babble voice (timbre, pitch and rate below). The full line list is in `docs/voice/recording_script.csv`.", "",
+      "Every spoken line ships as a real voice file in `audio/voice/<cast id>/<line id>.ogg` (mono Ogg Vorbis). The full line list is in `docs/voice/recording_script.csv`; the Hindi (Devanagari) text each line is spoken from is in `data/voice_lines_hi.json`.", "",
+      "## How the voices are made (locked)", "",
+      "All voices come from **Kokoro-82M v1.0** (Apache-2.0 open-licence text-to-speech) run by `art_src/voice_gen.py`. Each character has a locked profile below: a fixed blend of the model's built-in voices, a speed, a pitch shift and an effects chain. Same profile + same text = the same voice in every future release, so never change a locked profile; add new lines with it instead.", "",
+      "- Make or remake lines: `python3 art_src/voice_gen.py --only sheru,meera --check` (`--check` runs speech recognition on every line and lists any that came out unclear).",
+      "- A `...` in a line becomes a real pause (Sheru's dramatic beat); each spoken chunk ends with a danda so short words don't get a stray vowel.",
+      "- In game, subtitles, cutscene beats and the boli wait for the voice clip to finish, and music and ambience dip under speech.",
+      "- A studio recording can replace any line later: same file name, same folder.", "",
       "**Consent rule:** no voice is cloned or imitated from a real person. The reel voice can only be used if its voice artist agrees in writing.", ""]
+chars_default = voices.get("default", {})
 for cid, v in chars.items():
     md.append("## %s (`%s`), %d lines" % (cid.replace("_", " ").title(), cid, by.get(cid, 0)))
     md.append("")
@@ -94,7 +101,11 @@ for cid, v in chars.items():
         md.append("- Sample: \"%s\"" % v["sample"])
     if v.get("casting"):
         md.append("- Casting: " + v["casting"])
-    md.append("- Placeholder voice: timbre `%s`, pitch %.2f, %.1f syllables/s" % (v.get("timbre"), v.get("pitch", 1), v.get("rate", 9)))
+    t = v.get("tts") or chars_default.get("tts")
+    if t:
+        mix = " + ".join("%s %.0f%%" % (k, w * 100) for k, w in t.get("mix", {}).items())
+        md.append("- **Locked voice:** %s; blend %s; speed %.2f; pitch x%.2f; effects %s" % (
+            t.get("model", "Kokoro"), mix, t.get("speed", 1.0), t.get("pitch", 1.0), ", ".join(t.get("fx", [])) or "none"))
     md.append("")
 open(os.path.join(ROOT, "docs/VOICE_GUIDE.md"), "w", encoding="utf-8").write("\n".join(md))
 print("lines:", len(rows), "characters:", len(by))

@@ -1,0 +1,25 @@
+{
+  "_note": "Car radio stations. Every song is original (art_src/music_gen.py). A station plays on a shared clock like real radio: tune away and back and it has moved on. 'clips' are DJ links and fake ads (audio/radio/dj/<id>.ogg), played between songs.",
+  "stations": [
+    {"id": "bambaiyya_beats", "name": "Bambaiyya Beats", "freq": "98.3", "genre": "Gully hip-hop", "dj": "MC Tapori",
+     "songs": ["bambaiyya_beats_1", "bambaiyya_beats_2", "bambaiyya_beats_3"],
+     "clips": ["after_bambaiyya_beats_1:bb_hello", "after_bambaiyya_beats_2:bb_gossip", "after_bambaiyya_beats_3:ad_ghop"]},
+    {"id": "filmy_masala", "name": "Filmy Masala", "freq": "91.1", "genre": "Retro filmy", "dj": "RJ Pinky",
+     "songs": ["filmy_masala_1", "filmy_masala_2", "filmy_masala_3"],
+     "clips": ["after_filmy_masala_1:fm_hello", "after_filmy_masala_2:fm_meera", "after_filmy_masala_3:ad_gold"]},
+    {"id": "dhol_dhamaka", "name": "Dhol Dhamaka", "freq": "104.7", "genre": "Bhangra and baraat", "dj": "Bunty Balle Balle",
+     "songs": ["dhol_dhamaka_1", "dhol_dhamaka_2", "dhol_dhamaka_3"],
+     "clips": ["after_dhol_dhamaka_1:dd_hello", "after_dhol_dhamaka_2:ad_dhaba"]},
+    {"id": "monsoon_lofi", "name": "Monsoon Lofi", "freq": "93.5", "genre": "Rainy-day lofi", "dj": "Barkha",
+     "songs": ["monsoon_lofi_1", "monsoon_lofi_2", "monsoon_lofi_3"],
+     "clips": ["after_monsoon_lofi_1:ml_hello", "after_monsoon_lofi_2:ml_traffic"]},
+    {"id": "sufi_raat", "name": "Sufi Raat", "freq": "100.1", "genre": "Sufi and qawwali", "dj": "Ustaad Noor",
+     "songs": ["sufi_raat_1", "sufi_raat_2", "sufi_raat_3"],
+     "clips": ["after_sufi_raat_1:sr_hello", "after_sufi_raat_2:sr_sabr"]}
+  ],
+  "place_music": {
+    "shop": ["shop_sitar", "shop_lofi"],
+    "mall": ["mall_pop"],
+    "auction_hall": ["auction_hall"]
+  }
+}

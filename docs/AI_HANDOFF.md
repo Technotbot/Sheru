@@ -163,6 +163,21 @@ APK exports (~52 MB).
 **Not verified (needs a person on a phone):** driving/fighting feel, mission timers (330 s / 420 s) and difficulty,
 touch layout on notched screens, FPS on 4 GB phones, AdMob (plugin not installed). No audio exists yet.
 
+## 8a. Status update (Dec 15, 2026, v0.4.0)
+
+- v0.3.0 = PR #3 (playtest fixes). v0.4.0 = voices, sound physics, police-in-car fix, director fixes, props/puddles,
+  real driving physics, radio/music. See `docs/MASTER_LIST.md` for every ask and its version.
+- Voices: Kokoro-82M (Apache-2.0) per-character locked profiles, `art_src/voice_gen.py`, `data/voice_lines_hi.json`,
+  `docs/VOICE_GUIDE.md`. Never change a locked profile; a studio recording can replace any file with the same name.
+- Sound: Doppler, inverse-square falloff, air absorption, occlusion, ducking, limiter (`autoload/audio.gd`), checked by
+  `tests/sound_check.tscn`. Footsteps by surface via `CharacterModel.footstep_hook`.
+- Props: `CharacterModel.hold()` = phone (with caller face), photo / photo_out (front picture or red-ink back), ring.
+  Cutscene shots `insert` and `insert_hand` (`reverse` = point of view onto a held screen) in `world/cutscene_player.gd`.
+- Version plan agreed with Hiri: v0.5 looks, v0.6 living city, v0.7 story, v0.8 phones/social/pay/map. Wait for
+  Hiri's OK before each version from v0.6 on (v0.5 approved).
+- QA: `bash tools/qa_all.sh` (data, occupants, van chase, radio, police_car, street_props, sound_check, autoplay);
+  cutscene renders with `CINE_QA_DIR=/tmp/cineqa QA_ONLY=P0,M08` on `tests/autoplay.tscn` under xvfb.
+
 ## 9. Future plan (in order)
 
 1. **Phone playtest** of the APK, P0 → M08; tune timers, enemy health, car handling, traffic density, touch layout.

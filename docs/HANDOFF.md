@@ -1,6 +1,6 @@
 > Start with `docs/AI_HANDOFF.md` for the complete rules, decisions and plan.
 
-# Handoff notes (Dec 14, 2026)
+# Handoff notes (Dec 14, 2026; v0.4 status in AI_HANDOFF.md section 8a and MASTER_LIST.md)
 
 ## State
 

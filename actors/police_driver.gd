@@ -49,7 +49,9 @@ func _physics_process(delta: float) -> void:
 	var ang := atan2(to.dot(right), to.dot(fwd))
 	vehicle.steer = clampf(ang * 2.0, -1.0, 1.0)
 	var on_foot := player.vehicle == null
-	if on_foot and dist < 14.0:
+	var pv := player.vehicle as Vehicle
+	var player_stopped := pv != null and pv.linear_velocity.length() < 3.0
+	if (on_foot or player_stopped) and dist < 14.0:
 		vehicle.throttle = 0.0
 		vehicle.brake = 1.0
 		if not deployed and vehicle.speed() < 3.0:

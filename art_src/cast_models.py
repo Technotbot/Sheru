@@ -428,10 +428,25 @@ def build(cid, c):
     # eyes
     iris = c.get("eyes", "#c98f2c" if sp in FELINE else "#5a3a1e")
     if sp == "masked":
-        mask = b.ell("Mask", (0, 0.1, 2.02), (0.15, 0.1, 0.19), b.mat("#ece8de", 0, 0.3), 16, 10)
+        # Porcelain face mask sitting proud of the hooded head: gold rim, a
+        # sculpted brow and nose ridge, dark eye slits, a gold forehead mark.
+        front = hs(0, 2.03)
+        cy = front.y - 0.055
+        M_gold = b.mat("#d4a640", 0.8, 0.3)
+        head_parts.append(b.ell("MaskRim", (0, cy - 0.006, 2.03), (0.158, 0.085, 0.2), M_gold, 20, 12))
+        mask = b.ell("Mask", (0, cy, 2.03), (0.15, 0.09, 0.19), b.mat("#efe9dc", 0.1, 0.22), 20, 12)
         head_parts.append(mask)
+        mt = BVHTree.FromObject(mask, bpy.context.evaluated_depsgraph_get())
+
+        def ms(x, z, off=0.0):
+            hit = mt.ray_cast(Vector((x, 1.0, z)), Vector((0, -1, 0)))
+            return Vector((x, (hit[0].y if hit[0] else cy + 0.09) + off, z))
         for sx in (-1, 1):
-            head_parts.append(b.ell("Slit", (0.055 * sx, 0.19, 2.06), (0.035, 0.012, 0.008), M_black, 8, 5))
+            head_parts.append(b.ell("Slit", ms(0.06 * sx, 2.06, -0.014), (0.048, 0.016, 0.02), M_black, 10, 6))
+            head_parts.append(b.ell("BrowRidge", ms(0.058 * sx, 2.1, -0.006), (0.05, 0.012, 0.012), b.mat("#e4ddcc", 0.1, 0.25), 10, 6))
+        head_parts.append(b.ell("NoseRidge", ms(0, 2.0, -0.012), (0.018, 0.022, 0.06), b.mat("#e4ddcc", 0.1, 0.25), 10, 6))
+        head_parts.append(b.ell("Mark", ms(0, 2.16, -0.004), (0.014, 0.008, 0.026), M_gold, 8, 5))
+        head_parts.append(b.ell("MouthLine", ms(0, 1.93, -0.004), (0.04, 0.006, 0.005), M_black, 8, 5))
     else:
         for sx in (-1, 1):
             p = hs(eye_x * sx, eye_z, -0.012)

@@ -11,6 +11,8 @@ func _ready() -> void:
 	event("session_start", {"os": OS.get_name()})
 
 func event(name: String, params: Dictionary = {}) -> void:
+	if not Settings.get_value("analytics", true):
+		return
 	var rec := {"e": name, "t": int(Time.get_unix_time_from_system()), "p": params}
 	var f := FileAccess.open(PATH, FileAccess.READ_WRITE if FileAccess.file_exists(PATH) else FileAccess.WRITE)
 	if f == null:

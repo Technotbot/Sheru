@@ -29,15 +29,22 @@ func search_time() -> float:
 	return 8.0 + 3.0 * stars
 
 func units_for_stars() -> Dictionary:
-	## How many police the spawner keeps near the player at each level.
+	## How many police the spawner keeps near the player at each level,
+	## scaled by the difficulty setting.
+	var base := {"foot": 0, "cars": 0}
 	match stars:
-		0: return {"foot": 0, "cars": 0}
-		1: return {"foot": 1, "cars": 0}
-		2: return {"foot": 2, "cars": 1}
-		3: return {"foot": 2, "cars": 2}
-		4: return {"foot": 3, "cars": 3}
-		5: return {"foot": 3, "cars": 4}
-		_: return {"foot": 4, "cars": 5}
+		0: base = {"foot": 0, "cars": 0}
+		1: base = {"foot": 1, "cars": 0}
+		2: base = {"foot": 2, "cars": 1}
+		3: base = {"foot": 2, "cars": 2}
+		4: base = {"foot": 3, "cars": 3}
+		5: base = {"foot": 3, "cars": 4}
+		_: base = {"foot": 4, "cars": 5}
+	var k := Settings.difficulty_mult("police")
+	if stars > 0:
+		base["foot"] = maxi(1, int(round(base["foot"] * k)))
+		base["cars"] = int(round(base["cars"] * k))
+	return base
 
 func report_seen(pos: Vector3) -> void:
 	## Police units call this every frame they can see the player.

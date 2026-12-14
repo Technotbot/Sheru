@@ -256,6 +256,8 @@
       "radius": 3.0,
       "on_foot": true,
       "text": "Hall ke andar chalo",
+      "music": "sheru_entrance",
+      "music_hold": true,
       "escort": [
         {
           "id": "guard1",
@@ -392,6 +394,8 @@
       "radius": 1.6,
       "on_foot": true,
       "text": "Apni seat lo",
+      "music": "auction_hall",
+      "music_hold": true,
       "alone": true
     },
     {
@@ -677,12 +681,25 @@
           "line": {
             "speaker": "narrator",
             "text": "(Phone bajta hai. Video call. Unknown number.)"
-          }
+          },
+          "do": [
+            {
+              "pose": "phone_video",
+              "actor": "player"
+            },
+            {
+              "hold": "phone",
+              "actor": "player",
+              "caller_color": "#d9822b"
+            }
+          ]
         },
         {
           "shot": {
-            "type": "closeup",
-            "a": "player"
+            "type": "insert_hand",
+            "a": "player",
+            "reverse": true,
+            "fov": 40
           },
           "line": {
             "speaker": "bagha",
@@ -715,6 +732,10 @@
             {
               "pose": "stand",
               "actor": "player"
+            },
+            {
+              "hold": "",
+              "actor": "player"
             }
           ],
           "line": {
@@ -739,7 +760,8 @@
       "do": [
         {
           "fade": "out",
-          "fade_time": 0.3
+          "fade_time": 0.3,
+          "score_stop": 0.3
         }
       ],
       "time": 0.4
@@ -945,9 +967,11 @@
         },
         {
           "shot": {
-            "type": "medium",
+            "type": "insert_hand",
             "a": "sultan",
-            "side": -1
+            "fov": 30,
+            "push": 0.25,
+            "near": 0.32
           },
           "line": {
             "speaker": "narrator",
@@ -956,6 +980,14 @@
           "do": [
             {
               "slowmo": 0.5
+            },
+            {
+              "pose": "show_ring",
+              "actor": "sultan"
+            },
+            {
+              "hold": "ring",
+              "actor": "sultan"
             }
           ]
         },
@@ -973,6 +1005,10 @@
             },
             {
               "shake": 0.6
+            },
+            {
+              "pose": "stand",
+              "actor": "sultan"
             }
           ],
           "line": {

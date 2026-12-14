@@ -54,6 +54,7 @@ func _build_menu() -> void:
 	menu_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	menu_root.theme = UIKit.theme()
 	menu_layer.add_child(menu_root)
+	Music.play_score("sheru_theme", 2.5, -3.0)   # title screen: the aura anthem
 	var shade := ColorRect.new()
 	shade.color = Color(0, 0, 0, 0.35)
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -103,6 +104,7 @@ func _on_continue() -> void:
 
 func _enter_game(new_game: bool) -> void:
 	in_game = true
+	Music.stop_score(2.0)
 	menu_layer.visible = false
 	world.hud.fade(true, 0.01)
 	menu_cam.current = false
@@ -148,47 +150,7 @@ func _show_credits() -> void:
 # ------------------------------------------------------------------ settings
 
 func _show_settings(parent: Control) -> void:
-	var box := PanelContainer.new()
-	UIKit.place(box, Control.PRESET_CENTER, Vector2(-380, -260), Vector2(760, 520))
-	parent.add_child(box)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	box.add_child(v)
-	v.add_child(UIKit.label("Settings", 34, UIKit.GOLD))
-	_cycle_row(v, "Graphics", "quality", ["auto", "low", "medium", "high"])
-	_cycle_row(v, "Touch controls", "touch_controls", ["auto", "on", "off"])
-	_cycle_row(v, "Subtitles", "subtitles", ["hinglish", "english", "both"])
-	_cycle_row(v, "Traffic", "traffic_density", [0.5, 0.75, 1.0, 1.25])
-	_cycle_row(v, "Log", "ped_density", [0.5, 0.75, 1.0, 1.25])
-	_cycle_row(v, "Vibration", "vibration", [true, false])
-	_cycle_row(v, "Camera shake", "camera_shake", [true, false])
-	var note := UIKit.label("Graphics aur touch ka badlaav agle start par lagega.", 16, Color(1, 1, 1, 0.6), 4)
-	v.add_child(note)
-	v.add_child(UIKit.button("Wapas", box.queue_free))
-
-func _cycle_row(parent: Control, label: String, key: String, options: Array) -> void:
-	var h := HBoxContainer.new()
-	parent.add_child(h)
-	var l := UIKit.label(label, 24)
-	l.custom_minimum_size = Vector2(300, 0)
-	h.add_child(l)
-	var b := Button.new()
-	b.custom_minimum_size = Vector2(260, 48)
-	b.text = _fmt_opt(Settings.get_value(key))
-	b.pressed.connect(func():
-		var cur = Settings.get_value(key)
-		var i := options.find(cur)
-		var nv = options[(i + 1) % options.size()]
-		Settings.set_value(key, nv)
-		b.text = _fmt_opt(nv))
-	h.add_child(b)
-
-func _fmt_opt(v) -> String:
-	if typeof(v) == TYPE_BOOL:
-		return "On" if v else "Off"
-	if typeof(v) == TYPE_FLOAT:
-		return "%d%%" % int(v * 100)
-	return str(v).capitalize()
+	SettingsMenu.open(parent)
 
 # ------------------------------------------------------------------ pause
 
