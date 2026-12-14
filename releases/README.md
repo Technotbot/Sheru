@@ -4,7 +4,7 @@
 
 | Version | Date | What changed |
 |---|---|---|
-| 0.3.0 | Dec 15, 2026 | Playtest fixes: no heads through car roofs, the black van chase works, Retry/Quit popups respond to touch, saving works, police in proper khaki uniforms with varied faces, a real 3D police chowki, Sheru's entourage walks with him, prologue wallet, Sheru in street clothes for the ₹47 chapter, title cards and narration show over black, the robotic placeholder voice is off (dialogue is subtitles until real voices arrive in 0.4), no floating place labels, cast spawns clear of props, plus a full QA runner. |
+| 0.3.0 | Dec 15, 2026 | Playtest fixes: no heads through car roofs, the black van chase works, Retry/Quit popups respond to touch, saving works, police in proper khaki uniforms with varied faces, a real 3D police chowki, Sheru's entourage walks with him, prologue wallet, Sheru in street clothes for the ₹47 chapter, title cards and narration show over black, no floating place labels, cast spawns clear of props, plus a full QA runner. |
 | 0.2.0 | Dec 14, 2026 | Real knees and elbows (no more backward legs), natural walk/run/idle/fight animation, hit reactions and car knockback, facial expressions and talking mouths, new sculpted 3D Sheru (white lion, white suit, gold shades and chains). |
 | 0.1.1 | Dec 14, 2026 | First public build: Prologue + Chapter 1 (M01–M08). |
 
