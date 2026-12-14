@@ -1,0 +1,51 @@
+{
+  "id": "M08",
+  "order": 8,
+  "chapter": 1,
+  "title": "Chhat Mil Gayi",
+  "requires": ["M07"],
+  "start_anchor": "MAHIM_GARAGE",
+  "oneliner": "Chaar deewar. Ek chhat. Mera.",
+  "rewards": {"flags": ["shared_room", "photo_47", "chapter1_done"], "safehouse": "dharavi_room", "chapter": 2, "story_month": 3},
+  "steps": [
+    {"type": "act", "do": [
+      {"spawn": "sandu", "anchor": "MAHIM_GARAGE", "offset": [2, 1], "face": "player"},
+      {"vehicle": "job_car", "class": "hatchback", "color": "#7f8c8d", "anchor": "GARAGE_JOB_CAR"}
+    ]},
+    {"type": "cutscene", "beats": [
+      {"shot": {"type": "two_shot", "a": "sandu", "b": "player"}, "line": {"speaker": "sandu", "text": "Khushkhabri! Dharavi mein ek kamra khaali hai. Asli kamra. Chhat wala."}},
+      {"shot": {"type": "medium", "a": "sandu"}, "line": {"speaker": "sandu", "text": "Deposit ₹1,500. Sion ke paas ek gaadi kharab padi hai. Theek kar, le aa. ₹800 milenge."}},
+      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Baaki main jod lunga."}}
+    ]},
+    {"type": "goto", "anchor": "GARAGE_JOB_CAR", "radius": 4, "on_foot": true, "text": "Kharab gaadi tak jao (Sion ke paas)"},
+    {"type": "checkpoint", "retry_at": "GARAGE_JOB_CAR"},
+    {"type": "timing", "text": "Engine theek karo! Sahi waqt pe dabao", "rounds": 3, "zone": 0.15, "speed": 1.3},
+    {"type": "enter_vehicle", "vehicle": "job_car", "text": "Gaadi mein baitho"},
+    {"type": "goto", "anchor": "MAHIM_GARAGE", "radius": 12, "in_vehicle": "job_car", "stop": true, "text": "Gaadi Sandu ke garage tak pahuchao (bina thoke)"},
+    {"type": "watch", "clear": true},
+    {"type": "pay", "amount": 800, "reason": "garage job"},
+    {"type": "charge", "amount": 1500, "partial": true, "reason": "room deposit"},
+    {"type": "say", "lines": [
+      {"speaker": "sandu", "text": "Kam pad gaye? Baaki maine daal diye. Udhaar nahi, dosti hai."},
+      {"speaker": "sheru", "text": "Yaad rakhunga."},
+      {"speaker": "sandu", "text": "Yaad mat rakh, chai pila dena. Ab ja, apne ghar!"}
+    ]},
+    {"type": "goto", "anchor": "DHARAVI_SHARED_ROOM", "radius": 3.5, "on_foot": true, "text": "Apne naye kamre tak jao"},
+    {"type": "cutscene", "beats": [
+      {"shot": {"type": "establishing", "anchor": "DHARAVI_SHARED_ROOM", "yaw": 3.0}, "do": [{"hour": 21.0}], "time": 3.0},
+      {"shot": {"type": "medium", "a": "player"}, "line": {"speaker": "sheru", "text": "Chaar deewar. Ek chhat. Ek pankha."}},
+      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "...Mera."}},
+      {"do": [{"pose": "sit", "actor": "player"}], "shot": {"type": "wide", "anchor": "DHARAVI_SHARED_ROOM", "dist": 7, "height": 2.5, "yaw": 0.4}, "line": {"speaker": "narrator", "text": "(Khat-khat. Koi darwaze pe tha. Phir kadmon ki awaaz door chali gayi.)"}},
+      {"shot": {"type": "closeup", "a": "player", "side": -1}, "line": {"speaker": "narrator", "text": "(Darwaze ke neeche se ek lifafa sarakta hai.)"}},
+      {"do": [{"pose": "stand", "actor": "player"}, {"slowmo": 0.6}], "shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "narrator", "text": "(Purani photo. Ek aadmi, kaali-peeli taxi ke saath. Number plate: 47.)"}},
+      {"do": [{"slowmo": 1.0}, {"shake": 0.35}], "shot": {"type": "closeup", "a": "player", "side": -1}, "line": {"speaker": "sheru", "text": "Abba...?"}},
+      {"shot": {"type": "low_hero", "a": "player"}, "line": {"speaker": "narrator", "text": "(Photo ke peeche, laal syahi mein: 'Hisaab baaki hai. — S')"}},
+      {"do": [{"flash": 0.8}], "shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Kaun hai tu... 'S'?"}},
+      {"do": [{"fade": "out", "fade_time": 0.6}], "time": 1.0},
+      {"do": [{"title": "CHAPTER 1 KHATAM", "sub": "Sadak Ka Sher"}], "time": 3.2},
+      {"do": [{"hide_title": true}], "time": 0.4},
+      {"do": [{"title": "AGLA CHAPTER", "sub": "Gully Ka Bhai: Dog Don intezaar kar raha hai"}], "time": 3.2},
+      {"do": [{"hide_title": true}, {"fade": "in", "fade_time": 0.8}], "time": 0.6}
+    ]}
+  ]
+}

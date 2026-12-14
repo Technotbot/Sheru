@@ -1,0 +1,25 @@
+{
+  "_note": "Global tuning. active_cast_set picks names/looks from cast.json: 'reel' (Sheru Bhai reel characters, pending licence) or 'original' (fallback cast).",
+  "active_cast_set": "reel",
+  "game_title": "Sheru Bhai: Mumbai Origins",
+  "part": 1,
+  "start_cash": 47,
+  "start_anchor": "SPAWN_M01",
+  "default_respawn_hospital": "HOSPITAL_SOUTH",
+  "save_schema_version": 1,
+  "death_penalty_fraction": 0.1,
+  "death_penalty_cap": 500,
+  "ads": {
+    "enabled": true,
+    "first_interstitial_after_sec": 600,
+    "interstitial_min_gap_sec": 300,
+    "rewarded_daily_cap": 12,
+    "remove_ads_sku": "remove_ads",
+    "admob_app_id_android": "ca-app-pub-3940256099942544~3347511713",
+    "admob_interstitial_android": "ca-app-pub-3940256099942544/1033173712",
+    "admob_rewarded_android": "ca-app-pub-3940256099942544/5224354917",
+    "_admob_note": "These are Google's public TEST ids. Replace with your own AdMob ids before release."
+  },
+  "traffic": {"max_cars_low": 14, "max_cars_medium": 22, "max_cars_high": 32, "spawn_radius": 140, "despawn_radius": 230},
+  "peds": {"max_low": 18, "max_medium": 30, "max_high": 42, "spawn_radius": 70, "despawn_radius": 120}
+}

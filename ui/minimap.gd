@@ -1,0 +1,84 @@
+class_name Minimap
+extends Control
+## Round radar drawn from the road graph (cheap: no second camera).
+## North-up, player arrow, coloured blips for markers, police and contacts.
+
+var world: Node
+var radius_m := 220.0
+var full_map := false
+var _t := 0.0
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func _process(delta: float) -> void:
+	_t += delta
+	if _t > 0.05:
+		_t = 0.0
+		queue_redraw()
+
+func _draw() -> void:
+	if world == null or world.player == null:
+		return
+	var g: RoadGraph = world.graph
+	var p: Player = world.player
+	var focus: Vector3 = p.vehicle.global_position if p.vehicle else p.global_position
+	var sz := size
+	var c := sz * 0.5
+	var r := minf(sz.x, sz.y) * 0.5
+	var rad := radius_m if not full_map else 4600.0
+	if full_map:
+		focus = Vector3(1200, 0, -4200)
+	var scale := r / rad
+	if full_map:
+		draw_rect(Rect2(Vector2.ZERO, sz), Color(0.1, 0.12, 0.14, 0.95))
+	else:
+		draw_circle(c, r, Color(0.13, 0.15, 0.17, 0.85))
+	# sea (west of coast) as a tint strip
+	var to_px := func(v: Vector3) -> Vector2:
+		return c + Vector2(v.x - focus.x, v.z - focus.z) * scale
+	var pts := PackedVector2Array()
+	var z := focus.z + rad
+	while z > focus.z - rad:
+		pts.append(to_px.call(Vector3(g.coast_x(z), 0, z)))
+		z -= 60.0
+	if pts.size() > 1:
+		draw_polyline(pts, Color(0.3, 0.55, 0.7, 0.9), 3.0)
+	for e in g.edges:
+		var a: Vector3 = g.nodes[e[0]]
+		var b: Vector3 = g.nodes[e[1]]
+		if not full_map and (a.distance_to(focus) > rad * 1.5 and b.distance_to(focus) > rad * 1.5):
+			continue
+		var pa: Vector2 = to_px.call(a)
+		var pb: Vector2 = to_px.call(b)
+		if not full_map and (pa.distance_to(c) > r and pb.distance_to(c) > r):
+			continue
+		var w := 3.0 if e[2] > 12.0 else 1.6
+		draw_line(_clip(pa, c, r), _clip(pb, c, r), Color(0.75, 0.75, 0.72, 0.85) if e[2] > 12.0 else Color(0.55, 0.55, 0.55, 0.7), w)
+	# markers
+	for id in world.markers.keys():
+		var m: Dictionary = world.markers[id]
+		var col: Color = Color(ObjectiveMarker.COLORS.get(m["kind"], "#ffcc33"))
+		var mp: Vector2 = to_px.call(m["pos"])
+		if mp.distance_to(c) > r - 6 and not full_map:
+			mp = c + (mp - c).normalized() * (r - 6)
+		draw_circle(mp, 7.0 if m["kind"] in ["mission", "job"] else 5.5, col)
+	for v in get_tree().get_nodes_in_group("vehicles"):
+		if v.ai is PoliceDriver:
+			var vp: Vector2 = to_px.call(v.global_position)
+			if vp.distance_to(c) < r:
+				draw_circle(vp, 4.0, Color(0.3, 0.5, 1.0) if int(_t * 100) % 2 == 0 else Color(1, 0.2, 0.2))
+	# player arrow
+	var pp: Vector2 = to_px.call(focus)
+	var yaw: float = (p.vehicle.global_rotation.y if p.vehicle else p.rotation.y)
+	var fwd := Vector2(-sin(yaw), -cos(yaw))
+	var side := Vector2(fwd.y, -fwd.x)
+	draw_colored_polygon(PackedVector2Array([pp + fwd * 10, pp - fwd * 6 + side * 6, pp - fwd * 6 - side * 6]), Color(1, 0.95, 0.6))
+	if not full_map:
+		draw_arc(c, r, 0, TAU, 48, Color(1, 0.8, 0.3, 0.8), 2.0)
+		draw_string(get_theme_default_font(), c + Vector2(-5, -r + 16), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 0.9, 0.6))
+
+func _clip(p: Vector2, c: Vector2, r: float) -> Vector2:
+	if full_map or p.distance_to(c) <= r:
+		return p
+	return c + (p - c).normalized() * r

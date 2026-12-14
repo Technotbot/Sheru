@@ -1,0 +1,603 @@
+class_name HUD
+extends CanvasLayer
+## Everything on screen during play: money, stars, health, minimap, objective,
+## subtitles, cinematic bars, title cards, the "TADBAN!" mission-passed screen,
+## fail/retry panel, boli choices, mini-game meters, toasts and touch controls.
+
+signal choice_made(index: int)
+
+var world: Node
+var root: Control
+var cash_l: Label
+var stars_l: Label
+var health_bar: ProgressBar
+var clock_l: Label
+var zone_l: Label
+var objective_l: Label
+var timer_l: Label
+var prompt_l: Label
+var hint_l: Label
+var followers_l: Label
+var sub_panel: PanelContainer
+var sub_name: Label
+var sub_text: Label
+var bar_top: ColorRect
+var bar_bot: ColorRect
+var fade_rect: ColorRect
+var title_box: VBoxContainer
+var title_l: Label
+var title_sub: Label
+var big_l: Label
+var big_sub: Label
+var toast_box: VBoxContainer
+var minimap: Minimap
+var hud_items: Control
+var skip_btn: Button
+var banner: VBoxContainer
+var meter: ProgressBar
+var meter_l: Label
+var timing: Control
+var choice_box: VBoxContainer
+var touch: Control
+var speed_l: Label
+var _tap := false
+var _letterbox_on := false
+var _cash_shown := 0.0
+
+func setup(w: Node) -> void:
+	world = w
+	layer = 10
+	root = Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.theme = UIKit.theme()
+	add_child(root)
+	_build()
+	Events.cash_changed.connect(func(_w, _d, _r): pass)
+	Events.wanted_changed.connect(_on_wanted)
+	Events.toast.connect(toast)
+	Events.prompt.connect(func(t): prompt_l.text = t)
+	_on_wanted(Wanted.stars)
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+func _build() -> void:
+	hud_items = Control.new()
+	hud_items.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hud_items.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(hud_items)
+	# top-right: money, stars, health
+	var tr := VBoxContainer.new()
+	UIKit.place(tr, Control.PRESET_TOP_RIGHT, Vector2(-330, 16), Vector2(310, 140))
+	tr.alignment = BoxContainer.ALIGNMENT_BEGIN
+	hud_items.add_child(tr)
+	cash_l = UIKit.label("₹47", 44, Color(0.55, 1.0, 0.55), 8)
+	cash_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	tr.add_child(cash_l)
+	stars_l = UIKit.label("", 30, UIKit.GOLD, 6)
+	stars_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	tr.add_child(stars_l)
+	health_bar = ProgressBar.new()
+	health_bar.custom_minimum_size = Vector2(220, 14)
+	health_bar.show_percentage = false
+	health_bar.max_value = 100
+	var hb_fill := StyleBoxFlat.new()
+	hb_fill.bg_color = Color(0.85, 0.25, 0.25)
+	hb_fill.set_corner_radius_all(6)
+	var hb_bg := StyleBoxFlat.new()
+	hb_bg.bg_color = Color(0, 0, 0, 0.5)
+	hb_bg.set_corner_radius_all(6)
+	health_bar.add_theme_stylebox_override("fill", hb_fill)
+	health_bar.add_theme_stylebox_override("background", hb_bg)
+	health_bar.size_flags_horizontal = Control.SIZE_SHRINK_END
+	tr.add_child(health_bar)
+	followers_l = UIKit.label("", 18, Color(0.6, 1.0, 0.7), 5)
+	followers_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	tr.add_child(followers_l)
+	# top-left: clock + zone
+	var tl := VBoxContainer.new()
+	tl.position = Vector2(20, 14)
+	hud_items.add_child(tl)
+	clock_l = UIKit.label("09:00", 24)
+	tl.add_child(clock_l)
+	zone_l = UIKit.label("", 18, Color(0.9, 0.9, 0.8))
+	tl.add_child(zone_l)
+	# objective + timer, top centre
+	objective_l = UIKit.label("", 26, Color(1, 0.95, 0.7), 8)
+	UIKit.place(objective_l, Control.PRESET_CENTER_TOP, Vector2(-450, 70), Vector2(900, 40))
+	objective_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	objective_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hud_items.add_child(objective_l)
+	timer_l = UIKit.label("", 34, Color(1, 0.85, 0.4), 8)
+	UIKit.place(timer_l, Control.PRESET_CENTER_TOP, Vector2(-100, 112), Vector2(200, 40))
+	timer_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hud_items.add_child(timer_l)
+	# minimap bottom-left
+	minimap = Minimap.new()
+	minimap.world = world
+	UIKit.place(minimap, Control.PRESET_BOTTOM_LEFT, Vector2(20, -250), Vector2(230, 230))
+	hud_items.add_child(minimap)
+	speed_l = UIKit.label("", 22, Color(0.9, 0.95, 1.0))
+	UIKit.place(speed_l, Control.PRESET_BOTTOM_LEFT, Vector2(260, -50), Vector2(-1, -1))
+	hud_items.add_child(speed_l)
+	# prompt + hint above the subtitle area
+	prompt_l = UIKit.label("", 22, Color(1, 1, 1), 6)
+	UIKit.place(prompt_l, Control.PRESET_CENTER_BOTTOM, Vector2(-400, -220), Vector2(800, 30))
+	prompt_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hud_items.add_child(prompt_l)
+	hint_l = UIKit.label("", 26, UIKit.GOLD, 8)
+	UIKit.place(hint_l, Control.PRESET_CENTER_BOTTOM, Vector2(-400, -260), Vector2(800, 30))
+	hint_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hud_items.add_child(hint_l)
+	# toasts
+	toast_box = VBoxContainer.new()
+	UIKit.place(toast_box, Control.PRESET_CENTER_LEFT, Vector2(20, -60), Vector2(520, 200))
+	toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(toast_box)
+	# letterbox
+	bar_top = ColorRect.new()
+	bar_top.color = Color.BLACK
+	bar_top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	bar_top.offset_bottom = 0
+	bar_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(bar_top)
+	bar_bot = ColorRect.new()
+	bar_bot.color = Color.BLACK
+	bar_bot.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	bar_bot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(bar_bot)
+	# subtitles
+	sub_panel = PanelContainer.new()
+	UIKit.place(sub_panel, Control.PRESET_CENTER_BOTTOM, Vector2(-520, -175), Vector2(1040, 100))
+	sub_panel.visible = false
+	sub_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0, 0, 0, 0.55)
+	sb.set_corner_radius_all(10)
+	sb.content_margin_left = 22
+	sb.content_margin_right = 22
+	sb.content_margin_top = 8
+	sb.content_margin_bottom = 10
+	sub_panel.add_theme_stylebox_override("panel", sb)
+	var sv := VBoxContainer.new()
+	sub_panel.add_child(sv)
+	sub_name = UIKit.label("", 22, UIKit.GOLD, 4)
+	sv.add_child(sub_name)
+	sub_text = UIKit.label("", 30, Color.WHITE, 6)
+	sub_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sub_text.custom_minimum_size = Vector2(990, 0)
+	sv.add_child(sub_text)
+	root.add_child(sub_panel)
+	# title card
+	title_box = VBoxContainer.new()
+	UIKit.place(title_box, Control.PRESET_CENTER, Vector2(-600, -120), Vector2(1200, 240))
+	title_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	title_box.visible = false
+	title_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_l = UIKit.label("", 76, UIKit.GOLD, 12)
+	title_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title_box.add_child(title_l)
+	title_sub = UIKit.label("", 32, UIKit.CREAM, 8)
+	title_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title_box.add_child(title_sub)
+	root.add_child(title_box)
+	# big message (WASTED / BUSTED)
+	big_l = UIKit.label("", 110, Color(0.9, 0.2, 0.2), 14)
+	UIKit.place(big_l, Control.PRESET_CENTER, Vector2(-600, -110), Vector2(1200, 140))
+	big_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(big_l)
+	big_sub = UIKit.label("", 30, UIKit.CREAM, 8)
+	UIKit.place(big_sub, Control.PRESET_CENTER, Vector2(-600, 30), Vector2(1200, 50))
+	big_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(big_sub)
+	# mission banner
+	banner = VBoxContainer.new()
+	UIKit.place(banner, Control.PRESET_CENTER_TOP, Vector2(-500, 150), Vector2(1000, 120))
+	banner.visible = false
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(banner)
+	# meters
+	meter_l = UIKit.label("", 30, UIKit.GOLD, 8)
+	UIKit.place(meter_l, Control.PRESET_CENTER, Vector2(-400, 80), Vector2(800, 40))
+	meter_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	meter_l.visible = false
+	root.add_child(meter_l)
+	meter = ProgressBar.new()
+	UIKit.place(meter, Control.PRESET_CENTER, Vector2(-300, 130), Vector2(600, 30))
+	meter.max_value = 1.0
+	meter.show_percentage = false
+	meter.visible = false
+	root.add_child(meter)
+	timing = Control.new()
+	UIKit.place(timing, Control.PRESET_CENTER, Vector2(-300, 130), Vector2(600, 34))
+	timing.visible = false
+	timing.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(timing)
+	choice_box = VBoxContainer.new()
+	UIKit.place(choice_box, Control.PRESET_CENTER, Vector2(-330, -40), Vector2(660, 300))
+	choice_box.visible = false
+	choice_box.add_theme_constant_override("separation", 12)
+	root.add_child(choice_box)
+	# touch controls
+	if Settings.use_touch():
+		touch = preload("res://ui/touch_controls.gd").new()
+		touch.hud = self
+		touch.set_anchors_preset(Control.PRESET_FULL_RECT)
+		hud_items.add_child(touch)
+	# skip button (cutscenes)
+	skip_btn = UIKit.button("Skip ⏭", func(): world.cutscenes.request_skip())
+	UIKit.place(skip_btn, Control.PRESET_TOP_RIGHT, Vector2(-210, 20), Vector2(190, 56))
+	skip_btn.custom_minimum_size = Vector2(170, 56)
+	skip_btn.visible = false
+	root.add_child(skip_btn)
+	# pause button
+	var pause_btn := UIKit.button("II", func(): world.get_parent().toggle_pause())
+	pause_btn.custom_minimum_size = Vector2(64, 56)
+	UIKit.place(pause_btn, Control.PRESET_TOP_LEFT, Vector2(20, 90), Vector2(-1, -1))
+	hud_items.add_child(pause_btn)
+	# fade on top of everything
+	fade_rect = ColorRect.new()
+	fade_rect.color = Color(0, 0, 0, 0)
+	fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(fade_rect)
+
+func _process(delta: float) -> void:
+	_cash_shown = lerpf(_cash_shown, float(Economy.wallet), minf(1.0, 8.0 * delta))
+	if absf(_cash_shown - Economy.wallet) < 1.0:
+		_cash_shown = Economy.wallet
+	cash_l.text = "₹" + _fmt_inr(int(round(_cash_shown)))
+	var p: Player = world.player
+	health_bar.value = p.health
+	clock_l.text = Clock.clock_text() + ("  🌧" if Clock.weather == "rain" else "")
+	var zid := Registry.zone_at(p.global_position)
+	zone_l.text = str(Registry.zones.get(zid, {}).get("name", ""))
+	speed_l.text = ("%d km/h" % int(p.vehicle.speed() * 3.6)) if p.vehicle else ""
+	var h := get_viewport().get_visible_rect().size.y
+	var target := h * 0.11 if _letterbox_on else 0.0
+	bar_top.offset_bottom = lerpf(bar_top.offset_bottom, target, minf(1.0, 6.0 * delta))
+	bar_bot.offset_top = -bar_top.offset_bottom
+
+static func _fmt_inr(n: int) -> String:
+	## Indian digit grouping: 1,23,45,678
+	var neg := n < 0
+	var s := str(absi(n))
+	if s.length() <= 3:
+		return ("-" if neg else "") + s
+	var last3 := s.substr(s.length() - 3)
+	var rest := s.substr(0, s.length() - 3)
+	var parts := []
+	while rest.length() > 2:
+		parts.push_front(rest.substr(rest.length() - 2))
+		rest = rest.substr(0, rest.length() - 2)
+	if rest != "":
+		parts.push_front(rest)
+	return ("-" if neg else "") + ",".join(parts) + "," + last3
+
+func _on_wanted(stars: int) -> void:
+	var s := ""
+	for i in Wanted.MAX_STARS:
+		s += "★" if i < stars else ("☆" if stars > 0 else "")
+	stars_l.text = s
+
+# ------------------------------------------------------------ public API
+
+func set_hud_visible(v: bool) -> void:
+	hud_items.visible = v
+	objective_l.visible = v
+	toast_box.visible = v
+
+func set_letterbox(on: bool) -> void:
+	_letterbox_on = on
+
+func show_skip(on: bool) -> void:
+	skip_btn.visible = on
+
+func show_subtitle(speaker_id: String, text: String) -> void:
+	sub_panel.visible = text != ""
+	var nm := ""
+	if speaker_id != "" and speaker_id != "narrator":
+		nm = Registry.char_name(speaker_id)
+		if speaker_id == "sheru" and GameState.has_flag("named_sheru_bhai"):
+			nm = str(Registry.character("sheru").get("title", nm))
+	sub_name.text = nm
+	sub_name.visible = nm != ""
+	sub_name.add_theme_color_override("font_color", UIKit.speaker_color(speaker_id))
+	sub_text.text = text
+	sub_text.add_theme_font_size_override("font_size", 30 if speaker_id != "narrator" else 32)
+	sub_text.add_theme_color_override("font_color", Color.WHITE if speaker_id != "narrator" else Color(1, 0.93, 0.75))
+
+func hide_subtitle() -> void:
+	sub_panel.visible = false
+
+func show_title(t: String, sub: String = "") -> void:
+	title_box.visible = true
+	title_l.text = t
+	title_sub.text = sub
+	title_box.modulate.a = 0.0
+	create_tween().tween_property(title_box, "modulate:a", 1.0, 0.8)
+
+func hide_title() -> void:
+	if title_box.visible:
+		var tw := create_tween()
+		tw.tween_property(title_box, "modulate:a", 0.0, 0.5)
+		tw.tween_callback(func(): title_box.visible = false)
+
+func fade(to_black: bool, time: float = 0.6) -> void:
+	var tw := create_tween()
+	tw.tween_property(fade_rect, "color:a", 1.0 if to_black else 0.0, time)
+
+func flash(strength: float = 1.0) -> void:
+	## Lightning / camera flash: brief white frame that fades out.
+	var r := ColorRect.new()
+	r.color = Color(1, 1, 1, clampf(strength, 0.0, 1.0) * 0.85)
+	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(r)
+	var tw := create_tween()
+	tw.set_ignore_time_scale(true)
+	tw.tween_property(r, "color:a", 0.0, 0.35)
+	tw.tween_callback(r.queue_free)
+
+func big_message(t: String, sub: String) -> void:
+	big_l.text = t
+	big_sub.text = sub
+
+func set_objective(t: String) -> void:
+	objective_l.text = t
+
+func set_timer(seconds: float) -> void:
+	if seconds < 0.0:
+		timer_l.text = ""
+	else:
+		timer_l.text = "%d:%02d" % [int(seconds) / 60, int(seconds) % 60]
+		timer_l.add_theme_color_override("font_color", Color(1, 0.3, 0.3) if seconds < 15.0 else Color(1, 0.85, 0.4))
+
+func show_action_hint(t: String) -> void:
+	hint_l.text = t
+
+func refresh_followers() -> void:
+	## Highest followers_N flag wins (flags persist in saves).
+	var best := 0
+	for f in GameState.flags.keys():
+		var fs := str(f)
+		if fs.begins_with("followers_") and fs.substr(10).is_valid_int():
+			best = maxi(best, int(fs.substr(10)))
+	set_followers(best)
+
+func set_followers(n: int) -> void:
+	var s := str(n)
+	if n >= 1_000_000:
+		s = "%.1fM" % (n / 1_000_000.0)
+	elif n >= 1000:
+		s = "%dK" % (n / 1000)
+	followers_l.text = "Chintu ka channel: %s followers" % s if n > 0 else ""
+
+func toast(t: String) -> void:
+	var l := UIKit.label(t, 22, Color(1, 1, 0.92), 6)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(500, 0)
+	toast_box.add_child(l)
+	var tw := create_tween()
+	tw.tween_interval(3.0)
+	tw.tween_property(l, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(l.queue_free)
+	while toast_box.get_child_count() > 4:
+		toast_box.get_child(0).queue_free()
+		break
+
+func mission_banner(t: String, chapter: String) -> void:
+	# don't fight the opening cutscene's title card: show the banner after it
+	await get_tree().process_frame
+	while world.cutscenes.playing:
+		await get_tree().process_frame
+	for c in banner.get_children():
+		c.queue_free()
+	var a := UIKit.label(chapter.to_upper(), 24, Color(0.9, 0.9, 0.85), 6)
+	a.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	banner.add_child(a)
+	var b := UIKit.label(t, 52, UIKit.GOLD, 10)
+	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	banner.add_child(b)
+	banner.visible = true
+	banner.modulate.a = 0.0
+	var tw := create_tween()
+	tw.tween_property(banner, "modulate:a", 1.0, 0.5)
+	tw.tween_interval(2.6)
+	tw.tween_property(banner, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(func(): banner.visible = false)
+
+func sting(kind: String) -> void:
+	if kind == "chashma":
+		var c := UIKit.label("😎  CHASHMA ON", 64, UIKit.GOLD, 10)
+		UIKit.place(c, Control.PRESET_CENTER_TOP, Vector2(-400, 150), Vector2(800, 90))
+		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		root.add_child(c)
+		var tc := create_tween()
+		tc.set_ignore_time_scale(true)
+		tc.tween_interval(0.9)
+		tc.tween_property(c, "modulate:a", 0.0, 0.4)
+		tc.tween_callback(c.queue_free)
+		return
+	if kind == "tadban":
+		var l := UIKit.label("TADBAN!", 120, UIKit.GOLD, 16)
+		UIKit.place(l, Control.PRESET_CENTER, Vector2(-500, -90), Vector2(1000, 160))
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.pivot_offset = Vector2(500, 80)
+		root.add_child(l)
+		l.scale = Vector2(2.2, 2.2)
+		var tw := create_tween()
+		tw.tween_property(l, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(1.2)
+		tw.tween_property(l, "modulate:a", 0.0, 0.5)
+		tw.tween_callback(l.queue_free)
+
+func tadban(mission_title: String, reward: int, oneliner: String) -> void:
+	## The mission-passed screen: chant sting, comic money counter, one-liner card.
+	var panel := VBoxContainer.new()
+	UIKit.place(panel, Control.PRESET_CENTER, Vector2(-560, -230), Vector2(1120, 460))
+	panel.alignment = BoxContainer.ALIGNMENT_CENTER
+	panel.add_theme_constant_override("separation", 10)
+	root.add_child(panel)
+	var head := UIKit.label("TADBAN!", 128, UIKit.GOLD, 16)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	panel.add_child(head)
+	var mt := UIKit.label(mission_title + " — PASSED", 34, UIKit.CREAM, 8)
+	mt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	panel.add_child(mt)
+	var money := UIKit.label("", 44, Color(0.55, 1, 0.55), 10)
+	money.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	panel.add_child(money)
+	var quote := UIKit.label("", 30, Color(1, 0.95, 0.8), 8)
+	quote.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	quote.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	panel.add_child(quote)
+	panel.modulate.a = 0.0
+	var tw := create_tween()
+	tw.tween_property(panel, "modulate:a", 1.0, 0.3)
+	var seq := ["₹1 lakh...", "₹1 crore...", "₹1 arab...", "Billion trillion ghop ghop...", "...nahi yaar. ₹%s" % _fmt_inr(reward)]
+	if reward <= 0:
+		seq = ["Izzat +1"]
+	for s in seq:
+		tw.tween_callback(func(): money.text = s)
+		tw.tween_interval(0.45)
+	if oneliner != "":
+		tw.tween_callback(func(): quote.text = "“" + oneliner + "”")
+	tw.tween_interval(3.2)
+	tw.tween_property(panel, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(panel.queue_free)
+	tw.tween_callback(func(): AdService.maybe_show_interstitial("mission_passed"))
+
+func show_fail(reason: String, on_retry: Callable, on_quit: Callable) -> void:
+	var panel := PanelContainer.new()
+	UIKit.place(panel, Control.PRESET_CENTER, Vector2(-330, -150), Vector2(660, 300))
+	root.add_child(panel)
+	var v := VBoxContainer.new()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 14)
+	panel.add_child(v)
+	var t := UIKit.label("MISSION FAIL", 54, Color(1, 0.35, 0.3), 10)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	var r := UIKit.label(reason, 26)
+	r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(r)
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 20)
+	v.add_child(h)
+	h.add_child(UIKit.button("Phir se (Retry)", func():
+		panel.queue_free()
+		on_retry.call()))
+	h.add_child(UIKit.button("Chhodo (Leave)", func():
+		panel.queue_free()
+		on_quit.call()))
+
+func choose(prompt: String, options: Array) -> int:
+	for c in choice_box.get_children():
+		c.queue_free()
+	var p := UIKit.label(prompt, 32, UIKit.GOLD, 8)
+	p.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	choice_box.add_child(p)
+	for i in options.size():
+		var idx := i
+		var b := UIKit.button(str(options[i]), func(): choice_made.emit(idx))
+		b.custom_minimum_size = Vector2(640, 70)
+		choice_box.add_child(b)
+	choice_box.visible = true
+	var keys := [KEY_1, KEY_2, KEY_3, KEY_4]
+	var res := [-1]   # array: lambdas capture locals by value
+	var cb := func(i: int): res[0] = i
+	choice_made.connect(cb, CONNECT_ONE_SHOT)
+	if choice_box.get_child_count() > 1:
+		(choice_box.get_child(1) as Control).call_deferred("grab_focus")
+	while res[0] < 0:
+		if world.runner and world.runner.autoplay:
+			res[0] = 0
+			break
+		await get_tree().process_frame
+		for k in mini(options.size(), keys.size()):
+			if Input.is_key_pressed(keys[k]):
+				res[0] = k
+	var result: int = res[0]
+	if choice_made.is_connected(cb):
+		choice_made.disconnect(cb)
+	choice_box.visible = false
+	return result
+
+func show_meter(t: String, v: float) -> void:
+	meter_l.visible = true
+	meter.visible = true
+	meter_l.text = t
+	meter.value = v
+	if touch:
+		touch.show_tap(true)
+
+func hide_meter() -> void:
+	meter_l.visible = false
+	meter.visible = false
+	if touch:
+		touch.show_tap(false)
+
+func show_timing(t: String, x: float, zc: float, zw: float) -> void:
+	meter_l.visible = true
+	meter_l.text = t
+	timing.visible = true
+	timing.set_meta("x", x)
+	timing.set_meta("zc", zc)
+	timing.set_meta("zw", zw)
+	if not timing.draw.is_connected(_draw_timing):
+		timing.draw.connect(_draw_timing)
+	timing.queue_redraw()
+	if touch:
+		touch.show_tap(true)
+
+func _draw_timing() -> void:
+	var s := timing.size
+	timing.draw_rect(Rect2(Vector2.ZERO, s), Color(0, 0, 0, 0.6))
+	var zc: float = timing.get_meta("zc", 0.5)
+	var zw: float = timing.get_meta("zw", 0.15)
+	timing.draw_rect(Rect2(Vector2((zc - zw * 0.5) * s.x, 0), Vector2(zw * s.x, s.y)), Color(0.3, 0.85, 0.4, 0.85))
+	var x: float = timing.get_meta("x", 0.0)
+	timing.draw_rect(Rect2(Vector2(x * s.x - 3, -6), Vector2(6, s.y + 12)), UIKit.GOLD)
+
+func hide_timing() -> void:
+	timing.visible = false
+	meter_l.visible = false
+	if touch:
+		touch.show_tap(false)
+
+func toggle_full_map() -> void:
+	minimap.full_map = not minimap.full_map
+	if minimap.full_map:
+		var vs := get_viewport().get_visible_rect().size
+		var side := minf(vs.x, vs.y) * 0.86
+		UIKit.place(minimap, Control.PRESET_CENTER, Vector2(-side * 0.5, -side * 0.5), Vector2(side, side))
+	else:
+		UIKit.place(minimap, Control.PRESET_BOTTOM_LEFT, Vector2(20, -250), Vector2(230, 230))
+	minimap.queue_redraw()
+
+func tap() -> void:
+	_tap = true
+
+func consume_tap() -> bool:
+	var t := _tap
+	_tap = false
+	return t
+
+func job_done(pay: int, on_double: Callable) -> void:
+	var box := PanelContainer.new()
+	UIKit.place(box, Control.PRESET_CENTER_RIGHT, Vector2(-460, -80), Vector2(420, 160))
+	root.add_child(box)
+	var v := VBoxContainer.new()
+	box.add_child(v)
+	v.add_child(UIKit.label("Kaam poora! +₹%s" % _fmt_inr(pay), 28, Color(0.55, 1, 0.55)))
+	if AdService.can_show_rewarded():
+		v.add_child(UIKit.button("Ad dekho, double karo", func():
+			box.queue_free()
+			on_double.call()))
+	get_tree().create_timer(6.0).timeout.connect(func():
+		if is_instance_valid(box):
+			box.queue_free())

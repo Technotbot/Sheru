@@ -1,0 +1,45 @@
+{
+  "id": "M04",
+  "order": 4,
+  "chapter": 1,
+  "title": "Sandu Ka Dhaba",
+  "requires": ["M03"],
+  "start_anchor": "DADAR_SHELTER",
+  "oneliner": "Dosti mein haarna bhi jeetna hai.",
+  "rewards": {"cash": 150, "flags": ["garage_corner", "met_sandu"], "safehouse": "mahim_garage", "contacts": ["sandu"], "standing": {"neighbourhood": 5}},
+  "steps": [
+    {"type": "say", "lines": [
+      {"speaker": "narrator", "text": "(Subah. Phone bajta hai. Unknown number.)"},
+      {"speaker": "sandu", "text": "Hello, {sheru}? Main {sandu}! Gajju chacha ne number diya."},
+      {"speaker": "sandu", "text": "Mahim mein mera dhaba hai. Mandi se saamaan laana hai, van hai, driver nahi."},
+      {"speaker": "sheru", "text": "Driver hai. Van kahan hai?"},
+      {"speaker": "sandu", "text": "Dadar mandi ke paas. Nili van. Dhakka mat dena, bechari emotional hai."}
+    ]},
+    {"type": "act", "do": [{"vehicle": "van_m04", "class": "van", "color": "#3a6aa0", "anchor": "VAN_SPAWN_M04", "face_anchor": "MAHIM_DHABA"}]},
+    {"type": "enter_vehicle", "vehicle": "van_m04", "text": "Mandi ke paas Sandu ki nili van lo"},
+    {"type": "checkpoint", "retry_at": "VAN_SPAWN_M04"},
+    {"type": "goto", "anchor": "MAHIM_DHABA", "radius": 14, "in_vehicle": "van_m04", "stop": true, "text": "Saamaan Mahim mein Sandu ke dhabe tak le jao"},
+    {"type": "watch", "clear": true},
+    {"type": "act", "do": [{"spawn": "sandu", "anchor": "MAHIM_DHABA", "offset": [3, 3], "face": "player"}]},
+    {"type": "cutscene", "beats": [
+      {"do": [{"unseat": "player"}], "shot": {"type": "establishing", "anchor": "MAHIM_DHABA", "yaw": 5.2}, "time": 3.0},
+      {"shot": {"type": "two_shot", "a": "player", "b": "sandu"}, "line": {"speaker": "sandu", "text": "Aa gaya mera sher! Van bhi zinda, saamaan bhi zinda!"}},
+      {"shot": {"type": "medium", "a": "sandu"}, "line": {"speaker": "sandu", "text": "Bhai, dil ka engine theek hai, bas wallet ka battery down hai."}},
+      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Dono ka ilaaj karte hain."}},
+      {"shot": {"type": "medium", "a": "sandu", "side": -1}, "line": {"speaker": "sandu", "text": "Kal ki baarish ne pichhe malba phaila diya. Saaf kar, phir khana."}}
+    ]},
+    {"type": "collect", "text": "Dhabe ke peeche ka malba hatao", "prompt": "E: Malba hatao", "anchors": ["MAHIM_DEBRIS_1", "MAHIM_DEBRIS_2", "MAHIM_DEBRIS_3"], "remove_prop": true},
+    {"type": "cutscene", "beats": [
+      {"shot": {"type": "two_shot", "a": "player", "b": "sandu"}, "line": {"speaker": "sandu", "text": "Wah! Ab asli test. Panja ladao! Jo jeeta, khaana free."}},
+      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Aur jo haara?"}},
+      {"shot": {"type": "closeup", "a": "sandu"}, "line": {"speaker": "sandu", "text": "Woh bartan dhoyega. Dhaba ka rule hai."}}
+    ]},
+    {"type": "mash", "text": "PANJA! Tez tez dabao!", "presses": 22, "time": 9, "drain": 1.6, "opponent": "sandu"},
+    {"type": "cutscene", "beats": [
+      {"do": [{"pose": "knocked", "actor": "sandu"}, {"shake": 0.3}], "shot": {"type": "medium", "a": "sandu"}, "line": {"speaker": "sandu", "text": "Aaah! Haar gaya! Kya taakat hai bhai!"}},
+      {"do": [{"pose": "stand", "actor": "sandu"}], "shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Tu haara nahi. Tu haar gaya. Jaan-boojh ke."}},
+      {"shot": {"type": "closeup", "a": "sandu", "side": -1}, "line": {"speaker": "sandu", "text": "Bhai logon ka hisaab aisa hi hota hai."}},
+      {"shot": {"type": "two_shot", "a": "sandu", "b": "player"}, "line": {"speaker": "sandu", "text": "Garage ka kona tera. Aaj se tu yahin sota hai. Aur haan, bartan main dhoonga."}}
+    ]}
+  ]
+}

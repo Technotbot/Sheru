@@ -1,0 +1,42 @@
+{
+  "id": "M06",
+  "order": 6,
+  "chapter": 1,
+  "title": "Chintu Online",
+  "requires": ["M05"],
+  "start_anchor": "CHINTU_SHOP",
+  "oneliner": "Chashma ₹50 ka. Swag priceless.",
+  "rewards": {"flags": ["met_chintu"], "contacts": ["chintu"]},
+  "steps": [
+    {"type": "act", "do": [{"spawn": "chintu", "anchor": "CHINTU_SHOP", "offset": [1.5, 1.5], "face": "player"}]},
+    {"type": "cutscene", "beats": [
+      {"shot": {"type": "establishing", "anchor": "CHINTU_SHOP", "yaw": 1.6}, "do": [{"title": "Chor Bazaar", "sub": "Jo khoya, yahan milta hai"}], "time": 3.2},
+      {"do": [{"hide_title": true}, {"pose": "cheer", "actor": "chintu"}], "shot": {"type": "medium", "a": "chintu"}, "line": {"speaker": "chintu", "text": "BHAI! Tu wahi hai na? {dholu} wala video! 300 log dekh chuke!"}},
+      {"do": [{"pose": "stand", "actor": "chintu"}], "shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Video?"}},
+      {"shot": {"type": "two_shot", "a": "chintu", "b": "player"}, "line": {"speaker": "chintu", "text": "Bhai literally aura farming kar raha hai. Content hai content!"}},
+      {"shot": {"type": "medium", "a": "chintu", "side": -1}, "line": {"speaker": "chintu", "text": "Bas ek problem. Mera phone toot gaya. Parts la de, main tera channel bana dunga."}},
+      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Channel nahi chahiye. Par tera phone theek karte hain."}}
+    ]},
+    {"type": "collect", "text": "Bazaar se phone ke parts lao", "prompt": "E: Part ka mol-bhaav karo", "anchors": ["CHOR_STALL_A", "CHOR_STALL_B", "CHOR_STALL_C"],
+     "lines": {
+      "CHOR_STALL_A": {"speaker": "shopkeeper", "text": "Screen? Ekdum original duplicate. ₹10, aur kisi ko mat batana."},
+      "CHOR_STALL_B": {"speaker": "shopkeeper", "text": "Battery thodi phuli hui hai. Par dil se chalegi. ₹10."},
+      "CHOR_STALL_C": {"speaker": "shopkeeper", "text": "Camera le ja. Aur yeh chashma bhi, ₹50. Hero lagega, hero."}
+    }},
+    {"type": "charge", "amount": 70, "reason": "phone parts + chashma"},
+    {"type": "goto", "anchor": "CHINTU_SHOP", "radius": 4, "on_foot": true, "text": "Parts Chintu ko do"},
+    {"type": "say", "lines": [{"speaker": "chintu", "text": "Bhai tu hi jod. Mere haath kaanp rahe hain. Excitement hai."}]},
+    {"type": "timing", "text": "Phone jodo! Sui hare mein aaye tab dabao", "rounds": 3, "zone": 0.18, "speed": 1.1},
+    {"type": "cutscene", "beats": [
+      {"do": [{"pose": "cheer", "actor": "chintu"}], "shot": {"type": "medium", "a": "chintu"}, "line": {"speaker": "chintu", "text": "CHAL GAYA! Bhai tu engineer hai kya?!"}},
+      {"do": [{"pose": "stand", "actor": "chintu"}], "shot": {"type": "two_shot", "a": "chintu", "b": "player"}, "line": {"speaker": "chintu", "text": "Ab ek shot. Woh ₹50 wala chashma pehen. Dheere se. Slow motion mein."}},
+      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "...Aise?"}},
+      {"do": [{"slowmo": 0.35}, {"glasses": "player", "on": true}, {"pose": "chashma", "actor": "player"}, {"shake": 0.2}], "shot": {"type": "low_hero", "a": "player"}, "time": 2.4},
+      {"do": [{"slowmo": 1.0}, {"pose": "stand", "actor": "player"}], "shot": {"type": "orbit", "a": "player", "dist": 3.2}, "time": 2.2},
+      {"do": [{"pose": "cheer", "actor": "chintu"}], "shot": {"type": "closeup", "a": "chintu"}, "line": {"speaker": "chintu", "text": "UFFF. Yeh toh viral jayega. Post kar raha hoon. Caption: 'Chashma on. Gully off.'"}}
+    ]},
+    {"type": "unlock_chashma"},
+    {"type": "followers", "count": 100, "toast": "Chintu ka channel: 100 followers!"},
+    {"type": "say", "lines": [{"speaker": "chintu", "text": "Bhai, ab jab bhi mood bane, chashma laga. Gunde bhi slow ho jaate hain. Science hai."}]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "_note": "Safehouses: save point, spawn, optional parking. Unlocked by flags set in missions.",
+  "safehouses": {
+    "dadar_shelter":  {"anchor": "DADAR_SHELTER", "name": "Bus shelter (temporary)", "unlock_flag": "shelter_dadar", "parking": 0},
+    "mahim_garage":   {"anchor": "MAHIM_GARAGE", "name": "Sandu's garage corner", "unlock_flag": "garage_corner", "parking": 1},
+    "dharavi_room":   {"anchor": "DHARAVI_SHARED_ROOM", "name": "Shared room", "unlock_flag": "shared_room", "parking": 1}
+  }
+}

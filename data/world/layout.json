@@ -1,0 +1,24 @@
+{
+  "_note": "Placeholder procedural layout of the launch map (Fort to Sion), north = -Z, metres. Replace with tiles from tools/osm_pipeline once OSM data is processed. Positions are approximate, not surveyed.",
+  "bounds": [-1200, -8700, 3000, 400],
+  "boundary_z_north": -8400,
+  "grid_spacing": 150,
+  "arterial_every": 4,
+  "local_road_width": 9.0,
+  "arterial_road_width": 16.0,
+  "sidewalk_width": 3.0,
+  "coast": [[0, 420], [-300, 260], [-700, 120], [-1100, 60], [-1500, 80], [-1900, 160], [-2600, 260], [-3600, 300], [-4600, 260], [-5400, 180], [-6000, 150], [-6600, 260], [-7400, 380], [-8400, 420]],
+  "east_edge": [[0, 1500], [-1200, 2000], [-2000, 2400], [-8400, 2400]],
+  "chunk_size": 600,
+  "landmarks": [
+    {"id": "churchgate_station", "type": "station", "rect": [612, -738, 738, -612], "label": "Churchgate Station", "color": "#c9a46a"},
+    {"id": "gateway_arch", "type": "arch", "rect": [1440, -230, 1530, -150], "label": "Gateway Plaza", "color": "#d8c7a0"},
+    {"id": "oval_ground", "type": "park", "rect": [762, -1038, 1038, -762], "label": "Oval Ground", "color": "#5f8f4a"},
+    {"id": "shivaji_park", "type": "park", "rect": [462, -4038, 738, -3762], "label": "Shivaji Park", "color": "#6a9a4e"},
+    {"id": "dadar_station", "type": "station", "rect": [912, -4638, 1038, -4512], "label": "Dadar Station", "color": "#b98f5c"},
+    {"id": "lower_parel_towers", "type": "towers", "rect": [1212, -5538, 1488, -5262], "label": "Lower Parel offices", "color": "#7f97ad"},
+    {"id": "mahim_dhaba_plot", "type": "plot", "rect": [462, -6938, 588, -6912], "label": "Sandu Ka Dhaba", "color": "#a07850"},
+    {"id": "chor_bazaar_lane", "type": "market", "rect": [1062, -2288, 1138, -2112], "label": "Chor Bazaar", "color": "#a56a3c"}
+  ],
+  "sea_link": {"from": [190, -6000], "to": [-420, -7700], "label": "Sea Link to Bandra (opens in a future update)"}
+}

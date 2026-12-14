@@ -1,0 +1,13 @@
+{
+  "_note": "Fictional factions. Standing -100..100. No real Mumbai community is a gang.",
+  "factions": {
+    "safed_panja":   {"name": "Safed Panja", "leader": "sheru", "color": "#f4f1e8", "start": 0},
+    "kutta_gang":    {"name": "Kutta Gang", "leader": "dog_don", "color": "#a3412b", "start": 0, "species": "dog", "jacket": "#9c3a26"},
+    "tiger_racing":  {"name": "Tiger Racing", "leader": "tigu", "color": "#e57c1f", "start": 0},
+    "iron_horns":    {"name": "Iron Horns", "leader": "bhainsa", "color": "#2f5a35", "start": 0},
+    "black_claw":    {"name": "Black Claw", "leader": "kala_don", "color": "#1a1a1a", "start": 0},
+    "gold_circle":   {"name": "Gold Circle", "leader": "fox_seth", "color": "#c9a227", "start": 0},
+    "sultan":        {"name": "Unknown Alliance", "leader": "", "color": "#444444", "start": 0},
+    "neighbourhood": {"name": "Neighbourhood trust", "leader": "", "color": "#6aa84f", "start": 0}
+  }
+}
