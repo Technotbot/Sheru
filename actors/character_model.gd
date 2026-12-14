@@ -16,6 +16,35 @@ var arm_r: Node3D
 var leg_l: Node3D
 var leg_r: Node3D
 var tail: Node3D
+var knee_l: Node3D
+var knee_r: Node3D
+var elbow_l: Node3D
+var elbow_r: Node3D
+## Live face parts (not baked, so they can move): brows, eyelids, mouth.
+var face: Node3D
+var brows: Array[Node3D] = []
+var lids: Array[Node3D] = []
+var mouth: Node3D
+var emotion := "neutral"   # neutral / happy / angry / sad / surprised / smug
+var _fur := "#999999"
+var _brow_base: Array[Vector3] = []
+var _blink_t := 2.0
+var _blink_left := 0.0
+var _hit_t := 0.0
+var _hit_dir := 1.0
+var _breath := 0.0
+var _mouth_amt := 0.0
+## Sculpted, skinned model (art/<id>/<id>.glb) driven by the procedural rig above.
+var _skel: Skeleton3D
+var _model_glasses: Node3D
+var _bone_order: Array[int] = []
+var _bone_piv: Dictionary = {}
+var _piv_rest_inv: Dictionary = {}
+var _rest_global: Dictionary = {}
+var _S := Basis.IDENTITY
+var _hips_rest := Vector3.ZERO
+var _jaw := -1
+const BONE_MAP := ["hips", "torso", "head", "arm_l", "elbow_l", "arm_r", "elbow_r", "leg_l", "knee_l", "leg_r", "knee_r"]
 var phase := 0.0
 var punch_t := 0.0
 var punch_heavy := false
@@ -34,8 +63,21 @@ func setup(id: String, outfit_override: String = "") -> void:
 	for ch in get_children():
 		remove_child(ch)
 		ch.queue_free()
+	brows.clear()
+	lids.clear()
+	_brow_base.clear()
+	mouth = null
+	face = null
+	glasses = null
+	tail = null
+	_skel = null
+	_model_glasses = null
 	_build(c)
-	_bake_all()
+	var model_path := str(c.get("model", ""))
+	if model_path != "" and ResourceLoader.exists(model_path):
+		_use_model(model_path, c)
+	else:
+		_bake_all()
 	scale = Vector3.ONE * (height / 1.85)
 
 func _build(c: Dictionary) -> void:
@@ -93,6 +135,10 @@ func _build(c: Dictionary) -> void:
 	leg_r = _leg(Vector3(0.12 * w, 0, 0), 0.1 * w, pants, shoes)
 	arm_l = _arm(Vector3(-0.33 * w, 0.66, 0), 0.075 * w, clothes, body_col)
 	arm_r = _arm(Vector3(0.33 * w, 0.66, 0), 0.075 * w, clothes, body_col)
+	knee_l = leg_l.get_node("Knee")
+	knee_r = leg_r.get_node("Knee")
+	elbow_l = arm_l.get_node("Elbow")
+	elbow_r = arm_r.get_node("Elbow")
 	# head
 	head = Node3D.new(); head.position = Vector3(0, 0.98, 0); torso.add_child(head)
 	_species_head(c, body_col)
@@ -106,9 +152,9 @@ func _build(c: Dictionary) -> void:
 			collar.rotation.z = sx * -0.3
 	if suit:
 		# gold watch on the left wrist
-		_ball(arm_l, 0.06 * w, Vector3(0, -0.6, 0), "#e0b84a", Vector3(1.1, 0.45, 1.1))
+		_ball(elbow_l, 0.06 * w, Vector3(0, -0.26, 0), "#e0b84a", Vector3(1.1, 0.45, 1.1))
 	if c.get("ring", false):
-		var ring := MeshKit.sphere(arm_r, 0.035, Vector3(0.04, -0.7, -0.05), "#e0b84a")
+		var ring := MeshKit.sphere(elbow_r, 0.035, Vector3(0.04, -0.36, -0.05), "#e0b84a")
 		ring.material_override = MeshKit.mat("#e0b84a", false, 0.15)
 	if suit or c.get("sunglasses", false):
 		_add_glasses()
@@ -147,10 +193,15 @@ func _leg(at: Vector3, r: float, pants: String, shoe: String) -> Node3D:
 	var pivot := Node3D.new()
 	pivot.position = at
 	hips.add_child(pivot)
-	_seg(pivot, r * 1.15, r * 0.9, 0.42, Vector3.ZERO, pants)
-	_seg(pivot, r * 0.9, r * 0.78, 0.4, Vector3(0, -0.42, 0), pants)
-	# rounded shoe
-	var foot := _ball(pivot, r * 1.05, Vector3(0, -0.86, -r * 0.7), shoe, Vector3(1.0, 0.62, 1.7))
+	# thigh hangs from the hip pivot; shin + shoe hang from the knee pivot
+	_seg(pivot, r * 1.15, r * 0.92, 0.42, Vector3.ZERO, pants)
+	var knee := Node3D.new()
+	knee.name = "Knee"
+	knee.position = Vector3(0, -0.42, 0)
+	pivot.add_child(knee)
+	_ball(knee, r * 0.93, Vector3.ZERO, pants)            # smooth knee joint
+	_seg(knee, r * 0.9, r * 0.78, 0.4, Vector3.ZERO, pants)
+	var foot := _ball(knee, r * 1.05, Vector3(0, -0.44, -r * 0.7), shoe, Vector3(1.0, 0.62, 1.7))
 	foot.rotation.x = 0.05
 	return pivot
 
@@ -158,11 +209,17 @@ func _arm(at: Vector3, r: float, sleeve: String, skin: String) -> Node3D:
 	var pivot := Node3D.new()
 	pivot.position = at
 	torso.add_child(pivot)
+	# upper arm hangs from the shoulder; forearm + paw hang from the elbow
 	_seg(pivot, r * 1.15, r * 0.95, 0.34, Vector3.ZERO, sleeve)
-	_seg(pivot, r * 0.9, r * 0.8, 0.3, Vector3(0, -0.34, 0), sleeve if outfit == "white_suit" else skin)
-	# paw: palm + thumb
-	_ball(pivot, r * 1.2, Vector3(0, -0.7, -0.01), skin, Vector3(0.95, 1.1, 0.8))
-	_ball(pivot, r * 0.45, Vector3(0.0, -0.68, -r * 1.0), skin)
+	var elbow := Node3D.new()
+	elbow.name = "Elbow"
+	elbow.position = Vector3(0, -0.34, 0)
+	pivot.add_child(elbow)
+	var fore := sleeve if outfit == "white_suit" else skin
+	_ball(elbow, r * 0.95, Vector3.ZERO, fore)             # smooth elbow joint
+	_seg(elbow, r * 0.9, r * 0.8, 0.3, Vector3.ZERO, fore)
+	_ball(elbow, r * 1.2, Vector3(0, -0.36, -0.01), skin, Vector3(0.95, 1.1, 0.8))
+	_ball(elbow, r * 0.45, Vector3(0.0, -0.34, -r * 1.0), skin)
 	return pivot
 
 static var _toon_cache: Dictionary = {}
@@ -216,10 +273,20 @@ func _eyes(hr: float, spread: float, y: float, iris: String, brow_col: String, b
 		_ball(e, hr * 0.065, Vector3(0, -0.004, -hr * 0.13), "#0d0d0d", Vector3(1, 1, 0.5))
 		var hl := MeshKit.sphere(e, hr * 0.03, Vector3(sx * -0.01 + 0.012, 0.014, -hr * 0.16), "#ffffff")
 		hl.material_override = MeshKit.mat("#ffffff", true)
-		# brow: calm, slightly lowered toward the nose
-		var brow := MeshKit.box(e, Vector3(hr * 0.42, hr * 0.07, hr * 0.08), Vector3(0, hr * 0.27, -hr * 0.04), brow_col)
+		# brow: calm, slightly lowered toward the nose (live, for expressions)
+		var bp := e.position + Vector3(0, hr * 0.27, -hr * 0.04)
+		var brow := MeshKit.box(face, Vector3(hr * 0.42, hr * 0.07, hr * 0.08), bp, brow_col)
 		brow.material_override = toon(brow_col)
-		brow.rotation.z = sx * brow_tilt
+		brow.rotation.z = -sx * brow_tilt
+		brow.set_meta("side", sx)
+		brow.set_meta("tilt", brow_tilt)
+		brows.append(brow)
+		_brow_base.append(bp)
+		# eyelid in fur colour: hidden when the eye is open
+		var lid := _ball(face, hr * 0.215, e.position + Vector3(0, 0, -hr * 0.03), _fur, Vector3(0.95, 1.1, 0.72))
+		lid.visible = false
+		lid.set_meta("base", lid.position)
+		lids.append(lid)
 
 func _muzzle(hr: float, fur: String, nose_col: String, length: float, mouth_col: String) -> void:
 	# two cheek pads, a chin and a nose: reads as an animal face from far away
@@ -228,8 +295,9 @@ func _muzzle(hr: float, fur: String, nose_col: String, length: float, mouth_col:
 	_ball(head, hr * 0.26, Vector3(0, -hr * 0.38, -hr * (0.62 + length * 0.3)), fur, Vector3(1.1, 0.7, 1.0))
 	var nose := _ball(head, hr * 0.16, Vector3(0, hr * 0.02, -hr * (1.02 + length * 0.75)), nose_col, Vector3(1.35, 0.85, 0.9))
 	nose.rotation.x = -0.2
-	var mouth := MeshKit.box(head, Vector3(hr * 0.34, hr * 0.03, hr * 0.05), Vector3(0, -hr * 0.27, -hr * (0.98 + length * 0.6)), mouth_col)
-	mouth.material_override = toon(mouth_col)
+	var line := MeshKit.box(head, Vector3(hr * 0.34, hr * 0.03, hr * 0.05), Vector3(0, -hr * 0.27, -hr * (0.98 + length * 0.6)), mouth_col)
+	line.material_override = toon(mouth_col)
+	_add_mouth(Vector3(0, -hr * 0.3, -hr * (0.98 + length * 0.6) - 0.006), hr)
 
 func _round_ears(hr: float, col: String, inner: String, y: float, spread: float, size: float) -> void:
 	for sx: float in [-1.0, 1.0]:
@@ -244,12 +312,16 @@ func _species_head(c: Dictionary, col: String) -> void:
 		"rhino", "elephant", "buffalo":
 			hr = 0.31
 	var iris := str(c.get("eyes", "#b8862b" if species in ["lion", "lioness", "tiger", "panther"] else "#5a3a1e"))
+	_fur = col
+	face = Node3D.new()
+	face.name = "Face"
+	head.add_child(face)
 	if species != "masked":
 		_ball(head, hr, Vector3(0, 0.12, 0), col, Vector3(1.0, 0.98, 0.95))
 	match species:
 		"lion":
 			var mane := str(c.get("mane", Color(col).darkened(0.15).to_html(false)))
-			var mane_shade := Color(mane).lerp(Color("#cdbb9a"), 0.35).to_html(false)
+			var mane_shade := (Color(mane).lerp(Color("#cdbb9a"), 0.35) if Color(mane).get_luminance() > 0.6 else Color(mane).darkened(0.18)).to_html(false)
 			# mane: ring of tufts around the face, fuller at the top and back
 			for k in 14:
 				var a := TAU * k / 14.0
@@ -365,6 +437,17 @@ func _species_head(c: Dictionary, col: String) -> void:
 				slit.rotation.z = sx * -0.12
 		_:
 			_eyes(hr, 0.45, 0.2, iris, dark, 0.2)
+	if mouth == null and species != "masked":
+		_add_mouth(Vector3(0, 0.12 - hr * 0.42, -hr * 0.9), hr)
+	# far away nobody sees faces: skip drawing the live parts there
+	for n in face.get_children():
+		if n is GeometryInstance3D:
+			(n as GeometryInstance3D).visibility_range_end = 18.0
+
+## Open-mouth shape used for talking and emotions (hidden when closed).
+func _add_mouth(pos: Vector3, hr: float) -> void:
+	mouth = _ball(face, hr * 0.13, pos, "#2a1212", Vector3(1.5, 0.15, 0.45))
+	mouth.visible = false
 
 ## Cat-family / bear face: eyes, muzzle, nose and mouth.
 func _head_face(hr: float, fur: String, muzzle: String, nose: String, length: float, iris: String, brow: String) -> void:
@@ -377,7 +460,7 @@ func _tail(col: String, length: float, tip: String) -> Node3D:
 	hips.add_child(t)
 	_seg(t, 0.035, 0.028, length, Vector3.ZERO, col)
 	_ball(t, 0.075, Vector3(0, -length, 0), tip)
-	t.rotation.x = -0.9   # hang back and down, away from the face side (-Z)
+	t.rotation.x = -0.4   # hang down and slightly back, away from the face side (-Z)
 	return t
 
 func _add_glasses() -> void:
@@ -438,14 +521,16 @@ static func vc_toon() -> StandardMaterial3D:
 	return m
 
 func _bake_all() -> void:
-	var pivots := [hips, torso, head, arm_l, arm_r, leg_l, leg_r]
+	var pivots := [hips, torso, head, arm_l, arm_r, leg_l, leg_r, knee_l, knee_r, elbow_l, elbow_r]
+	var names := ["hips", "torso", "head", "arm_l", "arm_r", "leg_l", "leg_r", "knee_l", "knee_r", "elbow_l", "elbow_r", "tail"]
 	if tail:
 		pivots.append(tail)
-	var names := ["hips", "torso", "head", "arm_l", "arm_r", "leg_l", "leg_r", "tail"]
 	for i in pivots.size():
 		var others: Array = pivots.filter(func(p): return p != pivots[i])
 		if glasses:
 			others.append(glasses)
+		if face:
+			others.append(face)
 		_bake(pivots[i], others, names[i])
 
 func _bake(pivot: Node3D, exclude: Array, part: String) -> void:
@@ -501,6 +586,10 @@ func _collect(n: Node, pivot: Node3D, exclude: Array, xf: Transform3D, out: Arra
 			_collect(ch, pivot, exclude, xf * (ch as Node3D).transform, out)
 
 func set_glasses(on: bool) -> void:
+	if _skel:
+		if _model_glasses:
+			_model_glasses.visible = on
+		return
 	if on and glasses == null:
 		_add_glasses()
 	elif not on and glasses != null:
@@ -508,62 +597,367 @@ func set_glasses(on: bool) -> void:
 		glasses = null
 
 func punch(heavy: bool) -> void:
-	punch_t = 0.32 if heavy else 0.22
+	punch_t = 0.34 if heavy else 0.24
 	punch_heavy = heavy
+	_punch_left = false if heavy else not _punch_left
 
+var _punch_left := false
+
+func set_emotion(e: String) -> void:
+	emotion = e
+
+## Flinch when hit (from_front: the blow came from in front of the character).
+func hit_react(heavy: bool = false, from_front: bool = true) -> void:
+	_hit_t = 0.32 if heavy else 0.22
+	_hit_dir = 1.0 if from_front else -1.0
+
+func _j(n: Node3D, x: float, z: float, k: float) -> void:
+	n.rotation.x = lerpf(n.rotation.x, x, k)
+	n.rotation.z = lerpf(n.rotation.z, z, k)
+
+## Joint convention: +rotation.x swings a limb FORWARD (the face side is -Z).
+## Knees bend with negative x (shin goes back), elbows with positive x.
 func animate(speed: float, delta: float) -> void:
 	## speed in m/s; drives the walk/run cycle.
 	if hips == null:
 		return
+	var k := clampf(delta * 14.0, 0.0, 1.0)
+	_breath += delta
+	_update_face(delta)
+	var hip_l := 0.0
+	var hip_r := 0.0
+	var kn_l := -0.06
+	var kn_r := -0.06
+	var sh_l := 0.05
+	var sh_r := 0.05
+	var el_l := 0.18
+	var el_r := 0.18
+	var sh_lz := -0.07
+	var sh_rz := 0.07
+	var body_y := 0.95
+	var lean := 0.0
+	var twist := 0.0
+	var roll := 0.0
+	var head_x := 0.0
+	var head_y := 0.0
+	var hips_x := 0.0
+	var moving := speed > 0.15 and not (pose in ["sit", "ride", "knocked"])
+	if moving:
+		var run := clampf((speed - 2.2) / 3.5, 0.0, 1.0)
+		var amp := lerpf(0.42, 0.72, run) * clampf(speed / 1.3, 0.35, 1.0)
+		var stride := 4.0 * 0.84 * sin(maxf(amp, 0.2))
+		phase += delta * TAU * speed / stride
+		var s := sin(phase)
+		var c := cos(phase)
+		hip_l = amp * s
+		hip_r = -amp * s
+		# knee flexes in mid-swing for foot clearance, nearly straight at heel strike
+		var kk := lerpf(0.95, 1.7, run)
+		kn_l = -(0.1 + kk * maxf(0.0, c))
+		kn_r = -(0.1 + kk * maxf(0.0, -c))
+		sh_l = -amp * 0.85 * s
+		sh_r = amp * 0.85 * s
+		el_l = lerpf(0.25, 1.45, run) + 0.25 * maxf(0.0, -s)
+		el_r = lerpf(0.25, 1.45, run) + 0.25 * maxf(0.0, s)
+		body_y = 0.95 - 0.84 * (1.0 - cos(amp * s)) + 0.03 * run * absf(c)
+		lean = -lerpf(0.04, 0.24, run)
+		twist = -0.14 * amp * s
+		roll = 0.035 * s
+		head_x = -lean * 0.6
+	else:
+		phase = 0.0
+		# idle: breathing, a slow weight shift and a look around
+		var b := sin(_breath * 1.7)
+		body_y = 0.95 + 0.006 * b
+		lean = 0.015 * b
+		roll = 0.02 * sin(_breath * 0.45)
+		hip_l = 0.03 * sin(_breath * 0.45)
+		hip_r = -hip_l
+		head_y = 0.16 * sin(_breath * 0.31) * sin(_breath * 0.13)
+		sh_l = 0.04 + 0.02 * b
+		sh_r = 0.04 + 0.02 * b
 	match pose:
-		"sit", "ride":
-			leg_l.rotation.x = -1.45
-			leg_r.rotation.x = -1.45
-			arm_l.rotation.x = -0.9
-			arm_r.rotation.x = -0.9
-			hips.position.y = 0.55 if pose == "sit" else 0.75
-			hips.rotation.x = 0.0
-			return
+		"sit":
+			hip_l = 1.5
+			hip_r = 1.5
+			kn_l = -1.5
+			kn_r = -1.5
+			sh_l = 0.45
+			sh_r = 0.45
+			el_l = 0.9
+			el_r = 0.9
+			body_y = 0.55
+			lean = 0.05
+		"ride":
+			hip_l = 1.2
+			hip_r = 1.2
+			kn_l = -1.15
+			kn_r = -1.15
+			sh_l = 1.05
+			sh_r = 1.05
+			el_l = 0.35
+			el_r = 0.35
+			sh_lz = 0.12
+			sh_rz = -0.12
+			body_y = 0.75
+			lean = -0.15
 		"knocked":
-			hips.rotation.x = lerpf(hips.rotation.x, -1.5, delta * 8.0)
-			hips.position.y = lerpf(hips.position.y, 0.3, delta * 8.0)
-			return
-	hips.rotation.x = lerpf(hips.rotation.x, 0.0, delta * 8.0)
-	hips.position.y = 0.95
-	var amp := clampf(speed / 6.0, 0.0, 1.0)
-	phase += delta * (4.0 + speed * 1.6)
-	var s := sin(phase)
-	leg_l.rotation.x = s * 0.9 * amp
-	leg_r.rotation.x = -s * 0.9 * amp
-	arm_l.rotation.x = -s * 0.7 * amp
-	arm_r.rotation.x = s * 0.7 * amp
-	hips.position.y = 0.95 + absf(cos(phase)) * 0.06 * amp
-	torso.rotation.x = -0.12 * amp
-	arm_l.rotation.z = 0.0
-	arm_r.rotation.z = 0.0
-	if tail:
-		tail.rotation.z = sin(phase * 0.5) * 0.3
-	if pose == "talk":
-		talk_t += delta
-		arm_r.rotation.x = -0.6 + sin(talk_t * 5.0) * 0.25
-		arm_r.rotation.z = 0.25
-		head.rotation.y = sin(talk_t * 1.3) * 0.15
-	elif pose == "cheer":
-		talk_t += delta
-		arm_l.rotation.x = -2.8 + sin(talk_t * 8.0) * 0.2
-		arm_r.rotation.x = -2.8 - sin(talk_t * 8.0) * 0.2
-	elif pose == "chashma":
-		arm_r.rotation.x = -2.3
-		arm_r.rotation.z = 0.5
-	elif pose == "fight":
-		arm_l.rotation.x = -1.3
-		arm_r.rotation.x = -1.1
+			# flat on the back, one knee up, arms out
+			hips_x = 1.5
+			body_y = 0.28
+			hip_l = 0.2
+			kn_l = -0.3
+			hip_r = 0.7
+			kn_r = -1.3
+			sh_lz = -1.1
+			sh_rz = 1.1
+			el_l = 0.3
+			el_r = 0.3
+			head_x = 0.2
+			head_y = 0.35
+		"fight":
+			# boxer's guard: fists up by the chin, knees soft
+			sh_l = 0.85
+			sh_r = 0.75
+			el_l = 1.95
+			el_r = 2.05
+			sh_lz = 0.25
+			sh_rz = -0.25
+			if not moving:
+				kn_l = -0.3
+				kn_r = -0.3
+				hip_l = 0.12 + 0.03 * sin(_breath * 6.0)
+				hip_r = -0.08 + 0.03 * sin(_breath * 6.0)
+				body_y = 0.92 + 0.012 * sin(_breath * 6.0)
+			lean = minf(lean, -0.08)
+		"talk":
+			talk_t += delta
+			sh_r = 0.45 + 0.22 * sin(talk_t * 3.1)
+			el_r = 1.0 + 0.35 * sin(talk_t * 4.3)
+			sh_rz = 0.18
+			sh_l = 0.12 + 0.08 * sin(talk_t * 2.2 + 1.0)
+			el_l = 0.35 + 0.2 * sin(talk_t * 2.9)
+			head_x = 0.06 * sin(talk_t * 2.7)
+			head_y = 0.13 * sin(talk_t * 1.3)
+		"cheer":
+			talk_t += delta
+			sh_l = 2.85
+			sh_r = 2.85
+			el_l = 0.35 + 0.25 * sin(talk_t * 8.0)
+			el_r = 0.35 - 0.25 * sin(talk_t * 8.0)
+			sh_lz = -0.35
+			sh_rz = 0.35
+			head_x = -0.2
+		"chashma":
+			# adjust the shades: right hand up to the face, chin raised
+			sh_r = 1.75
+			el_r = 2.15
+			sh_rz = -0.3
+			head_x = -0.12
+	# punches: wind-up, snap out, recover (jab alternates hands; heavy = right hook)
 	if punch_t > 0.0:
 		punch_t -= delta
-		var total := 0.32 if punch_heavy else 0.22
-		var k := 1.0 - absf((punch_t / total) * 2.0 - 1.0)
-		var arm := arm_r if (int(phase * 10.0) % 2 == 0 or punch_heavy) else arm_l
-		arm.rotation.x = -1.6 * k - (0.6 if punch_heavy else 0.0) * k
-		torso.rotation.y = 0.35 * k * (1.0 if arm == arm_r else -1.0)
-	else:
-		torso.rotation.y = 0.0
+		var total := 0.34 if punch_heavy else 0.24
+		var u := 1.0 - clampf(punch_t / total, 0.0, 1.0)
+		var out := 0.0
+		if u < 0.3:
+			out = -u / 0.3 * 0.3
+		elif u < 0.55:
+			out = (u - 0.3) / 0.25
+		else:
+			out = 1.0 - (u - 0.55) / 0.45
+		out = clampf(out, -0.3, 1.0)
+		var o := maxf(out, 0.0)
+		if punch_heavy:
+			sh_r = lerpf(0.9, 1.35, o)
+			el_r = lerpf(2.0, 0.55, o)
+			sh_rz = lerpf(-0.2, -0.75, o)
+			twist = 0.55 * out
+		elif _punch_left:
+			sh_l = lerpf(0.9, 1.55, o)
+			el_l = lerpf(2.0, 0.05, o)
+			twist = -0.3 * out
+		else:
+			sh_r = lerpf(0.9, 1.55, o)
+			el_r = lerpf(2.0, 0.05, o)
+			twist = 0.3 * out
+		lean -= 0.1 * o
+	# flinch when hit: upper body snaps away from the blow, head whips
+	if _hit_t > 0.0:
+		_hit_t -= delta
+		var h := sin(clampf(_hit_t / 0.3, 0.0, 1.0) * PI)
+		lean += 0.4 * h * _hit_dir
+		head_x += 0.35 * h * _hit_dir
+		sh_l += 0.3 * h
+		sh_r += 0.3 * h
+	var kf := clampf(delta * 22.0, 0.0, 1.0) if moving else k
+	_j(leg_l, hip_l, 0.0, kf)
+	_j(leg_r, hip_r, 0.0, kf)
+	_j(knee_l, kn_l, 0.0, kf)
+	_j(knee_r, kn_r, 0.0, kf)
+	_j(arm_l, sh_l, sh_lz, kf)
+	_j(arm_r, sh_r, sh_rz, kf)
+	_j(elbow_l, el_l, 0.0, kf)
+	_j(elbow_r, el_r, 0.0, kf)
+	hips.position.y = lerpf(hips.position.y, body_y, kf)
+	hips.rotation.x = lerpf(hips.rotation.x, hips_x, clampf(delta * 6.0, 0.0, 1.0))
+	hips.rotation.z = lerpf(hips.rotation.z, roll, k)
+	torso.rotation.x = lerpf(torso.rotation.x, lean, kf)
+	torso.rotation.y = lerpf(torso.rotation.y, twist, clampf(delta * 25.0, 0.0, 1.0))
+	head.rotation.x = lerpf(head.rotation.x, head_x, k)
+	head.rotation.y = lerpf(head.rotation.y, head_y, k)
+	if tail:
+		tail.rotation.z = sin(_breath * (2.0 if moving else 0.9)) * 0.3
+	if _skel:
+		_drive_skeleton()
+
+# ------------------------------------------------------------ sculpted model
+
+func _rel_basis(n: Node3D) -> Basis:
+	var b := Basis.IDENTITY
+	var x: Node = n
+	while x != null and x != self:
+		if x is Node3D:
+			b = (x as Node3D).transform.basis * b
+		x = x.get_parent()
+	return b.orthonormalized()
+
+func _use_model(path: String, c: Dictionary) -> void:
+	var ps: PackedScene = load(path)
+	var inst := ps.instantiate()
+	# the procedural rig stays (invisible) and drives the model's bones
+	for n in find_children("*", "MeshInstance3D", true, false):
+		n.get_parent().remove_child(n)
+		n.free()
+	if glasses:
+		glasses.free()
+		glasses = null
+	brows.clear()
+	lids.clear()
+	_brow_base.clear()
+	mouth = null
+	add_child(inst)
+	_skel = inst.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	_model_glasses = inst.find_child("Glasses", true, false) as Node3D
+	if _model_glasses:
+		_model_glasses.visible = outfit == "white_suit" or c.get("sunglasses", false)
+	_S = _rel_basis(_skel)
+	_hips_rest = hips.position
+	var pivs := {"hips": hips, "torso": torso, "head": head, "arm_l": arm_l, "elbow_l": elbow_l, "arm_r": arm_r,
+		"elbow_r": elbow_r, "leg_l": leg_l, "knee_l": knee_l, "leg_r": leg_r, "knee_r": knee_r}
+	for i in _skel.get_bone_count():
+		_rest_global[i] = _skel.get_bone_global_rest(i)
+		var bn := _skel.get_bone_name(i)
+		if bn == "jaw":
+			_jaw = i
+		if pivs.has(bn):
+			_bone_piv[i] = pivs[bn]
+			_piv_rest_inv[i] = _rel_basis(pivs[bn]).inverse()
+	# parents before children
+	var depth := {}
+	for i in _skel.get_bone_count():
+		var d := 0
+		var p := _skel.get_bone_parent(i)
+		while p >= 0:
+			d += 1
+			p = _skel.get_bone_parent(p)
+		depth[i] = d
+	_bone_order.clear()
+	for i in _skel.get_bone_count():
+		_bone_order.append(i)
+	_bone_order.sort_custom(func(a: int, b: int) -> bool: return int(depth[a]) < int(depth[b]))
+	for n in inst.find_children("*", "MeshInstance3D", true, false):
+		(n as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+func _drive_skeleton() -> void:
+	var s_inv := _S.inverse()
+	var globals := {}
+	for b in _bone_order:
+		var parent := _skel.get_bone_parent(b)
+		var pg: Transform3D = globals[parent] if parent >= 0 else Transform3D.IDENTITY
+		var rest_local := _skel.get_bone_rest(b)
+		var rest_g: Transform3D = _rest_global[b]
+		var basis_g: Basis
+		if _bone_piv.has(b):
+			var d: Basis = _rel_basis(_bone_piv[b]) * (_piv_rest_inv[b] as Basis)
+			basis_g = (s_inv * d * _S) * rest_g.basis
+		else:
+			# unmapped bone (jaw): follow the parent, plus the mouth opening
+			basis_g = pg.basis * rest_local.basis
+		var origin := pg * rest_local.origin
+		if parent < 0:
+			origin = rest_local.origin + s_inv * (hips.position - _hips_rest)
+		var g := Transform3D(basis_g, origin)
+		globals[b] = g
+		var local := pg.affine_inverse() * g
+		var q := local.basis.get_rotation_quaternion()
+		if b == _jaw:
+			q = q * Quaternion(Vector3.RIGHT, _mouth_amt * 0.32)
+		_skel.set_bone_pose_rotation(b, q)
+		if parent < 0:
+			_skel.set_bone_pose_position(b, local.origin)
+
+func _update_face(delta: float) -> void:
+	if face == null:
+		return
+	_blink_t -= delta
+	if _blink_t <= 0.0:
+		_blink_left = 0.13
+		_blink_t = randf_range(2.0, 5.5)
+	_blink_left -= delta
+	var closed := pose == "knocked" or _blink_left > 0.0
+	var half := emotion in ["angry", "smug"]
+	for lid in lids:
+		var base: Vector3 = lid.get_meta("base")
+		if closed:
+			lid.visible = true
+			lid.position = base
+		elif half:
+			lid.visible = true
+			lid.position = base + Vector3(0, 0.045, 0)
+		else:
+			lid.visible = false
+	# brows: (height offset, extra inward tilt) per emotion
+	for i in brows.size():
+		var b := brows[i]
+		var side: float = b.get_meta("side")
+		var tilt: float = b.get_meta("tilt")
+		var dy := 0.0
+		var add := 0.0
+		match emotion:
+			"happy":
+				dy = 0.014
+				add = -0.32
+			"angry":
+				dy = -0.014
+				add = 0.38
+			"sad":
+				dy = 0.008
+				add = -0.5
+			"surprised":
+				dy = 0.032
+				add = -0.12
+			"smug":
+				dy = 0.022 if side < 0.0 else -0.006
+				add = -0.15 if side < 0.0 else 0.25
+		b.position = b.position.lerp(_brow_base[i] + Vector3(0, dy, 0), clampf(delta * 12.0, 0.0, 1.0))
+		b.rotation.z = lerpf(b.rotation.z, -side * (tilt + add), clampf(delta * 12.0, 0.0, 1.0))
+	var open := 0.0
+	var wide := 1.5
+	if pose == "talk":
+		open = absf(sin(talk_t * 11.0)) * (0.55 + 0.45 * sin(talk_t * 3.7))
+	match emotion:
+		"happy":
+			open = maxf(open, 0.25)
+			wide = 1.9
+		"angry":
+			open = maxf(open, 0.2)
+			wide = 1.7
+		"surprised":
+			open = maxf(open, 0.65)
+			wide = 1.0
+	_mouth_amt = lerpf(_mouth_amt, open, clampf(delta * 20.0, 0.0, 1.0))
+	if mouth == null:
+		return
+	mouth.visible = open > 0.06
+	mouth.scale = Vector3(wide, 0.15 + 0.9 * open, 0.45)

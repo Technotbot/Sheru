@@ -19,7 +19,8 @@
      "lapel_pin": true,
      "mouth_open": true,
      "glasses_frame": "#d4a640",
-     "build": 1.15
+     "build": 1.15,
+     "model": "res://art/sheru/sheru.glb"
     },
     "sandu": {
      "name": "Sandu",

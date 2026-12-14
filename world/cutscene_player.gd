@@ -69,7 +69,7 @@ func play(beats: Array) -> void:
 		var line: Dictionary = beat.get("line", {})
 		if not line.is_empty():
 			world.hud.show_subtitle(str(line.get("speaker", "")), Registry.format_text(str(line.get("text", ""))))
-			_set_talking(str(line.get("speaker", "")), true)
+			_set_talking(str(line.get("speaker", "")), true, str(line.get("mood", guess_mood(Registry.format_text(str(line.get("text", "")))))))
 		var t := _beat_duration(beat)
 		var waited := 0.0
 		while waited < t and not skip_requested:
@@ -121,7 +121,7 @@ func _beat_duration(beat: Dictionary) -> float:
 	var n := Registry.format_text(str(line.get("text", ""))).length()
 	return clampf(1.0 + n * 0.055, 2.0, 6.5)
 
-func _set_talking(speaker: String, on: bool) -> void:
+func _set_talking(speaker: String, on: bool, mood: String = "neutral") -> void:
 	var a: Node = world.get_actor(speaker)
 	if a and a.get("model"):
 		var m: CharacterModel = a.model
@@ -129,6 +129,24 @@ func _set_talking(speaker: String, on: bool) -> void:
 			m.pose = "talk"
 		elif not on and m.pose == "talk":
 			m.pose = "stand"
+		m.set_emotion(mood if on else "neutral")
+
+## Facial mood for a line when the mission data gives none ("mood" overrides).
+static func guess_mood(text: String) -> String:
+	var t := text.to_lower().strip_edges()
+	for w in ["haha", "hehe", "wah", "mast", "badhai"]:
+		if w in t:
+			return "happy"
+	for w in ["saala", "kutt", "maar", "bhaag", "chup", "khabardar", "himmat"]:
+		if w in t:
+			return "angry"
+	if t.ends_with("?!") or t.ends_with("!?"):
+		return "surprised"
+	if t.ends_with("!"):
+		return "happy"
+	if t.ends_with("..."):
+		return "sad"
+	return "neutral"
 
 # ------------------------------------------------------------ shots
 
