@@ -173,6 +173,9 @@ func take_hit(dmg: float, from: Vector3, heavy: bool, attacker: Node = null) -> 
 			stamina = maxf(0.0, stamina - dmg * 2.0 - 6.0)
 	hurt_cd = 0.25
 	health -= dmg
+	var to_a := from - global_position
+	to_a.y = 0
+	model.hit_react(heavy, to_a.length() < 0.01 or (-global_transform.basis.z).dot(to_a.normalized()) > 0.0)
 	last_combat = Time.get_ticks_msec() / 1000.0
 	var push := (global_position - from)
 	push.y = 0

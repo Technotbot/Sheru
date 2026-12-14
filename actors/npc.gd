@@ -86,12 +86,13 @@ func _physics_process(delta: float) -> void:
 	attack_cd = maxf(0.0, attack_cd - delta)
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
-	else:
+	elif velocity.y < 0.0:
 		velocity.y = 0.0
 	if dead:
 		knocked_time -= delta
-		velocity.x = move_toward(velocity.x, 0, 20 * delta)
-		velocity.z = move_toward(velocity.z, 0, 20 * delta)
+		var fr := 20.0 if is_on_floor() else 1.0
+		velocity.x = move_toward(velocity.x, 0, fr * delta)
+		velocity.z = move_toward(velocity.z, 0, fr * delta)
 		move_and_slide()
 		model.animate(0, delta)
 		if knocked_time <= 0.0 and role != "goon":
@@ -223,7 +224,14 @@ func take_hit(dmg: float, from: Vector3, heavy: bool, attacker: Node = null) -> 
 	health -= dmg
 	var push := global_position - from
 	push.y = 0
-	velocity += push.normalized() * (6.0 if heavy else 3.0)
+	var to_att := -push.normalized()
+	model.hit_react(heavy, (-global_transform.basis.z).dot(to_att) > 0.0)
+	if attacker is VehicleBody3D or (attacker and attacker.get("vehicle") != null and dmg > 20.0):
+		# struck by a car: thrown along the car's path and up, then down hard
+		velocity += push.normalized() * minf(dmg * 0.3, 11.0) + Vector3.UP * minf(dmg * 0.1, 4.5)
+		health = minf(health, 0.0)
+	else:
+		velocity += push.normalized() * (6.0 if heavy else 3.0)
 	# stagger: a hit interrupts the next attack (no instant counter-punch)
 	attack_cd = maxf(attack_cd, 0.9 if heavy else 0.55)
 	if attacker and attacker.is_in_group("player"):
