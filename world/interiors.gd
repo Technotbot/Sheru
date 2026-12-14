@@ -12,42 +12,90 @@ static func build_auction_hall(parent: Node3D) -> Node3D:
 	var W := 30.0
 	var L := 40.0
 	var H := 12.0
-	# floor, walls, ceiling
-	var floor_m := MeshKit.box(n, Vector3(W, 0.4, L), Vector3(0, -0.2, 0), "#e9e4da")
-	floor_m.material_override = MeshKit.mat("#e9e4da", false, 0.15)
+	var props := PropKit.exists("auction_chair")
+	# polished marble floor with a dark inlay border and a red carpet aisle
+	var floor_m := MeshKit.box(n, Vector3(W, 0.4, L), Vector3(0, -0.2, 0), "#ece6da")
+	floor_m.material_override = MeshKit.mat("#ece6da", false, 0.08)
 	MeshKit.static_box(n, Vector3(W, 0.4, L), Vector3(0, -0.2, 0))
-	MeshKit.box(n, Vector3(4, 0.02, L - 6), Vector3(0, 0.02, 1), "#7a1420")       # red carpet
 	for sx: float in [-1.0, 1.0]:
-		MeshKit.box(n, Vector3(0.4, H, L), Vector3(sx * W * 0.5, H * 0.5, 0), "#d9d0bd")
-		MeshKit.static_box(n, Vector3(0.4, H, L), Vector3(sx * W * 0.5, H * 0.5, 0))
+		var band := MeshKit.box(n, Vector3(0.5, 0.01, L - 2), Vector3(sx * (W * 0.5 - 1.6), 0.005, 0), "#3a2a20")
+		band.material_override = MeshKit.mat("#3a2a20", false, 0.1)
+	var carpet := MeshKit.box(n, Vector3(2.4, 0.025, L - 12), Vector3(0, 0.0125, 4.5), "#7a1420")
+	carpet.material_override = MeshKit.mat("#7a1420", false, 0.95)
+	for sx: float in [-1.0, 1.0]:
+		MeshKit.box(n, Vector3(0.08, 0.03, L - 12), Vector3(sx * 1.24, 0.015, 4.5), "#c9a040")
+	# walls: carved panels with gold mouldings and sconces (fallback: flat boxes)
+	for sx: float in [-1.0, 1.0]:
+		MeshKit.static_box(n, Vector3(0.4, H, L), Vector3(sx * (W * 0.5 + 0.2), H * 0.5, 0))
+		if props:
+			for i in 10:
+				PropKit.inst(n, "wall_panel", Vector3(sx * W * 0.5, 0, -L * 0.5 + 2.0 + i * 4.0), sx * PI * 0.5)
+		else:
+			MeshKit.box(n, Vector3(0.4, H, L), Vector3(sx * W * 0.5, H * 0.5, 0), "#d9d0bd")
+	MeshKit.static_box(n, Vector3(W, H, 0.4), Vector3(0, H * 0.5, -L * 0.5 - 0.2))
+	MeshKit.static_box(n, Vector3(W, H, 0.4), Vector3(0, H * 0.5, L * 0.5 + 0.2))
+	MeshKit.box(n, Vector3(W, H, 0.4), Vector3(0, H * 0.5, -L * 0.5 - 0.2), "#3a1418")
+	if props:
+		for i in 8:
+			PropKit.inst(n, "wall_panel", Vector3(-W * 0.5 + 1.875 + i * 3.75, 0, L * 0.5), 0.0, Vector3(0.94, 1, 1))
+	else:
+		MeshKit.box(n, Vector3(W, H, 0.4), Vector3(0, H * 0.5, L * 0.5 + 0.2), "#d9d0bd")
+	# coffered ceiling: cream plaster with gold beams
+	MeshKit.box(n, Vector3(W, 0.4, L), Vector3(0, H + 0.2, 0), "#efe8d6")
+	for i in 7:
+		MeshKit.box(n, Vector3(W, 0.35, 0.35), Vector3(0, H - 0.17, -L * 0.5 + 2.0 + i * 6.0), "#b8913a")
+	for sx: float in [-1.0, -0.33, 0.33, 1.0]:
+		MeshKit.box(n, Vector3(0.35, 0.35, L), Vector3(sx * W * 0.42, H - 0.17, 0), "#b8913a")
+	# marble columns along both walls
+	for sx: float in [-1.0, 1.0]:
 		for i in 5:
 			var pz := -L * 0.4 + i * L * 0.2
-			MeshKit.box(n, Vector3(0.8, H, 0.8), Vector3(sx * (W * 0.5 - 0.6), H * 0.5, pz), "#c9b27a")
-	MeshKit.box(n, Vector3(W, H, 0.4), Vector3(0, H * 0.5, -L * 0.5), "#3a1418")
-	MeshKit.static_box(n, Vector3(W, H, 0.4), Vector3(0, H * 0.5, -L * 0.5))
-	MeshKit.box(n, Vector3(W, H, 0.4), Vector3(0, H * 0.5, L * 0.5), "#d9d0bd")
-	MeshKit.static_box(n, Vector3(W, H, 0.4), Vector3(0, H * 0.5, L * 0.5))
-	MeshKit.box(n, Vector3(W, 0.4, L), Vector3(0, H, 0), "#efe8d6")
-	# stage and podium
-	MeshKit.box(n, Vector3(W * 0.7, 1.0, 9), Vector3(0, 0.5, -L * 0.5 + 5), "#2a0f12")
+			if props:
+				PropKit.inst(n, "column", Vector3(sx * (W * 0.5 - 0.9), 0, pz), 0.0, Vector3(1.0, H / 8.0, 1.0))
+			else:
+				MeshKit.box(n, Vector3(0.8, H, 0.8), Vector3(sx * (W * 0.5 - 0.6), H * 0.5, pz), "#c9b27a")
+	# stage with velvet skirt and front steps, curtains framing it
 	MeshKit.static_box(n, Vector3(W * 0.7, 1.0, 9), Vector3(0, 0.5, -L * 0.5 + 5))
-	MeshKit.box(n, Vector3(1.4, 1.3, 0.8), Vector3(-7, 1.65, -L * 0.5 + 7.5), "#5a3a1a")
-	var sign_l := MeshKit.label(n, "SONE KI BOLI", Vector3(0, 9.0, -L * 0.5 + 0.4), 260, Color(1.0, 0.82, 0.35))
+	if props:
+		PropKit.inst(n, "stage", Vector3(0, 0, -L * 0.5 + 5), PI)
+		for sx: float in [-1.0, 1.0]:
+			var cur := PropKit.inst(n, "curtain", Vector3(sx * 9.0, 1.0, -L * 0.5 + 1.0), PI, Vector3(1.0, 1.25, 1.0))
+			if cur and sx > 0:
+				cur.scale.x = -1.0  # mirror so both tie-backs face the stage centre
+		var drape := MeshKit.box(n, Vector3(W * 0.7, 2.2, 0.3), Vector3(0, H - 1.1, -L * 0.5 + 1.2), "#6e0f1a")
+		drape.material_override = MeshKit.mat("#6e0f1a", false, 0.9)
+		PropKit.inst(n, "podium", Vector3(-7, 1.0, -L * 0.5 + 7.5), PI)
+	else:
+		MeshKit.box(n, Vector3(W * 0.7, 1.0, 9), Vector3(0, 0.5, -L * 0.5 + 5), "#2a0f12")
+		MeshKit.box(n, Vector3(1.4, 1.3, 0.8), Vector3(-7, 1.65, -L * 0.5 + 7.5), "#5a3a1a")
+	var sign_l := MeshKit.label(n, "SONE KI BOLI", Vector3(0, 8.4, -L * 0.5 + 0.6), 190, Color(1.0, 0.82, 0.35))
 	sign_l.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-	var lot := MeshKit.label(n, "LOT 47", Vector3(6, 6.0, -L * 0.5 + 0.4), 160, Color(1, 0.95, 0.85))
+	var lot := MeshKit.label(n, "LOT 47", Vector3(4, 6.4, -L * 0.5 + 0.6), 130, Color(1, 0.95, 0.85))
 	lot.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	build_rusty_taxi(n, Vector3(4, 1.0, -L * 0.5 + 5))
-	# chandeliers
+	# velvet rope lines along the aisle
+	if props:
+		for sx: float in [-1.0, 1.0]:
+			for i in 3:
+				PropKit.inst(n, "rope_post", Vector3(sx * 1.5, 0, L * 0.5 - 4.0 - i * 1.0))
+	# chandeliers: real light from three, glow from all
 	for i in 3:
 		var cz := -L * 0.3 + i * L * 0.3
-		var ch := MeshKit.sphere(n, 0.9, Vector3(0, H - 2.0, cz), "#ffe6a0")
-		ch.material_override = MeshKit.mat("#ffe6a0", true)
+		if props:
+			PropKit.inst(n, "chandelier", Vector3(0, H - 1.7, cz), 0.0, Vector3.ONE * 1.6)
+		else:
+			var ch := MeshKit.sphere(n, 0.9, Vector3(0, H - 2.0, cz), "#ffe6a0")
+			ch.material_override = MeshKit.mat("#ffe6a0", true)
 		var l := OmniLight3D.new()
-		l.position = Vector3(0, H - 2.5, cz)
-		l.omni_range = 24.0
-		l.light_energy = 2.4
-		l.light_color = Color(1.0, 0.88, 0.65)
+		l.position = Vector3(0, H - 2.8, cz)
+		l.omni_range = 22.0
+		l.light_energy = 2.0
+		l.light_color = Color(1.0, 0.85, 0.6)
 		n.add_child(l)
+	if props:
+		for sx: float in [-1.0, 1.0]:
+			for i in 2:
+				PropKit.inst(n, "chandelier", Vector3(sx * 8.5, H - 1.4, -L * 0.15 + i * L * 0.3), 0.0, Vector3.ONE * 1.1)
 	# stage spotlights on lot 47 and the podium
 	for target: Vector3 in [Vector3(4, 1.0, -L * 0.5 + 5), Vector3(-7, 1.6, -L * 0.5 + 7.5)]:
 		var sp := SpotLight3D.new()
@@ -56,37 +104,79 @@ static func build_auction_hall(parent: Node3D) -> Node3D:
 		sp.look_at_from_position(sp.position, target, Vector3.UP)
 		sp.spot_range = 20.0
 		sp.spot_angle = 22.0
-		sp.light_energy = 6.0
+		sp.light_energy = 7.0
 		sp.light_color = Color(1.0, 0.93, 0.8)
-	# chairs and audience (models only, no physics: cheap)
-	var audience := ["town_0", "town_3", "town_5", "town_7", "town_9", "town_11", "town_2", "town_13", "town_6", "town_14"]
+	# reflections for the gold, marble and polished floor
+	var probe := ReflectionProbe.new()
+	probe.size = Vector3(W, H, L)
+	probe.position = Vector3(0, H * 0.5, 0)
+	probe.box_projection = true
+	probe.interior = true
+	probe.ambient_mode = ReflectionProbe.AMBIENT_COLOR
+	probe.ambient_color = Color(0.32, 0.24, 0.18)
+	probe.ambient_color_energy = 0.6
+	n.add_child(probe)
+	# seating: 5 rows x 7 per side either side of the aisle. Story seats stay
+	# empty for the actors, and so do the seats in their camera lanes.
+	var cols: Array[float] = []
+	for i in 7:
+		cols.append(1.6 + i * (9.2 - 1.6) / 6.0)
+	var rows: Array[float] = [-6.4, -3.2, 0.0, 3.2, 6.4]
+	var reserved: Array[Vector2] = [Vector2(1.6, -6.4), Vector2(-5.4, -6.4), Vector2(5.4, -6.4),
+		Vector2(-4.133, 6.4), Vector2(4.133, 6.4)]
+	var no_chair: Array[Vector2] = [Vector2(2.867, -6.4)]  # Panther stands here, behind Bhai
+	var xf: Array[Transform3D] = []
+	var audience := ["town_0", "town_3", "town_5", "town_7", "town_9", "town_11", "town_2", "town_13", "town_6", "town_14",
+		"town_1", "town_4", "town_8", "town_10", "town_12", "town_15"]
 	var k := 0
-	for row in 4:
-		for col in 6:
-			var x := -9.0 + col * 3.6
-			if absf(x) < 2.5:
-				continue
-			var z := -L * 0.5 + 13 + row * 3.2
-			MeshKit.box(n, Vector3(1.0, 0.5, 1.0), Vector3(x, 0.45, z), "#8a1a24")
-			MeshKit.box(n, Vector3(1.0, 1.0, 0.15), Vector3(x, 0.95, z + 0.45), "#8a1a24")
-			if (row * 7 + col * 3) % 4 != 0 and k < audience.size() * 2:
+	for ri in rows.size():
+		for ci in cols.size():
+			for sx: float in [-1.0, 1.0]:
+				var p := Vector2(sx * cols[ci], rows[ri])
+				var skip := false
+				for q: Vector2 in no_chair:
+					if p.distance_to(q) < 0.3:
+						skip = true
+				if skip:
+					continue
+				xf.append(PropKit.xform(Vector3(p.x, 0, p.y), 0.0, 1.05))
+				var seat := Node3D.new()
+				seat.name = "Seat"
+				n.add_child(seat)
+				seat.position = Vector3(p.x, 0.0, p.y)
+				seat.add_to_group("seat")
+				if not props:
+					MeshKit.box(n, Vector3(1.0, 0.5, 1.0), Vector3(p.x, 0.45, p.y), "#8a1a24")
+					MeshKit.box(n, Vector3(1.0, 1.0, 0.15), Vector3(p.x, 0.95, p.y + 0.45), "#8a1a24")
+				var empty := false
+				for q: Vector2 in reserved:
+					# the seat itself, and the seats just in front (camera side) of it
+					if p.distance_to(q) < 0.3 or (absf(p.x - q.x) < 1.5 and p.y < q.y and q.y - p.y < 3.5):
+						empty = true
+				if ri == 0 and absf(p.x) < 7.0:
+					empty = true  # front VIP row stays clear for close-ups
+				if empty or (ri * 5 + ci * 3 + int(sx)) % 5 == 0:
+					continue
 				var m := CharacterModel.new()
 				n.add_child(m)
 				m.setup(audience[k % audience.size()])
-				m.position = Vector3(x, 0.0, z)
+				m.position = Vector3(p.x, 0.0, p.y)
+				seat.set_meta("taken_by", m)
 				m.pose = "sit"
-				m.animate(0, 0.016)
+				m.settle()
 				k += 1
+	if props:
+		PropKit.multi(n, "auction_chair", xf, 45.0)
 	# anchors (world space)
 	Registry.register_anchor("AUCTION_DOOR", o + Vector3(0, 0.05, L * 0.5 - 2.5), "Auction hall door")
 	Registry.register_anchor("AUCTION_AISLE", o + Vector3(0, 0.05, 2.0))
-	Registry.register_anchor("AUCTION_SEAT_SHERU", o + Vector3(1.6, 0.05, -L * 0.5 + 13.0))
-	Registry.register_anchor("AUCTION_KALA", o + Vector3(-5.4, 0.05, -L * 0.5 + 13.0))
-	Registry.register_anchor("AUCTION_FOX", o + Vector3(5.4, 0.05, -L * 0.5 + 16.2))
+	Registry.register_anchor("AUCTION_SEAT_SHERU", o + Vector3(1.6, 0.05, -L * 0.5 + 13.6))
+	Registry.register_anchor("AUCTION_KALA", o + Vector3(-5.4, 0.05, -L * 0.5 + 13.6))
+	Registry.register_anchor("AUCTION_FOX", o + Vector3(5.4, 0.05, -L * 0.5 + 13.6))
 	Registry.register_anchor("AUCTION_HOST", o + Vector3(-7, 1.0, -L * 0.5 + 6.6))
 	Registry.register_anchor("AUCTION_LOT", o + Vector3(4, 1.0, -L * 0.5 + 5))
 	Registry.register_anchor("AUCTION_STAGE_VIEW", o + Vector3(0, 1.0, -L * 0.5 + 9))
-	Registry.register_anchor("AUCTION_PANTHER", o + Vector3(3.2, 0.05, -L * 0.5 + 13.6))
+	Registry.register_anchor("AUCTION_PANTHER", o + Vector3(3.0, 0.05, -L * 0.5 + 14.2))
 	Registry.register_anchor("AUCTION_SANDU", o + Vector3(-0.2, 0.05, -L * 0.5 + 16.4))
 	return n
 

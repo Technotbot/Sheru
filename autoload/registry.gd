@@ -191,3 +191,15 @@ func _read_json(path: String) -> Dictionary:
 		push_error("Bad JSON: " + path)
 		return {}
 	return parsed
+
+
+## A random street cop: one of the officer_N uniforms (different animals,
+## men and women) so patrols don't look like clones. Falls back to "officer".
+func random_officer() -> String:
+	var ids: Array = []
+	for k: String in cast.keys():
+		if k.begins_with("officer_"):
+			ids.append(k)
+	if ids.is_empty():
+		return "officer"
+	return str(ids[randi() % ids.size()])

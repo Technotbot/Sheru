@@ -24,6 +24,17 @@ var _track: Node3D = null
 var _track_off := Vector3.ZERO
 var _fov_from := 50.0
 var _fov_to := 50.0
+# film language: handheld drift, dutch tilt, impact shake, focus pull
+var _handheld := 0.0
+var _dutch := 0.0
+var _shake := 0.0
+var _focus: Node3D = null
+var _cine_t := 0.0
+var _attrs: CameraAttributesPractical
+var _gesture_n := 0
+var _env_saved := {}
+const MOOD_GESTURES := {"angry": ["point", "fist"], "surprised": ["shrug"], "happy": ["open_arms"],
+	"sad": ["head_down"], "smug": ["cross_arms"], "neutral": ["", "nod", ""]}
 
 func setup(w: Node) -> void:
 	world = w
@@ -32,6 +43,14 @@ func setup(w: Node) -> void:
 	cam.far = 1600.0
 	cam.near = 0.05
 	w.add_child(cam)
+	if Settings.quality_tier() != "low":
+		# shallow depth of field: the subject sharp, the room softly blurred
+		_attrs = CameraAttributesPractical.new()
+		_attrs.dof_blur_far_enabled = true
+		_attrs.dof_blur_far_distance = 6.0
+		_attrs.dof_blur_far_transition = 5.0
+		_attrs.dof_blur_amount = 0.06
+		cam.attributes = _attrs
 
 func _process(delta: float) -> void:
 	if not playing:
@@ -44,10 +63,27 @@ func _process(delta: float) -> void:
 	if _track and is_instance_valid(_track):
 		pos = _track.global_position + _track.global_transform.basis * _track_off
 		look = _track.global_position + Vector3(0, 1.2, 0)
+	_cine_t += delta
+	# handheld: slow, layered drift (never a jitter), plus decaying impact shake
+	var hh := _handheld + _shake
+	if hh > 0.0:
+		var t := _cine_t
+		pos += Vector3(sin(t * 1.3) * 0.6 + sin(t * 3.7) * 0.25, sin(t * 1.9 + 1.0) * 0.5 + sin(t * 4.3) * 0.2, sin(t * 1.1 + 2.0) * 0.3) * hh
+		look += Vector3(sin(t * 2.1 + 0.5) * 0.5, sin(t * 1.7) * 0.4, 0) * hh
+		if _shake > 0.0:
+			pos += Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * _shake * 0.6
+			_shake = maxf(0.0, _shake - delta * 0.35)
 	cam.global_position = pos
 	if pos.distance_to(look) > 0.01:
 		cam.look_at(look, Vector3.UP)
+		if absf(_dutch) > 0.001:
+			cam.rotate_object_local(Vector3(0, 0, 1), _dutch)
 	cam.fov = lerpf(_fov_from, _fov_to, e)
+	if _attrs:
+		var fd := pos.distance_to(look)
+		if _focus and is_instance_valid(_focus):
+			fd = pos.distance_to(_head(_focus))
+		_attrs.dof_blur_far_distance = lerpf(_attrs.dof_blur_far_distance, fd + 1.2, clampf(delta * 6.0, 0.0, 1.0))
 	if Input.is_action_just_pressed("skip") or Input.is_action_just_pressed("pause"):
 		skip_requested = true
 
@@ -68,9 +104,13 @@ func play(beats: Array) -> void:
 			_set_shot(beat["shot"], _beat_duration(beat))
 		var line: Dictionary = beat.get("line", {})
 		if not line.is_empty():
-			world.hud.show_subtitle(str(line.get("speaker", "")), Registry.format_text(str(line.get("text", ""))))
-			_set_talking(str(line.get("speaker", "")), true, str(line.get("mood", guess_mood(Registry.format_text(str(line.get("text", "")))))))
+			world.hud.show_subtitle(str(line.get("speaker", "")), Registry.format_text(str(line.get("text", ""))), str(line.get("via", "")))
+			var mood := str(line.get("mood", guess_mood(Registry.format_text(str(line.get("text", ""))))))
+			_set_talking(str(line.get("speaker", "")), true, mood)
+			_act_line(line, mood, _beat_duration(beat))
+			Audio.say(str(line.get("speaker", "")), str(line.get("text", "")), mood, Registry.format_text(str(line.get("text", ""))))
 		var t := _beat_duration(beat)
+		_qa_shot(t)
 		var waited := 0.0
 		while waited < t and not skip_requested:
 			await get_tree().process_frame
@@ -80,6 +120,8 @@ func play(beats: Array) -> void:
 					break
 		if not line.is_empty():
 			_set_talking(str(line.get("speaker", "")), false)
+			Audio.stop_voice()
+			world.hud.hide_subtitle()
 	world.hud.hide_subtitle()
 	Engine.time_scale = 1.0
 	world.hud.hide_title()
@@ -89,6 +131,7 @@ func play(beats: Array) -> void:
 ## Cinematic mode without a beat list: mini-games such as the boli use it to
 ## frame their own shots (manual_shot) while the player makes choices.
 func begin_cinematic(skippable: bool = false) -> void:
+	_grade(true)
 	playing = true
 	skip_requested = false
 	world.player.controls_enabled = false
@@ -100,8 +143,15 @@ func begin_cinematic(skippable: bool = false) -> void:
 
 func manual_shot(shot: Dictionary, dur: float = 3.0) -> void:
 	_set_shot(shot, dur)
+	_qa_shot(minf(dur, 2.0))
 
 func end_cinematic() -> void:
+	_grade(false)
+	_shake = 0.0
+	for a: Variant in world.actors.values():
+		var m := _model_of(a)
+		if m:
+			m.clear_look()
 	world.hud.set_letterbox(false)
 	world.hud.set_hud_visible(true)
 	world.hud.show_skip(false)
@@ -111,6 +161,88 @@ func end_cinematic() -> void:
 	world.player.controls_enabled = true
 	_track = null
 	playing = false
+
+## Camera shake for hits, slams and gunshots (also the "shake" action).
+func shake(strength: float = 0.25) -> void:
+	_shake = maxf(_shake, strength)
+	if strength >= 0.3:
+		Audio.play("punch_heavy", null, -6.0, 0.7)
+
+## Filmic grade while a cutscene plays: a touch more contrast and colour.
+func _grade(on: bool) -> void:
+	var env: Environment = world.get("env")
+	if env == null:
+		return
+	if on:
+		_env_saved = {"a": env.adjustment_enabled, "c": env.adjustment_contrast, "s": env.adjustment_saturation}
+		env.adjustment_enabled = true
+		env.adjustment_contrast = 1.08
+		env.adjustment_saturation = 1.12
+	elif not _env_saved.is_empty():
+		env.adjustment_enabled = bool(_env_saved["a"])
+		env.adjustment_contrast = float(_env_saved["c"])
+		env.adjustment_saturation = float(_env_saved["s"])
+		_env_saved = {}
+
+func _model_of(a: Variant) -> CharacterModel:
+	if a == null or not is_instance_valid(a):
+		return null
+	if a is Player or a is NPC:
+		return (a as Node).get("model") as CharacterModel
+	return null
+
+## Acting for one line: the speaker gestures (data "gesture", or one picked from
+## the mood), everyone nearby turns to watch the speaker, the speaker looks at
+## the closest listener.
+func _act_line(line: Dictionary, mood: String, dur: float) -> void:
+	var sp: Node3D = world.get_actor(str(line.get("speaker", "")))
+	var sm := _model_of(sp)
+	if sm == null:
+		return
+	var g := str(line.get("gesture", ""))
+	if g == "" and not line.has("gesture"):
+		var opts: Array = MOOD_GESTURES.get(mood, [""])
+		g = str(opts[_gesture_n % opts.size()])
+		_gesture_n += 1
+	if g != "" and g != "none":
+		sm.play_gesture(g, minf(dur, 3.0))
+	var sh := _head(sp)
+	var best: CharacterModel = null
+	var best_d := 1e9
+	var seen := {}
+	for a: Variant in world.actors.values():
+		var m := _model_of(a)
+		if m == null or m == sm or seen.has(m):
+			continue
+		seen[m] = true
+		var d := (a as Node3D).global_position.distance_to(sp.global_position)
+		if d < 12.0:
+			m.look_at_point(sh)
+			if d < best_d:
+				best_d = d
+				best = m
+	if best:
+		sm.look_at_point(best.head.global_position if best.head else best.global_position + Vector3(0, 1.7, 0))
+	else:
+		sm.clear_look()
+
+## Cinema QA: with CINE_QA_DIR set (tests/cine_qa), a frame of every beat is
+## saved, so every shot of every cutscene can be reviewed for missing props,
+## floating or clipping characters and bad framing.
+static var _qa_n := 0
+
+func _qa_shot(dur: float) -> void:
+	var dir := OS.get_environment("CINE_QA_DIR")
+	if dir == "" or DisplayServer.get_name() == "headless":
+		return
+	_qa_n += 1
+	var n := _qa_n
+	DirAccess.make_dir_recursive_absolute(dir)
+	await get_tree().create_timer(minf(dur * 0.55, 1.6) * Engine.time_scale).timeout
+	var img := get_viewport().get_texture().get_image()
+	if img:
+		img.resize(640, 360)
+		img.save_png("%s/%04d_%s.png" % [dir, n, Missions.active_id])
 
 func _beat_duration(beat: Dictionary) -> float:
 	if beat.has("time"):
@@ -181,6 +313,9 @@ func _set_shot(s: Dictionary, dur: float) -> void:
 	_beat_len = dur
 	if a == null:
 		a = world.player
+	# two people too far apart for one frame: hold on the first instead of an empty midpoint
+	if type == "two_shot" and b and a.global_position.distance_to(b.global_position) > 14.0:
+		type = "medium"
 	var ha := _head(a)
 	var fa := _fwd(a)
 	var ra := fa.cross(Vector3.UP).normalized()
@@ -260,6 +395,13 @@ func _set_shot(s: Dictionary, dur: float) -> void:
 	if s.has("raise"):
 		_from_pos.y += float(s["raise"])
 		_to_pos.y += float(s["raise"])
+	# film language defaults per shot type (data can override each one)
+	var hh_def := {"closeup": 0.012, "medium": 0.018, "over_shoulder": 0.016, "two_shot": 0.014, "low_hero": 0.01}
+	_handheld = float(s.get("handheld", hh_def.get(type, 0.0)))
+	_dutch = deg_to_rad(float(s.get("dutch", 0.0)))
+	_focus = a if type in ["closeup", "medium", "over_shoulder", "low_hero", "orbit", "track"] else null
+	if s.has("shake"):
+		shake(float(s["shake"]))
 
 func _center(s: Dictionary, a: Node3D) -> Vector3:
 	if s.has("anchor"):
@@ -270,4 +412,13 @@ func _center(s: Dictionary, a: Node3D) -> Vector3:
 
 func _run_actions(actions: Array, instant: bool) -> void:
 	for act in actions:
+		if act.has("shake"):
+			if not instant:
+				shake(float(act["shake"]))
+			continue
+		if act.has("gesture"):
+			var m := _model_of(world.get_actor(str(act.get("actor", "player"))))
+			if m and not instant:
+				m.play_gesture(str(act["gesture"]), float(act.get("time", 2.2)))
+			continue
 		world.run_action(act, instant)

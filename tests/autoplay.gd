@@ -11,10 +11,16 @@ var started := {}
 var t0 := 0.0
 var _press := ""
 var log_lines: Array = []
+var timeout_s := 240.0
 
 func _ready() -> void:
 	if OS.get_environment("STOP_AFTER") != "":
 		stop_after = OS.get_environment("STOP_AFTER")
+	# full-length cutscenes under a software renderer take far longer
+	if OS.get_environment("CINE_QA_DIR") != "":
+		timeout_s = 5400.0
+	if OS.get_environment("TIMEOUT") != "":
+		timeout_s = float(OS.get_environment("TIMEOUT"))
 	GameState.new_game()
 	Economy.reset()
 	world = GameWorld.new()
@@ -48,19 +54,25 @@ func _tick() -> void:
 	if _press != "":
 		Input.action_release(_press)
 		_press = ""
-	if Time.get_ticks_msec() / 1000.0 - t0 > 240.0:
+	if Time.get_ticks_msec() / 1000.0 - t0 > timeout_s:
 		_fail("timeout in mission " + Missions.active_id + " step " + str(world.runner.current_step.get("type", "")))
 		return
 	if world.runner.failed and Missions.active_id != "":
 		_fail("%s failed: %s (step %s)" % [Missions.active_id, world.runner.fail_reason, world.runner.current_step])
 		return
 	if world.cutscenes.playing:
-		world.cutscenes.request_skip()
+		# cinema QA lets every shot play so each beat gets a reviewed frame
+		if OS.get_environment("CINE_QA_DIR") == "":
+			world.cutscenes.request_skip()
 		return
 	if Missions.active_id == "":
 		var av := Missions.available_missions()
 		if av.size() > 0 and not started.has(av[0]):
 			started[av[0]] = true
+			# like a player: walk up to the mission contact first
+			var anc := str(Registry.mission(av[0]).get("start_anchor", ""))
+			if anc != "" and Registry.has_anchor(anc) and not Registry.mission(av[0]).get("auto_start", false):
+				_put_player(Registry.anchor_pos(anc))
 			Missions.start(av[0])
 		return
 	_drive(world.runner.current_step)

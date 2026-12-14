@@ -188,8 +188,10 @@ func _step_say(st: Dictionary) -> void:
 		if failed:
 			return
 		var txt := Registry.format_text(str(line.get("text", "")))
-		world.hud.show_subtitle(str(line.get("speaker", "")), txt)
+		world.hud.show_subtitle(str(line.get("speaker", "")), txt, str(line.get("via", "")))
+		Audio.say(str(line.get("speaker", "")), str(line.get("text", "")), CutscenePlayer.guess_mood(txt), txt)
 		await get_tree().create_timer(clampf(1.0 + txt.length() * 0.055, 2.0, 6.0)).timeout
+		Audio.stop_voice()
 	world.hud.hide_subtitle()
 
 func _step_wait(st: Dictionary) -> void:
@@ -212,6 +214,22 @@ func _step_goto(st: Dictionary) -> void:
 	var radius := float(st.get("radius", 3.5))
 	world.set_marker("m_goto", pos, str(st.get("marker", "mission")))
 	var need_vehicle := str(st.get("in_vehicle", ""))
+	# escorts walk with Sheru (formation slots: behind-right, behind-left, behind)
+	var escorts: Array = st.get("escort", [])
+	var slots := [Vector3(1.3, 0, 1.4), Vector3(-1.3, 0, 1.4), Vector3(0, 0, 2.6), Vector3(2.4, 0, 2.6)]
+	var escort_ids: Array = []
+	for i in escorts.size():
+		var ent = escorts[i]
+		var eid := str(ent.get("id", "")) if ent is Dictionary else str(ent)
+		var slot: Vector3 = slots[i % slots.size()]
+		if ent is Dictionary and ent.has("slot"):
+			slot = Vector3(float(ent["slot"][0]), 0, float(ent["slot"][1]))
+		escort_ids.append(eid)
+		var e := world.get_actor(eid) as NPC
+		if e:
+			e.set_follow(world.player, slot)
+	if st.get("flashes", false):
+		_paparazzi(pos)
 	await _wait_until(func():
 		var p: Player = world.player
 		var at: Vector3 = p.vehicle.global_position if p.vehicle else p.global_position
@@ -226,8 +244,31 @@ func _step_goto(st: Dictionary) -> void:
 		return true)
 	world.clear_marker("m_goto")
 	world.hud.set_objective("")
+	for en in escort_ids:
+		var e2 := world.get_actor(str(en)) as NPC
+		if e2:
+			e2.set_idle_facing(world.player)
 	if st.get("stop", false) and world.player.vehicle:
 		await _wait_until(func(): return world.player.vehicle == null or world.player.vehicle.speed() < 1.5)
+
+## Phones out: camera flashes pop around the crowd while Sheru walks in.
+func _paparazzi(dest: Vector3) -> void:
+	var tw_until := Time.get_ticks_msec() + 9000
+	while Time.get_ticks_msec() < tw_until and running and not failed:
+		await get_tree().create_timer(randf_range(0.35, 0.9)).timeout
+		var p: Vector3 = world.player.global_position
+		if Vector2(p.x - dest.x, p.z - dest.z).length() < 4.0:
+			break
+		var l := OmniLight3D.new()
+		l.light_energy = 6.0
+		l.omni_range = 5.0
+		l.light_color = Color(1, 1, 1)
+		world.add_child(l)
+		l.global_position = p + Vector3(randf_range(-6, 6), 1.7, randf_range(-6, 6))
+		Audio.play_varied("ui_click", l.global_position, -8.0)
+		var tw := l.create_tween()
+		tw.tween_property(l, "light_energy", 0.0, 0.12)
+		tw.tween_callback(l.queue_free)
 
 func _step_enter_vehicle(st: Dictionary) -> void:
 	_objective(st)
@@ -395,6 +436,8 @@ func _step_boli(st: Dictionary) -> void:
 	cs.begin_cinematic(false)
 	if st.has("pose"):
 		world.player.model.pose = str(st["pose"])
+		if world.player.model.pose == "sit":
+			world.ensure_seat(world.player)
 	for r in st.get("rounds", []):
 		if failed:
 			break
@@ -402,12 +445,17 @@ func _step_boli(st: Dictionary) -> void:
 		var rival_actor: Node3D = world.get_actor(rival)
 		cs.manual_shot({"type": "closeup", "a": rival} if rival_actor else {"type": "medium", "a": "player"}, 2.6)
 		world.hud.show_subtitle(rival, Registry.format_text(str(r.get("rival_line", ""))))
+		Audio.say(rival, str(r.get("rival_line", "")), "smug", Registry.format_text(str(r.get("rival_line", ""))))
+		Audio.play("bid_ding", null, -8.0)
 		await get_tree().create_timer(2.4).timeout
 		var opts: Array = r.get("options", [])
 		cs.manual_shot({"type": "medium", "a": "player", "side": -1}, 8.0)
 		var choice: int = await world.hud.choose(Registry.format_text(str(r.get("prompt", "Boli lagao!"))), opts.map(func(o): return Registry.format_text(str(o))))
 		cs.manual_shot({"type": "low_hero", "a": "player"}, 2.4)
 		world.hud.show_subtitle("sheru", Registry.format_text(str(opts[choice])))
+		Audio.say("sheru", str(opts[choice]), "smug", Registry.format_text(str(opts[choice])))
+		Audio.play("gavel", null, -4.0)
+		cs.shake(0.12)
 		world.camera_rig.shake = 0.2
 		await get_tree().create_timer(2.2).timeout
 		var reactions: Array = r.get("reactions", [])
@@ -419,6 +467,7 @@ func _step_boli(st: Dictionary) -> void:
 			elif st.has("crowd_anchor"):
 				cs.manual_shot({"type": "wide", "anchor": str(st["crowd_anchor"]), "dist": 12, "height": 4, "yaw": 3.1}, 2.6)
 			world.hud.show_subtitle(who, Registry.format_text(str(rx.get("text", ""))))
+			Audio.say(who, str(rx.get("text", "")), CutscenePlayer.guess_mood(str(rx.get("text", ""))), Registry.format_text(str(rx.get("text", ""))))
 			await get_tree().create_timer(2.4).timeout
 	world.hud.hide_subtitle()
 	cs.end_cinematic()
@@ -495,6 +544,7 @@ func _step_chase(st: Dictionary) -> void:
 		return
 	world.set_marker("m_chase", tgt.global_position, "enemy")
 	var lost_t := 0.0
+	var base_cruise := -1.0
 	var dest := Registry.anchor_pos(str(st.get("anchor", "")))
 	while not failed:
 		await get_tree().process_frame
@@ -512,12 +562,25 @@ func _step_chase(st: Dictionary) -> void:
 				return
 		else:
 			lost_t = 0.0
-		if tgt.global_position.distance_to(dest) < 25.0 and d < 40.0:
+		var tgt_drv := tgt.ai as TrafficDriver
+		var at_dest := tgt.global_position.distance_to(dest) < 25.0 or (tgt_drv != null and tgt_drv.arrived)
+		if at_dest and d < 40.0:
 			break
-		if st.get("cannot_fail", false) and d > 120.0:
-			# keep the chase cinematic: the target waits for the player
-			tgt.brake = 1.0
-			tgt.throttle = 0.0
+		# rubber band: the target never parks; it eases off when the player
+		# falls behind and pushes on when they close in, so it always reads
+		# as fleeing.
+		var drv := tgt.ai as TrafficDriver
+		if drv:
+			if base_cruise < 0.0:
+				base_cruise = drv.cruise
+			var k := 1.0
+			if d > 150.0:
+				k = 0.35
+			elif d > 90.0:
+				k = 0.6
+			elif d < 35.0:
+				k = 1.2
+			drv.cruise = lerpf(drv.cruise, base_cruise * k, clampf(get_process_delta_time() * 2.0, 0.0, 1.0))
 	world.clear_marker("m_chase")
 
 func _step_followers(st: Dictionary) -> void:

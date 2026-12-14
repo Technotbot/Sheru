@@ -6,8 +6,16 @@ const SLOT_FMT := "user://save_%d.json"
 const SCHEMA := 1
 
 var last_error := ""
+var last_saved_unix := 0
 
-func save_game(slot: int = 0) -> bool:
+func save_game(slot: int = 0, quiet: bool = false) -> bool:
+	var keep_pos := GameState.last_position
+	var keep_has := GameState.has_position
+	if Missions.active_id != "":
+		# mid-mission: everything earned so far is kept; on Continue the player
+		# is back where this mission began, ready to play it again
+		GameState.last_position = Missions.start_pos
+		GameState.has_position = Missions.start_pos.y < 100.0 and Missions.start_pos != Vector3.ZERO
 	var data := {
 		"schema_version": SCHEMA,
 		"game_version": ProjectSettings.get_setting("application/config/version", "0"),
@@ -18,13 +26,28 @@ func save_game(slot: int = 0) -> bool:
 		"clock": Clock.to_dict(),
 		"cast_set": str(Registry.config.get("active_cast_set", "reel")),
 	}
-	var f := FileAccess.open(SLOT_FMT % slot, FileAccess.WRITE)
+	GameState.last_position = keep_pos
+	GameState.has_position = keep_has
+	# write to a temp file, then swap, so a crash mid-write never corrupts the save
+	var path := SLOT_FMT % slot
+	var tmp := path + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
-		last_error = "cannot write save"
+		last_error = "cannot write save (%s)" % error_string(FileAccess.get_open_error())
+		if not quiet:
+			Events.toast.emit("Save fail: " + last_error)
 		return false
 	f.store_string(JSON.stringify(data, "  "))
 	f.close()
-	Events.toast.emit("Saved")
+	var err := DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(path))
+	if err != OK:
+		last_error = "cannot replace save (%s)" % error_string(err)
+		if not quiet:
+			Events.toast.emit("Save fail: " + last_error)
+		return false
+	last_saved_unix = int(Time.get_unix_time_from_system())
+	if not quiet:
+		Events.toast.emit("Game save ho gaya ✓" if Missions.active_id == "" else "Game save ✓ (mission shuru se chalega)")
 	return true
 
 func has_save(slot: int = 0) -> bool:

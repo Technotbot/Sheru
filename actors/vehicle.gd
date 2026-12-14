@@ -30,6 +30,8 @@ var siren_light: OmniLight3D
 var crash_count := 0
 var lean := 0.0
 var _skid := false          # tyres sliding (for skid sound/marks)
+var _engine: AudioStreamPlayer3D
+var _gear_k := 0.0
 
 const G := 9.8
 const ENGINE_SCALE := 0.62   # tuned so a sedan does 0-100 km/h in ~11 s
@@ -82,6 +84,7 @@ func _ready() -> void:
 		siren_light.light_energy = 0.0
 		add_child(siren_light)
 	body_entered.connect(_on_body_entered)
+	_engine = Audio.engine_player(self, "rickshaw" if class_id == "auto" else ("bike" if is_two_wheeler() else "car"))
 
 func display_name() -> String:
 	return str(data.get("name", class_id))
@@ -104,10 +107,79 @@ func speed() -> float:
 func forward_speed() -> float:
 	return linear_velocity.dot(-global_transform.basis.z)
 
-func seat_position() -> Vector3:
-	var off := Vector3(0, 0.55, 0.15) if is_two_wheeler() else Vector3(0.35, 0.35, -0.2)  # India: right-hand drive
-	if class_id == "auto":
-		off = Vector3(0, 0.35, -0.3)
+## Driver seat in vehicle space (x right, -z forward, y = model origin).
+## India is right-hand drive. The height is the seat base for an average
+## driver; fit_occupant() lowers it so the head stays under the roof.
+func driver_seat_local() -> Vector3:
+	var w := _size.x
+	var l := _size.z
+	if is_two_wheeler():
+		return Vector3(0, 0.3, 0.15)
+	match class_id:
+		"auto":
+			return Vector3(0, 0.3, -0.3)
+		"bus":
+			return Vector3(w * 0.28, 0.55, -l * 0.5 + 1.3)
+		"truck":
+			return Vector3(w * 0.25, 0.55, -l * 0.5 + 0.95)
+		"pickup":
+			return Vector3(w * 0.22, 0.3, -l * 0.5 + 0.9)
+		"van":
+			return Vector3(w * 0.22, 0.2, -l * 0.28)
+		"suv", "police":
+			return Vector3(w * 0.22, 0.2, -l * 0.05)
+		"hatchback":
+			return Vector3(w * 0.22, 0.15, l * 0.02)
+	return Vector3(w * 0.22, 0.15, -l * 0.08)
+
+## Inside height of the roof above the vehicle origin (open two-wheelers: none).
+func roof_inner_y() -> float:
+	var h := _size.y
+	match class_id:
+		"bicycle", "scooter", "bike":
+			return 99.0
+		"auto":
+			return h - 0.14
+		"truck":
+			return 0.5 + h * 0.7 - 0.12
+		"pickup":
+			return 0.5 + h * 0.7 - 0.1
+		"bus":
+			return h - 0.2
+	return h - 0.1
+
+var _seat_fit := {}   # occupant instance id -> fitted seat (vehicle space)
+
+## Seat for this occupant model: same x/z as the driver seat, lowered just
+## enough that the head (ears and mane included) clears the roof. The model
+## must already be in its seated pose.
+func fit_occupant(cm: CharacterModel) -> Vector3:
+	var seat := driver_seat_local()
+	if cm == null or is_two_wheeler():
+		return seat
+	var top := cm.head_top()
+	var hips_rel := cm.to_local(cm.hips.global_position).y * cm.scale.y if cm.hips else 0.5
+	var roof := roof_inner_y() - 0.05
+	var floor_y := 0.3   # hips never sink below the cabin floor
+	if roof - top >= seat.y:
+		return seat
+	if roof - top >= floor_y - hips_rel:
+		seat.y = roof - top
+		return seat
+	# too tall for this cabin even fully slumped: shrink the occupant a little
+	# (hidden behind glass, reads as the right size) rather than clip the roof
+	var f := clampf((roof - floor_y) / maxf(top - hips_rel, 0.1), 0.72, 1.0)
+	cm.scale = cm.scale * f
+	seat.y = roof - top * f
+	return seat
+
+func seat_position(occupant: CharacterModel = null) -> Vector3:
+	var off := driver_seat_local()
+	if occupant:
+		var key := occupant.get_instance_id()
+		if not _seat_fit.has(key):
+			_seat_fit[key] = fit_occupant(occupant)
+		off = _seat_fit[key]
 	return global_transform * off
 
 func exit_position() -> Vector3:
@@ -136,16 +208,16 @@ func set_ai(driver: Node, cast_id: String = "") -> void:
 		driver_model = CharacterModel.new()
 		add_child(driver_model)
 		driver_model.setup(cast_id)
-		driver_model.pose = "sit"
-		driver_model.position = Vector3(0.35, 0.15, -0.2)
-		driver_model.animate(0, 0.016)
+		driver_model.pose = "drive"
+		driver_model.settle()
+		driver_model.position = fit_occupant(driver_model)
 	elif cast_id != "":
 		driver_model = CharacterModel.new()
 		add_child(driver_model)
 		driver_model.setup(cast_id)
 		driver_model.pose = "ride"
-		driver_model.position = Vector3(0, 0.3, 0.15)
-		driver_model.animate(0, 0.016)
+		driver_model.settle()
+		driver_model.position = driver_seat_local()
 
 func eject_driver(by: Node) -> void:
 	## Player pulls the AI driver out: spawns a fleeing pedestrian.
@@ -250,8 +322,32 @@ func _physics_process(delta: float) -> void:
 	if siren_light:
 		siren_light.light_energy = (2.5 if int(Time.get_ticks_msec() / 200) % 2 == 0 else 0.0) if siren else 0.0
 		siren_light.light_color = Color(0.2, 0.3, 1.0) if int(Time.get_ticks_msec() / 400) % 2 == 0 else Color(1.0, 0.15, 0.15)
+	_update_engine_sound(fs, max_s, delta)
 	if global_position.y < -3.0:
 		_sank()
+
+## Engine note: rises with speed through 4 "gears", dips on each shift, louder
+## on throttle. Only engines near the camera play (cheap on phones).
+func _update_engine_sound(fs: float, max_s: float, delta: float) -> void:
+	if _engine == null:
+		return
+	var active := not broken and (player_driver != null or ai != null)
+	var near := false
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if cam:
+		near = cam.global_position.distance_to(global_position) < 55.0
+	if not (active and near):
+		if _engine.playing:
+			_engine.stop()
+		return
+	if not _engine.playing:
+		_engine.play()
+	var r := clampf(absf(fs) / maxf(max_s, 1.0), 0.0, 1.0) * 4.0
+	var in_gear := r - floorf(minf(r, 3.999))
+	_gear_k = lerpf(_gear_k, in_gear, clampf(delta * 8.0, 0.0, 1.0))
+	var rpm := 0.75 + 0.9 * _gear_k + 0.12 * minf(r, 4.0) / 4.0
+	_engine.pitch_scale = clampf(rpm * (1.15 if is_two_wheeler() else 1.0), 0.5, 2.6)
+	_engine.volume_db = lerpf(-14.0, -4.0, clampf(absf(throttle), 0.0, 1.0)) + (2.0 if player_driver else -3.0)
 
 func _read_player_input() -> void:
 	var p: Node = player_driver
@@ -273,6 +369,7 @@ func _read_player_input() -> void:
 
 func honk() -> void:
 	_horn_cd = 0.8
+	Audio.play("horn_rickshaw" if class_id == "auto" else ("horn_taxi" if data.get("taxi", false) else "horn_car"), global_position, -2.0, randf_range(0.95, 1.05))
 	for n in get_tree().get_nodes_in_group("npc"):
 		if n.global_position.distance_to(global_position) < 12.0 and n.has_method("startle"):
 			n.startle(global_position)
@@ -284,7 +381,11 @@ func _on_body_entered(body: Node) -> void:
 			Events.crime_committed.emit("hit_police_vehicle" if body.is_in_group("police") else "hit_pedestrian", global_position, body)
 
 func _on_impact(dv: float) -> void:
+	# a speed change above ~45 m/s in one step is a physics glitch (teleport,
+	# depenetration), not a crash a vehicle could survive: clamp it
+	dv = minf(dv, 45.0)
 	crash_count += 1
+	Audio.play_varied("crash", global_position, clampf((dv - 7.0) * 1.5 - 6.0, -10.0, 3.0))
 	var dmg := (dv - 7.0) * 3.0 * (1500.0 / maxf(mass, 300.0)) * 0.5
 	health -= dmg
 	if player_driver and Settings.get_value("vibration", true) and OS.has_feature("mobile"):

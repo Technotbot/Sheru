@@ -57,7 +57,7 @@ func _physics_process(delta: float) -> void:
 			var world := get_tree().get_first_node_in_group("world")
 			if world:
 				for i in 2:
-					world.spawn_npc("officer", vehicle.exit_position() + Vector3(i * 1.2, 0, 0), "police")
+					world.spawn_npc(Registry.random_officer(), vehicle.exit_position() + Vector3(i * 1.2, 0, 0), "police")
 		return
 	var want := 26.0 if absf(ang) < 0.6 else 9.0
 	var fs := vehicle.forward_speed()

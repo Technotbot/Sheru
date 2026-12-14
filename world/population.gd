@@ -150,7 +150,7 @@ func _police(focus: Vector3) -> void:
 			var drv := PoliceDriver.new()
 			v.add_child(drv)
 			drv.setup(v, graph)
-			v.set_ai(drv, "officer")
+			v.set_ai(drv, Registry.random_officer())
 			break
 	var foot := _count("npc", func(n): return n.role == "police" and not n.dead)
 	if foot < int(want["foot"]):
@@ -159,7 +159,7 @@ func _police(focus: Vector3) -> void:
 			var na2: int = nodes2[rng.randi() % nodes2.size()]
 			var p2 := graph.nodes[na2] + Vector3(5, 0, 5)
 			if p2.distance_to(focus) > 25.0:
-				world.spawn_npc("officer", p2, "police")
+				world.spawn_npc(Registry.random_officer(), p2, "police")
 
 func _occupied(pos: Vector3, r: float) -> bool:
 	for v in get_tree().get_nodes_in_group("vehicles"):

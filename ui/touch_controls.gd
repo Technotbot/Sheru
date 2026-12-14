@@ -88,6 +88,10 @@ func _input(event: InputEvent) -> void:
 			_look_last = d.position
 
 func _on_press(idx: int, pos: Vector2) -> void:
+	# a real UI button (mission-fail popup, choices, shop, dialogs) under the
+	# finger wins: leave the touch to the GUI instead of the joystick/look pad
+	if _gui_button_at(pos, get_tree().root):
+		return
 	for b: Dictionary in _buttons:
 		if pos.distance_to(b["pos"]) <= float(b["r"]) * 1.15:
 			_press_button(idx, b)
@@ -187,3 +191,21 @@ func _draw() -> void:
 		var lbl := str(b["label"])
 		var w := font.get_string_size(lbl, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 		draw_string(font, b["pos"] + Vector2(-w * 0.5, fs * 0.35), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+
+## True if a visible, clickable GUI control (button, slider, text field, list)
+## sits under this screen point.
+func _gui_button_at(pos: Vector2, n: Node) -> bool:
+	if n is CanvasLayer and not (n as CanvasLayer).visible:
+		return false
+	if n is CanvasItem and not (n as CanvasItem).visible:
+		return false
+	if n is Control and n != self:
+		var c := n as Control
+		if (c is BaseButton or c is Slider or c is ScrollBar or c is SpinBox or c is LineEdit or c is ItemList) and c.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+			if c.is_visible_in_tree() and c.get_global_rect().has_point(pos):
+				if not (c is BaseButton and (c as BaseButton).disabled):
+					return true
+	for ch in n.get_children():
+		if _gui_button_at(pos, ch):
+			return true
+	return false

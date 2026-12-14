@@ -68,6 +68,13 @@ func _draw() -> void:
 			var vp: Vector2 = to_px.call(v.global_position)
 			if vp.distance_to(c) < r:
 				draw_circle(vp, 4.0, Color(0.3, 0.5, 1.0) if int(_t * 100) % 2 == 0 else Color(1, 0.2, 0.2))
+	# place names on the full map (the city itself carries no floating labels)
+	if full_map:
+		for lm in Registry.layout.get("landmarks", []):
+			var lr: Array = lm["rect"]
+			var lp: Vector2 = to_px.call(Vector3((float(lr[0]) + float(lr[2])) * 0.5, 0, (float(lr[1]) + float(lr[3])) * 0.5))
+			draw_circle(lp, 4.0, Color(1, 0.9, 0.6))
+			draw_string(get_theme_default_font(), lp + Vector2(7, 5), str(lm.get("label", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(1, 0.95, 0.8))
 	# player arrow
 	var pp: Vector2 = to_px.call(focus)
 	var yaw: float = (p.vehicle.global_rotation.y if p.vehicle else p.rotation.y)

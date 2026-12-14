@@ -7,6 +7,8 @@ var world: Node = null
 var active_id := ""
 var _contact_ids: Array = []
 
+var start_pos := Vector3.ZERO   # where the player stood when the active mission began
+
 func world_ready(w: Node) -> void:
 	world = w
 	refresh_contacts()
@@ -70,14 +72,26 @@ func refresh_contacts() -> void:
 		_contact_ids.append(cid)
 		Events.mission_available.emit(id)
 
+var _starting := false
+
 func start(id: String) -> void:
-	if active_id != "" or world == null:
+	if active_id != "" or world == null or _starting:
 		return
+	# the mission-passed card finishes before the next story beat begins
+	if world.hud and world.hud.get("tadban_on"):
+		_starting = true
+		while is_instance_valid(world) and world.hud and world.hud.get("tadban_on"):
+			await get_tree().process_frame
+		_starting = false
+		if world == null or active_id != "":
+			return
 	var m: Dictionary = Registry.mission(id)
 	if m.is_empty():
 		push_error("Unknown mission " + id)
 		return
 	active_id = id
+	if world and world.player:
+		start_pos = world.player.global_position
 	refresh_contacts()
 	Analytics.event("mission_start", {"id": id})
 	Events.mission_started.emit(id)

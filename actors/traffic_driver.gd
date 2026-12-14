@@ -17,6 +17,8 @@ var goal_node := -1
 var arrived := false
 var aggressive := false
 var _ray_len := 10.0
+var _swerve := 0.0
+var _swerve_t := 0.0
 
 func setup(v: Vehicle, g: RoadGraph, start_a: int, start_b: int) -> void:
 	vehicle = v
@@ -60,6 +62,19 @@ func _physics_process(delta: float) -> void:
 	var fwd := -vehicle.global_transform.basis.z
 	var right := vehicle.global_transform.basis.x
 	var ang := atan2(to.dot(right), to.dot(fwd))
+	# obstacle check
+	_ray_len = 6.0 + vehicle.speed() * 1.1
+	var block := _blocked()
+	if block and aggressive:
+		# fleeing / mission driver: swerve round traffic instead of queueing
+		var side := _free_side()
+		if side != 0.0:
+			_swerve = side
+			_swerve_t = 1.2
+			block = false
+	if _swerve_t > 0.0:
+		_swerve_t -= delta
+		ang += _swerve * 0.45
 	vehicle.steer = clampf(ang * 1.8, -1.0, 1.0)
 	# target speed: slow for junctions and turns
 	var want := cruise
@@ -67,14 +82,19 @@ func _physics_process(delta: float) -> void:
 		want = minf(want, 7.0)
 	if absf(ang) > 0.5:
 		want = minf(want, 5.0)
+	if _swerve_t > 0.0:
+		want = minf(want, maxf(7.0, cruise * 0.6))
 	if arrived:
 		want = 0.0
-	# obstacle check
-	_ray_len = 6.0 + vehicle.speed() * 1.1
-	var block := _blocked()
 	if block:
 		want = 0.0
 	var fs := vehicle.forward_speed()
+	if arrived:
+		# parked at the goal: hold still (no creeping in circles)
+		vehicle.throttle = 0.0
+		vehicle.brake = 1.0
+		vehicle.steer = 0.0
+		return
 	if fs < want - 0.5:
 		vehicle.throttle = clampf((want - fs) * 0.4, 0.2, 1.0)
 		vehicle.brake = 0.0
@@ -101,6 +121,12 @@ func _physics_process(delta: float) -> void:
 		if stuck_time > 7.0:
 			stuck_time = 0.0
 			vehicle.honk()
+			if goal_node >= 0:
+				# wedged somewhere off the lane: pick the route up again from here
+				var na := graph.nearest_node(vehicle.global_position)
+				a = na
+				b = graph.adj[na][0] if graph.adj[na].size() > 0 else na
+				drive_to(goal_node)
 	else:
 		stuck_time = 0.0
 		jam_time = maxf(0.0, jam_time - delta * 2.0)
@@ -131,3 +157,21 @@ func _blocked() -> bool:
 		if not hit.is_empty():
 			return true
 	return false
+
+## Which side is clear for overtaking: -1 left, 1 right, 0 neither.
+## The player's own car never counts as clear-able (no swerving into them).
+func _free_side() -> float:
+	var space := vehicle.get_world_3d().direct_space_state
+	var fwd := -vehicle.global_transform.basis.z
+	var rt := vehicle.global_transform.basis.x
+	var origin := vehicle.global_position + Vector3(0, 0.8, 0) + fwd * (vehicle._size.z * 0.5 + 0.3)
+	for side: float in [1.0, -1.0]:
+		var o := origin + rt * side * (vehicle._size.x + 0.6)
+		var q := PhysicsRayQueryParameters3D.create(o, o + fwd * maxf(_ray_len, 10.0), 1 | 2 | 4)
+		q.exclude = [vehicle.get_rid()]
+		if space.intersect_ray(q).is_empty():
+			var q2 := PhysicsRayQueryParameters3D.create(vehicle.global_position + Vector3(0, 0.8, 0), o, 1 | 2 | 4)
+			q2.exclude = [vehicle.get_rid()]
+			if space.intersect_ray(q2).is_empty():
+				return side
+	return 0.0

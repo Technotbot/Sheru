@@ -21,7 +21,7 @@
     }},
     {"type": "cutscene", "beats": [
       {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Mumbai mein chhat sabse mehenga sapna hai."}},
-      {"shot": {"type": "wide", "anchor": "DADAR_MARKET_TRUCK", "dist": 16, "height": 5, "yaw": 2.0}, "line": {"speaker": "narrator", "text": "(Sabzi mandi mein ek truck abhi bhi khaali ho raha tha.)"}}
+      {"shot": {"type": "wide", "anchor": "DADAR_MARKET_TRUCK", "dist": 16, "height": 5, "yaw": 2.0}, "do": [{"vehicle": "mandi_truck", "class": "truck", "anchor": "DADAR_MARKET_TRUCK", "offset": [0, 6.5], "yaw": 180, "color": "#2f6b3a"}], "line": {"speaker": "narrator", "text": "(Sabzi mandi mein ek truck abhi bhi khaali ho raha tha.)"}}
     ]},
     {"type": "goto", "anchor": "DADAR_MARKET_TRUCK", "radius": 5, "on_foot": true, "text": "Mandi mein kaam dhoondo"},
     {"type": "act", "do": [{"spawn": "seth_mandi", "cast": "shopkeeper", "anchor": "DADAR_MARKET_TRUCK", "offset": [2, 2], "face": "player"}]},
