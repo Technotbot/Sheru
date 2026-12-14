@@ -19,6 +19,7 @@ var _next3d := 0
 var _layers := {}          # name -> {"p": AudioStreamPlayer, "target": db}
 var voices := {}
 var _voice_player: AudioStreamPlayer
+const BABBLE_PLACEHOLDER := false   # robotic placeholder voice, off since v0.3
 var _babble_q: Array = []  # [stream, pitch, gap] queue
 var _babble_t := 0.0
 var _syl: AudioStreamPlayer
@@ -172,6 +173,10 @@ func say(speaker: String, raw_text: String, mood: String = "neutral", shown_text
 	if ResourceLoader.exists(rec):
 		_voice_player.stream = load(rec)
 		_voice_player.play()
+		return
+	# The pitched-syllable babble sounded robotic in playtests: lines without a
+	# recorded/generated voice file now play as subtitles only.
+	if not BABBLE_PLACEHOLDER:
 		return
 	var v := voice_of(speaker)
 	var timbre := str(v.get("timbre", "mid"))
