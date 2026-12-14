@@ -178,6 +178,15 @@ touch layout on notched screens, FPS on 4 GB phones, AdMob (plugin not installed
 - QA: `bash tools/qa_all.sh` (data, occupants, van chase, radio, police_car, street_props, sound_check, autoplay);
   cutscene renders with `CINE_QA_DIR=/tmp/cineqa QA_ONLY=P0,M08` on `tests/autoplay.tscn` under xvfb.
 
+## 8b. Status update (Dec 15, 2026, v0.5.0 LOOKS)
+- Sky: `shaders/sky.gdshader` (haze, sun/moon, clouds, stars), AgX exposure, fog; refreshed 4x/s on phones (world.gd `_sky_t`).
+- Sea: Gerstner `shaders/water.gdshader` + `world/ocean.gd` (same waves on CPU for buoyancy), `world/sea_fx.gd` (tetrapods, spray, floating/sinking). Test: `tests/sea_check.tscn` (qa_all step 5f).
+- City: building styles per zone (`data/zones.json` "styles": deco/chawl/basti/glass via `shaders/building.gdshader`), paving shader, heritage station, Queen's Necklace lamps, rooftop hoardings (`shaders/hoarding.gdshader`, fictional ads).
+- Vehicles: `art_src/vehicles.py` (Blender) builds 56 fictional designs to `art/vehicles/*.glb` + `data/vehicle_models.json` (size, tint, seat, roof_in, floor). `Vehicle.setup(cls, col, variant)` picks a design; `VehicleModel._build_glb` tints "Paint", vertex-coloured "Detail" material, wheel pivots, night lamps (`set_lights`), mesh dents (`dent_mesh`). Primitive bodies remain the fallback.
+- Occupant test (`tests/occupants.tscn`) now covers every design x 5 drivers and checks roof, floor, nose and doors using skeleton bones.
+- Look-dev: `tests/city_tour.tscn` (CITY_ONLY=views; prints PERF draw calls), `tests/fleet.tscn` (every vehicle design).
+- Sheru paws/cuffs and cast paws/eyes/whiskers upgraded in `art_src/sheru_model.py` / `art_src/cast_models.py`.
+
 ## 9. Future plan (in order)
 
 1. **Phone playtest** of the APK, P0 → M08; tune timers, enemy health, car handling, traffic density, touch layout.

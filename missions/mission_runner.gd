@@ -580,6 +580,12 @@ func _step_chase(st: Dictionary) -> void:
 	var lost_t := 0.0
 	var base_cruise := -1.0
 	var dest := Registry.anchor_pos(str(st.get("anchor", "")))
+	# a story chase that cannot fail is the scene's beat: police heat from
+	# bumping traffic on the way must not end it with a bust
+	var story_chase: bool = st.get("cannot_fail", false)
+	if story_chase:
+		Wanted.clear()
+		Wanted.enabled = false
 	while not failed:
 		await get_tree().process_frame
 		if not is_instance_valid(tgt):
@@ -615,6 +621,8 @@ func _step_chase(st: Dictionary) -> void:
 			elif d < 35.0:
 				k = 1.2
 			drv.cruise = lerpf(drv.cruise, base_cruise * k, clampf(get_process_delta_time() * 2.0, 0.0, 1.0))
+	if story_chase:
+		Wanted.enabled = true
 	world.clear_marker("m_chase")
 
 func _step_followers(st: Dictionary) -> void:

@@ -890,10 +890,10 @@ func animate(speed: float, delta: float) -> void:
 		"drive":
 			# low car seat: legs stretched to the pedals, reclined back,
 			# hands on the wheel. Keeps the head under the roof line.
-			hip_l = 1.3
-			hip_r = 1.3
-			kn_l = -0.75
-			kn_r = -0.75
+			hip_l = 1.38
+			hip_r = 1.38
+			kn_l = -0.4
+			kn_r = -0.4
 			sh_l = 0.95
 			sh_r = 0.95
 			el_l = 0.55

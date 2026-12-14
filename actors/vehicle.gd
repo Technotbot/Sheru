@@ -40,14 +40,52 @@ const ROLL_RES := 0.15       # m/s^2
 const DRAG := 0.00045        # quadratic air drag factor
 const LAT_STIFF := 9.0       # how hard tyres resist sideways slip
 
-func setup(cls: String, col: String = "") -> void:
+var variant := ""   # which detailed design (data/vehicle_models.json)
+
+func setup(cls: String, col: String = "", var_id: String = "") -> void:
 	class_id = cls
-	data = Registry.vehicle_class(cls)
+	data = Registry.vehicle_class(cls).duplicate()
 	var cols: Array = data.get("colors", ["#cccccc"])
 	color_hex = col if col != "" else str(cols[randi() % cols.size()])
 	var s: Array = data.get("size", [1.6, 1.5, 3.8])
 	_size = Vector3(float(s[0]), float(s[1]), float(s[2]))
 	mass = float(data.get("mass", 1000))
+	variant = var_id if var_id != "" else VehicleModel.pick_variant(cls, col != "", randi())
+	var e := VehicleModel.model_entry(variant)
+	if e.is_empty():
+		variant = ""
+		return
+	data["variant"] = variant
+	if e.has("seat"):
+		var st: Array = e["seat"]
+		data["seat"] = Vector3(float(st[0]), float(st[1]), float(st[2]))
+		data["roof_in"] = float(e.get("roof_in", _size.y - 0.1))
+	var base_vol := _size.x * _size.y * _size.z
+	var vs: Array = e.get("size", s)
+	_size = Vector3(float(vs[0]), float(vs[1]), float(vs[2]))
+	if not bool(e.get("tint", false)):
+		color_hex = str(e.get("paint", color_hex))
+	# each design drives a little differently: heavier/bigger ones are slower
+	# to pick up, sporty ones quicker, old ones slower
+	var vol_k := pow(_size.x * _size.y * _size.z / maxf(base_vol, 0.01), 0.6)
+	mass *= vol_k
+	var spd := 1.0
+	var acc := 1.0 / sqrt(vol_k)
+	for kw: String in ["sport", "fast"]:
+		if kw in variant:
+			spd *= 1.12
+			acc *= 1.18
+	for kw: String in ["lux", "premium", "coach"]:
+		if kw in variant:
+			spd *= 1.05
+	for kw: String in ["classic", "micro", "omni", "roadster", "tanker", "container", "decker", "erick", "school"]:
+		if kw in variant:
+			spd *= 0.9
+			acc *= 0.88
+	if variant == "auto_erick":
+		spd *= 0.8   # battery rickshaw: slow
+	data["max_speed"] = float(data.get("max_speed", 20)) * spd
+	data["accel"] = float(data.get("accel", 5)) * acc
 
 func _ready() -> void:
 	add_to_group("vehicles")
@@ -115,6 +153,8 @@ func driver_seat_local() -> Vector3:
 	var l := _size.z
 	if is_two_wheeler():
 		return Vector3(0, 0.3, 0.15)
+	if data.has("seat"):
+		return data["seat"]
 	match class_id:
 		"auto":
 			return Vector3(0, 0.3, -0.3)
@@ -135,6 +175,8 @@ func driver_seat_local() -> Vector3:
 ## Inside height of the roof above the vehicle origin (open two-wheelers: none).
 func roof_inner_y() -> float:
 	var h := _size.y
+	if data.has("roof_in"):
+		return float(data["roof_in"])
 	match class_id:
 		"bicycle", "scooter", "bike":
 			return 99.0
@@ -459,6 +501,16 @@ func _dent(dvec: Vector3, dv: float) -> void:
 	for c in model.find_children("*", "MeshInstance3D", true, false):
 		var mi := c as MeshInstance3D
 		if mi in wheels or mi.get_parent() in wheels:
+			continue
+		if mi.has_meta("glb_body"):
+			var done_b: float = mi.get_meta("dent", 0.0)
+			if done_b < 0.14:
+				var amt_b := minf(push, 0.14 - done_b)
+				mi.set_meta("dent", done_b + amt_b)
+				var inv := mi.global_transform.affine_inverse()
+				var hit_w := global_transform * (hit + Vector3(0, _size.y * 0.5, 0))
+				var dir_l := (inv.basis * (global_transform.basis * hit_dir)).normalized()
+				VehicleModel.dent_mesh(mi, inv * hit_w, dir_l, amt_b * 2.2, crash_count)
 			continue
 		var lp := model.global_transform.affine_inverse() * mi.global_position
 		if lp.distance_to(hit) > 1.0:

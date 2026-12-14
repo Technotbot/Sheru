@@ -202,6 +202,7 @@ func _spawn(s: Dictionary) -> RigidBody3D:
 	rb.linear_damp = 0.4
 	rb.angular_damp = 0.8
 	rb.set_meta("snd", k["snd"])
+	rb.set_meta("kind", kind)
 	var pm := PhysicsMaterial.new()
 	pm.friction = 0.8
 	pm.bounce = 0.05 if kind != "cone" else 0.15

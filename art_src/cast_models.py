@@ -335,12 +335,27 @@ def build(cid, c):
     # hands and shoes
     for sx, lst in ((-1, parts_l), (1, parts_r)):
         x = (AX + 0.01) * sx
-        lst.append(b.meta("Hand", [
-            ("ELLIPSOID", (x, 0.02, 0.9), 0.065 * w, (0.75, 0.6, 1.0)),
-            ("BALL", (x - 0.012 * sx, 0.03, 0.835), 0.032 * w),
-            ("BALL", (x + 0.012 * sx, 0.03, 0.835), 0.03 * w),
-            ("BALL", (x - 0.03 * sx, 0.055, 0.88), 0.026 * w),
-        ], M_fur, 0.012))
+        # paw-hand: palm, a wrist that tucks into the sleeve, four jointed
+        # fingers and a thumb; claws for the predators, dark nails otherwise
+        els = [("ELLIPSOID", (x, 0.02, 0.9), 0.065 * w, (0.72, 0.56, 0.95)),
+               ("ELLIPSOID", (x, 0.018, 0.965), 0.055 * w, (0.8, 0.75, 1.0))]
+        tips = []
+        for k, dx in enumerate((-0.026, -0.009, 0.009, 0.025)):
+            fx = x + dx * sx * w
+            ln = (0.95, 1.0, 0.97, 0.86)[k]
+            els.append(("ELLIPSOID", (fx, 0.026, 0.848), 0.022 * w, (0.7, 0.75, 1.1)))
+            els.append(("ELLIPSOID", (fx, 0.03, 0.848 - 0.04 * ln * w), 0.019 * w, (0.68, 0.72, 1.15)))
+            tips.append(Vector((fx, 0.036, 0.848 - 0.072 * ln * w)))
+        els.append(("ELLIPSOID", (x - 0.034 * sx * w, 0.05, 0.875), 0.022 * w, (0.8, 0.85, 1.1)))
+        tips.append(Vector((x - 0.04 * sx * w, 0.066, 0.85)))
+        lst.append(b.meta("Hand", els, M_fur, 0.008))
+        if sp in FELINE or sp in ("dog", "fox", "bear"):
+            cm = b.mat("#2e2a26", 0, 0.3)
+            for tp in tips:
+                lst.append(b.ell("Claw", tp, (0.006, 0.007, 0.016), cm, 6, 4))
+        elif sp == "monkey":
+            for tp in tips:
+                lst.append(b.ell("Nail", tp + Vector((0, 0.004, 0.006)), (0.008, 0.004, 0.008), M_dark, 6, 4))
     if style not in ("saree",):
         for sx, lst in ((-1, shoe_l), (1, shoe_r)):
             lst.append(b.ell("Shoe", (0.122 * w * sx, 0.05, 0.05), (0.068 * w, 0.135, 0.052), M_shoe, 12, 7))
@@ -423,10 +438,16 @@ def build(cid, c):
         return Vector((x, (best if best is not None else 0.2) + off, z))
 
     if nose_p:
-        head_parts.append(b.ell("Nose", hs(nose_p[0], nose_p[1], -0.01), (0.04, 0.028, 0.028), b.mat(nose_c, 0, 0.4), 10, 6))
+        head_parts.append(b.ell("Nose", hs(nose_p[0], nose_p[1], -0.01), (0.04, 0.028, 0.028), b.mat(nose_c, 0, 0.22), 10, 6))
         head_parts.append(b.ell("Mouth", hs(0, mouth_z, -0.006), (0.045, 0.012, 0.008), b.mat("#3a1616", 0, 0.5), 10, 6))
     # eyes
     iris = c.get("eyes", "#c98f2c" if sp in FELINE else "#5a3a1e")
+    glint_m = bpy.data.materials.new("Glint")
+    glint_m.use_nodes = True
+    _gb = glint_m.node_tree.nodes["Principled BSDF"]
+    _gb.inputs["Base Color"].default_value = (1, 1, 1, 1)
+    _gb.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+    _gb.inputs["Emission Strength"].default_value = 1.5
     if sp == "masked":
         # Porcelain face mask sitting proud of the hooded head: gold rim, a
         # sculpted brow and nose ridge, dark eye slits, a gold forehead mark.
@@ -456,6 +477,10 @@ def build(cid, c):
             head_parts.append(b.ell("Iris", p + Vector((0, 0.011, 0)), (0.017, 0.008, 0.019), b.mat(iris, 0, 0.15), 10, 6))
             head_parts.append(b.ell("Pupil", p + Vector((0, 0.016, 0)), (0.008, 0.004, 0.011 if sp in FELINE else 0.008), M_black, 8, 5))
             head_parts.append(b.ell("Brow", p + Vector((0.004 * sx, 0.006, 0.034)), (0.028, 0.008, 0.007), M_dark, 8, 5))
+            # upper lid over the top of the eye (a calm, alive look instead of
+            # a round stare) and a wet catchlight
+            head_parts.append(b.ell("Lid", p + Vector((0, 0.003, 0.013)), (0.029, 0.018, 0.012), M_fur, 10, 6))
+            head_parts.append(b.ell("Glint", p + Vector((-0.005 * sx, 0.02, 0.007)), (0.0045, 0.002, 0.0045), glint_m, 6, 4))
     # species extras
     if sp in FELINE or sp == "bear" or sp == "monkey":
         ex, ez, er = (0.15, 2.19, 0.05) if sp != "monkey" else (0.2, 2.05, 0.055)
@@ -485,6 +510,13 @@ def build(cid, c):
         els.append(("ELLIPSOID", (0, -0.1, 2.0), 0.21, (1.1, 1.0, 1.05)))
         head_parts.append(b.meta("Mane", els, b.mat(mane, 0, 0.85), 0.018, 0.35))
         head_parts.append(b.meta("ManeIn", [("ELLIPSOID", (0, -0.06, 1.82), 0.17, (1.2, 1.0, 0.85))], b.mat(mshade, 0, 0.85), 0.02, 0.5))
+    if sp in FELINE or sp in ("dog", "fox"):
+        wm = b.mat("#f4f0e8" if sp != "panther" else "#9a9a9a", 0, 0.5)
+        for sx in (-1, 1):
+            for j in range(3):
+                r0 = hs(0.04 * sx, 1.955 - j * 0.014, -0.004)
+                d = Vector((sx * 0.9, 0.25 - j * 0.12, 0.08 - j * 0.07)).normalized()
+                head_parts.append(b.tube("Whisker", [r0, r0 + d * 0.06, r0 + d * 0.12 + Vector((0, -0.01, -0.012))], [0.0016, 0.0012, 0.0005], wm, 3))
     if sp == "tiger":
         for i in range(5):
             x = -0.08 + i * 0.04
