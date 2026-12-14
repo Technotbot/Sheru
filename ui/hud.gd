@@ -41,6 +41,7 @@ var choice_box: VBoxContainer
 var touch: Control
 var speed_l: Label
 var _tap := false
+var tadban_on := false   # mission-passed card on screen: the next mission waits for it
 var _letterbox_on := false
 var _cash_shown := 0.0
 
@@ -242,12 +243,23 @@ func _build() -> void:
 	fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(fade_rect)
+	# the fade covers the world and HUD, never the subtitles, title cards or
+	# Skip: narration and "KUCH SAAL PEHLE..." play over black
+	root.move_child(fade_rect, bar_bot.get_index() + 1)
 
 func _process(delta: float) -> void:
+	if absf(_cash_shown - Economy.wallet) > 1000000.0:
+		_cash_shown = Economy.wallet   # huge jumps (prologue <-> Rs 47) snap, no long count
 	_cash_shown = lerpf(_cash_shown, float(Economy.wallet), minf(1.0, 8.0 * delta))
 	if absf(_cash_shown - Economy.wallet) < 1.0:
 		_cash_shown = Economy.wallet
-	cash_l.text = "₹" + _fmt_inr(int(round(_cash_shown)))
+	var shown := int(round(_cash_shown))
+	if shown >= 47000000000:
+		cash_l.text = "₹ ∞  ghop ghop"   # prologue: boss of the universe, money has no number
+	elif shown >= 10000000:
+		cash_l.text = "₹%s Cr" % _fmt_inr(shown / 10000000)   # rich-Sheru prologue: crores
+	else:
+		cash_l.text = "₹" + _fmt_inr(shown)
 	var p: Player = world.player
 	health_bar.value = p.health
 	clock_l.text = Clock.clock_text() + ("  🌧" if Clock.weather == "rain" else "")
@@ -294,13 +306,15 @@ func set_letterbox(on: bool) -> void:
 func show_skip(on: bool) -> void:
 	skip_btn.visible = on
 
-func show_subtitle(speaker_id: String, text: String) -> void:
+func show_subtitle(speaker_id: String, text: String, via: String = "") -> void:
 	sub_panel.visible = text != ""
 	var nm := ""
 	if speaker_id != "" and speaker_id != "narrator":
 		nm = Registry.char_name(speaker_id)
 		if speaker_id == "sheru" and GameState.has_flag("named_sheru_bhai"):
 			nm = str(Registry.character("sheru").get("title", nm))
+	if via == "phone" and nm != "":
+		nm += "  ☎ phone pe"
 	sub_name.text = nm
 	sub_name.visible = nm != ""
 	sub_name.add_theme_color_override("font_color", UIKit.speaker_color(speaker_id))
@@ -435,6 +449,7 @@ func sting(kind: String) -> void:
 
 func tadban(mission_title: String, reward: int, oneliner: String) -> void:
 	## The mission-passed screen: chant sting, comic money counter, one-liner card.
+	tadban_on = true
 	var panel := VBoxContainer.new()
 	UIKit.place(panel, Control.PRESET_CENTER, Vector2(-560, -230), Vector2(1120, 460))
 	panel.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -467,6 +482,7 @@ func tadban(mission_title: String, reward: int, oneliner: String) -> void:
 	tw.tween_interval(3.2)
 	tw.tween_property(panel, "modulate:a", 0.0, 0.6)
 	tw.tween_callback(panel.queue_free)
+	tw.tween_callback(func(): tadban_on = false)
 	tw.tween_callback(func(): AdService.maybe_show_interstitial("mission_passed"))
 
 func show_fail(reason: String, on_retry: Callable, on_quit: Callable) -> void:

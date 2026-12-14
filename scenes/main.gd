@@ -219,6 +219,7 @@ func _build_pause() -> void:
 	v.add_child(UIKit.button("Map", func():
 		toggle_pause()
 		world.hud.toggle_full_map()))
+	v.add_child(UIKit.button("Game Save karo", _save_from_pause))
 	v.add_child(UIKit.button("Settings", func(): _show_settings(root)))
 	v.add_child(UIKit.button("Save karke Menu", _quit_to_menu))
 
@@ -236,9 +237,17 @@ func toggle_pause() -> void:
 				("Mission: " + Registry.format_text(str(Registry.mission(m).get("title", m)))) if m != "" else "Free roam",
 				"Missions poore: %d" % GameState.completed_missions.size()]
 
+func _save_from_pause() -> void:
+	var ok := SaveSystem.save_game(0, true)
+	var info := pause_layer.get_node("Root").find_child("Info", true, false) as Label
+	if info:
+		if ok:
+			info.text = "Game save ho gaya ✓" + ("\n(Mission shuru se chalega)" if Missions.active_id != "" else "")
+		else:
+			info.text = "Save nahi hua: " + SaveSystem.last_error
+
 func _quit_to_menu() -> void:
-	if Missions.active_id == "":
-		SaveSystem.save_game(0)
+	SaveSystem.save_game(0, true)
 	get_tree().paused = false
 	Engine.time_scale = 1.0
 	get_tree().reload_current_scene()
@@ -255,10 +264,12 @@ func _notification(what: int) -> void:
 		else:
 			get_tree().quit()
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if in_game and Missions.active_id == "":
-			SaveSystem.save_game(0)
+		if in_game:
+			SaveSystem.save_game(0, true)
 		get_tree().quit()
 	elif what == NOTIFICATION_APPLICATION_PAUSED:
 		# phone call / home button: pause so the player doesn't get busted offscreen
+		if in_game:
+			SaveSystem.save_game(0, true)
 		if in_game and not paused:
 			toggle_pause()

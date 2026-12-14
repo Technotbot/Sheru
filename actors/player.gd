@@ -47,7 +47,8 @@ func set_outfit(outfit: String) -> void:
 
 func _physics_process(delta: float) -> void:
 	if vehicle != null:
-		global_position = vehicle.seat_position()
+		global_position = vehicle.seat_position(model)
+		rotation.y = vehicle.global_rotation.y
 		return
 	attack_cd = maxf(0.0, attack_cd - delta)
 	hurt_cd = maxf(0.0, hurt_cd - delta)
@@ -164,6 +165,7 @@ func take_hit(dmg: float, from: Vector3, heavy: bool, attacker: Node = null) -> 
 		return
 	if vehicle != null:
 		return
+	Audio.play_varied("punch_heavy" if heavy else "punch_light", global_position)
 	if block_on:
 		# blocking only works against hits from the front, and tires you out
 		var to_att := from - global_position
@@ -240,11 +242,13 @@ func enter_vehicle(v: Node) -> void:
 		if not v.mission_owned:
 			Events.crime_committed.emit("vehicle_theft", global_position, v)
 	vehicle = v
+	add_collision_exception_with(v)
 	v.set_player_driver(self)
 	collision_layer = 0
 	collision_mask = 0
 	velocity = Vector3.ZERO
-	model.pose = "ride" if v.is_two_wheeler() else "sit"
+	model.pose = "ride" if v.is_two_wheeler() else "drive"
+	model.settle()
 	model.visible = v.is_two_wheeler() or v.is_open_vehicle()
 	Events.player_entered_vehicle.emit(v)
 
@@ -258,9 +262,15 @@ func exit_vehicle(force: bool = false) -> void:
 	v.clear_player_driver()
 	global_position = v.exit_position()
 	rotation.y = v.rotation.y
+	# while seated, the physics body sat inside the vehicle: keep ignoring that
+	# vehicle for a moment, or the first physics step shoves it away violently
+	get_tree().create_timer(0.6, false, true).timeout.connect(func():
+		if is_instance_valid(v) and vehicle != v:
+			remove_collision_exception_with(v))
 	collision_layer = 2
 	collision_mask = 1 | 2 | 4
 	model.pose = "stand"
+	model.scale = Vector3.ONE * (model.height / 1.85)   # undo any cabin fit
 	model.visible = true
 	Events.player_exited_vehicle.emit(v)
 

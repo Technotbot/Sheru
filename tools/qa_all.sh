@@ -1,0 +1,21 @@
+#!/bin/bash
+# In-depth QA pass run at the end of every update (docs/DIRECTION_RULES.md §5).
+# Usage: tools/qa_all.sh [--render]   (--render also renders every cutscene shot)
+G=${G:-$HOME/tools/godot}
+cd "$(dirname "$0")/.."
+fail=0
+step() { echo; echo "=== $1"; }
+step "1. script parse check";       bash tools/check_all.sh "$G" || fail=1
+step "2. story continuity lint";    python3 tools/continuity_check.py | grep -v "^WARN" || fail=1
+step "3. data + save/load tests";   timeout 300 "$G" --headless --path . res://tests/test_data.tscn 2>&1 | grep -E "checks=|FAIL|ERROR" | head -20; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "4. vehicle occupants";        timeout 300 "$G" --headless --path . res://tests/occupants.tscn 2>&1 | grep -E "OCCUPANTS|CLIP|SUNK"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5. van chase, real play";     FULL=1 FOLLOW=1 timeout 600 "$G" --headless --path . res://tests/van_chase.tscn 2>&1 | grep -E "REACHED|FAIL"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "6. story autoplay P0..M08";   timeout 900 "$G" --headless --path . res://tests/autoplay.tscn 2>&1 | grep -E "AUTOPLAY|\[bot\] DONE|SCRIPT ERROR" | head -30; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+if [ "$1" == "--render" ]; then
+  step "7. render every cutscene shot to /tmp/cineqa"
+  rm -rf /tmp/cineqa; mkdir -p /tmp/cineqa
+  CINE_QA_DIR=/tmp/cineqa timeout 5600 xvfb-run -a -s "-screen 0 960x540x24" "$G" --rendering-driver opengl3 --path . --resolution 960x540 res://tests/autoplay.tscn 2>&1 | grep -E "AUTOPLAY|SCRIPT ERROR" | head
+  echo "frames: $(ls /tmp/cineqa | wc -l)  (review them all)"
+fi
+echo; [ $fail -eq 0 ] && echo "QA PASS" || echo "QA FAIL"
+exit $fail

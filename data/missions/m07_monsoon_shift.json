@@ -3,53 +3,365 @@
   "order": 7,
   "chapter": 1,
   "title": "Monsoon Shift",
-  "requires": ["M06"],
+  "requires": [
+    "M06"
+  ],
   "start_anchor": "MAHIM_DHABA",
   "oneliner": "Baarish sabko bhigoti hai. Sher ko rokti nahi.",
-  "on_quit": [{"weather": "clear"}],
-  "rewards": {"cash": 450, "unlocks": ["job_courier"], "flags": ["rain_hero"], "standing": {"neighbourhood": 10}},
+  "on_quit": [
+    {
+      "weather": "clear"
+    }
+  ],
+  "rewards": {
+    "cash": 450,
+    "unlocks": [
+      "job_courier"
+    ],
+    "flags": [
+      "rain_hero"
+    ],
+    "standing": {
+      "neighbourhood": 10
+    }
+  },
   "steps": [
-    {"type": "act", "do": [
-      {"weather": "rain"}, {"hour": 13.0},
-      {"spawn": "sandu", "anchor": "MAHIM_DHABA", "offset": [3, 2], "face": "player"},
-      {"vehicle": "scooter_m07", "class": "scooter", "color": "#c0392b", "anchor": "SCOOTER_SPAWN_M07", "face_anchor": "DELIVERY_1"}
-    ]},
-    {"type": "cutscene", "beats": [
-      {"shot": {"type": "establishing", "anchor": "MAHIM_DHABA", "yaw": 2.6}, "do": [{"title": "Mahim", "sub": "Monsoon. Dopahar 1 baje."}, {"flash": 0.6}], "time": 3.2},
-      {"do": [{"hide_title": true}], "shot": {"type": "two_shot", "a": "sandu", "b": "player"}, "line": {"speaker": "sandu", "text": "Baarish dekh ke saare delivery boy gayab! Teen tiffin, teen ghar."}},
-      {"shot": {"type": "medium", "a": "sandu"}, "line": {"speaker": "sandu", "text": "Lal scooter le. Dhyan se, road pe paani hai. Brake pe bharosa kam, bhagwan pe zyada."}},
-      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Khaana garam pahuchega."}}
-    ]},
-    {"type": "enter_vehicle", "vehicle": "scooter_m07", "text": "Lal scooter pe baitho"},
-    {"type": "checkpoint", "retry_at": "SCOOTER_SPAWN_M07"},
-    {"type": "timer", "time": 420, "fail": "Khaana thanda ho gaya! Customer ne order cancel kiya."},
-    {"type": "goto", "anchor": "DELIVERY_1", "radius": 7, "in_vehicle": "any", "stop": true, "text": "Tiffin 1 pahuchao", "marker": "mission"},
-    {"type": "say", "lines": [{"speaker": "customer", "text": "Itni baarish mein bhi time pe? Bhaiya, five star!"}]},
-    {"type": "goto", "anchor": "DELIVERY_2", "radius": 7, "in_vehicle": "any", "stop": true, "text": "Tiffin 2 pahuchao"},
-    {"type": "say", "lines": [{"speaker": "customer", "text": "Dal garam hai! Kaise kiya? Jaadu hai kya?"}]},
-    {"type": "goto", "anchor": "DELIVERY_3", "radius": 7, "in_vehicle": "any", "stop": true, "text": "Tiffin 3 pahuchao"},
-    {"type": "stop_timer"},
-    {"type": "say", "lines": [
-      {"speaker": "customer", "text": "Shukriya bhai. Aur haan, Sion road pe ek auto paani mein phasa hai, koi madad nahi kar raha."},
-      {"speaker": "sheru", "text": "Ab kar raha hai."}
-    ]},
-    {"type": "act", "do": [
-      {"spawn": "stranded", "anchor": "STRANDED_NPC", "offset": [2, 2], "face": "player"},
-      {"vehicle": "stuck_auto", "class": "auto", "anchor": "STRANDED_NPC", "offset": [-2, 0]}
-    ]},
-    {"type": "goto", "anchor": "STRANDED_NPC", "radius": 6, "on_foot": true, "text": "Phase hue auto wale ki madad karo (scooter se utro)"},
-    {"type": "checkpoint", "retry_at": "STRANDED_NPC"},
-    {"type": "mash", "text": "Auto ko dhakka do! Tez dabao!", "presses": 26, "time": 10, "drain": 1.8, "must_win": true},
-    {"type": "cutscene", "beats": [
-      {"do": [{"flash": 0.5}], "shot": {"type": "two_shot", "a": "stranded", "b": "player"}, "line": {"speaker": "stranded", "text": "Nikal gaya! Bhagwan bhala kare, bhai! Naam kya hai aapka?"}},
-      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "{sheru}."}},
-      {"shot": {"type": "medium", "a": "stranded"}, "line": {"speaker": "stranded", "text": "{sheru} bhai... yaad rakhunga. Poora auto stand yaad rakhega."}}
-    ]},
-    {"type": "say", "lines": [
-      {"speaker": "chintu", "text": "(phone) BHAI! Kisi ne tera auto wala video daala. 5,000 views! Bhai, tu trend kar raha hai!"},
-      {"speaker": "sheru", "text": "Trend nahi. Kaam kar raha hoon."}
-    ]},
-    {"type": "followers", "count": 5000, "toast": "Chintu ka channel: 5,000 followers!"},
-    {"type": "act", "do": [{"weather": "clear"}]}
+    {
+      "type": "act",
+      "do": [
+        {
+          "weather": "rain"
+        },
+        {
+          "hour": 13.0
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "MAHIM_DHABA",
+          "offset": [
+            3,
+            2
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "scooter_m07",
+          "class": "scooter",
+          "color": "#c0392b",
+          "anchor": "SCOOTER_SPAWN_M07",
+          "face_anchor": "DELIVERY_1"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "establishing",
+            "anchor": "MAHIM_DHABA",
+            "yaw": 2.6
+          },
+          "do": [
+            {
+              "title": "Mahim",
+              "sub": "Monsoon. Dopahar 1 baje."
+            },
+            {
+              "flash": 0.6
+            }
+          ],
+          "time": 3.2
+        },
+        {
+          "do": [
+            {
+              "hide_title": true
+            }
+          ],
+          "shot": {
+            "type": "two_shot",
+            "a": "sandu",
+            "b": "player"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Baarish dekh ke saare delivery boy gayab! Teen tiffin, teen ghar."
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Lal scooter le. Dhyan se, road pe paani hai. Brake pe bharosa kam, bhagwan pe zyada."
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Khaana garam pahuchega."
+          }
+        }
+      ]
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "scooter_m07",
+      "text": "Lal scooter pe baitho"
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "SCOOTER_SPAWN_M07"
+    },
+    {
+      "type": "timer",
+      "time": 420,
+      "fail": "Khaana thanda ho gaya! Customer ne order cancel kiya."
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "cust1",
+          "cast": "customer",
+          "anchor": "DELIVERY_1",
+          "offset": [
+            4.5,
+            3.5
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "DELIVERY_1",
+      "radius": 7,
+      "in_vehicle": "any",
+      "stop": true,
+      "text": "Tiffin 1 pahuchao",
+      "marker": "mission"
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "customer",
+          "text": "Itni baarish mein bhi time pe? Bhaiya, five star!"
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "cust1"
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "cust2",
+          "cast": "town_5",
+          "anchor": "DELIVERY_2",
+          "offset": [
+            4.5,
+            3.5
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "DELIVERY_2",
+      "radius": 7,
+      "in_vehicle": "any",
+      "stop": true,
+      "text": "Tiffin 2 pahuchao"
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "town_5",
+          "text": "Dal garam hai! Kaise kiya? Jaadu hai kya?"
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "cust2"
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "cust3",
+          "cast": "town_9",
+          "anchor": "DELIVERY_3",
+          "offset": [
+            4.5,
+            3.5
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "DELIVERY_3",
+      "radius": 7,
+      "in_vehicle": "any",
+      "stop": true,
+      "text": "Tiffin 3 pahuchao"
+    },
+    {
+      "type": "stop_timer"
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "town_9",
+          "text": "Shukriya bhai. Aur haan, Sion road pe ek auto paani mein phasa hai, koi madad nahi kar raha."
+        },
+        {
+          "speaker": "sheru",
+          "text": "Ab kar raha hai."
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "cust3"
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "stranded",
+          "anchor": "STRANDED_NPC",
+          "offset": [
+            2,
+            2
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "stuck_auto",
+          "class": "auto",
+          "anchor": "STRANDED_NPC",
+          "offset": [
+            -2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "STRANDED_NPC",
+      "radius": 6,
+      "on_foot": true,
+      "text": "Phase hue auto wale ki madad karo (scooter se utro)"
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "STRANDED_NPC"
+    },
+    {
+      "type": "mash",
+      "text": "Auto ko dhakka do! Tez dabao!",
+      "presses": 26,
+      "time": 10,
+      "drain": 1.8,
+      "must_win": true
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "do": [
+            {
+              "flash": 0.5
+            }
+          ],
+          "shot": {
+            "type": "two_shot",
+            "a": "stranded",
+            "b": "player"
+          },
+          "line": {
+            "speaker": "stranded",
+            "text": "Nikal gaya! Bhagwan bhala kare, bhai! Naam kya hai aapka?"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "{sheru}."
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "stranded"
+          },
+          "line": {
+            "speaker": "stranded",
+            "text": "{sheru} bhai... yaad rakhunga. Poora auto stand yaad rakhega."
+          }
+        }
+      ]
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "chintu",
+          "text": "BHAI! Kisi ne tera auto wala video daala. 5,000 views! Bhai, tu trend kar raha hai!",
+          "via": "phone"
+        },
+        {
+          "speaker": "sheru",
+          "text": "Trend nahi. Kaam kar raha hoon."
+        }
+      ]
+    },
+    {
+      "type": "followers",
+      "count": 5000,
+      "toast": "Chintu ka channel: 5,000 followers!"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "weather": "clear"
+        }
+      ]
+    }
   ]
 }

@@ -1,0 +1,283 @@
+{
+ "_note": "Voice bible. One entry per cast id; every line that character speaks follows this brief so the voice stays the same all game. 'timbre', 'pitch' and 'rate' drive the built-in babble voice (pitched syllables from audio/voice_syl) used until a recorded line exists at audio/voice/<cast id>/<line id>.ogg. Line ids and the full recording script come from tools/export_voice_script.py. Voices describe a performance to cast; they must not imitate or clone any real person's voice without that person's written consent.",
+ "default": {
+  "timbre": "mid",
+  "pitch": 1.0,
+  "rate": 9.0,
+  "brief": "Everyday Mumbaikar. Natural Bambaiya Hindi, medium pace."
+ },
+ "characters": {
+  "sheru": {
+   "timbre": "deep",
+   "pitch": 0.9,
+   "rate": 6.5,
+   "brief": "Late 20s to 30s. Low, calm baritone that never shouts; the quieter he gets, the more dangerous. Slow, deliberate pace with a beat of silence before the punchline. Dry, deadpan wit; a slight smile in the voice on one-liners. Bambaiya Hindi, clean diction.",
+   "signature": [
+    "Pause before the last word of a threat",
+    "Never raises volume; uses breath and weight instead",
+    "One-liners land flat, not jokey"
+   ],
+   "never": [
+    "Shouting",
+    "Fast rambling",
+    "Cartoon growls"
+   ],
+   "sample": "Main Bhai nahi hoon. Abhi sirf Sheru hoon.",
+   "casting": "Cast a deep, calm male voice actor to this brief. Using the reel voice artist's own voice is only possible with their written consent and a recording or licence agreement; no voice cloning without it."
+  },
+  "sandu": {
+   "timbre": "gruff",
+   "pitch": 0.95,
+   "rate": 10.5,
+   "brief": "Loud, warm best friend. Big chesty laugh, talks fast when excited, mechanic jokes. Heart on his sleeve; voice cracks when emotional.",
+   "signature": [
+    "Laughs at his own jokes",
+    "Says 'Bhai' constantly"
+   ],
+   "never": [
+    "Cold or sarcastic"
+   ],
+   "sample": "Bhai, dil ka engine theek hai, bas wallet ka battery down hai."
+  },
+  "chintu": {
+   "timbre": "high",
+   "pitch": 1.15,
+   "rate": 12.5,
+   "brief": "Teen hype-man and reel maker. Fast, bright, Gen-Z Hinglish, always half-narrating to his phone camera.",
+   "signature": [
+    "'Content hai content!'",
+    "Gasps and hype words"
+   ],
+   "never": [
+    "Slow or flat"
+   ],
+   "sample": "Bhai literally aura farming kar raha hai. Content hai content!"
+  },
+  "raja": {
+   "timbre": "mid",
+   "pitch": 0.95,
+   "rate": 8.5,
+   "brief": "Street-smart organiser in his 30s. Even, confident, speaks in proverbs. Later carries guilt: softer, slower, avoids finishing sentences.",
+   "signature": [
+    "Proverbs delivered like rules"
+   ],
+   "never": [
+    "Panicky"
+   ],
+   "sample": "Akela sher shikaar karta hai. Team sher sheher chalati hai."
+  },
+  "panther": {
+   "timbre": "deep",
+   "pitch": 0.82,
+   "rate": 5.0,
+   "brief": "Bodyguard. Very few words, very low, long pauses. Every line sounds like it cost him something.",
+   "signature": [
+    "Two or three words at a time",
+    "Silence as an answer"
+   ],
+   "never": [
+    "Chatter",
+    "Jokes"
+   ],
+   "sample": "Main kam bolta hoon."
+  },
+  "meera": {
+   "timbre": "female",
+   "pitch": 1.0,
+   "rate": 9.0,
+   "brief": "Late 20s, sharp and composed. Warm with Sheru early, guarded later. Speaks clearly, picks words carefully; never a damsel.",
+   "signature": [
+    "Calm even when hurt"
+   ],
+   "never": [
+    "Whiny"
+   ],
+   "sample": "Sapne dekhna bura nahi, Sheru. Bill bharna padta hai."
+  },
+  "asha_tai": {
+   "timbre": "female",
+   "pitch": 0.9,
+   "rate": 9.5,
+   "brief": "Chawl matriarch, 50s. Motherly but sharp-tongued, Marathi-tinged Bambaiya, scolds with love.",
+   "signature": [
+    "Feeds you before she lectures you"
+   ],
+   "never": [
+    "Soft-spoken"
+   ],
+   "sample": "Pehle kha le. Mumbai kal bhi yahin rahegi."
+  },
+  "gajju": {
+   "timbre": "raspy",
+   "pitch": 0.85,
+   "rate": 7.0,
+   "brief": "Old taxi-wala, 60s. Raspy, unhurried, a smoker's chuckle. Talks like he has seen the whole city change.",
+   "signature": [
+    "Long 'beta...'"
+   ],
+   "never": [
+    "Hurried"
+   ],
+   "sample": "Meter se chal, beta. Shortcut mein hi accident hota hai."
+  },
+  "dog_don": {
+   "timbre": "gruff",
+   "pitch": 1.05,
+   "rate": 11.0,
+   "brief": "Loud, insecure gang boss. Barks his lines, dog puns, laughs too long at his own threats. Cracks into a yelp when scared.",
+   "signature": [
+    "Short barked words",
+    "Over-the-top threats"
+   ],
+   "never": [
+    "Calm"
+   ],
+   "sample": "Is gali mein sirf ek hi bhaunkta hai. Main."
+  },
+  "dholu": {
+   "timbre": "deep",
+   "pitch": 0.8,
+   "rate": 6.0,
+   "brief": "Big, slow enforcer. Heavy, flat, menacing; repeats questions instead of answering.",
+   "signature": [
+    "Slow repeats"
+   ],
+   "never": [
+    "Clever wordplay"
+   ],
+   "sample": "Naam kya hai tera? Hafta kab dega?"
+  },
+  "kala_don": {
+   "timbre": "smooth",
+   "pitch": 0.88,
+   "rate": 7.0,
+   "brief": "Cold, polite, frightening. Soft velvet voice, perfect manners, smiles while threatening. Never in a hurry.",
+   "signature": [
+    "Polite words, deadly meaning"
+   ],
+   "never": [
+    "Yelling"
+   ],
+   "sample": "Sher bahut dekhe. Sab ki khaal deewar pe hai."
+  },
+  "fox_seth": {
+   "timbre": "smooth",
+   "pitch": 1.08,
+   "rate": 10.0,
+   "brief": "Posh businessman. English-mixed, nasal sneer, calls everyone 'darling'. Laughs through his nose.",
+   "signature": [
+    "'Darling'"
+   ],
+   "never": [
+    "Street slang without irony"
+   ],
+   "sample": "Darling, boli mein dil nahi, balance chahiye."
+  },
+  "bagha": {
+   "timbre": "gruff",
+   "pitch": 0.9,
+   "rate": 8.0,
+   "brief": "Kidnapper and muscle. Hissing, low, enjoys fear. Whispers his worst lines.",
+   "signature": [
+    "Whispered threats"
+   ],
+   "never": [
+    "Comic"
+   ],
+   "sample": "Sultan ka hukum hai."
+  },
+  "sultan": {
+   "timbre": "deep",
+   "pitch": 0.75,
+   "rate": 5.5,
+   "brief": "Masked villain. Barely heard; a low, processed-sounding whisper behind the mask. Identity hidden, so no accent tells.",
+   "signature": [
+    "Heard more than seen"
+   ],
+   "never": [
+    "Long speeches"
+   ],
+   "sample": "Hisaab baaki hai."
+  },
+  "boli_master": {
+   "timbre": "mid",
+   "pitch": 1.05,
+   "rate": 11.0,
+   "brief": "Auctioneer showman. Rapid-fire, theatrical, rising pitch with every bid, loves big Hindi number words.",
+   "signature": [
+    "Rising excitement on numbers"
+   ],
+   "never": [
+    "Monotone"
+   ],
+   "sample": "Deviyon aur sajjano! Aaj ka aakhri lot... LOT 47!"
+  },
+  "bhainsa": {
+   "timbre": "gruff",
+   "pitch": 0.8,
+   "rate": 7.5,
+   "brief": "Moneylender don. Thick, heavy, chews his words; every sentence is about money.",
+   "signature": [
+    "Counts while talking"
+   ],
+   "never": [
+    "Fast"
+   ],
+   "sample": "Byaaj kabhi sota nahi."
+  },
+  "tigu": {
+   "timbre": "mid",
+   "pitch": 1.05,
+   "rate": 10.0,
+   "brief": "Young cocky street racer. Quick, teasing, cocky.",
+   "sample": "Pakad sake toh pakad."
+  },
+  "landlord": {
+   "timbre": "raspy",
+   "pitch": 1.1,
+   "rate": 9.0,
+   "brief": "Stingy landlord goat. Nasal, bleating complaints, counts every rupee.",
+   "sample": "Rs 47 mein toh chai bhi aadhi milti hai."
+  },
+  "shopkeeper": {
+   "timbre": "gruff",
+   "pitch": 0.95,
+   "rate": 8.5,
+   "brief": "Kirana Kaka. Friendly neighbourhood grocer, gossip, remembers everyone's credit.",
+   "sample": "Udhaar band hai, par tere liye... aaj ke liye chalega."
+  },
+  "officer": {
+   "timbre": "gruff",
+   "pitch": 0.9,
+   "rate": 8.0,
+   "brief": "Havaldar. Tired, bored authority; perks up only for a bribe.",
+   "sample": "Kya chal raha hai yahan?"
+  },
+  "abba": {
+   "timbre": "deep",
+   "pitch": 0.92,
+   "rate": 7.0,
+   "brief": "Sheru's father (flashbacks only). Warm, gentle baritone; the voice Sheru will grow into.",
+   "sample": "Meter imaandari se chalta hai, beta."
+  },
+  "chota_sheru": {
+   "timbre": "high",
+   "pitch": 1.4,
+   "rate": 10.0,
+   "brief": "Sheru's cub. Small, brave, tries to sound like his father.",
+   "sample": "Papa aayenge."
+  },
+  "crowd": {
+   "timbre": "mid",
+   "pitch": 1.0,
+   "rate": 10.0,
+   "brief": "Many voices; use crowd SFX (gasp, laugh, cheer) under the babble."
+  },
+  "narrator": {
+   "timbre": "none",
+   "pitch": 1.0,
+   "rate": 0.0,
+   "brief": "Stage directions only; not voiced."
+  }
+ }
+}

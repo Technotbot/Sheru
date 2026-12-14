@@ -74,6 +74,9 @@ func setup(id: String, outfit_override: String = "") -> void:
 	_model_glasses = null
 	_build(c)
 	var model_path := str(c.get("model", ""))
+	# outfit-specific sculpt: the rich prologue suit vs the Chapter 1 street clothes
+	if outfit != "white_suit" and c.has("model_street") and ResourceLoader.exists(str(c["model_street"])):
+		model_path = str(c["model_street"])
 	if model_path != "" and ResourceLoader.exists(model_path):
 		_use_model(model_path, c)
 	else:
@@ -598,13 +601,54 @@ func set_glasses(on: bool) -> void:
 
 func punch(heavy: bool) -> void:
 	punch_t = 0.34 if heavy else 0.24
+	if is_inside_tree():
+		Audio.play_varied("whoosh", global_position, -10.0)
 	punch_heavy = heavy
 	_punch_left = false if heavy else not _punch_left
 
 var _punch_left := false
 
+## Jump straight into the current pose (props, seated extras, drivers): one
+## animate() call only starts the blend, so the body would stay half-standing.
+func settle() -> void:
+	for i in 20:
+		animate(0.0, 0.1)
+
+## Height of the top of the head (ears and mane included) above this model's
+## origin, in the parent's units, for the current (settled) pose.
+func head_top() -> float:
+	if head == null:
+		return height
+	var local_head := to_local(head.global_position)
+	return (local_head.y + 0.36) * scale.y
+
 func set_emotion(e: String) -> void:
 	emotion = e
+
+## Acting: a short upper-body gesture layered over the current pose.
+## point / shrug / cross_arms / fist / open_arms / head_down / nod / facepalm
+var gesture := ""
+var _gest_t := 0.0
+var _gest_len := 0.0
+const GESTURES := ["point", "shrug", "cross_arms", "fist", "open_arms", "head_down", "nod", "facepalm"]
+
+func play_gesture(g: String, length: float = 2.2) -> void:
+	if not g in GESTURES:
+		return
+	gesture = g
+	_gest_t = 0.0
+	_gest_len = maxf(length, 0.6)
+
+## Turn the head toward a world point (cutscene listeners watch the speaker).
+var look_on := false
+var look_pos := Vector3.ZERO
+
+func look_at_point(p: Vector3) -> void:
+	look_on = true
+	look_pos = p
+
+func clear_look() -> void:
+	look_on = false
 
 ## Flinch when hit (from_front: the blow came from in front of the character).
 func hit_react(heavy: bool = false, from_front: bool = true) -> void:
@@ -641,7 +685,7 @@ func animate(speed: float, delta: float) -> void:
 	var head_x := 0.0
 	var head_y := 0.0
 	var hips_x := 0.0
-	var moving := speed > 0.15 and not (pose in ["sit", "ride", "knocked"])
+	var moving := speed > 0.15 and not (pose in ["sit", "drive", "ride", "knocked"])
 	if moving:
 		var run := clampf((speed - 2.2) / 3.5, 0.0, 1.0)
 		var amp := lerpf(0.42, 0.72, run) * clampf(speed / 1.3, 0.35, 1.0)
@@ -682,12 +726,31 @@ func animate(speed: float, delta: float) -> void:
 			hip_r = 1.5
 			kn_l = -1.5
 			kn_r = -1.5
-			sh_l = 0.45
-			sh_r = 0.45
-			el_l = 0.9
-			el_r = 0.9
+			# hands resting on the thighs / armrests, not held out in front
+			sh_l = 0.18
+			sh_r = 0.18
+			el_l = 1.15
+			el_r = 1.15
+			sh_lz = -0.16
+			sh_rz = 0.16
 			body_y = 0.55
 			lean = 0.05
+		"drive":
+			# low car seat: legs stretched to the pedals, reclined back,
+			# hands on the wheel. Keeps the head under the roof line.
+			hip_l = 1.3
+			hip_r = 1.3
+			kn_l = -0.75
+			kn_r = -0.75
+			sh_l = 0.95
+			sh_r = 0.95
+			el_l = 0.55
+			el_r = 0.55
+			sh_lz = 0.1
+			sh_rz = -0.1
+			body_y = 0.42
+			lean = -0.12
+			head_x = 0.08
 		"ride":
 			hip_l = 1.2
 			hip_r = 1.2
@@ -754,6 +817,48 @@ func animate(speed: float, delta: float) -> void:
 			el_r = 2.15
 			sh_rz = -0.3
 			head_x = -0.12
+	# acting gesture, blended in and out over the pose
+	if gesture != "":
+		_gest_t += delta
+		var gw := clampf(_gest_t / 0.25, 0.0, 1.0) * clampf((_gest_len - _gest_t) / 0.35, 0.0, 1.0)
+		if _gest_t >= _gest_len:
+			gesture = ""
+		var g := {}
+		match gesture:
+			"point":
+				g = {"sh_r": 1.45, "el_r": 0.12, "sh_rz": 0.05, "hx": 0.05, "lean": 0.06}
+			"shrug":
+				g = {"sh_l": 0.3, "sh_r": 0.3, "el_l": 1.45, "el_r": 1.45, "sh_lz": -0.5, "sh_rz": 0.5, "hx": 0.08, "hy": 0.18}
+			"cross_arms":
+				g = {"sh_l": 0.6, "sh_r": 0.6, "el_l": 2.05, "el_r": 2.05, "sh_lz": 0.32, "sh_rz": -0.32, "hx": 0.1}
+			"fist":
+				g = {"sh_r": 2.1, "el_r": 1.7, "sh_rz": 0.12, "sh_l": 0.3, "el_l": 0.9, "lean": 0.08, "hx": -0.05}
+			"open_arms":
+				g = {"sh_l": 0.75, "sh_r": 0.75, "el_l": 0.35, "el_r": 0.35, "sh_lz": -0.85, "sh_rz": 0.85, "hx": 0.12, "lean": -0.05}
+			"head_down":
+				g = {"sh_l": 0.02, "sh_r": 0.02, "el_l": 0.25, "el_r": 0.25, "hx": -0.38, "lean": 0.1}
+			"nod":
+				g = {"hx": -0.12 + 0.16 * sin(_gest_t * 9.0)}
+			"facepalm":
+				g = {"sh_r": 1.85, "el_r": 2.35, "sh_rz": -0.38, "hx": -0.25, "lean": 0.06}
+		sh_l = lerpf(sh_l, float(g.get("sh_l", sh_l)), gw)
+		sh_r = lerpf(sh_r, float(g.get("sh_r", sh_r)), gw)
+		el_l = lerpf(el_l, float(g.get("el_l", el_l)), gw)
+		el_r = lerpf(el_r, float(g.get("el_r", el_r)), gw)
+		sh_lz = lerpf(sh_lz, float(g.get("sh_lz", sh_lz)), gw)
+		sh_rz = lerpf(sh_rz, float(g.get("sh_rz", sh_rz)), gw)
+		head_x = lerpf(head_x, float(g.get("hx", head_x)), gw)
+		head_y = lerpf(head_y, float(g.get("hy", head_y)), gw)
+		lean += float(g.get("lean", 0.0)) * gw
+	# look at a point (listeners watch the speaker), within neck limits
+	if look_on and pose != "knocked":
+		var lp := global_transform.affine_inverse() * look_pos
+		var hl := lp - Vector3(0, 1.75, 0)
+		var yaw := clampf(atan2(-hl.x, -hl.z), -1.1, 1.1)
+		var pitch := clampf(atan2(hl.y, Vector2(hl.x, hl.z).length()), -0.4, 0.4)
+		head_y = yaw * 0.75 + head_y * 0.25
+		head_x = pitch * 0.8 + head_x * 0.3
+		twist += yaw * 0.2
 	# punches: wind-up, snap out, recover (jab alternates hands; heavy = right hook)
 	if punch_t > 0.0:
 		punch_t -= delta
@@ -837,6 +942,7 @@ func _use_model(path: String, c: Dictionary) -> void:
 	_brow_base.clear()
 	mouth = null
 	add_child(inst)
+	MaterialFX.enhance(inst)
 	_skel = inst.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	_model_glasses = inst.find_child("Glasses", true, false) as Node3D
 	if _model_glasses:
@@ -845,6 +951,8 @@ func _use_model(path: String, c: Dictionary) -> void:
 	_hips_rest = hips.position
 	var pivs := {"hips": hips, "torso": torso, "head": head, "arm_l": arm_l, "elbow_l": elbow_l, "arm_r": arm_r,
 		"elbow_r": elbow_r, "leg_l": leg_l, "knee_l": knee_l, "leg_r": leg_r, "knee_r": knee_r}
+	if tail:
+		pivs["tail"] = tail
 	for i in _skel.get_bone_count():
 		_rest_global[i] = _skel.get_bone_global_rest(i)
 		var bn := _skel.get_bone_name(i)

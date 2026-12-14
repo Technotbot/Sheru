@@ -76,16 +76,117 @@ func start(new_game: bool) -> void:
 
 func _process(delta: float) -> void:
 	_update_sky()
+	_amb_t -= delta
+	if _amb_t <= 0.0:
+		_amb_t = 0.5
+		_update_ambience()
 	if rain and camera_rig and camera_rig.cam:
 		var c := get_viewport().get_camera_3d()
 		if c:
 			rain.global_position = c.global_position + Vector3(0, 8, 0)
+			# no rain indoors: interiors (auction hall, rooms, shops) sit far above
+			# the street or register themselves in the "interior" group
+			rain.emitting = Clock.weather == "rain" and not is_indoors(c.global_position)
+			rain.visible = rain.emitting
 	GameState.last_position = player.global_position if player.vehicle == null else player.vehicle.global_position
 	GameState.has_position = player.global_position.y < 100.0
 	GameState.player_health = player.health
 	chashma_cd = maxf(0.0, chashma_cd - delta)
 	if Input.is_action_just_pressed("chashma"):
 		try_chashma()
+
+## True when p is inside an interior: the floating interiors above y=300, or
+## any Area3D in the "interior" group (shops and rooms built at street level).
+func is_indoors(p: Vector3) -> bool:
+	if p.y > 300.0:
+		return true
+	for a: Node in get_tree().get_nodes_in_group("interior"):
+		if a is Area3D:
+			for cs: Node in a.get_children():
+				if cs is CollisionShape3D and (cs as CollisionShape3D).shape is BoxShape3D:
+					var local := (cs as Node3D).global_transform.affine_inverse() * p
+					var half := ((cs as CollisionShape3D).shape as BoxShape3D).size * 0.5
+					if absf(local.x) < half.x and absf(local.y) < half.y and absf(local.z) < half.z:
+						return true
+	return false
+
+# ------------------------------------------------------------ seats
+## Nobody ever sits on thin air: a sitting actor is moved onto the nearest
+## seat (chairs register themselves in the "seat" group), and if there is no
+## seat nearby, a fitting one is placed under them (a stone bench on the sea
+## front, a red plastic chair anywhere else).
+func ensure_seat(a: Node3D) -> void:
+	if a == null or (a is Player and (a as Player).vehicle != null):
+		return
+	var best: Node3D = null
+	var bd := 2.2
+	for s: Node3D in get_tree().get_nodes_in_group("seat"):
+		var tb: Variant = s.get_meta("taken_by") if s.has_meta("taken_by") else null
+		if tb != null and is_instance_valid(tb) and tb != a:
+			continue
+		var d := Vector2(s.global_position.x - a.global_position.x, s.global_position.z - a.global_position.z).length()
+		if d < bd and absf(s.global_position.y - a.global_position.y) < 0.8:
+			bd = d
+			best = s
+	if best == null:
+		var prop := "stone_bench" if _distance_to_sea(a.global_position) < 12.0 else "plastic_chair"
+		var holder := Node3D.new()
+		holder.name = "AutoSeat"
+		add_child(holder)
+		holder.global_position = a.global_position
+		holder.rotation.y = a.global_rotation.y
+		PropKit.inst(holder, prop, Vector3.ZERO)
+		holder.add_to_group("seat")
+		best = holder
+	for s2: Node3D in get_tree().get_nodes_in_group("seat"):
+		if s2.has_meta("taken_by") and s2.get_meta("taken_by") == a:
+			s2.remove_meta("taken_by")
+	best.set_meta("taken_by", a)
+	a.global_position = Vector3(best.global_position.x, best.global_position.y + 0.02, best.global_position.z)
+	a.global_rotation.y = best.global_rotation.y
+
+# ------------------------------------------------------------ ambience
+var _amb_t := 0.0
+var _thunder_t := 20.0
+
+## Ambience layers follow where the camera is: inside the auction hall (it sits
+## high above the map), on the sea front, or in the streets; rain on top.
+func _update_ambience() -> void:
+	var c := get_viewport().get_camera_3d()
+	if c == null:
+		return
+	var p := c.global_position
+	var indoors := is_indoors(p)
+	var raining := Clock.weather == "rain"
+	if indoors:
+		Audio.layer("room", -10.0)
+		Audio.layer("murmur", -14.0 if cutscenes.playing else -12.0)
+		Audio.layer_off("city")
+		Audio.layer_off("sea")
+		Audio.layer_off("rain")
+		Audio.layer_off("wind")
+		return
+	Audio.layer_off("room")
+	Audio.layer_off("murmur")
+	# sea front: the coast runs along the map's west side (sea plane west of x ~ 0..)
+	var sea_d := _distance_to_sea(p)
+	Audio.layer("sea", lerpf(-6.0, -40.0, clampf(sea_d / 120.0, 0.0, 1.0)))
+	Audio.layer("city", lerpf(-20.0, -9.0, clampf(sea_d / 150.0, 0.0, 1.0)))
+	Audio.layer("wind", -18.0 if p.y > 25.0 else -40.0)
+	if raining:
+		Audio.layer("rain", -4.0)
+		_thunder_t -= 0.5
+		if _thunder_t <= 0.0:
+			_thunder_t = randf_range(18.0, 45.0)
+			Audio.play("thunder", null, randf_range(-10.0, -3.0), randf_range(0.85, 1.1))
+	else:
+		Audio.layer_off("rain")
+
+func _distance_to_sea(p: Vector3) -> float:
+	## The sea lies west of the coastline (Marine Drive), see RoadGraph.coast_x.
+	if graph == null:
+		return 1e6
+	return maxf(0.0, p.x - graph.coast_x(p.z))
 
 # ------------------------------------------------------------ chashma move
 
@@ -102,6 +203,7 @@ func try_chashma() -> bool:
 	player.model.set_glasses(true)
 	player.model.pose = "chashma"
 	hud.sting("chashma")
+	Audio.play("slowmo")
 	camera_rig.shake = 0.6
 	Engine.time_scale = 0.3
 	Analytics.event("chashma_used")
@@ -271,6 +373,8 @@ func run_action(act: Dictionary, instant: bool = false) -> void:
 		if actors.has(id) and is_instance_valid(actors[id]):
 			actors[id].queue_free()
 		var pos := _anchor_with_offset(act)
+		if not act.has("pose") and not act.get("exact", false):
+			pos = free_spot(pos)
 		var npc := spawn_npc(str(act.get("cast", id)), pos, str(act.get("role", "story")))
 		npc.mission_tag = "mission"
 		if act.has("outfit"):
@@ -282,7 +386,9 @@ func run_action(act: Dictionary, instant: bool = false) -> void:
 			_face(npc, str(act["face"]))
 		if act.has("pose"):
 			npc.model.pose = str(act["pose"])
-			npc.model.animate(0, 0.016)
+			if npc.model.pose == "sit":
+				ensure_seat(npc)
+			npc.model.settle()
 	if act.has("despawn"):
 		var a = get_actor(str(act["despawn"]))
 		if a:
@@ -324,6 +430,8 @@ func run_action(act: Dictionary, instant: bool = false) -> void:
 		var p := get_actor(str(act.get("actor", "player")))
 		if p and p.get("model"):
 			p.model.pose = str(act["pose"])
+			if p.model.pose == "sit":
+				ensure_seat(p)
 	if act.has("glasses"):
 		var g := get_actor(str(act["glasses"]))
 		if g and g.get("model"):
@@ -358,15 +466,22 @@ func run_action(act: Dictionary, instant: bool = false) -> void:
 				player.rotation.y = atan2(-d.x, -d.z)
 			camera_rig.snap()
 		elif tgt:
-			tgt.global_position = tp
+			tgt.global_position = free_spot(tp) if (tgt is NPC and not act.get("exact", false)) else tp
 			if act.has("yaw"):
 				tgt.rotation.y = deg_to_rad(float(act["yaw"]))
+			if act.has("face_anchor"):
+				var fd := Registry.anchor_pos(str(act["face_anchor"])) - tp
+				tgt.rotation.y = atan2(-fd.x, -fd.z)
+				if tgt is NPC:
+					(tgt as NPC).set_idle_facing(null)
 	if act.has("vehicle"):
 		var vid := str(act["vehicle"])
 		var vp := _anchor_with_offset(act)
 		var facing := Vector3.FORWARD
 		if act.has("face_anchor"):
 			facing = Registry.anchor_pos(str(act["face_anchor"])) - vp
+		elif act.has("yaw"):
+			facing = Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(float(act["yaw"])))
 		var v := spawn_vehicle(str(act.get("class", "hatchback")), vp, facing, str(act.get("color", "")))
 		v.mission_owned = true
 		actors[vid] = v
@@ -442,6 +557,32 @@ func _face(n: Node3D, target_id: String) -> void:
 		n.rotation.y = atan2(-d2.x, -d2.z)
 		if n is NPC:
 			(n as NPC).face_target = t
+
+## Story actors never stand on counters, crates, benches or car roofs: if the
+## spot is inside something solid, step to the nearest clear floor nearby.
+func free_spot(pos: Vector3) -> Vector3:
+	var space := get_world_3d().direct_space_state
+	var q := PhysicsShapeQueryParameters3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.32
+	cap.height = 1.45
+	q.shape = cap
+	for ring in 8:
+		var r := ring * 0.6
+		var steps := 1 if ring == 0 else 10 + ring * 2
+		for k in steps:
+			var a := TAU * k / steps
+			var p := pos + Vector3(cos(a) * r, 0, sin(a) * r)
+			q.transform = Transform3D(Basis.IDENTITY, p + Vector3(0, 1.0, 0))
+			var blocked := false
+			for h: Dictionary in space.intersect_shape(q, 6):
+				var col: Object = h["collider"]
+				if col is StaticBody3D or col is RigidBody3D:
+					blocked = true
+					break
+			if not blocked:
+				return p
+	return pos
 
 func _anchor_with_offset(act: Dictionary) -> Vector3:
 	var p := Vector3.ZERO

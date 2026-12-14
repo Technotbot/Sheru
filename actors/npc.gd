@@ -201,15 +201,33 @@ func _chase(_delta: float) -> Vector3:
 func _follow() -> Vector3:
 	if target == null or not is_instance_valid(target):
 		return Vector3.ZERO
-	var to := target.global_position - global_position
+	var goal := target.global_position
+	if follow_slot != Vector3.ZERO:
+		# escort formation: keep a slot beside/behind the target, turned with it
+		var fb: Basis = target.global_transform.basis
+		var tm = target.get("model")
+		if tm is Node3D:
+			fb = (tm as Node3D).global_transform.basis
+		var flat := Vector3(fb.z.x, 0, fb.z.z).normalized()
+		if flat.length() < 0.1:
+			flat = Vector3.BACK
+		var right := Vector3.UP.cross(flat).normalized()
+		goal = target.global_position + right * follow_slot.x + flat * follow_slot.z
+	var to := goal - global_position
 	to.y = 0
 	var d := to.length()
 	if d > 30.0:
-		global_position = target.global_position - to.normalized() * 2.0
+		global_position = goal
 		return Vector3.ZERO
-	if d < 2.2:
+	var stop_r := 0.6 if follow_slot != Vector3.ZERO else 2.2
+	if d < stop_r:
+		if follow_slot != Vector3.ZERO and target.has_method("get") :
+			face_target = null
 		return Vector3.ZERO
-	return to.normalized() * (speed_run if d > 6.0 else 2.6)
+	var tv = target.get("velocity")
+	var tspeed: float = (tv as Vector3).length() if tv is Vector3 else 0.0
+	var spd := speed_run if d > 6.0 else clampf(maxf(tspeed, d * 1.6), 1.2, speed_run)
+	return to.normalized() * spd
 
 func _can_see(t: Node3D) -> bool:
 	var space := get_world_3d().direct_space_state
@@ -222,6 +240,7 @@ func take_hit(dmg: float, from: Vector3, heavy: bool, attacker: Node = null) -> 
 	if dead:
 		return
 	health -= dmg
+	Audio.play_varied("punch_heavy" if heavy or dmg > 20.0 else "punch_light", global_position)
 	var push := global_position - from
 	push.y = 0
 	var to_att := -push.normalized()
@@ -253,6 +272,15 @@ func knock_out() -> void:
 	dead = true
 	knocked_time = 8.0
 	model.pose = "knocked"
+	# never fall on top of someone already down: slide clear and lie pointing away
+	for o in get_tree().get_nodes_in_group("npc"):
+		if o != self and o is NPC and (o as NPC).dead:
+			var d: Vector3 = global_position - (o as NPC).global_position
+			d.y = 0.0
+			if d.length() < 1.9:
+				var away := d.normalized() if d.length() > 0.05 else Vector3(1, 0, 0)
+				global_position = (o as NPC).global_position + away * 1.9 + Vector3(0, global_position.y - (o as NPC).global_position.y, 0)
+				rotation.y = atan2(-away.x, -away.z)
 	remove_from_group("damageable")
 	defeated.emit(self)
 
@@ -286,8 +314,11 @@ func _alert_nearby(attacker: Node) -> void:
 			if n.role == "ped":
 				n.flee_from(attacker)
 
-func set_follow(t: Node3D) -> void:
+var follow_slot := Vector3.ZERO   # escort position relative to the target's facing
+
+func set_follow(t: Node3D, slot: Vector3 = Vector3.ZERO) -> void:
 	target = t
+	follow_slot = slot
 	state = "follow"
 
 func set_idle_facing(t: Node3D) -> void:

@@ -20,7 +20,8 @@
      "mouth_open": true,
      "glasses_frame": "#d4a640",
      "build": 1.15,
-     "model": "res://art/sheru/sheru.glb"
+     "model": "res://art/sheru/sheru.glb",
+        "model_street": "res://art/sheru/sheru_street.glb"
     },
     "sandu": {
      "name": "Sandu",
@@ -29,7 +30,8 @@
      "clothes": "#3c5a7a",
      "pants": "#2c3e55",
      "height": 2.0,
-     "build": 1.35
+     "build": 1.35,
+     "model": "res://art/sandu/sandu.glb"
     },
     "raja": {
      "name": "Raja Bhai",
@@ -38,7 +40,9 @@
      "mane": "#7a3418",
      "clothes": "#7a2020",
      "pants": "#2a2a2a",
-     "height": 1.85
+     "height": 1.85,
+     "style": "suit",
+     "model": "res://art/raja/raja.glb"
     },
     "panther": {
      "name": "Kaala Panther",
@@ -47,7 +51,9 @@
      "clothes": "#16161a",
      "pants": "#121215",
      "height": 1.88,
-     "eyes": "#7fbf3a"
+     "eyes": "#7fbf3a",
+     "style": "suit",
+     "model": "res://art/panther/panther.glb"
     },
     "chintu": {
      "name": "Chintu",
@@ -55,7 +61,8 @@
      "body": "#8a6240",
      "clothes": "#2c8a5a",
      "pants": "#3a3a52",
-     "height": 1.5
+     "height": 1.5,
+     "model": "res://art/chintu/chintu.glb"
     },
     "meera": {
      "name": "Meera",
@@ -63,7 +70,9 @@
      "body": "#e2c08a",
      "clothes": "#b23a6a",
      "pants": "#5a2440",
-     "height": 1.75
+     "height": 1.75,
+     "female": true,
+     "model": "res://art/meera/meera.glb"
     },
     "asha_tai": {
      "name": "Asha Tai",
@@ -71,7 +80,10 @@
      "body": "#b88a5c",
      "clothes": "#2f7a6a",
      "pants": "#2f7a6a",
-     "height": 1.6
+     "height": 1.6,
+     "style": "saree",
+     "female": true,
+     "model": "res://art/asha_tai/asha_tai.glb"
     },
     "gajju": {
      "name": "Gajju",
@@ -80,7 +92,9 @@
      "clothes": "#e8e2cf",
      "pants": "#6b5a42",
      "height": 2.0,
-     "build": 1.4
+     "build": 1.4,
+     "style": "kurta",
+     "model": "res://art/gajju/gajju.glb"
     },
     "dog_don": {
      "name": "Dog Don",
@@ -88,7 +102,8 @@
      "body": "#6b4a2e",
      "clothes": "#9c3a26",
      "pants": "#1f1f1f",
-     "height": 1.8
+     "height": 1.8,
+     "model": "res://art/dog_don/dog_don.glb"
     },
     "dholu": {
      "name": "Dholu",
@@ -97,7 +112,8 @@
      "clothes": "#9c3a26",
      "pants": "#2a2a2a",
      "height": 1.85,
-     "build": 1.2
+     "build": 1.2,
+     "model": "res://art/dholu/dholu.glb"
     },
     "tigu": {
      "name": "Tigu",
@@ -105,7 +121,8 @@
      "body": "#e07b24",
      "clothes": "#111111",
      "pants": "#111111",
-     "height": 1.88
+     "height": 1.88,
+     "model": "res://art/tigu/tigu.glb"
     },
     "bhainsa": {
      "name": "Bhainsa Don",
@@ -114,7 +131,8 @@
      "clothes": "#2f5a35",
      "pants": "#1f2a1f",
      "height": 2.0,
-     "build": 1.4
+     "build": 1.4,
+     "model": "res://art/bhainsa/bhainsa.glb"
     },
     "kala_don": {
      "name": "Kala Don",
@@ -124,7 +142,9 @@
      "clothes": "#c0c0c8",
      "pants": "#16161a",
      "height": 1.95,
-     "eyes": "#c23a2a"
+     "eyes": "#c23a2a",
+     "style": "suit",
+     "model": "res://art/kala_don/kala_don.glb"
     },
     "bagha": {
      "name": "Bagha",
@@ -132,7 +152,9 @@
      "body": "#c86a1c",
      "clothes": "#2a2a2e",
      "pants": "#16161a",
-     "height": 1.95
+     "height": 1.95,
+     "style": "suit",
+     "model": "res://art/bagha/bagha.glb"
     },
     "fox_seth": {
      "name": "Fox Seth",
@@ -140,7 +162,9 @@
      "body": "#d4702a",
      "clothes": "#c9a227",
      "pants": "#3b2f12",
-     "height": 1.78
+     "height": 1.78,
+     "style": "suit",
+     "model": "res://art/fox_seth/fox_seth.glb"
     },
     "landlord": {
      "name": "Malik Bakre",
@@ -148,7 +172,8 @@
      "body": "#cfc6b6",
      "clothes": "#6a5a3a",
      "pants": "#3a3020",
-     "height": 1.65
+     "height": 1.65,
+     "model": "res://art/landlord/landlord.glb"
     },
     "shopkeeper": {
      "name": "Kirana Kaka",
@@ -156,7 +181,8 @@
      "body": "#6a4a32",
      "clothes": "#d8d0b0",
      "pants": "#4a4a4a",
-     "height": 1.75
+     "height": 1.75,
+     "model": "res://art/shopkeeper/shopkeeper.glb"
     },
     "passenger": {
      "name": "Passenger",
@@ -164,7 +190,8 @@
      "body": "#a07850",
      "clothes": "#3a5a8a",
      "pants": "#2a2a3a",
-     "height": 1.7
+     "height": 1.7,
+     "model": "res://art/passenger/passenger.glb"
     },
     "goon": {
      "name": "Kutta Gang goon",
@@ -172,15 +199,18 @@
      "body": "#7a5a3a",
      "clothes": "#9c3a26",
      "pants": "#222222",
-     "height": 1.8
+     "height": 1.8,
+     "model": "res://art/goon/goon.glb"
     },
     "officer": {
      "name": "Havaldar",
      "species": "bear",
      "body": "#5a4030",
-     "clothes": "#c9b58a",
-     "pants": "#c9b58a",
-     "height": 1.85
+     "clothes": "#b39c6a",
+     "pants": "#a8915f",
+     "height": 1.85,
+     "style": "uniform",
+     "model": "res://art/officer/officer.glb"
     },
     "stranded": {
      "name": "Auto driver",
@@ -188,7 +218,8 @@
      "body": "#bfb6a6",
      "clothes": "#7a6a4a",
      "pants": "#3a3a3a",
-     "height": 1.65
+     "height": 1.65,
+     "model": "res://art/stranded/stranded.glb"
     },
     "sultan": {
      "name": "Naqaabposh",
@@ -199,7 +230,9 @@
      "pants": "#151518",
      "coat": "#202024",
      "ring": true,
-     "height": 1.95
+     "height": 1.95,
+     "style": "coat",
+     "model": "res://art/sultan/sultan.glb"
     },
     "boli_master": {
      "name": "Boli Baba",
@@ -207,7 +240,10 @@
      "body": "#b88a5c",
      "clothes": "#141416",
      "pants": "#141416",
-     "height": 1.7
+     "height": 1.7,
+     "style": "tux",
+     "antlers": true,
+     "model": "res://art/boli_master/boli_master.glb"
     },
     "chota_sheru": {
      "name": "Chota Sheru",
@@ -217,7 +253,8 @@
      "clothes": "#f2efe6",
      "pants": "#d8cfbf",
      "height": 0.95,
-     "eyes": "#d4901c"
+     "eyes": "#d4901c",
+     "model": "res://art/chota_sheru/chota_sheru.glb"
     },
     "rich_guest": {
      "name": "Mehmaan",
@@ -225,7 +262,9 @@
      "body": "#7a5a3a",
      "clothes": "#2a2a3a",
      "pants": "#1a1a24",
-     "height": 1.8
+     "height": 1.8,
+     "style": "suit",
+     "model": "res://art/rich_guest/rich_guest.glb"
     },
     "abba": {
      "name": "Abba",
@@ -234,7 +273,9 @@
      "mane": "#9a8a70",
      "clothes": "#e8d24a",
      "pants": "#2a2a2a",
-     "height": 1.82
+     "height": 1.82,
+     "style": "kurta",
+     "model": "res://art/abba/abba.glb"
     },
     "crowd": {
      "name": "Bheed",
@@ -242,7 +283,8 @@
      "body": "#6a5a4a",
      "clothes": "#3a3a4a",
      "pants": "#222",
-     "height": 1.8
+     "height": 1.8,
+     "model": "res://art/crowd/crowd.glb"
     },
     "customer": {
      "name": "Customer",
@@ -250,7 +292,308 @@
      "body": "#c8b89a",
      "clothes": "#6a4a8a",
      "pants": "#333",
-     "height": 1.7
+     "height": 1.7,
+     "model": "res://art/customer/customer.glb"
+    },
+    "town_0": {
+     "name": "Mumbaikar",
+     "species": "deer",
+     "body": "#a07850",
+     "clothes": "#3a5a8a",
+     "pants": "#2a2a3a",
+     "height": 1.6,
+     "style": "shirt",
+     "model": "res://art/town_0/town_0.glb",
+     "poly": "low"
+    },
+    "town_1": {
+     "name": "Mumbaikar",
+     "species": "goat",
+     "body": "#8a6a4a",
+     "clothes": "#f0f0f0",
+     "pants": "#4a3a2a",
+     "height": 1.66,
+     "style": "shirt",
+     "model": "res://art/town_1/town_1.glb",
+     "poly": "low"
+    },
+    "town_2": {
+     "name": "Mumbaikar",
+     "species": "bear",
+     "body": "#c9a06a",
+     "clothes": "#e0a030",
+     "pants": "#3a3a3a",
+     "height": 1.72,
+     "style": "kurta",
+     "model": "res://art/town_2/town_2.glb",
+     "poly": "low"
+    },
+    "town_3": {
+     "name": "Mumbaikar",
+     "species": "dog",
+     "body": "#6a5040",
+     "clothes": "#d8d0b0",
+     "pants": "#d8d0c0",
+     "height": 1.78,
+     "style": "shirt",
+     "model": "res://art/town_3/town_3.glb",
+     "poly": "low"
+    },
+    "town_4": {
+     "name": "Mumbaikar",
+     "species": "monkey",
+     "body": "#d8c8b0",
+     "clothes": "#8a3a3a",
+     "pants": "#c03060",
+     "height": 1.84,
+     "style": "saree",
+     "model": "res://art/town_4/town_4.glb",
+     "poly": "low",
+     "female": true
+    },
+    "town_5": {
+     "name": "Mumbaikar",
+     "species": "elephant",
+     "body": "#5a4a3a",
+     "clothes": "#c05080",
+     "pants": "#4a3a2a",
+     "height": 1.6,
+     "style": "shirt",
+     "model": "res://art/town_5/town_5.glb",
+     "poly": "low"
+    },
+    "town_6": {
+     "name": "Mumbaikar",
+     "species": "buffalo",
+     "body": "#b88a5c",
+     "clothes": "#2a2a2a",
+     "pants": "#3a3a3a",
+     "height": 1.66,
+     "style": "suit",
+     "model": "res://art/town_6/town_6.glb",
+     "poly": "low"
+    },
+    "town_7": {
+     "name": "Mumbaikar",
+     "species": "fox",
+     "body": "#7a7a7a",
+     "clothes": "#6a3a8a",
+     "pants": "#d8d0c0",
+     "height": 1.72,
+     "style": "shirt",
+     "model": "res://art/town_7/town_7.glb",
+     "poly": "low"
+    },
+    "town_8": {
+     "name": "Mumbaikar",
+     "species": "tiger",
+     "body": "#a07850",
+     "clothes": "#3a8a5a",
+     "pants": "#2a2a3a",
+     "height": 1.78,
+     "style": "kurta",
+     "model": "res://art/town_8/town_8.glb",
+     "poly": "low"
+    },
+    "town_9": {
+     "name": "Mumbaikar",
+     "species": "deer",
+     "body": "#8a6a4a",
+     "clothes": "#3a5a8a",
+     "pants": "#4a3a2a",
+     "height": 1.84,
+     "style": "shirt",
+     "model": "res://art/town_9/town_9.glb",
+     "poly": "low"
+    },
+    "town_10": {
+     "name": "Mumbaikar",
+     "species": "goat",
+     "body": "#c9a06a",
+     "clothes": "#f0f0f0",
+     "pants": "#3a3a3a",
+     "height": 1.6,
+     "style": "shirt",
+     "model": "res://art/town_10/town_10.glb",
+     "poly": "low"
+    },
+    "town_11": {
+     "name": "Mumbaikar",
+     "species": "bear",
+     "body": "#6a5040",
+     "clothes": "#e0a030",
+     "pants": "#30a070",
+     "height": 1.66,
+     "style": "saree",
+     "model": "res://art/town_11/town_11.glb",
+     "poly": "low",
+     "female": true
+    },
+    "town_12": {
+     "name": "Mumbaikar",
+     "species": "dog",
+     "body": "#d8c8b0",
+     "clothes": "#d8d0b0",
+     "pants": "#2a2a3a",
+     "height": 1.72,
+     "style": "shirt",
+     "model": "res://art/town_12/town_12.glb",
+     "poly": "low"
+    },
+    "town_13": {
+     "name": "Mumbaikar",
+     "species": "monkey",
+     "body": "#5a4a3a",
+     "clothes": "#8a3a3a",
+     "pants": "#4a3a2a",
+     "height": 1.78,
+     "style": "kurta",
+     "model": "res://art/town_13/town_13.glb",
+     "poly": "low"
+    },
+    "town_14": {
+     "name": "Mumbaikar",
+     "species": "elephant",
+     "body": "#b88a5c",
+     "clothes": "#c05080",
+     "pants": "#3a3a3a",
+     "height": 1.84,
+     "style": "suit",
+     "model": "res://art/town_14/town_14.glb",
+     "poly": "low"
+    },
+    "town_15": {
+     "name": "Mumbaikar",
+     "species": "buffalo",
+     "body": "#7a7a7a",
+     "clothes": "#2a2a2a",
+     "pants": "#d8d0c0",
+     "height": 1.6,
+     "style": "shirt",
+     "model": "res://art/town_15/town_15.glb",
+     "poly": "low"
+    },
+    "officer_0": {
+     "name": "Havaldar",
+     "species": "bear",
+     "body": "#4a3426",
+     "clothes": "#b39c6a",
+     "pants": "#a8915f",
+     "height": 1.9,
+     "build": 1.15,
+     "style": "uniform",
+     "model": "res://art/officer_0/officer_0.glb",
+     "poly": "low"
+    },
+    "officer_1": {
+     "name": "Havaldar",
+     "species": "dog",
+     "body": "#8a6a48",
+     "clothes": "#b39c6a",
+     "pants": "#a8915f",
+     "height": 1.78,
+     "build": 1.0,
+     "style": "uniform",
+     "model": "res://art/officer_1/officer_1.glb",
+     "poly": "low"
+    },
+    "officer_2": {
+     "name": "Havaldar",
+     "species": "buffalo",
+     "body": "#3a3634",
+     "clothes": "#b39c6a",
+     "pants": "#a8915f",
+     "height": 1.88,
+     "build": 1.25,
+     "style": "uniform",
+     "model": "res://art/officer_2/officer_2.glb",
+     "poly": "low"
+    },
+    "officer_3": {
+     "name": "Havaldar",
+     "species": "tiger",
+     "body": "#c8843a",
+     "clothes": "#b39c6a",
+     "pants": "#a8915f",
+     "height": 1.82,
+     "build": 1.05,
+     "style": "uniform",
+     "model": "res://art/officer_3/officer_3.glb",
+     "poly": "low"
+    },
+    "officer_4": {
+     "name": "Havaldar",
+     "species": "monkey",
+     "body": "#6a4a32",
+     "clothes": "#b39c6a",
+     "pants": "#a8915f",
+     "height": 1.7,
+     "build": 0.95,
+     "style": "uniform",
+     "model": "res://art/officer_4/officer_4.glb",
+     "poly": "low"
+    },
+    "officer_5": {
+     "name": "Mahila Havaldar",
+     "species": "deer",
+     "body": "#a5784c",
+     "clothes": "#b39c6a",
+     "pants": "#a8915f",
+     "height": 1.72,
+     "build": 0.95,
+     "style": "uniform",
+     "model": "res://art/officer_5/officer_5.glb",
+     "poly": "low",
+     "female": true
+    },
+    "officer_6": {
+     "name": "Havaldar",
+     "species": "rhino",
+     "body": "#55524e",
+     "clothes": "#b39c6a",
+     "pants": "#a8915f",
+     "height": 1.92,
+     "build": 1.3,
+     "style": "uniform",
+     "model": "res://art/officer_6/officer_6.glb",
+     "poly": "low"
+    },
+    "officer_7": {
+     "name": "Mahila Havaldar",
+     "species": "fox",
+     "body": "#b0642e",
+     "clothes": "#b39c6a",
+     "pants": "#a8915f",
+     "height": 1.74,
+     "build": 0.95,
+     "style": "uniform",
+     "model": "res://art/officer_7/officer_7.glb",
+     "poly": "low",
+     "female": true
+    },
+    "bodyguard_a": {
+     "name": "Bodyguard",
+     "species": "rhino",
+     "body": "#5a5652",
+     "clothes": "#16161a",
+     "pants": "#16161a",
+     "height": 1.98,
+     "build": 1.4,
+     "style": "suit",
+     "sunglasses": true,
+     "model": "res://art/bodyguard_a/bodyguard_a.glb"
+    },
+    "bodyguard_b": {
+     "name": "Bodyguard",
+     "species": "bear",
+     "body": "#2e2420",
+     "clothes": "#16161a",
+     "pants": "#16161a",
+     "height": 1.95,
+     "build": 1.35,
+     "style": "suit",
+     "sunglasses": true,
+     "model": "res://art/bodyguard_b/bodyguard_b.glb"
     }
    }
   },
@@ -262,7 +605,9 @@
      "mane": "#b8641e",
      "clothes": "#55606e",
      "body": "#d9a656",
-     "build": 1.0
+     "build": 1.0,
+     "model": "",
+     "model_street": ""
     },
     "sandu": {
      "name": "Bhola",

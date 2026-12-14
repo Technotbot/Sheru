@@ -476,8 +476,12 @@ func _build_landmarks() -> void:
 				MeshKit.box(n, Vector3(sz.x * 0.3, 8, sz.z * 0.3), Vector3(0, 18, 0), col)
 				MeshKit.sphere(n, sz.z * 0.14, Vector3(0, 22, 0), "#8a6a40")
 				MeshKit.box(n, Vector3(sz.x * 0.8, 0.6, 4), Vector3(0, 4.2, sz.z * 0.5 + 2), "#6a5a48")
+				for face: float in [1.0, -1.0]:
+					var st := MeshKit.label(n, str(lm["label"]).to_upper(), Vector3(0, 11.0, face * (sz.z * 0.5 + 0.06)), 150, Color(1, 0.95, 0.8))
+					st.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+					st.double_sided = false
+					st.rotation.y = 0.0 if face > 0.0 else PI
 				_static(n, sz, Vector3(0, 7, 0))
-				MeshKit.label(n, str(lm["label"]), Vector3(0, 30, 0), 220, Color(1, 0.95, 0.8))
 			"arch":
 				for sx: float in [-1.0, 1.0]:
 					MeshKit.box(n, Vector3(6, 16, 6), Vector3(sx * 9, 8, 0), col)
@@ -485,14 +489,12 @@ func _build_landmarks() -> void:
 					MeshKit.cyl(n, 1.6, 3.5, Vector3(sx * 9, 17.8, 0), col, 0.4)
 				MeshKit.box(n, Vector3(24, 5, 7), Vector3(0, 18.5, 0), col)
 				MeshKit.sphere(n, 3.0, Vector3(0, 22, 0), col)
-				MeshKit.label(n, str(lm["label"]), Vector3(0, 28, 0), 200, Color(1, 0.95, 0.8))
 			"park":
 				var g := MeshKit.box(n, Vector3(rect.size.x, 0.1, rect.size.y), Vector3(0, 0.06, 0), col)
 				g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				for i in 18:
 					var a := TAU * i / 18.0
 					_add_tree_now(n, Vector3(cos(a) * rect.size.x * 0.46, 0, sin(a) * rect.size.y * 0.46))
-				MeshKit.label(n, str(lm["label"]), Vector3(0, 8, 0), 160, Color(0.9, 1, 0.9))
 			"towers":
 				for i in 3:
 					var h := 70.0 + i * 18.0
@@ -500,13 +502,11 @@ func _build_landmarks() -> void:
 					var t := MeshKit.box(n, Vector3(36, h, 36), p, col)
 					t.material_override = MeshKit.mat(col, false, 0.2)
 					_static(n, Vector3(36, h, 36), p)
-				MeshKit.label(n, str(lm["label"]), Vector3(0, 115, 0), 220)
 			"market":
 				var cols := ["#c0392b", "#e67e22", "#2980b9", "#27ae60", "#8e44ad"]
 				for i in 6:
 					var p2 := Vector3(0, 0, -rect.size.y * 0.42 + i * rect.size.y * 0.17)
 					_stall(n, p2, str(cols[i % cols.size()]))
-				MeshKit.label(n, str(lm["label"]), Vector3(0, 9, 0), 180, Color(1, 0.9, 0.7))
 			_:
 				pass
 
@@ -550,7 +550,12 @@ func _build_anchor_props() -> void:
 			"taxi_stand":
 				MeshKit.box(n, Vector3(0.15, 3.2, 0.15), Vector3(0, 1.6, 0), "#333333")
 				MeshKit.box(n, Vector3(1.6, 0.7, 0.1), Vector3(0, 3.1, 0), "#f2c81a")
-				MeshKit.label(n, "TAXI", Vector3(0, 3.1, 0.1), 60, Color.BLACK)
+				for face: float in [1.0, -1.0]:
+					var tl := MeshKit.label(n, "TAXI", Vector3(0, 3.1, face * 0.06), 60, Color.BLACK)
+					tl.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+					tl.double_sided = false
+					tl.outline_size = 0
+					tl.rotation.y = 0.0 if face > 0.0 else PI
 			"tea_stall", "food_stall", "stall", "stall_phone":
 				var canopy := {"tea_stall": "#2f8a7a", "food_stall": "#d35400", "stall": "#8e44ad", "stall_phone": "#16a085"}.get(prop, "#888888")
 				_stall(n, back * 2.0, canopy)
@@ -580,7 +585,18 @@ func _build_anchor_props() -> void:
 					MeshKit.box(n, Vector3(1.8, 0.8, 0.9), c + Vector3(-4 + i * 4, 0.4, 1.5), "#6b4a30")
 					MeshKit.box(n, Vector3(1.8, 0.4, 0.4), c + Vector3(-4 + i * 4, 0.2, 2.5), "#6b4a30")
 				MeshKit.box(n, Vector3(3.2, 1.6, 1.6), c + Vector3(5, 0.8, -2), "#3a3a3a")
-				MeshKit.label(n, Registry.format_text("{sandu} Ka Dhaba & Garage"), c + Vector3(0, 6.0, 0), 140, Color(1, 0.85, 0.4))
+				# painted name board on two poles at the road edge of the plot
+				var fy := atan2(-back.x, -back.z)
+				var bpos := c - back * 6.2 + Vector3(0, 3.5, 0)
+				var bx_axis := Vector3(cos(fy), 0, -sin(fy))
+				MeshKit.box(n, Vector3(7.0, 1.2, 0.12), bpos, "#7a1f12", fy)
+				for sx: float in [-1.0, 1.0]:
+					MeshKit.box(n, Vector3(0.14, 4.1, 0.14), bpos + bx_axis * 3.2 * sx - Vector3(0, 1.45, 0) + back * 0.1, "#3a2a1a", fy)
+				var dl := MeshKit.label(n, Registry.format_text("{sandu} Ka Dhaba & Garage"), bpos - back * 0.07, 100, Color(1, 0.85, 0.4))
+				dl.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+				dl.double_sided = false
+				dl.outline_size = 0
+				dl.rotation.y = fy
 				MeshKit.static_box(n, Vector3(14, 4.2, 0.4), c + back * 5.0 + Vector3(0, 2.1, 0))
 			"debris":
 				for i in 3:
@@ -592,14 +608,41 @@ func _build_anchor_props() -> void:
 				MeshKit.box(n, Vector3(4, 1.2, 0.3), hb - back * 6.2 + Vector3(0, 9, 0), "#d32f2f")
 				MeshKit.box(n, Vector3(1.2, 4, 0.3), hb - back * 6.2 + Vector3(0, 9, 0), "#d32f2f")
 				MeshKit.static_box(n, Vector3(18, 12, 12), hb + Vector3(0, 6, 0))
-				label = label if label != "" else "Hospital"
+				var hl := MeshKit.label(n, (label if label != "" else "Hospital").to_upper(), hb - back * 6.06 + Vector3(0, 6.2, 0), 120, Color(0.8, 0.1, 0.1))
+				hl.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+				hl.double_sided = false
+				hl.outline_size = 0
+				hl.rotation.y = atan2(-back.x, -back.z)
+				label = ""
 			"police":
-				var pb := back * 9.0
-				MeshKit.box(n, Vector3(12, 6, 9), pb + Vector3(0, 3, 0), "#e8e8e8")
-				MeshKit.box(n, Vector3(12.4, 1.0, 9.4), pb + Vector3(0, 6.2, 0), "#1f3f8f")
-				MeshKit.static_box(n, Vector3(12, 6, 9), pb + Vector3(0, 3, 0))
-		if label != "" and prop not in ["dhaba"]:
-			MeshKit.label(n, label, Vector3(0, 4.2, 0) + back * 2.0, 90, Color(1, 1, 0.85))
+				var pb := back * 11.0
+				var ry := atan2(back.x, back.z)   # model front (-Z) faces the road
+				if PropKit.exists("police_chowki"):
+					var pc := PropKit.inst(n, "police_chowki", pb, ry)
+					MaterialFX.enhance(pc)
+					var bx := Basis(Vector3.UP, ry)
+					# collision: building, plinth, compound walls (gate left open)
+					MeshKit.static_box(n, Vector3(14.6, 8.3, 10.6), pb + Vector3(0, 4.15, 0), ry)
+					for sx: float in [-1.0, 1.0]:
+						MeshKit.static_box(n, Vector3(5.6, 1.9, 0.4), pb + bx * Vector3(sx * 5.2, 0.95, -8.6), ry)
+						MeshKit.static_box(n, Vector3(0.4, 1.9, 4.2), pb + bx * Vector3(sx * 8.0, 0.95, -6.6), ry)
+						MeshKit.static_box(n, Vector3(2.0, 1.1, 0.3), pb + bx * Vector3(sx * 3.2, 0.55, -10.2), ry)
+					MeshKit.static_box(n, Vector3(1.3, 2.4, 1.3), pb + bx * Vector3(3.4, 1.2, -7.2), ry)
+					# signboard text sits on the blue board over the arches
+					var sign := MeshKit.label(n, "POLICE CHOWKI", pb + bx * Vector3(0, 4.07, -5.16), 62, Color(1, 1, 1))
+					sign.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+					sign.rotation.y = ry + PI
+					sign.outline_size = 0
+					sign.pixel_size = 0.0105
+					var sub := MeshKit.label(n, "Mumbai Pulis  ·  Sadaiv Tatpar", pb + bx * Vector3(0, 3.78, -5.16), 26, Color(1, 0.9, 0.5))
+					sub.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+					sub.rotation.y = ry + PI
+					sub.outline_size = 0
+				else:
+					MeshKit.box(n, Vector3(12, 6, 9), back * 9.0 + Vector3(0, 3, 0), "#e8e8e8")
+					MeshKit.static_box(n, Vector3(12, 6, 9), back * 9.0 + Vector3(0, 3, 0))
+				label = ""
+		# no floating place names: the HUD zone line and the map name places
 
 # ------------------------------------------------------------ sea link and limits
 

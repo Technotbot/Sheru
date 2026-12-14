@@ -44,6 +44,9 @@
           "fade_time": 0.01
         },
         {
+          "cash": 47000000000
+        },
+        {
           "traffic": false
         },
         {
@@ -87,6 +90,26 @@
           "offset": [
             3.4,
             4.0
+          ],
+          "face": "BOLI_HALL_EXT"
+        },
+        {
+          "spawn": "guard1",
+          "cast": "bodyguard_a",
+          "anchor": "BOLI_HALL_CAR",
+          "offset": [
+            1.0,
+            -1.2
+          ],
+          "face": "BOLI_HALL_EXT"
+        },
+        {
+          "spawn": "guard2",
+          "cast": "bodyguard_b",
+          "anchor": "BOLI_HALL_CAR",
+          "offset": [
+            4.2,
+            -1.2
           ],
           "face": "BOLI_HALL_EXT"
         },
@@ -232,7 +255,38 @@
       "anchor": "BOLI_HALL_EXT",
       "radius": 3.0,
       "on_foot": true,
-      "text": "Hall ke andar chalo"
+      "text": "Hall ke andar chalo",
+      "escort": [
+        {
+          "id": "guard1",
+          "slot": [
+            2.3,
+            0.3
+          ]
+        },
+        {
+          "id": "guard2",
+          "slot": [
+            -2.3,
+            0.3
+          ]
+        },
+        {
+          "id": "panther",
+          "slot": [
+            1.1,
+            1.6
+          ]
+        },
+        {
+          "id": "sandu",
+          "slot": [
+            -1.1,
+            1.7
+          ]
+        }
+      ],
+      "flashes": true
     },
     {
       "type": "act",
@@ -270,6 +324,24 @@
           "anchor": "AUCTION_SANDU"
         },
         {
+          "teleport": "guard1",
+          "anchor": "AUCTION_DOOR",
+          "offset": [
+            -1.6,
+            -1.0
+          ],
+          "face_anchor": "AUCTION_STAGE_VIEW"
+        },
+        {
+          "teleport": "guard2",
+          "anchor": "AUCTION_DOOR",
+          "offset": [
+            1.6,
+            -1.0
+          ],
+          "face_anchor": "AUCTION_STAGE_VIEW"
+        },
+        {
           "spawn": "kala_don",
           "anchor": "AUCTION_KALA",
           "face": "AUCTION_STAGE_VIEW",
@@ -291,8 +363,8 @@
           "cast": "rich_guest",
           "anchor": "AUCTION_AISLE",
           "offset": [
-            -4,
-            3
+            -4.133,
+            4.4
           ],
           "face": "AUCTION_STAGE_VIEW",
           "pose": "sit"
@@ -302,8 +374,8 @@
           "cast": "crowd",
           "anchor": "AUCTION_AISLE",
           "offset": [
-            4,
-            4
+            4.133,
+            4.4
           ],
           "face": "AUCTION_STAGE_VIEW",
           "pose": "sit"
@@ -319,7 +391,8 @@
       "anchor": "AUCTION_SEAT_SHERU",
       "radius": 1.6,
       "on_foot": true,
-      "text": "Apni seat lo"
+      "text": "Apni seat lo",
+      "alone": true
     },
     {
       "type": "cutscene",
@@ -613,7 +686,8 @@
           },
           "line": {
             "speaker": "bagha",
-            "text": "Hello hello! Chhote, papa ko hi bolo."
+            "text": "Hello hello! Chhote, papa ko hi bolo.",
+            "via": "phone"
           }
         },
         {
@@ -623,7 +697,8 @@
           },
           "line": {
             "speaker": "chota_sheru",
-            "text": "Papa...!"
+            "text": "Papa...!",
+            "via": "phone"
           },
           "do": [
             {
@@ -672,6 +747,12 @@
     {
       "type": "act",
       "do": [
+        {
+          "despawn": "guard1"
+        },
+        {
+          "despawn": "guard2"
+        },
         {
           "despawn": "kala_don"
         },
