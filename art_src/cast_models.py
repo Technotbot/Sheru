@@ -9,7 +9,7 @@ height (scaled in game), build, style (shirt/suit/tux/kurta/coat/saree/uniform),
 female, antlers.
 """
 import bpy, bmesh, math, random, sys, json, os
-from mathutils import Vector
+from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ["."]
@@ -62,6 +62,10 @@ class B:
         b.inputs["Roughness"].default_value = rough
         self.mats[key] = m
         return m
+
+    def apply_xform(self, ob):
+        ob.data.transform(ob.matrix_basis)
+        ob.matrix_basis.identity()
 
     def obj(self, name, me):
         ob = bpy.data.objects.new(name, me)
@@ -155,6 +159,69 @@ class B:
         self.smooth(mo)
         self.set_mat(mo, m)
         return mo
+
+
+def brushes(ob, items):
+    """Sculpt brushes on a mesh. items: (kind, pts, radius, amount); kind 'n'
+    pushes along the vertex normal. pts: one point or a polyline."""
+    me = ob.data
+    me.update()
+    co = [v.co.copy() for v in me.vertices]
+    nr = [v.normal.copy() for v in me.vertices]
+    for kind, pts, rad, amt in items:
+        pts = [Vector(p) for p in (pts if isinstance(pts, list) else [pts])]
+        segs = list(zip(pts[:-1], pts[1:])) if len(pts) > 1 else [(pts[0], pts[0])]
+        lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts))) - Vector((rad, rad, rad)) * 2.2
+        hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts))) + Vector((rad, rad, rad)) * 2.2
+        for i, v in enumerate(co):
+            if v.x < lo.x or v.y < lo.y or v.z < lo.z or v.x > hi.x or v.y > hi.y or v.z > hi.z:
+                continue
+            best = 1e9
+            for a, b_ in segs:
+                ab = b_ - a
+                t = 0.0 if ab.length < 1e-9 else max(0.0, min(1.0, (v - a).dot(ab) / ab.length_squared))
+                best = min(best, (v - (a + ab * t)).length)
+            if best < rad * 2.2:
+                co[i] = v + (nr[i] if kind == "n" else Vector(kind)) * amt * math.exp(-(best / rad) ** 2)
+    for i, v in enumerate(me.vertices):
+        v.co = co[i]
+    me.update()
+
+
+_CARD_IMG = {}
+
+
+def card_material(cid, tint):
+    """Strand-card hair material, the shared strand texture tinted to this
+    character's fur. Named ManeCard_* so the game's MaterialFX treats it as hair."""
+    src = bpy.data.images.load(os.path.join(ROOT, "art/tex/strand_card.png"))
+    w_, h_ = src.size
+    px = list(src.pixels)
+    t = [int(tint.lstrip("#")[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+    base = 196.0 / 255.0
+    for i in range(0, len(px), 4):
+        for ch in range(3):
+            px[i + ch] = min(1.0, px[i + ch] / base * t[ch] * 1.02)
+    img = bpy.data.images.new("strand_" + cid, w_, h_, alpha=True)
+    img.pixels = px
+    path = os.path.join("/tmp", "strand_%s.png" % cid)
+    img.filepath_raw = path
+    img.file_format = "PNG"
+    img.save()
+    img = bpy.data.images.load(path)
+    m = bpy.data.materials.new("ManeCard_" + cid)
+    m.use_nodes = True
+    nt = m.node_tree
+    bs = nt.nodes["Principled BSDF"]
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    nt.links.new(tex.outputs["Color"], bs.inputs["Base Color"])
+    nt.links.new(tex.outputs["Alpha"], bs.inputs["Alpha"])
+    bs.inputs["Roughness"].default_value = 0.75
+    m.blend_method = "CLIP"
+    m.alpha_threshold = 0.4
+    m.use_backface_culling = False
+    return m
 
 
 HC = Vector((0, -0.01, 2.03))
@@ -360,86 +427,223 @@ def build(cid, c):
         for sx, lst in ((-1, shoe_l), (1, shoe_r)):
             lst.append(b.ell("Shoe", (0.122 * w * sx, 0.05, 0.05), (0.068 * w, 0.135, 0.052), M_shoe, 12, 7))
 
-    # ---------------- head
+    # ---------------- head: sculpted per species (v0.5.1)
+    # One metaball sculpt per species (skull, brow, cheekbones, muzzle, jaw),
+    # voxel-remeshed, then brush passes (brow ridge, eye creases, lip line,
+    # nostrils, wrinkles), decimated to a budget and painted by region (lighter
+    # muzzle, nose leather, lip line, eye shading, tiger stripes). Named cast
+    # also get strand-card fur: full manes on lions, cheek and neck ruffs on
+    # the furry species. Generic town/police NPCs get the sculpt at a lower
+    # budget and no cards.
+    named = c.get("poly", "") != "low"
     k = 1.18 if sp in ("rhino", "elephant", "buffalo") else 1.0
-    R = 0.19 * k
-    base = [("ELLIPSOID", tuple(HC + Vector((0, -0.01, 0.01))), R, (1.0, 1.0, 1.02)),
-            ("ELLIPSOID", (0, -0.01, 1.8), 0.105 * w, (1.0, 1.0, 1.35))]
-    lite = []
-    nose_c, nose_p, mouth_z = "#2a1a1a", None, 1.9
+    E = "ELLIPSOID"
+    nose_c, nose_p, mouth_z, mouth_w = "#2a1a1a", None, 1.915, 0.06
     eye_x, eye_z = 0.068, 2.07
+    nose_t = False
+    stripes = sp == "tiger"
+    neck = (E, (0, -0.03, 1.8), 0.105 * w, (1.05, 1.0, 1.45))
+    lite = lambda q: False
+    extra_brush = []
+    wrinkles = []
     if sp in FELINE:
-        base += [("ELLIPSOID", (0, 0.15, 2.05), 0.075, (0.85, 1.4, 0.7)), ("ELLIPSOID", (0, 0.12, 2.105), 0.095, (1.55, 0.6, 0.5)),
-                 ("BALL", (-0.12, 0.08, 2.0), 0.085), ("BALL", (0.12, 0.08, 2.0), 0.085)]
-        lite += [("ELLIPSOID", (0, 0.14, 1.965), 0.115, (1.0, 1.1, 0.82)), ("BALL", (-0.052, 0.2, 1.94), 0.068),
-                 ("BALL", (0.052, 0.2, 1.94), 0.068), ("BALL", (0, 0.155, 1.88), 0.06)]
+        els = [(E, (0, -0.03, 2.06), 0.17, (1.0, 1.08, 0.86)), (E, (0, 0.07, 2.085), 0.11, (1.25, 0.7, 0.45)),
+               (E, (0, 0.04, 1.99), 0.14, (1.05, 0.78, 0.72)), (E, (0, 0.15, 1.965), 0.09, (0.95, 1.3, 0.85)),
+               (E, (0, 0.13, 2.035), 0.055, (0.9, 2.0, 0.6)), (E, (0, 0.215, 1.982), 0.04, (1.3, 0.7, 0.7)),
+               (E, (0, 0.195, 1.94), 0.058, (1.35, 0.85, 0.7)), (E, (0, 0.13, 1.89), 0.048, (1.1, 1.25, 0.65)),
+               (E, (0, 0.05, 1.905), 0.105, (1.0, 1.0, 0.6))]
+        if sp == "tiger":
+            els += [(E, (-0.13, 0.0, 1.96), 0.08, (0.9, 0.8, 1.15)), (E, (0.13, 0.0, 1.96), 0.08, (0.9, 0.8, 1.15))]
+        if sp in ("lioness", "panther"):
+            els = [(e[0], (e[1][0], e[1][1], e[1][2]), e[2] * 0.96, e[3]) for e in els]
+        eye_x, eye_z, mouth_z, mouth_w = 0.066, 2.062, 1.915, 0.1
         nose_c = {"lion": "#5a3a36", "lioness": "#8a5a50", "tiger": "#a8645a", "panther": "#151515"}[sp]
-        nose_p = (0, 1.985)
+        nose_t = True
         if sp == "panther":
             light = shade(fur, 0.12)
-    elif sp in ("dog", "fox"):
-        base += [("ELLIPSOID", (0, 0.11, 2.1), 0.09, (1.4, 0.6, 0.5))]
-        if sp == "dog":
-            lite += [("ELLIPSOID", (0, 0.19, 1.97), 0.09, (0.95, 1.7, 0.8)), ("BALL", (-0.045, 0.2, 1.93), 0.055), ("BALL", (0.045, 0.2, 1.93), 0.055)]
-            nose_p = (0, 1.995)
+            lite = lambda q: q.y > 0.15 and q.z < 1.95
+        elif sp == "tiger":
+            light = "#f4eee2"
+            lite = lambda q: (q.y > 0.14 and q.z < 1.965) or (abs(q.x) > 0.085 and q.z < 1.99 and q.y > -0.02) or \
+                (q.y > 0.11 and 0.035 < abs(q.x) < 0.085 and 2.088 < q.z < 2.105)
         else:
-            lite += [("ELLIPSOID", (0, 0.2, 1.975), 0.075, (0.75, 2.0, 0.7)), ("BALL", (-0.085, 0.07, 1.94), 0.06), ("BALL", (0.085, 0.07, 1.94), 0.06)]
-            light = "#f3ece0"
-            nose_p = (0, 1.99)
-        nose_c = "#141414"
-        eye_x = 0.07
+            lite = lambda q: q.y > 0.15 and q.z < 1.968
+    elif sp == "dog":
+        els = [(E, (0, -0.03, 2.07), 0.16, (1.0, 1.05, 0.9)), (E, (0, 0.07, 2.08), 0.09, (1.2, 0.8, 0.6)),
+               (E, (0, 0.03, 2.0), 0.13, (1.05, 0.8, 0.75)), (E, (0, 0.17, 1.975), 0.075, (0.9, 1.9, 0.75)),
+               (E, (0, 0.255, 1.985), 0.04, (1.1, 0.8, 0.8)), (E, (0, 0.14, 1.93), 0.06, (0.95, 1.6, 0.6)),
+               (E, (-0.045, 0.17, 1.945), 0.045, (1.0, 1.3, 0.9)), (E, (0.045, 0.17, 1.945), 0.045, (1.0, 1.3, 0.9))]
+        eye_x, eye_z, mouth_z, mouth_w = 0.07, 2.07, 1.935, 0.075
+        lite = lambda q: q.y > 0.15 and q.z < 1.955
+        nose_c, nose_p = "#141414", (0, 1.99)
+        extra_brush = [("n", [(0, 2.06), (0, 2.1)], 0.01, -0.004)]          # stop between the eyes
+    elif sp == "fox":
+        els = [(E, (0, -0.03, 2.07), 0.15, (1.05, 1.05, 0.88)), (E, (0, 0.02, 1.99), 0.13, (1.25, 0.8, 0.7)),
+               (E, (0, 0.06, 2.08), 0.08, (1.2, 0.8, 0.55)), (E, (0, 0.19, 1.98), 0.062, (0.75, 2.3, 0.65)),
+               (E, (0, 0.28, 1.99), 0.03, (1.0, 0.9, 0.8)), (E, (0, 0.15, 1.945), 0.045, (0.8, 1.9, 0.55))]
+        eye_x, eye_z, mouth_z, mouth_w = 0.072, 2.065, 1.95, 0.06
+        light = "#f3ece0"
+        lite = lambda q: q.z < 1.985 and (q.y > 0.06 or abs(q.x) > 0.1)
+        nose_c, nose_p = "#141414", (0, 1.995)
     elif sp in ("deer", "goat"):
-        lite += [("ELLIPSOID", (0, 0.17, 1.96), 0.085, (0.8, 1.8 if sp == "deer" else 1.5, 0.85))]
-        nose_c = "#2a1e1a"
-        nose_p = (0, 1.975)
-        eye_x, eye_z = 0.085, 2.06
+        els = [(E, (0, -0.03, 2.08), 0.15, (1.0, 1.05, 0.95)), (E, (0, 0.1, 2.02), 0.1, (0.85, 1.3, 0.9)),
+               (E, (0, 0.2, 1.96), 0.065, (1.0, 1.1, 0.9)), (E, (0, 0.245, 1.94), 0.045, (1.1, 0.9, 0.8)),
+               (E, (0, 0.1, 1.93), 0.08, (0.9, 1.3, 0.7))]
+        eye_x, eye_z, mouth_z, mouth_w = 0.09, 2.06, 1.925, 0.045
+        light = "#f1ebe0" if sp == "deer" else shade(fur, 0.25)
+        lite = (lambda q: q.y > 0.19 and q.z < 1.945) if sp == "deer" else (lambda q: q.y > 0.21)
+        nose_c, nose_p = "#2a1e1a", (0, 1.97)
     elif sp == "bear":
-        base[0] = ("ELLIPSOID", tuple(HC), R * 1.08, (1.05, 1.0, 1.0))
-        lite += [("ELLIPSOID", (0, 0.16, 1.96), 0.095, (1.0, 1.05, 0.85))]
-        nose_c = "#141414"
-        nose_p = (0, 1.985)
+        els = [(E, (0, -0.02, 2.06), 0.2, (1.1, 1.0, 0.95)), (E, (0, 0.04, 1.98), 0.15, (1.1, 0.85, 0.8)),
+               (E, (0, 0.17, 1.96), 0.085, (0.95, 1.2, 0.85)), (E, (0, 0.24, 1.972), 0.035, (1.2, 0.8, 0.8)),
+               (E, (0, 0.09, 2.08), 0.1, (1.2, 0.6, 0.5))]
+        eye_x, eye_z, mouth_z, mouth_w = 0.07, 2.06, 1.915, 0.06
+        light = shade(fur, 0.3)
+        lite = lambda q: q.y > 0.17
+        nose_c, nose_p = "#141414", (0, 1.98)
     elif sp == "rhino":
-        base += [("ELLIPSOID", (0, 0.17, 1.95), 0.13, (1.0, 1.7, 0.9))]
-        eye_x, eye_z = 0.1, 2.04
+        els = [(E, (0, -0.05, 2.07), 0.19, (1.0, 1.05, 0.9)), (E, (0, 0.12, 1.98), 0.14, (0.95, 1.6, 0.85)),
+               (E, (0, 0.27, 1.92), 0.08, (1.1, 0.8, 0.75)), (E, (0, 0.08, 1.9), 0.12, (1.0, 1.1, 0.7))]
+        eye_x, eye_z, mouth_z, mouth_w = 0.1, 2.04, 1.9, 0.08
+        wrinkles = [(z, 0.12) for z in (1.96, 2.0, 2.11, 2.15)] + [(1.86, 0.16)]
     elif sp == "elephant":
-        base[0] = ("ELLIPSOID", tuple(HC + Vector((0, 0, 0.03))), R * 1.1, (1.0, 1.0, 1.05))
-        eye_x, eye_z = 0.11, 2.06
+        els = [(E, (0, -0.02, 2.1), 0.21, (1.0, 1.0, 1.05)), (E, (0, 0.08, 2.12), 0.15, (1.1, 0.8, 0.8)),
+               (E, (0, 0.05, 1.98), 0.15, (1.1, 0.9, 0.85)), (E, (0, 0.15, 1.98), 0.09, (0.9, 0.9, 1.2))]
+        eye_x, eye_z, mouth_z, mouth_w = 0.11, 2.06, 1.89, 0.05
+        wrinkles = [(z, 0.07) for z in (1.96, 1.99, 2.02)] + [(z, 0.12) for z in (2.16, 2.2)]
     elif sp == "buffalo":
-        base += [("ELLIPSOID", (0, 0.15, 1.95), 0.12, (1.2, 1.3, 0.9))]
-        eye_x, eye_z = 0.11, 2.06
+        els = [(E, (0, -0.03, 2.08), 0.18, (1.1, 1.0, 0.85)), (E, (0, 0.12, 1.98), 0.12, (1.0, 1.4, 0.9)),
+               (E, (0, 0.22, 1.93), 0.09, (1.3, 0.9, 0.75)), (E, (0, 0.04, 2.14), 0.1, (1.4, 0.7, 0.5))]
+        eye_x, eye_z, mouth_z, mouth_w = 0.11, 2.06, 1.895, 0.08
+        light = shade(fur, 0.15)
+        lite = lambda q: q.y > 0.27 and q.z > 1.9
+        wrinkles = [(2.1, 0.08)]
     elif sp == "monkey":
-        lite += [("ELLIPSOID", (0, 0.11, 2.03), 0.15, (1.05, 0.55, 1.1)), ("ELLIPSOID", (0, 0.17, 1.95), 0.07, (1.15, 0.9, 0.8))]
+        els = [(E, (0, -0.02, 2.06), 0.17, (1.0, 1.0, 0.95)), (E, (0, 0.11, 2.03), 0.12, (1.05, 0.45, 1.0)),
+               (E, (0, 0.16, 1.96), 0.07, (1.15, 0.9, 0.8)), (E, (0, 0.14, 2.09), 0.06, (1.6, 0.6, 0.5))]
+        eye_x, eye_z, mouth_z, mouth_w = 0.055, 2.07, 1.93, 0.05
         light = "#e0bf96"
-        eye_x = 0.055
-        nose_c = "#5a3a2a"
-        nose_p = (0, 1.985)
-    if sp != "masked":
-        base += [("BALL", (-eye_x, 0.17, eye_z), 0.028, None, None, True), ("BALL", (eye_x, 0.17, eye_z), 0.028, None, None, True)]
-    else:
-        base = [("ELLIPSOID", tuple(HC + Vector((0, -0.02, 0.03))), 0.24, (1.0, 1.0, 1.15)), base[1]]
+        lite = lambda q: q.y > 0.1 and q.z < 2.13 and abs(q.x) < 0.115
+        nose_c, nose_p = "#5a3a2a", (0, 1.985)
+    else:   # masked
+        els = [(E, tuple(HC + Vector((0, -0.02, 0.03))), 0.24, (1.0, 1.0, 1.15))]
+    els.append(neck)
     M_light = b.mat(light, 0, 0.85)
-    head = b.meta("Head", base, M_fur if sp != "masked" else b.mat("#141416", 0, 0.8), 0.014, 0.6)
+    M_head = M_fur if sp != "masked" else b.mat("#141416", 0, 0.8)
+
+    def sculpt(elems):
+        h = b.meta("Head", elems, M_head, 0.008 if named else 0.012)
+        rm = h.modifiers.new("remesh", "REMESH")
+        rm.mode = "VOXEL"
+        rm.voxel_size = 0.0048 if named else 0.0075
+        b.apply(h)
+        return h
+
+    head = sculpt(els)
+
+    def ray(ob, x, z):
+        t = BVHTree.FromObject(ob, bpy.context.evaluated_depsgraph_get())
+        hit = t.ray_cast(Vector((x, 1.0, z)), Vector((0, -1, 0)))
+        return hit[0].y if hit[0] else 0.2
+
+    eye_front = {}
+    if sp != "masked":
+        # eye sockets carved just behind the face surface at the eye spot
+        for sx in (-1, 1):
+            eye_front[sx] = ray(head, eye_x * sx, eye_z)
+        sock = [("BALL", (eye_x * sx, eye_front[sx] + 0.002, eye_z), 0.024, None, None, True) for sx in (-1, 1)]
+        bpy.data.objects.remove(head, do_unlink=True)
+        head = sculpt(els + sock)
+
+        def S(x, z):
+            return Vector((x, ray(head, x, z), z))
+        items = []
+        bz = eye_z + 0.04
+        items.append(("n", [S(-eye_x - 0.045, bz - 0.01), S(-eye_x, bz + 0.005), S(0, bz), S(eye_x, bz + 0.005), S(eye_x + 0.045, bz - 0.01)], 0.018, 0.006))   # brow ridge
+        for sx in (-1, 1):
+            items.append(("n", [S(sx * (eye_x + 0.032), eye_z + 0.02), S(sx * eye_x, eye_z + 0.028), S(sx * max(0.02, eye_x - 0.028), eye_z + 0.02)], 0.008, -0.005))   # crease over the eye
+            items.append(("n", [S(sx * (eye_x + 0.03), eye_z - 0.022), S(sx * eye_x, eye_z - 0.03)], 0.01, 0.003))  # lower lid bag
+        lip = [S(x * mouth_w, mouth_z - abs(x * mouth_w) * 0.3) for x in (-1, -0.6, -0.3, 0, 0.3, 0.6, 1)]
+        items.append(("n", lip, 0.006, -0.008))   # lip line
+        if sp in FELINE:
+            items += [("n", [S(0, 2.03), S(0, 2.06), S(0, 2.09)], 0.016, 0.004),                    # nose bridge ridge
+                      ("n", [S(0, 1.962), S(0, 1.942), S(0, 1.928)], 0.007, -0.008),                 # philtrum
+                      ("n", [S(-0.022, 1.978)], 0.008, -0.008), ("n", [S(0.022, 1.978)], 0.008, -0.008),   # nostrils
+                      ("n", [S(-0.04, 1.942)], 0.02, 0.006), ("n", [S(0.04, 1.942)], 0.02, 0.006),         # whisker pads
+                      ("n", [S(-0.05, 2.0), S(-0.035, 2.03)], 0.012, -0.004), ("n", [S(0.05, 2.0), S(0.035, 2.03)], 0.012, -0.004),
+                      ("n", [S(-0.02, 2.13), S(-0.012, 2.1)], 0.008, -0.003), ("n", [S(0.02, 2.13), S(0.012, 2.1)], 0.008, -0.003)]
+        if sp in ("dog", "fox", "bear", "deer", "goat"):
+            for sx in (-1, 1):
+                items.append(("n", [S(sx * 0.03, mouth_z + 0.03), S(sx * mouth_w * 0.9, mouth_z + 0.005)], 0.01, 0.004))  # upper lip fold
+        for kind_, pts_, rad_, amt_ in extra_brush:
+            items.append((kind_, [S(x_, z_) for x_, z_ in pts_], rad_, amt_))
+        for z, half in wrinkles:
+            items.append(("n", [S(-half, z + 0.004), S(-half * 0.5, z), S(0, z - 0.003), S(half * 0.5, z), S(half, z + 0.004)], 0.004, -0.0045))
+        brushes(head, items)
+    # decimate to a budget
+    ntri = sum(len(p.vertices) - 2 for p in head.data.polygons)
+    target = 7000 if named else 2400
+    if ntri > target:
+        d = head.modifiers.new("dec", "DECIMATE")
+        d.ratio = target / ntri
+        b.apply(head)
     head_parts.append(head)
-    if lite:
-        head_parts.append(b.meta("Muzzle", lite, M_light, 0.012, 0.6))
     dg = bpy.context.evaluated_depsgraph_get()
     hb = BVHTree.FromObject(head, dg)
-    mz_ob = head_parts[-1] if lite else None
-    mb_ = BVHTree.FromObject(mz_ob, dg) if mz_ob else None
 
     def hs(x, z, off=0.0):
-        best = None
-        for t in (hb, mb_):
-            if t is None:
-                continue
-            hit = t.ray_cast(Vector((x, 1.0, z)), Vector((0, -1, 0)))
-            if hit[0] and (best is None or hit[0].y > best):
-                best = hit[0].y
-        return Vector((x, (best if best is not None else 0.2) + off, z))
+        hit = hb.ray_cast(Vector((x, 1.0, z)), Vector((0, -1, 0)))
+        return Vector((x, (hit[0].y if hit[0] else 0.2) + off, z))
 
-    if nose_p:
-        head_parts.append(b.ell("Nose", hs(nose_p[0], nose_p[1], -0.01), (0.04, 0.028, 0.028), b.mat(nose_c, 0, 0.22), 10, 6))
-        head_parts.append(b.ell("Mouth", hs(0, mouth_z, -0.006), (0.045, 0.012, 0.008), b.mat("#3a1616", 0, 0.5), 10, 6))
+    # paint regions onto the sculpt
+    if sp != "masked":
+        M_nose = b.mat(nose_c, 0, 0.22)
+        M_lip = b.mat(shade(nose_c, -0.2) if sp in FELINE else "#2a1c1a", 0, 0.45)
+        M_eyesh = b.mat(shade(fur, -0.22), 0, 0.85)
+        M_str = b.mat("#17110d", 0, 0.85)
+        head.data.materials.clear()
+        for m_ in (M_fur, M_light, M_nose, M_lip, M_eyesh, M_str):
+            head.data.materials.append(m_)
+        nose_front = hs(0, 1.982).y
+        bmh = bmesh.new()
+        bmh.from_mesh(head.data)
+        bmh.normal_update()
+
+        def stripe(q):
+            if q.z > 2.09 and q.y > -0.03 and abs(q.x) < 0.14:
+                return abs(q.x) > 0.01 and abs(math.sin(math.atan2(q.x, q.z - 1.9) * 22)) > (0.87 if named else 0.93)
+            if abs(q.x) > 0.095 and 1.99 < q.z < 2.07:
+                return abs(math.sin((q.z + abs(q.x) * 0.5) * 95)) > (0.84 if named else 0.92)
+            if q.y < -0.02 and q.z > 2.0:
+                return abs(math.sin(math.atan2(q.x, q.y) * 11)) > 0.9
+            return False
+        for f in bmh.faces:
+            f.smooth = True
+            q = f.calc_center_median()
+            nrm = f.normal
+            idx = 0
+            if nose_t and q.y > nose_front - 0.016 and 1.958 < q.z < 2.003 and abs(q.x) < 0.04 - max(0.0, q.z - 1.985) * 1.1:
+                idx = 2
+            elif sp in ("buffalo", "rhino") and q.y > ray(head, 0, mouth_z + 0.03) - 0.02 and mouth_z + 0.005 < q.z < mouth_z + 0.06 and abs(q.x) < 0.06:
+                idx = 2 if (sp == "buffalo" and abs(q.x) < 0.045 and q.z < mouth_z + 0.045) else 0
+            elif nrm.y > 0.15 and q.y > 0.06 and abs(q.x) < mouth_w and abs(q.z - (mouth_z - abs(q.x) * 0.3)) < 0.0045:
+                idx = 3
+            elif q.z > 1.875 and lite(q):
+                idx = 1
+            elif stripes and stripe(q):
+                idx = 5
+            elif q.y > 0.06 and abs(q.z - eye_z) < 0.03 and abs(abs(q.x) - eye_x) < 0.038:
+                idx = 4
+            f.material_index = idx
+        bmh.to_mesh(head.data)
+        bmh.free()
+
+    if nose_p and not nose_t:
+        ns = (0.034, 0.024, 0.024) if sp in ("dog", "bear") else (0.026, 0.02, 0.02)
+        nose = hs(nose_p[0], nose_p[1], -0.012)
+        head_parts.append(b.ell("Nose", nose, ns, b.mat(nose_c, 0, 0.22), 12, 8))
+        for sx in (-1, 1):
+            head_parts.append(b.ell("Nostril", nose + Vector((0.013 * sx, ns[1] * 0.85, -0.006)), (0.007, 0.004, 0.005), M_black, 6, 4))
     # eyes
     iris = c.get("eyes", "#c98f2c" if sp in FELINE else "#5a3a1e")
     glint_m = bpy.data.materials.new("Glint")
@@ -470,60 +674,48 @@ def build(cid, c):
         head_parts.append(b.ell("MouthLine", ms(0, 1.93, -0.004), (0.04, 0.006, 0.005), M_black, 8, 5))
     else:
         for sx in (-1, 1):
-            p = hs(eye_x * sx, eye_z, -0.012)
+            p = Vector((eye_x * sx, eye_front[sx] - 0.014, eye_z))
             if sp in ("deer", "goat", "rhino", "elephant", "buffalo"):
                 p = p + Vector((0.012 * sx, -0.005, 0))
             head_parts.append(b.ell("Sclera", p, (0.026, 0.016, 0.024), b.mat("#f4f1ea", 0, 0.2), 12, 8))
             head_parts.append(b.ell("Iris", p + Vector((0, 0.011, 0)), (0.017, 0.008, 0.019), b.mat(iris, 0, 0.15), 10, 6))
             head_parts.append(b.ell("Pupil", p + Vector((0, 0.016, 0)), (0.008, 0.004, 0.011 if sp in FELINE else 0.008), M_black, 8, 5))
-            head_parts.append(b.ell("Brow", p + Vector((0.004 * sx, 0.006, 0.034)), (0.028, 0.008, 0.007), M_dark, 8, 5))
-            # upper lid over the top of the eye (a calm, alive look instead of
+                        # upper lid over the top of the eye (a calm, alive look instead of
             # a round stare) and a wet catchlight
             head_parts.append(b.ell("Lid", p + Vector((0, 0.003, 0.013)), (0.029, 0.018, 0.012), M_fur, 10, 6))
             head_parts.append(b.ell("Glint", p + Vector((-0.005 * sx, 0.02, 0.007)), (0.0045, 0.002, 0.0045), glint_m, 6, 4))
     # species extras
-    if sp in FELINE or sp == "bear" or sp == "monkey":
-        ex, ez, er = (0.15, 2.19, 0.05) if sp != "monkey" else (0.2, 2.05, 0.055)
-        if sp == "bear":
-            ex, ez, er = 0.14, 2.21, 0.055
+    if sp in FELINE:
+        # rounded cups set low on the skull, tilted out, half in the fur
+        er = 0.046 if sp != "lion" else 0.042
+        for sx in (-1, 1):
+            ear = b.ell("Ear", (0, 0, 0), (er, 0.02, er * 1.05), M_fur, 12, 8)
+            inner = b.ell("EarIn", (0, 0.016, -0.002), (er * 0.65, 0.008, er * 0.7), b.mat("#d9a38c" if sp not in ("panther", "tiger") else shade(fur, -0.3), 0, 0.8), 10, 6)
+            for o_ in (ear, inner):
+                o_.rotation_euler = (0.25, 0.0, -0.45 * sx)
+                o_.location = (0.13 * sx, -0.045, 2.165)
+                b.apply_xform(o_)
+            head_parts += [ear, inner]
+    elif sp == "bear" or sp == "monkey":
+        ex, ez, er = (0.2, 2.05, 0.055) if sp == "monkey" else (0.14, 2.21, 0.055)
         for sx in (-1, 1):
             head_parts.append(b.ell("Ear", (ex * sx, -0.02, ez), (er, er * 0.5, er), M_fur, 10, 6))
-            head_parts.append(b.ell("EarIn", (ex * sx, 0.0, ez), (er * 0.6, er * 0.3, er * 0.6), b.mat("#d9a38c" if sp != "panther" else dark, 0, 0.8), 8, 5))
-    if sp == "lion":
-        mane = c.get("mane", shade(fur, -0.15))
-        mshade = shade(mane, -0.15) if sum(lin(mane)) < 1.6 else shade(mane, -0.08)
-        els = []
-        gold_a = math.pi * (3 - math.sqrt(5))
-        n = 90
-        for i in range(n):
-            yy = 1 - (i / (n - 1)) * 2
-            r = math.sqrt(1 - yy * yy)
-            d = Vector((math.cos(gold_a * i) * r, math.sin(gold_a * i) * r, yy))
-            if d.y > 0.32 and d.z < 0.5:
-                continue
-            if d.z < -0.85:
-                continue
-            root = HC + Vector((d.x * 0.19, d.y * 0.18 - 0.03, d.z * 0.2))
-            L = 0.11 + 0.08 * (1 - d.z) * 0.5
-            flow = (Vector((d.x * 1.1, d.y * 0.5 - 0.3, d.z * 0.35)) + Vector((0, -0.1, -0.45))).normalized()
-            els.append(("ELLIPSOID", tuple(root + flow * L * 0.5), 0.07, (0.6, 0.6, 1.0 + L * 3), flow.to_track_quat("Z", "Y")))
-        els.append(("ELLIPSOID", (0, -0.1, 2.0), 0.21, (1.1, 1.0, 1.05)))
-        head_parts.append(b.meta("Mane", els, b.mat(mane, 0, 0.85), 0.018, 0.35))
-        head_parts.append(b.meta("ManeIn", [("ELLIPSOID", (0, -0.06, 1.82), 0.17, (1.2, 1.0, 0.85))], b.mat(mshade, 0, 0.85), 0.02, 0.5))
+            head_parts.append(b.ell("EarIn", (ex * sx, 0.0, ez), (er * 0.6, er * 0.3, er * 0.6), b.mat("#d9a38c", 0, 0.8), 8, 5))
     if sp in FELINE or sp in ("dog", "fox"):
         wm = b.mat("#f4f0e8" if sp != "panther" else "#9a9a9a", 0, 0.5)
         for sx in (-1, 1):
-            for j in range(3):
-                r0 = hs(0.04 * sx, 1.955 - j * 0.014, -0.004)
-                d = Vector((sx * 0.9, 0.25 - j * 0.12, 0.08 - j * 0.07)).normalized()
-                head_parts.append(b.tube("Whisker", [r0, r0 + d * 0.06, r0 + d * 0.12 + Vector((0, -0.01, -0.012))], [0.0016, 0.0012, 0.0005], wm, 3))
-    if sp == "tiger":
-        for i in range(5):
-            x = -0.08 + i * 0.04
-            head_parts.append(b.ell("Stripe", hs(x, 2.16 - abs(x) * 0.3, -0.002), (0.008, 0.006, 0.045), M_black, 6, 4))
-        for sx in (-1, 1):
-            for j in range(2):
-                head_parts.append(b.ell("Stripe", hs(0.15 * sx, 2.02 - j * 0.05, -0.003), (0.035, 0.006, 0.008), M_black, 6, 4))
+            nwk = 6 if sp in FELINE else 4
+            wz = 1.942 if sp in FELINE else mouth_z + 0.03
+            for j in range(nwk):
+                x = sx * ((0.024 + 0.008 * (j % 3)) if sp in FELINE else (0.03 + 0.01 * (j % 2)))
+                z = wz + 0.009 * (j // 3) + random.uniform(-0.003, 0.003)
+                r0 = hs(x, z, -0.002)
+                d = Vector((sx * 1.0, random.uniform(0.1, 0.45), random.uniform(-0.25, 0.1))).normalized()
+                L = random.uniform(0.08, 0.13)
+                head_parts.append(b.tube("Whisker", [r0 + d * L * t + Vector((0, 0, -1)) * t * t * L * 0.15 for t in (0, 0.33, 0.66, 1.0)],
+                                         [0.0011, 0.0009, 0.0006, 0.0003], wm, 3))
+                if sp in FELINE:
+                    head_parts.append(b.ell("WhiskerSpot", hs(x, z, -0.003), (0.0025, 0.002, 0.0025), M_black, 6, 4))
     if sp == "dog":
         for sx in (-1, 1):
             head_parts.append(b.ell("Ear", (0.16 * sx, 0.0, 2.08), (0.035, 0.07, 0.11), M_dark, 10, 6))
@@ -571,6 +763,93 @@ def build(cid, c):
             head_parts.append(b.ell("Nostril", hs(0.035 * sx, 1.93, -0.004), (0.014, 0.006, 0.01), M_black, 6, 4))
     if sp == "masked":
         head_parts.append(b.ell("Hood", (0, -0.06, 2.06), (0.26, 0.26, 0.3), b.mat("#141416", 0, 0.8), 16, 10))
+    # ---------------- strand-card fur (named cast only)
+    furry = sp in FELINE or sp in ("dog", "fox", "bear", "monkey")
+    if named and furry:
+        tint = c.get("mane", shade(fur, -0.1)) if sp == "lion" else fur
+        cmat = card_material(cid, tint)
+        cbm = bmesh.new()
+        uvl = cbm.loops.layers.uv.new("UVMap")
+
+        def card(root, flow, length, width, out_dir, twist=0.0, droop=0.5, nseg=4, wave=0.0):
+            side = flow.cross(out_dir)
+            if side.length < 1e-4:
+                side = flow.orthogonal()
+            side.normalize()
+            side = Matrix.Rotation(twist, 3, flow) @ side
+            left, right = [], []
+            for kk in range(nseg + 1):
+                t = kk / nseg
+                p = root + flow * length * t + Vector((0, 0, -1)) * (t * t) * length * droop + out_dir * 0.02 * t \
+                    + side * math.sin(t * math.pi * 1.5) * wave * length
+                wd = width * (1.0 - 0.45 * t)
+                left.append(cbm.verts.new(p - side * wd * 0.5))
+                right.append(cbm.verts.new(p + side * wd * 0.5))
+            for kk in range(nseg):
+                f = cbm.faces.new((left[kk], right[kk], right[kk + 1], left[kk + 1]))
+                f.smooth = True
+                v0, v1 = 1.0 - kk / nseg, 1.0 - (kk + 1) / nseg
+                for loop, uv in zip(f.loops, ((0, v0), (1, v0), (1, v1), (0, v1))):
+                    loop[uvl].uv = uv
+
+        def side_root(a, lift=0.15):
+            out = Vector((math.sin(a), lift, math.cos(a))).normalized()
+            hit = hb.ray_cast(HC + out * 0.6, -out)
+            if hit[0] is None:
+                return None, out
+            return hit[0] - hit[1] * 0.006, out
+        rnd = random.Random(hash(cid) & 0xffff)
+        if sp == "lion":
+            cub = cid == "chota_sheru"
+            mane = c.get("mane", shade(fur, -0.15))
+            mshade = shade(mane, -0.2)
+            if not cub:
+                head_parts.append(b.meta("ManeMass", [(E, (0, -0.1, 2.02), 0.2, (1.12, 1.0, 1.05)),
+                                                      (E, (0, -0.06, 1.83), 0.18, (1.25, 1.0, 0.9))], b.mat(mshade, 0, 0.85), 0.02, 0.4))
+            golden = math.pi * (3 - math.sqrt(5))
+            layers = ((260, 0.95, 0.9), (300, 1.02, 1.0), (240, 1.1, 1.08)) if not cub else ((220, 1.0, 0.45),)
+            for layer, (n, rs, lm) in enumerate(layers):
+                for i in range(n):
+                    yy = 1 - (i + 0.5) / n * 2
+                    r = math.sqrt(max(0.0, 1 - yy * yy))
+                    th = golden * i + layer * 0.7
+                    d = Vector((math.cos(th) * r, math.sin(th) * r, yy))
+                    if d.y > 0.42 and d.z < 0.55:
+                        continue
+                    if d.z < -0.75 and d.y < 0.2:
+                        continue
+                    root = HC + Vector((d.x * 0.175 * rs, d.y * 0.165 * rs - 0.035, d.z * 0.185 * rs))
+                    down = (1 - d.z) * 0.5
+                    L = (0.1 + 0.2 * down) * lm * rnd.uniform(0.85, 1.2)
+                    if d.y > 0.2:
+                        L *= 0.75
+                    outward = Vector((d.x, d.y * 0.7, d.z)).normalized()
+                    flow = (outward * 0.85 + Vector((0, -0.45, -0.5))).normalized()
+                    flow = (flow + Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1, 1))) * 0.15).normalized()
+                    card(root, flow, L, rnd.uniform(0.06, 0.09), outward, rnd.uniform(-0.6, 0.6), rnd.uniform(0.35, 0.7), wave=rnd.uniform(-0.25, 0.25))
+            if not cub:
+                for i in range(120):
+                    a = rnd.uniform(-1.2, 1.2)
+                    root = Vector((math.sin(a) * 0.12, 0.03 + math.cos(a) * 0.085, 1.86 + rnd.uniform(-0.04, 0.03)))
+                    card(root, Vector((math.sin(a) * 0.2, 0.22, -1)).normalized(), rnd.uniform(0.12, 0.24), rnd.uniform(0.06, 0.085),
+                         Vector((math.sin(a), math.cos(a), 0)).normalized(), rnd.uniform(-0.4, 0.4), 0.15, wave=rnd.uniform(-0.3, 0.3))
+        # face frame / cheek and neck ruff: short fur round the face so the
+        # silhouette reads as fur, not a smooth shell
+        ruff = {"lion": (110, 0.05, 0.09), "lioness": (130, 0.035, 0.06), "tiger": (170, 0.05, 0.1), "panther": (110, 0.025, 0.045),
+                "dog": (120, 0.03, 0.055), "fox": (170, 0.045, 0.085), "bear": (180, 0.035, 0.06), "monkey": (130, 0.035, 0.06)}[sp]
+        for i in range(ruff[0]):
+            a = rnd.uniform(1.25, 5.03) if sp != "bear" else rnd.uniform(0.0, 2 * math.pi)
+            root, out = side_root(a, rnd.uniform(-0.25, 0.3))
+            if root is None or (root.y > 0.12 and root.z > 1.9):
+                continue
+            flow = (out + Vector((0, -0.6, -0.35))).normalized()
+            card(root, flow, rnd.uniform(ruff[1], ruff[2]), rnd.uniform(0.03, 0.045), out, rnd.uniform(-0.4, 0.4), 0.3, nseg=3)
+        cme = bpy.data.meshes.new("FurCards")
+        cbm.to_mesh(cme)
+        cbm.free()
+        cob = b.obj("FurCards", cme)
+        cob.data.materials.append(cmat)
+        head_parts.append(cob)
     if c.get("ring", False):
         parts_r.append(b.ell("Ring", ((AX + 0.01), 0.05, 0.86), (0.014, 0.014, 0.008), b.mat("#e3b544", 0.6, 0.3), 8, 5))
 

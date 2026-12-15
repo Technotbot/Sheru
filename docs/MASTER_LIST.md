@@ -37,7 +37,7 @@ Last updated: Dec 15 2026, 3:30 AM IST (v0.4 wrap-up; version split agreed with 
 - DONE: Emotions, gestures and listeners looking at the speaker in cutscenes.
 - DONE: Professional acting in cutscenes. Ongoing polish.
 - DONE (v0.4): Natural physics on bodies: weighty knockdowns and falls (hit-stop, body-fall thud, dust, camera shake).
-- DONE (v0.5.0, partial: paws/claws, eyelids, catchlights, wet noses, whiskers; full photo-real remodel needs artist-made models): Cast realism pass: research every reel character online and remodel them ultra-realistic (Panther, Sandu, Kala Don, Dog Don, Fox Seth, Bhainsa, Tigu, Meera, deer auction host and the rest).
+- DONE (v0.5.1: sculpted species heads with brow, cheekbones, muzzle, eye sockets, lip line, nostrils, wrinkles; painted fur regions and real tiger stripes; strand-card lion manes and fur ruffs on the named cast; v0.5.0: paws/claws, eyelids, catchlights, wet noses, whiskers): Cast realism pass: research every reel character online and remodel them ultra-realistic (Panther, Sandu, Kala Don, Dog Don, Fox Seth, Bhainsa, Tigu, Meera, deer auction host and the rest).
 - TO DO (v0.7): Professional acting: natural emotions, facial expressions, gestures and body language on every line.
 
 ## Cutscenes and execution quality
