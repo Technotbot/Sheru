@@ -1,22 +1,30 @@
-# Lead update 1 (from the cloud lead, Dec 15 2026)
+# Lead update 2 (Dec 15 2026, 4:45 PM IST)
 
-For the Mac session that runs the agents/ setup. Apply this exactly, then report to Hiri.
+Hiri approved v0.8 and v0.9. Queue these cards AFTER each agent's current card (T3, T4, T5); do not replace the current cards.
+- Append each card to the agent's INBOX.md under a heading "NEXT".
+- Add the cards to BOARD.md as QUEUED.
 
-Why: T1 (Chapter 2 M09-M16), T2 (road dividers and roadside fill) and T5 (start banner key art) are ALREADY DONE in v0.7.
-All v0.7 work is now on GitHub as branch claude/v0.7-wip (commit 9a58ba7). Agents must work on top of it, or they redo finished work and clash with it.
+| Card | Agent | What |
+|---|---|---|
+| T6 | antigravity | v0.8 phone framework and core apps |
+| T7 | cursor | v0.8 social media and crime-news apps |
+| T8 | codex | v0.8 UPI-style pay, bank app, side-job apps |
+| T9 | antigravity | v0.8 real Mumbai street layout from OpenStreetMap (after T6) |
+| T10 | codex | v0.9 launch prep: ads, analytics, privacy (after T8) |
+| T11 | cursor | v0.9 launch prep: tutorial, Hindi/English UI, store texts (after T7) |
 
-## Do now
-1. In work-antigravity, work-cursor and work-codex, run `git fetch origin`.
-   - If a copy has any uncommitted or committed changes, save them first on a branch named `backup/OLD-BRANCH-NAME`.
-   - Then run `git checkout -B agent/X origin/claude/v0.7-wip` (X = antigravity, cursor or codex).
-2. In agents/BOARD.md, mark the old T1, T2 and the banner task CANCELLED (already done in v0.7).
-   Add T3, T4 and T5 from cards/ in this branch as READY.
-3. Replace agents/antigravity/INBOX.md with cards/T3_antigravity.md.
-   Replace agents/cursor/INBOX.md with cards/T4_cursor.md.
-   Replace agents/codex/INBOX.md with cards/T5_codex.md.
-4. Append RULES.md from this branch to agents/README.md, keeping your existing rules.
-5. Tell Hiri the three paste lines (one per agent, same style as before) and whether anything had to be backed up.
+## Branches
+- v0.8 work: in each agent's own copy, start a new branch `agent/X-v08` from `origin/claude/v0.7-wip` once its v0.7 card is in REVIEW.
+- v0.9 cards: work on top of the agent's own v0.8 branch.
 
-## From now on
-- When Hiri says "review": in each work copy, push `agent/X` to origin as `agent/X`, then tell Hiri the commit ids.
-- When Hiri says "lead update": fetch `origin/claude/team-board`, open the newest LEAD_UPDATE.md, and apply it.
+## The shared phone contract (T7 and T8 build against it before T6 exists)
+- Each app is `ui/phone/apps/NAME_app.gd`: `class_name NAMEApp extends Control`, with `func open(phone: Node) -> void` and `func close() -> void`.
+- Each app appears in `data/phone_apps.json` under "apps" as `{"id", "title", "icon_color", "script", "order"}`.
+  - Each agent adds only its own entries.
+  - The file starts as `{"apps": []}`: whoever creates it first commits it with only their own entries, and the lead merges.
+- The phone emits `Events.phone_app_opened(id)`. Apps read game state only through existing autoloads (GameState, Economy, Missions, Clock, Music, Audio).
+- UI rules:
+  - Phone screen is 360x720 logical pixels inside the 1280x720 game view.
+  - Set `theme = UIKit.theme()` on root controls.
+  - Every button must work on touch.
+- All brands and app names are fictional.
