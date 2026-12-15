@@ -10,6 +10,7 @@ var story_month: int = 1
 var inventory: Array = []                # item ids
 var equipped: String = "fists"
 var faction_standing: Dictionary = {}
+var turf_owner: Dictionary = {}         # turf id -> faction id (v0.6)
 var crew_loyalty: Dictionary = {}
 var contacts: Array = []
 var current_safehouse: String = ""
@@ -42,6 +43,9 @@ func new_game() -> void:
 	faction_standing.clear()
 	for f in Registry.factions.keys():
 		faction_standing[f] = int(Registry.factions[f].get("start", 0))
+	turf_owner.clear()
+	for tid: String in Registry.turfs.keys():
+		turf_owner[tid] = str(Registry.turfs[tid].get("owner", ""))
 	crew_loyalty.clear()
 	contacts.clear()
 	current_safehouse = ""
@@ -102,6 +106,7 @@ func to_dict() -> Dictionary:
 		"inventory": inventory,
 		"equipped": equipped,
 		"faction_standing": faction_standing,
+		"turf_owner": turf_owner,
 		"crew_loyalty": crew_loyalty,
 		"contacts": contacts,
 		"current_safehouse": current_safehouse,
@@ -140,6 +145,10 @@ func from_dict(d: Dictionary) -> void:
 	var fs: Dictionary = d.get("faction_standing", {})
 	for k in fs.keys():
 		faction_standing[k] = clampi(int(fs[k]), -100, 100)
+	var to: Dictionary = d.get("turf_owner", {})
+	for k in to.keys():
+		if Registry.turfs.has(k):
+			turf_owner[k] = str(to[k])
 	crew_loyalty = d.get("crew_loyalty", {})
 	contacts = Array(d.get("contacts", []))
 	current_safehouse = str(d.get("current_safehouse", ""))

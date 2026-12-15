@@ -30,6 +30,9 @@ func _ready() -> void:
 	menu_cam.current = true
 	_build_menu()
 	_build_pause()
+	var cover := get_tree().root.get_node_or_null("QuitCover")
+	if cover:
+		cover.queue_free()
 
 func _process(delta: float) -> void:
 	if in_game:
@@ -210,9 +213,34 @@ func _save_from_pause() -> void:
 
 func _quit_to_menu() -> void:
 	SaveSystem.save_game(0, true)
-	get_tree().paused = false
+	# Show a card first: rebuilding the city takes several seconds on a phone,
+	# and without it the paused frame looked like a hang (Hiri, Dec 15).
+	var cover := CanvasLayer.new()
+	cover.name = "QuitCover"
+	cover.layer = 120
+	cover.process_mode = Node.PROCESS_MODE_ALWAYS
+	var bg := ColorRect.new()
+	bg.color = Color(0.03, 0.02, 0.02)
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cover.add_child(bg)
+	var msg := UIKit.label("Game save ho gaya ✓\nMenu khul raha hai...", 34, UIKit.GOLD, 6)
+	msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UIKit.place(msg, Control.PRESET_CENTER, Vector2(-400, -60), Vector2(800, 120))
+	cover.add_child(msg)
+	get_tree().root.add_child(cover)
+	# leave nothing of this run behind in the autoloads: a mission still marked
+	# active would stop the story from starting again after Continue
+	Missions.active_id = ""
+	Missions.set("_starting", false)
+	Missions.world = null
+	Wanted.clear()
+	Audio.stop_voice()
+	Music.stop_score(0.1)
 	Engine.time_scale = 1.0
-	get_tree().reload_current_scene()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	get_tree().paused = false
+	get_tree().reload_current_scene()   # the new Main removes the card when ready
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):

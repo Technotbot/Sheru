@@ -16,6 +16,10 @@ step "5c. police vs parked car";  timeout 200 "$G" --headless --path . res://tes
 step "5d. loose street props";    timeout 200 "$G" --headless --path . res://tests/street_props.tscn 2>&1 | grep -E "PROPS"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 step "5e. sound physics check";   timeout 200 "$G" --headless --path . res://tests/sound_check.tscn 2>&1 | grep -E "SOUND"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 step "5f. sea: floating + sinking"; timeout 200 "$G" --headless --path . res://tests/sea_check.tscn 2>&1 | grep -E "SEA ok|SEA FAIL"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5g. street life";              timeout 300 "$G" --headless --path . res://tests/street_life.tscn 2>&1 | grep -E "STREET "; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5h. gang turf";                timeout 300 "$G" --headless --path . res://tests/gang_turf.tscn 2>&1 | grep -E "GANG "; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5i. stores";                    timeout 300 "$G" --headless --path . res://tests/stores.tscn 2>&1 | grep -E "STORES "; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5j. save + back to menu";      timeout 300 "$G" --headless --path . res://tests/quit_menu.tscn 2>&1 | grep -E "QUITMENU (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 step "6. story autoplay P0..M08";   timeout 900 "$G" --headless --path . res://tests/autoplay.tscn 2>&1 | grep -E "AUTOPLAY|\[bot\] DONE|SCRIPT ERROR" | head -30; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 if [ "$1" == "--render" ]; then
   step "7. render every cutscene shot to /tmp/cineqa"

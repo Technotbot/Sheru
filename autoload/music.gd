@@ -22,7 +22,7 @@ var _sting: AudioStreamPlayer
 var _duck := 0.0               # dB pulled off score + radio during a sting
 var _clock0 := 0.0
 var _seg_end := 0.0
-var _place_players: Array[AudioStreamPlayer3D] = []
+var _place_players: Array = []   # untyped: freed entries must be removable
 var _cache := {}
 
 func _ready() -> void:
@@ -250,10 +250,11 @@ func _update_places() -> void:
 	if cam == null:
 		return
 	var at := cam.global_position
-	for p: AudioStreamPlayer3D in _place_players.duplicate():
-		if not is_instance_valid(p):
-			_place_players.erase(p)
-			continue
+	# places belong to the world: after "Save karke Menu" reloads the scene
+	# they are freed, so drop them before touching them as players
+	_place_players = _place_players.filter(func(o): return is_instance_valid(o) and (o as Node).is_inside_tree())
+	for o in _place_players:
+		var p := o as AudioStreamPlayer3D
 		var near := p.global_position.distance_to(at) < 30.0
 		if near and not p.playing:
 			var kind := str(p.get_meta("kind"))

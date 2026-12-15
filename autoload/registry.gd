@@ -20,6 +20,10 @@ var vehicles: Dictionary = {}
 var items: Dictionary = {}
 var factions: Dictionary = {}
 var shops: Dictionary = {}
+var shops_data: Dictionary = {}
+var street_life: Dictionary = {}
+var turf_cfg: Dictionary = {}
+var turfs: Dictionary = {}
 var safehouses: Dictionary = {}
 var missions: Dictionary = {}      # id -> mission dict
 var mission_order: Array = []      # ids sorted by "order"
@@ -38,7 +42,11 @@ func load_all() -> void:
 	vehicles = _read_json(DATA_DIR + "/vehicles.json").get("classes", {})
 	items = _read_json(DATA_DIR + "/items.json").get("items", {})
 	factions = _read_json(DATA_DIR + "/factions.json").get("factions", {})
-	shops = _read_json(DATA_DIR + "/shops.json").get("shops", {})
+	street_life = _read_json(DATA_DIR + "/street_life.json")
+	turf_cfg = _read_json(DATA_DIR + "/turf.json")
+	turfs = turf_cfg.get("turfs", {})
+	shops_data = _read_json(DATA_DIR + "/shops.json")
+	shops = shops_data.get("shops", {})
 	safehouses = _read_json(DATA_DIR + "/safehouses.json").get("safehouses", {})
 	jobs = _read_json(DATA_DIR + "/jobs.json").get("jobs", {})
 	_load_anchors(_read_json(DATA_DIR + "/world/anchors.json").get("anchors", {}))
@@ -195,6 +203,13 @@ func _read_json(path: String) -> Dictionary:
 
 ## A random street cop: one of the officer_N uniforms (different animals,
 ## men and women) so patrols don't look like clones. Falls back to "officer".
+func turf_at(pos: Vector3) -> String:
+	for tid: String in turfs.keys():
+		var r: Array = turfs[tid].get("rect", [0, 0, 0, 0])
+		if pos.x >= float(r[0]) and pos.z >= float(r[1]) and pos.x <= float(r[2]) and pos.z <= float(r[3]):
+			return tid
+	return ""
+
 func random_officer() -> String:
 	var ids: Array = []
 	for k: String in cast.keys():

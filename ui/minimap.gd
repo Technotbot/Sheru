@@ -52,6 +52,27 @@ func _draw() -> void:
 		z -= 60.0
 	if pts.size() > 1:
 		draw_polyline(pts, Color(0.3, 0.55, 0.7, 0.9), 3.0)
+	# gang turf: each area tinted in its owner's colour (v0.6)
+	for tid: String in Registry.turfs.keys():
+		var tr: Array = Registry.turfs[tid].get("rect", [0, 0, 0, 0])
+		var tc := Vector3((float(tr[0]) + float(tr[2])) * 0.5, 0, (float(tr[1]) + float(tr[3])) * 0.5)
+		if not full_map and tc.distance_to(focus) > rad + 1200.0:
+			continue
+		var owner := str(GameState.turf_owner.get(tid, ""))
+		var fcol := Color(str(Registry.factions.get(owner, {}).get("color", "#666666")))
+		fcol.a = 0.22
+		var poly := PackedVector2Array([to_px.call(Vector3(tr[0], 0, tr[1])), to_px.call(Vector3(tr[2], 0, tr[1])), to_px.call(Vector3(tr[2], 0, tr[3])), to_px.call(Vector3(tr[0], 0, tr[3]))])
+		if full_map:
+			draw_colored_polygon(poly, fcol)
+		else:
+			# clip the turf to the round minimap (clamping corners can make a
+			# degenerate polygon that fails to triangulate)
+			var disc := PackedVector2Array()
+			for k in 32:
+				disc.append(c + Vector2.from_angle(TAU * k / 32.0) * r)
+			for piece: PackedVector2Array in Geometry2D.intersect_polygons(poly, disc):
+				if piece.size() >= 3:
+					draw_colored_polygon(piece, fcol)
 	for e in g.edges:
 		var a: Vector3 = g.nodes[e[0]]
 		var b: Vector3 = g.nodes[e[1]]

@@ -187,6 +187,13 @@ touch layout on notched screens, FPS on 4 GB phones, AdMob (plugin not installed
 - Look-dev: `tests/city_tour.tscn` (CITY_ONLY=views; prints PERF draw calls), `tests/fleet.tscn` (every vehicle design).
 - Sheru paws/cuffs and cast paws/eyes/whiskers upgraded in `art_src/sheru_model.py` / `art_src/cast_models.py`.
 
+## 8c. Status update (Dec 15, 2026, v0.5.1 cast remodel + v0.6.0 LIVING CITY)
+- v0.5.1: `art_src/cast_models.py` sculpts heads per species (metaball recipe -> voxel remesh -> brushes -> decimate 7k/2.4k tris -> region materials), strand-card fur via `card_material()` (ManeCard_<id>).
+- Street life: `data/street_life.json` (personas, hourly schedule, activities, rain, barks in Roman + Devanagari). `actors/npc.gd` activity state (phone calls, chats, window shopping, umbrellas, near-miss shouts, crash watchers, witness police calls, fan selfies). Barks: `Audio.bark()`; voices from `art_src/street_barks_gen.py` (ped_m, ped_m2, ped_f, ped_f2 + shopkeeper profiles, all locked). `Events.street_incident`. Test: `tests/street_life.tscn` (qa 5g).
+- Gangs: `data/turf.json` (8 turfs, owners, capture_after mission, war/counter-attack/skirmish settings), gang member models `gang_<faction>_0/1` in `data/cast.json`, `GameState.turf_owner` (saved), `Registry.turf_at()`, minimap tint, `world/gang_turf.gd` (crews, wars in 3 waves, turf flips to safed_panja, counter-attacks, border skirmishes; off during missions). NPC role "gang". Test: `tests/gang_turf.tscn` (qa 5h).
+- Shops + mall: `data/shops.json` "stores" (4 shops + `sitara_mall`), `data/items.json`, `world/stores.gd` (shopfront on the street, interior far below the map at y=400, keeper with story lines once per flag, buy heals/adds followers; mall = two-level atrium, 22 store fronts, escalator, fountain, shoppers, guard, `mall` music). Props from `art_src/props.py`. Test: `tests/stores.tscn` (qa 5i; SHOTS_DIR=dir renders front/inside).
+- Aura stings: mall entrance, gang war win, counter-attack repelled, buying a style item; fight score during wars.
+
 ## 9. Future plan (in order)
 
 1. **Phone playtest** of the APK, P0 → M08; tune timers, enemy health, car handling, traffic density, touch layout.

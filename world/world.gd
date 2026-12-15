@@ -8,6 +8,8 @@ var city: Node3D
 var player: Player
 var camera_rig: CameraRig
 var population: Population
+var gang_turf: GangTurf
+var stores: Stores
 var cutscenes: CutscenePlayer
 var hud: Node            # HUD (CanvasLayer)
 var runner: Node         # MissionRunner
@@ -47,6 +49,8 @@ func _ready() -> void:
 	camera_rig.target = player
 	population = Population.new()
 	add_child(population)
+	gang_turf = GangTurf.new()
+	add_child(gang_turf)
 	loose_props = LooseProps.new()
 	loose_props.name = "LooseProps"
 	add_child(loose_props)
@@ -55,6 +59,10 @@ func _ready() -> void:
 	add_child(sea_fx)
 	sea_fx.setup(graph)
 	population.setup(self, graph)
+	gang_turf.setup(self)
+	stores = Stores.new()
+	add_child(stores)
+	stores.setup(self)
 	cutscenes = CutscenePlayer.new()
 	add_child(cutscenes)
 	cutscenes.setup(self)

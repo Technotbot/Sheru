@@ -668,6 +668,18 @@ func hold(prop: String, caller_color: String = "") -> void:
 		glow.omni_range = 0.6
 		glow.position = Vector3(0, 0, 0.12)
 		held.add_child(glow)
+	if prop == "umbrella":
+		# street umbrella: shaft from the paw up, a ribbed canopy over the head.
+		# Kept upright in animate() whatever the forearm does.
+		var col: String = ["#1a1a1e", "#20304a", "#5a1820", "#2a4a2a", "#7a2a6a", "#c8a020", "#e8e8e8"][absi(hash(get_instance_id())) % 7]
+		MeshKit.cyl(held, 0.012, 1.0, Vector3(0, 0.5, 0), "#2a2a2a", -1.0, 6)
+		var hook := MeshKit.cyl(held, 0.014, 0.08, Vector3(0, -0.03, 0), "#4a2a18", -1.0, 6)
+		hook.rotation.z = 0.5
+		var canopy := MeshKit.cyl(held, 0.56, 0.24, Vector3(0, 0.98, 0), col, 0.02, 10)
+		(canopy.material_override as StandardMaterial3D).roughness = 0.45
+		(canopy.material_override as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
+		MeshKit.cyl(held, 0.012, 0.06, Vector3(0, 1.12, 0), "#2a2a2a", -1.0, 6)
+		return
 	if prop == "ring":
 		# heavy gold signet ring with an engraved 'S' on the knuckle side (faces away
 		# from the wearer, so a front insert reads it). Band axis runs along the finger.
@@ -811,6 +823,9 @@ func animate(speed: float, delta: float) -> void:
 	## speed in m/s; drives the walk/run cycle.
 	if hips == null:
 		return
+	if held_id == "umbrella" and held:
+		var sc := held.global_basis.get_scale()
+		held.global_basis = Basis.from_scale(sc).rotated(Vector3(1, 0, 0), -0.08 * minf(speed, 3.0) / 3.0).rotated(Vector3.UP, global_rotation.y)
 	var k := clampf(delta * 14.0, 0.0, 1.0)
 	_breath += delta
 	_update_face(delta)
@@ -975,6 +990,11 @@ func animate(speed: float, delta: float) -> void:
 			el_r = 1.25
 			sh_rz = -0.25
 			head_x = 0.18
+		"umbrella":
+			# umbrella held up in front of the shoulder
+			sh_r = 0.5
+			el_r = 1.45
+			sh_rz = -0.05
 		"phone_ear":
 			# phone call: paw at the ear
 			sh_r = 0.55
