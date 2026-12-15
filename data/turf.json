@@ -1,0 +1,18 @@
+{
+ "_note": "v0.6 gang turf. rect = [x_min, z_min, x_max, z_max] in world metres. owner = starting gang. capture_after = story mission that must be done before Sheru can take this turf (story unlocks turf); 'PART2' = not in Part I.",
+ "turfs": {
+  "colaba_causeway":  {"name": "Colaba Causeway",   "rect": [1500, -1200, 2600, -400],  "owner": "gold_circle",  "capture_after": "M04"},
+  "byculla_market":   {"name": "Byculla Market",    "rect": [-1000, -3500, 500, -2300], "owner": "black_claw",   "capture_after": "M08"},
+  "mazgaon_docks":    {"name": "Mazgaon Docks",     "rect": [1600, -3500, 2900, -2300], "owner": "iron_horns",   "capture_after": "M06"},
+  "parel_mills":      {"name": "Parel Mills",       "rect": [-1000, -5900, 400, -4300], "owner": "black_claw",   "capture_after": "M08"},
+  "dadar_phool_galli": {"name": "Dadar Phool Galli", "rect": [500, -5200, 1500, -4000],  "owner": "kutta_gang",   "capture_after": "M16"},
+  "worli_sea_face":   {"name": "Worli Sea Face",    "rect": [1600, -5900, 2900, -4300], "owner": "tiger_racing", "capture_after": "M07"},
+  "dharavi_lanes":    {"name": "Dharavi Lanes",     "rect": [-1000, -8500, 800, -6600], "owner": "kutta_gang",   "capture_after": "M16"},
+  "sion_circle":      {"name": "Sion Circle",       "rect": [1200, -8500, 2900, -6600], "owner": "sultan",       "capture_after": "PART2"}
+ },
+ "members_max": {"low": 4, "medium": 6, "high": 8},
+ "standing": {"hostile": -30, "friendly": 30, "hit": -4, "knockout": -8, "war_won": -25},
+ "war": {"trigger_knockouts": 5, "waves": [3, 4, 5], "reward": 500, "leave_distance": 140},
+ "counter_attack": {"every": 240, "chance": 0.5, "attackers": 4, "lose_after": 75},
+ "skirmish": {"every": 90, "chance": 0.35, "border": 70}
+}

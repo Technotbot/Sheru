@@ -63,6 +63,7 @@ func _ready() -> void:
 			health = 35.0
 			speed_walk = rng.randf_range(1.1, 1.6)
 			_pick_route()
+			_life_init()
 		"goon":
 			add_to_group("hostile")
 			health = 55.0
@@ -76,6 +77,13 @@ func _ready() -> void:
 			state = "chase"
 			attack_damage = 6.0
 			speed_run = 5.4
+		"gang":
+			add_to_group("gang")
+			health = 60.0
+			state = "idle"
+			attack_damage = 8.0
+			speed_run = 5.0
+			faction = str(Registry.character(cast_id).get("faction", ""))
 		"story", "follower":
 			protected = true
 			health = 999.0
@@ -95,9 +103,10 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, fr * delta)
 		move_and_slide()
 		model.animate(0, delta)
-		if knocked_time <= 0.0 and role != "goon":
+		if knocked_time <= 0.0 and role not in ["goon", "gang"]:
 			_get_up()
 		return
+	_life(delta)
 	var want := Vector3.ZERO
 	match state:
 		"walk": want = _walk_route(delta)
@@ -106,6 +115,7 @@ func _physics_process(delta: float) -> void:
 		"chase", "fight": want = _chase(delta)
 		"follow": want = _follow()
 		"watch": want = _watch(delta)
+		"activity": want = _activity(delta)
 	velocity.x = move_toward(velocity.x, want.x, 25 * delta)
 	velocity.z = move_toward(velocity.z, want.z, 25 * delta)
 	move_and_slide()
@@ -159,6 +169,11 @@ func _flee(delta: float) -> Vector3:
 	return away.normalized() * speed_run
 
 func _chase(_delta: float) -> Vector3:
+	if role == "gang" and (target == null or not is_instance_valid(target) or (target is NPC and (target as NPC).dead)):
+		target = null
+		state = "idle"
+		model.pose = "stand"
+		return Vector3.ZERO
 	if target == null or not is_instance_valid(target):
 		target = get_tree().get_first_node_in_group("player")
 		if target == null:
@@ -310,10 +325,12 @@ func take_hit(dmg: float, from: Vector3, heavy: bool, attacker: Node = null) -> 
 	_gather_watchers()
 	if health <= 0.0:
 		knock_out()
-	elif role in ["goon", "police"]:
+	elif role in ["goon", "police", "gang"]:
 		state = "chase"
 		if attacker is Node3D:
 			target = attacker
+	if role == "gang":
+		_gang_hit(attacker)
 
 func knock_out() -> void:
 	Audio.crowd_react(global_position)
@@ -387,6 +404,8 @@ func _get_up() -> void:
 func flee_from(n: Node) -> void:
 	if protected:
 		return
+	if activity != "" and activity != "police_call":
+		_clear_activity()
 	if model and model.held_id != "":
 		model.hold("")
 		if model.pose == "phone_video":
@@ -433,8 +452,12 @@ func _gather_watchers() -> void:
 				(n as NPC).watch_fight(global_position)
 
 func watch_fight(center: Vector3) -> void:
-	if role != "ped" or dead or protected or state == "flee":
+	if role != "ped" or dead or protected or state == "flee" or activity == "police_call":
 		return
+	if activity != "":
+		_clear_activity()
+	if state != "watch" and rng.randf() < 0.25:
+		_bark("fight")
 	watch_center = center
 	watch_time = 18.0
 	if state != "watch":
@@ -483,3 +506,366 @@ func set_follow(t: Node3D, slot: Vector3 = Vector3.ZERO) -> void:
 func set_idle_facing(t: Node3D) -> void:
 	state = "idle"
 	face_target = t
+
+# ------------------------------------------------------------ v0.6 street life
+## Pedestrians have a day: a persona picked by the hour (morning joggers and
+## commuters, afternoon strollers, evening chai chats, night owls on phones),
+## little activities on the way (phone calls while walking, checking the phone,
+## stopping to chat with someone, looking in a shop window), umbrellas or a
+## hurried walk in the rain, shouts at cars that nearly hit them, crowds and
+## phones out at crashes, someone calling the police when they see a crime,
+## and fans who stop Sheru for a selfie. All data in data/street_life.json.
+var persona := ""
+var life_t := 8.0
+var activity := ""
+var activity_time := 0.0
+var chat_partner: NPC = null
+var chat_spot := Vector3.ZERO
+var female := false
+var voice_id := "ped_m"
+var umbrella_pref := false
+var _base_walk := 1.4
+var _sense_t := 0.0
+var _talk_t := 0.0
+var _was_rain := false
+static var _last_police_call := -100.0
+static var _last_fan := -100.0
+
+func _life_init() -> void:
+	var sl: Dictionary = Registry.street_life
+	if sl.is_empty():
+		return
+	var c: Dictionary = Registry.cast.get(cast_id, {})
+	female = bool(c.get("female", false)) or str(c.get("style", "")) == "saree"
+	voice_id = ("ped_f" if female else "ped_m") + ("2" if rng.randf() < 0.5 else "")
+	persona = _pick_persona(sl)
+	var pd: Dictionary = sl.get("personas", {}).get(persona, {})
+	var sp: Array = pd.get("speed", [1.1, 1.6])
+	_base_walk = rng.randf_range(float(sp[0]), float(sp[1]))
+	speed_walk = _base_walk
+	umbrella_pref = rng.randf() < float(sl.get("rain", {}).get("umbrella", 0.6))
+	var ev: Array = sl.get("activity_every", [14, 40])
+	life_t = rng.randf_range(float(ev[0]) * 0.3, float(ev[1]))
+	_was_rain = Clock.weather == "rain"
+	Events.street_incident.connect(_on_street_incident)
+	Events.crime_committed.connect(_on_crime_seen)
+
+func _pick_persona(sl: Dictionary) -> String:
+	var h := Clock.time_of_day
+	if h < 5.0:
+		h += 24.0
+	for slot: Dictionary in sl.get("schedule", []):
+		if h >= float(slot.get("from", 0)) and h < float(slot.get("to", 24)):
+			var mix: Dictionary = slot.get("mix", {})
+			var r := rng.randf()
+			for k: String in mix.keys():
+				r -= float(mix[k])
+				if r <= 0.0:
+					return k
+			return str(mix.keys()[0]) if not mix.is_empty() else "stroller"
+	return "stroller"
+
+func _life(delta: float) -> void:
+	if role != "ped" or dead or persona == "":
+		return
+	_sense_t -= delta
+	if _sense_t <= 0.0:
+		_sense_t = rng.randf_range(0.25, 0.4)
+		_sense()
+	var rain := Clock.weather == "rain"
+	if rain and not _was_rain and rng.randf() < 0.2:
+		_bark("rain")
+	_was_rain = rain
+	# a call while walking: phone at the ear, still on the move
+	if activity == "phone_call" and state == "walk":
+		activity_time -= delta
+		if activity_time <= 0.0:
+			_clear_activity()
+	if model.pose == "umbrella" and model.held_id != "umbrella":
+		model.pose = "stand"
+	if state != "walk":
+		return
+	if rain and umbrella_pref and model.held_id == "" and activity == "":
+		model.hold("umbrella")
+		model.pose = "umbrella"
+	elif not rain and model.held_id == "umbrella":
+		model.hold("")
+		model.pose = "stand"
+	var hurry := float(Registry.street_life.get("rain", {}).get("hurry", 1.35))
+	speed_walk = _base_walk * (hurry if rain and model.held_id != "umbrella" and persona != "jogger" else 1.0)
+	if activity == "":
+		life_t -= delta
+		if life_t <= 0.0:
+			_start_activity()
+
+func _start_activity() -> void:
+	var sl: Dictionary = Registry.street_life
+	var ev: Array = sl.get("activity_every", [14, 40])
+	life_t = rng.randf_range(float(ev[0]), float(ev[1]))
+	var acts: Dictionary = sl.get("personas", {}).get(persona, {}).get("activities", {})
+	var kind := ""
+	var r := rng.randf()
+	for k: String in acts.keys():
+		r -= float(acts[k])
+		if r <= 0.0:
+			kind = k
+			break
+	if kind == "" or (model.held_id == "umbrella" and kind in ["phone_call", "check_phone"]):
+		return
+	var tr: Array = sl.get("activity_time", {}).get(kind, [6, 10])
+	var t := rng.randf_range(float(tr[0]), float(tr[1]))
+	match kind:
+		"phone_call":
+			activity = kind
+			activity_time = t
+			model.hold("phone")
+			model.on_phone = true
+			_bark("phone_call")
+		"check_phone":
+			_begin(kind, t)
+			model.hold("phone")
+			model.pose = "phone_video"
+		"chat":
+			var other := _chat_partner_near()
+			if other == null:
+				return
+			_begin(kind, t)
+			other._begin(kind, t)
+			chat_partner = other
+			other.chat_partner = self
+			var mid := (global_position + other.global_position) * 0.5
+			var dir := other.global_position - global_position
+			dir.y = 0.0
+			dir = dir.normalized() if dir.length() > 0.1 else Vector3(1, 0, 0)
+			chat_spot = mid - dir * 0.65
+			other.chat_spot = mid + dir * 0.65
+			other._talk_t = 2.6
+		"window", "stretch":
+			_begin(kind, t)
+
+func _begin(kind: String, t: float) -> void:
+	if model.held_id != "":
+		model.hold("")
+	model.on_phone = false
+	activity = kind
+	activity_time = t
+	_talk_t = 0.0
+	state = "activity"
+	chat_spot = global_position
+
+func _chat_partner_near() -> NPC:
+	for n in get_tree().get_nodes_in_group("npc"):
+		if n is NPC and n != self:
+			var o := n as NPC
+			if o.role == "ped" and not o.dead and o.state == "walk" and o.activity == "" and o.persona != "jogger" \
+					and o.global_position.distance_to(global_position) < 6.0:
+				return o
+	return null
+
+func _activity(delta: float) -> Vector3:
+	activity_time -= delta
+	if activity_time <= 0.0:
+		_clear_activity()
+		return Vector3.ZERO
+	match activity:
+		"chat":
+			if chat_partner == null or not is_instance_valid(chat_partner) or chat_partner.activity != "chat":
+				_clear_activity()
+				return Vector3.ZERO
+			var to := chat_spot - global_position
+			to.y = 0.0
+			if to.length() > 0.25:
+				return to.normalized() * speed_walk
+			face_target = chat_partner
+			# take turns: one talks with their hands, the other listens and nods
+			_talk_t -= delta
+			if _talk_t <= -2.6:
+				_talk_t = 2.6
+				if rng.randf() < 0.35:
+					_bark("chat")
+			model.pose = "talk" if _talk_t > 0.0 else "stand"
+		"window":
+			# turn to the shop fronts on this side of the street
+			if graph and route_a >= 0 and route_b >= 0:
+				var d := graph.nodes[route_b] - graph.nodes[route_a]
+				var perp := Vector3(-d.z, 0, d.x).normalized() * side
+				rotation.y = lerp_angle(rotation.y, atan2(perp.x, perp.z), minf(1.0, 4.0 * delta))
+		"fan", "police_call":
+			if face_target and is_instance_valid(face_target):
+				var tf := face_target.global_position - global_position
+				rotation.y = lerp_angle(rotation.y, atan2(-tf.x, -tf.z), minf(1.0, 6.0 * delta))
+	return Vector3.ZERO
+
+func _clear_activity() -> void:
+	var was := activity
+	activity = ""
+	activity_time = 0.0
+	if model:
+		model.on_phone = false
+		if model.held_id in ["phone"]:
+			model.hold("")
+		if model.pose in ["talk", "phone_video", "phone_ear"]:
+			model.pose = "stand"
+	face_target = null
+	var p := chat_partner
+	chat_partner = null
+	if p and is_instance_valid(p) and p.activity == "chat":
+		p._clear_activity()
+	if state == "activity":
+		state = "walk"
+		_pick_route()
+	if was == "police_call" and not dead:
+		flee_from(null)
+
+## Every ~0.3 s: cars coming at us, and Sheru walking past.
+func _sense() -> void:
+	if state == "flee":
+		return
+	for v in get_tree().get_nodes_in_group("vehicles"):
+		var vv := v as Node3D
+		var off := global_position - vv.global_position
+		off.y = 0.0
+		if off.length() > 7.0:
+			continue
+		var vel: Vector3 = (v as RigidBody3D).linear_velocity if v is RigidBody3D else Vector3.ZERO
+		vel.y = 0.0
+		if vel.length() < 6.5:
+			continue
+		var along := off.dot(vel.normalized())
+		var lateral := (off - vel.normalized() * along).length()
+		if along > 0.0 and along < 6.0 and lateral < 2.2:
+			_clear_activity()
+			startle(vv.global_position)
+			_bark("near_miss")
+			flee_from(vv)
+			flee_time = 2.0
+			return
+	if state != "walk" or activity != "":
+		return
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - _last_fan < 35.0:
+		return
+	var pl := get_tree().get_first_node_in_group("player") as Node3D
+	if pl == null or pl.get("vehicle") != null or Wanted.stars > 0 or Missions.active_id != "":
+		return
+	if pl.global_position.distance_to(global_position) < 4.5 and rng.randf() < 0.3:
+		_last_fan = now
+		_begin("fan", 5.0)
+		face_target = pl
+		model.hold("phone")
+		model.pose = "phone_video"
+		_bark("fan")
+		Audio.play("camera_click", global_position, -6.0)
+
+func _on_street_incident(kind: String, pos: Vector3, _src: Node) -> void:
+	if role != "ped" or dead or not is_inside_tree():
+		return
+	var d := global_position.distance_to(pos)
+	if d > 32.0 or state == "flee":
+		return
+	if kind == "crash":
+		if d < 9.0:
+			_clear_activity()
+			startle(pos)
+		if rng.randf() < 0.3:
+			_bark("crash")
+		if rng.randf() < 0.4:
+			_clear_activity()
+			watch_fight(pos)
+			watch_time = 10.0
+
+func _on_crime_seen(_kind: String, pos: Vector3, victim: Node) -> void:
+	if role != "ped" or dead or victim == self or not is_inside_tree():
+		return
+	if Wanted.enabled == false:
+		return
+	var d := global_position.distance_to(pos)
+	if d < 8.0 or d > 30.0 or state == "flee":
+		return
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - _last_police_call < 10.0:
+		return
+	_last_police_call = now
+	_clear_activity()
+	_begin("police_call", 6.0)
+	model.hold("phone")
+	model.on_phone = true
+	_bark("police_call")
+
+func _bark(kind: String) -> void:
+	var lst: Array = Registry.street_life.get("barks", {}).get(kind, [])
+	if lst.is_empty():
+		return
+	var b: Dictionary = lst[rng.randi() % lst.size()]
+	var t := str(b.get("f", b.get("t", ""))) if female else str(b.get("t", ""))
+	Audio.bark(voice_id, t, global_position)
+
+# ------------------------------------------------------------ v0.6 gang members
+## Gang members hang out in twos and threes on their turf, in their colours.
+## What they do depends on Sheru's standing with their gang: friendly crews
+## nod him through, neutral ones stare and warn him off if he crowds them,
+## hostile ones (or any during a war) jump him. They brawl with rival gangs on
+## sight. GangTurf spawns them and runs wars and counter-attacks.
+var gang_war := false
+var _crowd_t := 0.0
+var _warned := false
+signal gang_knocked(n: NPC)
+
+func gang_tick(delta: float, player: Node3D) -> void:
+	if dead or state == "chase":
+		return
+	# rival gang member close by: go for them
+	for o in get_tree().get_nodes_in_group("gang"):
+		var g := o as NPC
+		if g == self or g.dead or g.faction == faction:
+			continue
+		if g.global_position.distance_to(global_position) < 12.0:
+			target = g
+			state = "chase"
+			model.pose = "fight"
+			return
+	if player == null:
+		return
+	var d := player.global_position.distance_to(global_position)
+	var st := int(GameState.faction_standing.get(faction, 0))
+	var cfg: Dictionary = Registry.turf_cfg.get("standing", {})
+	if faction == "safed_panja":
+		st = 100
+	if gang_war or st <= int(cfg.get("hostile", -30)):
+		if player.get("vehicle") == null and (d < 18.0 or (d < 45.0 and _can_see(player))):
+			target = player
+			state = "chase"
+			model.pose = "fight"
+		return
+	if d < 7.0:
+		face_target = player
+		if st >= int(cfg.get("friendly", 30)) and d < 4.0 and model.pose != "talk":
+			model.pose = "talk"
+	elif face_target == player:
+		face_target = null
+		model.pose = "stand"
+	# neutral crews don't like Sheru standing over them
+	if st < int(cfg.get("friendly", 30)) and d < 2.6 and player.get("vehicle") == null:
+		_crowd_t += delta
+		if _crowd_t > 4.0 and not _warned:
+			_warned = true
+			Events.toast.emit("%s: \"Kya dekh raha hai? Chal, nikal yahan se.\"" % str(Registry.factions.get(faction, {}).get("name", "Gang")))
+		elif _crowd_t > 8.0:
+			target = player
+			state = "chase"
+			model.pose = "fight"
+	else:
+		_crowd_t = maxf(0.0, _crowd_t - delta)
+
+func _gang_hit(attacker: Node) -> void:
+	if attacker and attacker.is_in_group("player"):
+		var cfg: Dictionary = Registry.turf_cfg.get("standing", {})
+		GameState.change_standing(faction, int(cfg.get("knockout" if health <= 0.0 else "hit", -4)))
+		for o in get_tree().get_nodes_in_group("gang"):
+			var g := o as NPC
+			if g != self and not g.dead and g.faction == faction and g.global_position.distance_to(global_position) < 16.0:
+				g.target = attacker as Node3D
+				g.state = "chase"
+				g.model.pose = "fight"
+		if health <= 0.0:
+			gang_knocked.emit(self)

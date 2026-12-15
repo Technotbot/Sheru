@@ -1,7 +1,268 @@
 {
-  "shops": {
-    "asha_chai":  {"anchor": "DADAR_TEA_STALL", "name": "Asha Tai Chai", "owner": "asha_tai", "sells": ["chai"], "requires_flag": "met_asha"},
-    "dadar_vada": {"anchor": "DADAR_VADA_PAV", "name": "Vada Pav Corner", "sells": ["vada_pav"]},
-    "chintu_repair": {"anchor": "CHINTU_SHOP", "name": "Chintu Mobile Repair", "owner": "chintu", "sells": [], "requires_flag": "met_chintu"}
+ "shops": {
+  "asha_chai": {
+   "anchor": "DADAR_TEA_STALL",
+   "name": "Asha Tai Chai",
+   "owner": "asha_tai",
+   "sells": [
+    "chai"
+   ],
+   "requires_flag": "met_asha"
+  },
+  "dadar_vada": {
+   "anchor": "DADAR_VADA_PAV",
+   "name": "Vada Pav Corner",
+   "sells": [
+    "vada_pav"
+   ]
+  },
+  "chintu_repair": {
+   "anchor": "CHINTU_SHOP",
+   "name": "Chintu Mobile Repair",
+   "owner": "chintu",
+   "sells": [],
+   "requires_flag": "met_chintu"
   }
+ },
+ "_note_stores": "v0.6 enterable shops: door = [x, z] on the footpath, facing = direction the shopfront faces (toward the road). keeper = cast id behind the counter, voice = their locked voice. Lines: greet picks the latest entry whose 'after' mission is done; story lines play once each.",
+ "stores": {
+  "pappu_kirana": {
+   "name": "Pappu General Stores",
+   "kind": "kirana",
+   "door": [
+    762,
+    -4425
+   ],
+   "facing": [
+    -1,
+    0
+   ],
+   "keeper": "shop_pappu",
+   "sign": "#d8382c",
+   "items": [
+    "biscuit",
+    "thanda",
+    "vada_pav"
+   ],
+   "lines": {
+    "greet": [
+     {
+      "t": "Aao aao! Kya chahiye, beta?",
+      "hi": "आओ आओ! क्या चाहिए, बेटा?"
+     },
+     {
+      "after": "M02",
+      "t": "Arre taxi wale! Abba bhi yahin se chai-biscuit lete the.",
+      "hi": "अरे टैक्सी वाले! अब्बा भी यहीं से चाय-बिस्कुट लेते थे।"
+     },
+     {
+      "after": "M08",
+      "t": "Sheru Bhai! Aapke liye sab kuch, bas hukum karo.",
+      "hi": "शेरू भाई! आपके लिए सब कुछ, बस हुकुम करो।"
+     }
+    ],
+    "buy": [
+     {
+      "t": "Le lo, aur kuch?",
+      "hi": "ले लो, और कुछ?"
+     },
+     {
+      "t": "Ekdum fresh maal hai.",
+      "hi": "एकदम फ़्रेश माल है।"
+     }
+    ],
+    "broke": [
+     {
+      "t": "Udhaar band hai, beta. Pehle paise.",
+      "hi": "उधार बंद है, बेटा। पहले पैसे।"
+     }
+    ],
+    "story": [
+     {
+      "after": "M04",
+      "t": "Suna hai Kutta Gang wale tujhe dhoondh rahe hain. Sambhal ke.",
+      "hi": "सुना है कुत्ता गैंग वाले तुझे ढूंढ रहे हैं। संभल के।"
+     }
+    ]
+   }
+  },
+  "shree_medical": {
+   "name": "Shree Ram Medical",
+   "kind": "chemist",
+   "door": [
+    1062,
+    -2925
+   ],
+   "facing": [
+    -1,
+    0
+   ],
+   "keeper": "shop_chemist",
+   "sign": "#2c9a4a",
+   "items": [
+    "bandage",
+    "first_aid"
+   ],
+   "lines": {
+    "greet": [
+     {
+      "t": "Haan ji, kya dawai chahiye?",
+      "hi": "हाँ जी, क्या दवाई चाहिए?"
+     },
+     {
+      "after": "M05",
+      "t": "Phir maar-peet? Chalo, patti bandh deta hoon.",
+      "hi": "फिर मार-पीट? चलो, पट्टी बांध देता हूँ।"
+     }
+    ],
+    "buy": [
+     {
+      "t": "Din mein do baar lagana. Aur ladaai kam.",
+      "hi": "दिन में दो बार लगाना। और लड़ाई कम।"
+     }
+    ],
+    "broke": [
+     {
+      "t": "Dawai free nahi hoti, bhai.",
+      "hi": "दवाई फ़्री नहीं होती, भाई।"
+     }
+    ],
+    "story": [
+     {
+      "after": "M07",
+      "t": "Tere jaisa ek aur aata tha, saalon pehle. Taxi chalata tha.",
+      "hi": "तेरे जैसा एक और आता था, सालों पहले। टैक्सी चलाता था।"
+     }
+    ]
+   }
+  },
+  "cafe_noor": {
+   "name": "Cafe Noor Irani",
+   "kind": "cafe",
+   "door": [
+    912,
+    -375
+   ],
+   "facing": [
+    -1,
+    0
+   ],
+   "keeper": "shop_irani",
+   "sign": "#7a1420",
+   "items": [
+    "irani_chai",
+    "bun_maska"
+   ],
+   "lines": {
+    "greet": [
+     {
+      "t": "Aaiye, baithiye. Chai aur bun maska?",
+      "hi": "आइए, बैठिए। चाय और बन मस्का?"
+     },
+     {
+      "after": "M03",
+      "t": "Tum Sheru ho na? Tumhare Abba isi table pe baithte the.",
+      "hi": "तुम शेरू हो ना? तुम्हारे अब्बा इसी टेबल पे बैठते थे।"
+     }
+    ],
+    "buy": [
+     {
+      "t": "Garam garam. Aaram se khao.",
+      "hi": "गरम गरम। आराम से खाओ।"
+     }
+    ],
+    "broke": [
+     {
+      "t": "Paise nahi? Koi baat nahi, agli baar.",
+      "hi": "पैसे नहीं? कोई बात नहीं, अगली बार।"
+     }
+    ],
+    "story": [
+     {
+      "after": "M06",
+      "t": "Woh aakhri raat, tumhare Abba ne yahan ek chitthi likhi thi. Mujhe yaad hai.",
+      "hi": "वो आखिरी रात, तुम्हारे अब्बा ने यहाँ एक चिट्ठी लिखी थी। मुझे याद है।"
+     }
+    ]
+   }
+  },
+  "style_point": {
+   "name": "Style Point",
+   "kind": "fashion",
+   "door": [
+    1662,
+    -5025
+   ],
+   "facing": [
+    -1,
+    0
+   ],
+   "keeper": "shop_style",
+   "sign": "#c9a227",
+   "items": [
+    "shades",
+    "gold_chain",
+    "white_shirt"
+   ],
+   "lines": {
+    "greet": [
+     {
+      "t": "Welcome! Aaj kaunsa look, boss?",
+      "hi": "वेलकम! आज कौनसा लुक, बॉस?"
+     },
+     {
+      "after": "M08",
+      "t": "Safed suit, gold chain... aura wala look? Mere paas hai.",
+      "hi": "सफ़ेद सूट, गोल्ड चेन... ऑरा वाला लुक? मेरे पास है।"
+     }
+    ],
+    "buy": [
+     {
+      "t": "Ekdum hero lag rahe ho!",
+      "hi": "एकदम हीरो लग रहे हो!"
+     },
+     {
+      "t": "Ab reel banao, viral pakka.",
+      "hi": "अब रील बनाओ, वायरल पक्का।"
+     }
+    ],
+    "broke": [
+     {
+      "t": "Style mehenga hai, boss. Thoda kamao pehle.",
+      "hi": "स्टाइल महंगा है, बॉस। थोड़ा कमाओ पहले।"
+     }
+    ],
+    "story": []
+   }
+  },
+  "sitara_mall": {
+   "name": "Sitara Mall",
+   "kind": "mall",
+   "door": [
+    1212,
+    -5400
+   ],
+   "facing": [
+    -1,
+    0
+   ],
+   "sign": "#1a1a2e",
+   "brands": [
+    "Chamak Jewellers",
+    "Desi Denim",
+    "Kurta Kraft",
+    "Phone Bazaar",
+    "Filmi Shoes",
+    "Masala Bites",
+    "Toy Tamasha",
+    "Glow Opticals",
+    "Saree Sansaar",
+    "Game Zone",
+    "Book Adda",
+    "Sneaker Gully",
+    "Watch Wala",
+    "Perfume Mahal"
+   ]
+  }
+ }
 }

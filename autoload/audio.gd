@@ -19,6 +19,9 @@ var _next3d := 0
 var _layers := {}          # name -> {"p": AudioStreamPlayer, "target": db}
 var voices := {}
 var _voice_player: AudioStreamPlayer
+var _bark_pool: Array[AudioStreamPlayer3D] = []
+var _next_bark := 0
+var _last_bark := -10.0
 const BABBLE_PLACEHOLDER := false   # robotic placeholder voice, off since v0.3
 var _babble_q: Array = []  # [stream, pitch, gap] queue
 var _babble_t := 0.0
@@ -51,6 +54,12 @@ func _ready() -> void:
 		setup_3d(p3, 6.0, 90.0)
 		add_child(p3)
 		_pool3d.append(p3)
+	for i in 3:
+		var bp := AudioStreamPlayer3D.new()
+		bp.bus = "Voice"
+		setup_3d(bp, 4.0, 40.0)
+		add_child(bp)
+		_bark_pool.append(bp)
 	_voice_player = AudioStreamPlayer.new()
 	_voice_player.bus = "Voice"
 	add_child(_voice_player)
@@ -352,6 +361,25 @@ func say(speaker: String, raw_text: String, mood: String = "neutral", shown_text
 		q.append([s, p, gap])
 	_babble_q = q
 	_babble_t = 0.0
+
+## Street bark: a passer-by's voiced line, positional, never over dialogue.
+## At most one every 1.2 s so a crowd doesn't talk over itself.
+func bark(speaker: String, text: String, pos: Vector3, vol_db: float = 0.0) -> bool:
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - _last_bark < 1.2 or voice_playing():
+		return false
+	var rec := "res://audio/voice/%s/%s.ogg" % [speaker, line_id(speaker, text)]
+	if not ResourceLoader.exists(rec):
+		return false
+	_last_bark = now
+	var bp := _bark_pool[_next_bark]
+	_next_bark = (_next_bark + 1) % _bark_pool.size()
+	bp.stream = load(rec)
+	bp.global_position = pos + Vector3(0, 1.7, 0)
+	bp.volume_db = vol_db
+	bp.pitch_scale = randf_range(0.96, 1.05)
+	bp.play()
+	return true
 
 func stop_voice() -> void:
 	_babble_q.clear()

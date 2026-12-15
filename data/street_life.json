@@ -1,0 +1,44 @@
+{
+ "_note": "v0.6 street life: who is out at what hour, what they do, and what they say. Barks are voiced per speaker (ped_m / ped_f) by art_src/street_barks_gen.py; 'f' is the line a woman says when it differs.",
+ "personas": {
+  "commuter": {"speed": [1.45, 1.8], "activities": {"phone_call": 0.35, "check_phone": 0.4, "chat": 0.1, "window": 0.15}},
+  "stroller": {"speed": [0.95, 1.25], "activities": {"window": 0.4, "chat": 0.35, "check_phone": 0.15, "phone_call": 0.1}},
+  "jogger":   {"speed": [2.9, 3.4], "activities": {"stretch": 1.0}},
+  "chatter":  {"speed": [1.0, 1.35], "activities": {"chat": 0.7, "phone_call": 0.2, "window": 0.1}},
+  "night_owl": {"speed": [1.0, 1.4], "activities": {"check_phone": 0.5, "phone_call": 0.3, "chat": 0.2}}
+ },
+ "schedule": [
+  {"from": 5, "to": 9, "mix": {"jogger": 0.3, "commuter": 0.55, "stroller": 0.15}},
+  {"from": 9, "to": 12, "mix": {"commuter": 0.5, "stroller": 0.3, "chatter": 0.2}},
+  {"from": 12, "to": 17, "mix": {"stroller": 0.45, "chatter": 0.35, "commuter": 0.2}},
+  {"from": 17, "to": 21, "mix": {"commuter": 0.45, "chatter": 0.3, "stroller": 0.15, "jogger": 0.1}},
+  {"from": 21, "to": 29, "mix": {"night_owl": 0.7, "chatter": 0.2, "commuter": 0.1}}
+ ],
+ "activity_every": [14, 40],
+ "activity_time": {"phone_call": [8, 16], "check_phone": [4, 9], "chat": [9, 16], "window": [5, 10], "stretch": [6, 10]},
+ "rain": {"umbrella": 0.6, "hurry": 1.35},
+ "barks": {
+  "rain":       [{"t": "Arre, baarish phir se!", "hi": "अरे, बारिश फिर से!"},
+                 {"t": "Chhatri le aana chahiye tha.", "hi": "छतरी ले आना चाहिए था।"},
+                 {"t": "Bhaago, bheeg jaayenge!", "hi": "भागो, भीग जाएंगे!"}],
+  "crash":      [{"t": "Arre baap re! Accident ho gaya!", "hi": "अरे बाप रे! एक्सीडेंट हो गया!"},
+                 {"t": "Koi hai? Ambulance bulao!", "hi": "कोई है? एम्बुलेंस बुलाओ!"},
+                 {"t": "Dekh ke chalaao na!", "hi": "देख के चलाओ ना!"}],
+  "near_miss":  [{"t": "Oye! Andha hai kya?", "hi": "ओए! अंधा है क्या?"},
+                 {"t": "Dheere chala, bhai!", "hi": "धीरे चला, भाई!"},
+                 {"t": "Footpath pe gaadi?!", "hi": "फुटपाथ पे गाड़ी?!"}],
+  "fight":      [{"t": "Arre, ladaai ho rahi hai!", "hi": "अरे, लड़ाई हो रही है!"},
+                 {"t": "Video bana, video!", "hi": "वीडियो बना, वीडियो!"},
+                 {"t": "Bas karo bhai, bas karo!", "hi": "बस करो भाई, बस करो!"}],
+  "police_call": [{"t": "Hello, police? Yahan maar-peet ho rahi hai!", "hi": "हेलो, पुलिस? यहाँ मार-पीट हो रही है!"},
+                 {"t": "Hello, sau number? Jaldi aao!", "hi": "हेलो, सौ नंबर? जल्दी आओ!"}],
+  "chat":       [{"t": "Aur bata, kya chal raha hai?", "hi": "और बता, क्या चल रहा है?"},
+                 {"t": "Aaj local mein bahut bheed thi.", "hi": "आज लोकल में बहुत भीड़ थी।"},
+                 {"t": "Chal, cutting chai peete hain.", "hi": "चल, कटिंग चाय पीते हैं।"},
+                 {"t": "Sheru Bhai ka naya reel dekha?", "hi": "शेरू भाई का नया रील देखा?"}],
+  "phone_call": [{"t": "Haan maa, bas pahunch raha hoon.", "hi": "हाँ माँ, बस पहुँच रहा हूँ।", "f": "Haan maa, bas pahunch rahi hoon.", "hi_f": "हाँ माँ, बस पहुँच रही हूँ।"},
+                 {"t": "Haan haan, meeting mein hoon, baad mein.", "hi": "हाँ हाँ, मीटिंग में हूँ, बाद में।"}],
+  "fan":        [{"t": "Arre, Sheru Bhai! Ek selfie, please!", "hi": "अरे, शेरू भाई! एक सेल्फ़ी, प्लीज़!"},
+                 {"t": "Bhai, aapka bahut bada fan hoon!", "hi": "भाई, आपका बहुत बड़ा फ़ैन हूँ!", "f": "Bhai, aapki bahut badi fan hoon!", "hi_f": "भाई, आपकी बहुत बड़ी फ़ैन हूँ!"}]
+ }
+}

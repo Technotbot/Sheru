@@ -63,8 +63,8 @@ Last updated: Dec 15 2026, 3:30 AM IST (v0.4 wrap-up; version split agreed with 
 - DONE: Prologue plus M01 to M08 playable, with the bot test playing through them clean.
 - DONE (v0.3): Fix the black van not moving in the "Kaali van ka peecha karo" chase.
 - DONE: Viral systems: mission-pass sting, boli mini-game, chashma slow-mo, followers meter, share cards, selfie mode.
-- TO DO (v0.6): Gang turf like GTA: 7 gangs own areas (Kala Don's Black Claw, Dog Don's Kutta Gang, Bhainsa's Iron Horns, Fox Seth's Gold Circle, Tigu's Tiger Racing, the Sultan alliance, Sheru's Safed Panja). Members wear their colours and react to your standing. Gang wars flip areas, rivals counter-attack, and gangs fight each other. Story unlocks turf.
-- TO DO (v0.6): Street life: NPCs with daily routines, umbrellas in rain, crowds watching fights, phones out filming, police calls, honking and shouting.
+- DONE (v0.6): Gang turf like GTA: 7 gangs own areas (Kala Don's Black Claw, Dog Don's Kutta Gang, Bhainsa's Iron Horns, Fox Seth's Gold Circle, Tigu's Tiger Racing, the Sultan alliance, Sheru's Safed Panja). Members wear their colours and react to your standing. Gang wars flip areas, rivals counter-attack, and gangs fight each other. Story unlocks turf.
+- DONE (v0.6): Street life: NPCs with daily routines, umbrellas in rain, crowds watching fights, phones out filming, police calls, honking and shouting.
 
 ## Vehicles and physics
 - DONE (v0.4): Real physics: wet-road grip and aquaplaning in puddles, weight transfer, crash dents and smoke, engine power drops with damage, weighty knockdowns, tumbling props.
@@ -74,9 +74,9 @@ Last updated: Dec 15 2026, 3:30 AM IST (v0.4 wrap-up; version split agreed with 
 
 ## World
 - DONE (v0.5.0): Mumbai look: real street layout, Mumbai-style buildings, Marine Drive with real-feeling sea.
-- TO DO (v0.6): Enterable shops with finished 3D interiors.
-- TO DO (v0.6): A mall you can walk into, with its own music.
-- TO DO (v0.6): Shopkeepers with roles who talk when you buy, with lines that follow the story.
+- DONE (v0.6): Enterable shops with finished 3D interiors.
+- DONE (v0.6): A mall you can walk into, with its own music.
+- DONE (v0.6): Shopkeepers with roles who talk when you buy, with lines that follow the story.
 - DONE (v0.3): Police chowki as a proper 3D building (colonial basalt-and-plaster style, arched verandah, tiled roof, signboard, blue lamp, compound, sentry box, barricades).
 - DONE (v0.3): Police in a proper khaki uniform (cap, epaulettes, pockets, belt, lanyard, lathi) with 8 different animal faces, including women officers.
 - DONE (v0.5.0): City look as close to GTA 6 as possible on phones: sky, lighting, fog, materials, street detail.

@@ -619,8 +619,279 @@ def p_police_chowki():
     export("police_chowki")
 
 
+# ------------------------------------------------------------------ v0.6 shops and mall
+
+GOODS = ["#d8382c", "#2c6ad8", "#f2c230", "#2c9a4a", "#f07a1a", "#8a2ca8", "#f4f0e6", "#1a1a1a"]
+
+
+def _goods_mats():
+    return [mat("Good%d" % i, h, 0.0, 0.45) for i, h in enumerate(GOODS)]
+
+
+def _shelf_goods(rnd, x0, x1, y, z, depth, gm, maxh=0.28):
+    """Packets, bottles and jars packed along one shelf board."""
+    x = x0
+    while x < x1 - 0.06:
+        kind = rnd.random()
+        m = gm[rnd.randrange(len(gm))]
+        if kind < 0.5:      # packet / box
+            w = rnd.uniform(0.07, 0.16)
+            h = rnd.uniform(0.12, maxh)
+            rbox((w, depth * rnd.uniform(0.5, 0.85), h), (x + w / 2, y, z + h / 2), m, 0.006, 1)
+            x += w + 0.012
+        elif kind < 0.8:    # bottle
+            h = rnd.uniform(0.16, maxh)
+            cyl(0.035, h * 0.75, (x + 0.04, y, z + h * 0.375), m, 8)
+            cyl(0.035, h * 0.25, (x + 0.04, y, z + h * 0.875), m, 8, (0, 0, 0), 0.012)
+            x += 0.085
+        else:               # jar
+            h = rnd.uniform(0.1, 0.18)
+            cyl(0.055, h, (x + 0.06, y, z + h / 2), mat("JarGlass", "#c8d8d0", 0.0, 0.08), 10)
+            cyl(0.057, 0.025, (x + 0.06, y, z + h + 0.012), m, 10)
+            x += 0.125
+
+
+def p_shop_shelf():
+    """Kirana wall rack: painted steel uprights, 5 boards crammed with goods."""
+    import random
+    rnd = random.Random(11)
+    steel = mat("ShelfSteel", "#3a5a7a", 0.3, 0.5)
+    board = mat("ShelfBoard", "#c9b48a", 0.0, 0.7)
+    W, D, H = 2.0, 0.45, 2.1
+    for sx in (-1, 1):
+        for sy in (0.03, D - 0.03):
+            rbox((0.04, 0.04, H), (sx * (W / 2 - 0.02), sy, H / 2), steel, 0.004, 1)
+    rbox((W, 0.02, H), (0, 0.0, H / 2), mat("ShelfBack", "#e6ddc8", 0.0, 0.9), 0, 1)
+    gm = _goods_mats()
+    for k in range(5):
+        z = 0.12 + k * 0.42
+        rbox((W - 0.04, D, 0.025), (0, D / 2, z), board, 0.004, 1)
+        if k < 5:
+            _shelf_goods(rnd, -W / 2 + 0.04, W / 2 - 0.04, D * 0.55, z + 0.0125, D, gm, 0.3 if k else 0.36)
+    export("shop_shelf")
+
+
+def p_shop_counter():
+    """Shop counter: teak body, glass top display of sweets/goods, steel
+    weighing scale, cash box, a bell and a jar of toffees."""
+    import random
+    rnd = random.Random(5)
+    teak = mat("Teak", "#7a4a26", 0.0, 0.45)
+    glass = mat("CounterGlass", "#d8e8e8", 0.0, 0.05)
+    L, D, H = 2.4, 0.6, 0.95
+    rbox((L, D, H - 0.3), (0, D / 2, (H - 0.3) / 2), teak, 0.01, 2)
+    for i in range(4):
+        rbox((0.02, 0.01, 0.5), (-L / 2 + 0.3 + i * 0.6, D + 0.002, 0.33), mat("TeakDark", "#4a2a14", 0, 0.5), 0, 1)
+    rbox((L, D, 0.02), (0, D / 2, H - 0.3), teak, 0.004, 1)
+    rbox((L, D, 0.28), (0, D / 2, H - 0.15), glass, 0.004, 1)
+    gm = _goods_mats()
+    _shelf_goods(rnd, -L / 2 + 0.08, L / 2 - 0.5, D * 0.5, H - 0.29, D * 0.8, gm, 0.22)
+    # scale
+    stl = mat("Steel", "#c8c8c8", 0.9, 0.25)
+    rbox((0.3, 0.22, 0.05), (L / 2 - 0.3, D / 2, H + 0.025), stl, 0.01, 2)
+    cyl(0.13, 0.015, (L / 2 - 0.3, D / 2, H + 0.06), stl, 20)
+    rbox((0.12, 0.02, 0.09), (L / 2 - 0.3, D - 0.08, H + 0.08), mat("ScaleFace", "#e8f0e0", 0.0, 0.3, 0.6), 0.004, 1)
+    # cash box and bell
+    rbox((0.3, 0.22, 0.1), (-L / 2 + 0.3, 0.15, H + 0.05), mat("CashBox", "#2a4a8a", 0.5, 0.35), 0.008, 2)
+    cyl(0.04, 0.035, (-L / 2 + 0.6, D * 0.6, H + 0.02), mat("Brass", "#c9a227", 0.9, 0.3), 12, (0, 0, 0), 0.015)
+    cyl(0.07, 0.18, (0.1, D * 0.6, H + 0.09), mat("JarGlass", "#c8d8d0", 0.0, 0.08), 14)
+    for i in range(9):
+        sphere(0.02, (0.1 + rnd.uniform(-0.04, 0.04), D * 0.6 + rnd.uniform(-0.04, 0.04), H + 0.03 + rnd.uniform(0, 0.1)), gm[i % len(gm)], 6, 4)
+    export("shop_counter")
+
+
+def p_shop_fridge():
+    """Cold-drink fridge: white body, glass door, rows of bottles, a lit
+    header sign (fictional brand)."""
+    import random
+    rnd = random.Random(3)
+    W, D, H = 0.8, 0.7, 1.95
+    body = mat("FridgeBody", "#e8e8ea", 0.2, 0.35)
+    rbox((W, D, H), (0, D / 2, H / 2), body, 0.02, 2)
+    for x in (-(W - 0.1) / 2, (W - 0.1) / 2):
+        rbox((0.04, 0.03, H - 0.45), (x, D + 0.005, 0.95), body, 0.004, 1)
+    rbox((W - 0.1, 0.03, 0.04), (0, D + 0.005, 0.25), body, 0.004, 1)
+    rbox((W - 0.04, 0.03, 0.22), (0, D + 0.01, H - 0.14), mat("FridgeSign", "#d8382c", 0.0, 0.4, 1.4), 0.01, 1)
+    rbox((0.03, 0.04, 0.5), (W / 2 - 0.08, D + 0.03, 1.0), mat("Steel", "#c8c8c8", 0.9, 0.25), 0.008, 1)
+    gm = _goods_mats()
+    for row in range(4):
+        z = 0.3 + row * 0.33
+        rbox((W - 0.12, D - 0.1, 0.012), (0, D / 2, z), mat("Wire", "#b0b0b0", 0.8, 0.3), 0, 1)
+        for i in range(6):
+            m = gm[(row * 3 + i) % 6]
+            x = -W / 2 + 0.12 + i * 0.11
+            cyl(0.03, 0.2, (x, D - 0.12, z + 0.1), m, 8)
+            cyl(0.03, 0.06, (x, D - 0.12, z + 0.23), m, 8, (0, 0, 0), 0.01)
+    export("shop_fridge")
+
+
+def p_medicine_shelf():
+    """Chemist wall: white cabinets with glass doors, rows of small boxes and
+    bottles, a green cross sign."""
+    import random
+    rnd = random.Random(21)
+    W, D, H = 2.0, 0.35, 2.2
+    white = mat("CabWhite", "#f2f2ee", 0.0, 0.4)
+    rbox((W, D, H), (0, D / 2 - 0.02, H / 2), white, 0.01, 1)
+    pastel = [mat("Med%d" % i, h, 0.0, 0.5) for i, h in enumerate(["#f4f0e6", "#e8b8b8", "#b8d8e8", "#c8e8c0", "#f0e0a0", "#ffffff"])]
+    for k in range(6):
+        z = 0.2 + k * 0.32
+        rbox((W - 0.06, D - 0.04, 0.015), (0, D / 2 + 0.01, z), white, 0, 1)
+        x = -W / 2 + 0.06
+        while x < W / 2 - 0.1:
+            w = rnd.uniform(0.05, 0.11)
+            h = rnd.uniform(0.07, 0.2)
+            rbox((w, 0.12, h), (x + w / 2, D * 0.6, z + h / 2 + 0.008), pastel[rnd.randrange(len(pastel))], 0.003, 1)
+            x += w + 0.01
+    # glass doors: just the frames and handles, so the stock reads clearly
+    for x in (-W / 2, -W / 4, 0, W / 4, W / 2):
+        rbox((0.025, 0.03, H - 0.2), (x, D + 0.01, H / 2 + 0.05), white, 0, 1)
+    export("medicine_shelf")
+
+
+def p_cafe_table():
+    """Irani cafe: round white-marble top on a black cast-iron base, two
+    bentwood chairs."""
+    marble = mat("Marble", "#f0ece4", 0.0, 0.15)
+    iron = mat("CastIron", "#1e1e1e", 0.6, 0.45)
+    cyl(0.38, 0.03, (0, 0, 0.75), marble, 24)
+    cyl(0.03, 0.72, (0, 0, 0.37), iron, 10)
+    cyl(0.22, 0.03, (0, 0, 0.015), iron, 16)
+    wood = mat("Bentwood", "#4a2a16", 0.0, 0.45)
+    for sy in (-1, 1):
+        y = sy * 0.62
+        cyl(0.2, 0.035, (0, y, 0.46), wood, 18)
+        for lx, ly in ((-0.14, -0.14), (0.14, -0.14), (-0.14, 0.14), (0.14, 0.14)):
+            tube([Vector((lx, y + ly, 0.0)), Vector((lx * 1.05, y + ly * 1.05, 0.45))], 0.014, wood, 6)
+        # bent back: hoop behind the seat (away from the table)
+        by = y + sy * 0.17
+        tube([Vector((-0.17, by, 0.46)), Vector((-0.18, by + sy * 0.02, 0.75)), Vector((-0.1, by + sy * 0.03, 0.9)),
+              Vector((0.1, by + sy * 0.03, 0.9)), Vector((0.18, by + sy * 0.02, 0.75)), Vector((0.17, by, 0.46))], 0.014, wood, 6)
+    # chai glasses and a plate of bun maska
+    for x in (-0.12, 0.12):
+        cyl(0.03, 0.09, (x, 0.08, 0.81), mat("ChaiGlass", "#c89a5a", 0.0, 0.1), 10, (0, 0, 0), 0.036)
+    cyl(0.1, 0.012, (0.0, -0.12, 0.772), mat("Plate", "#f8f8f4", 0.0, 0.2), 18)
+    sphere(0.06, (0.0, -0.12, 0.8), mat("Bun", "#d8a050", 0.0, 0.6), 10, 6, (1, 1, 0.6))
+    export("cafe_table")
+
+
+def p_clothes_rack():
+    """Chrome rail with hanging shirts and jackets in many colours."""
+    import random
+    rnd = random.Random(9)
+    chrome = mat("Chrome", "#d8d8d8", 1.0, 0.15)
+    L = 1.6
+    for sx in (-1, 1):
+        cyl(0.018, 1.6, (sx * L / 2, 0, 0.8), chrome, 10)
+        rbox((0.06, 0.5, 0.03), (sx * L / 2, 0, 0.015), chrome, 0.005, 1)
+    cyl(0.015, L, (0, 0, 1.58), chrome, 10, (0, math.pi / 2, 0))
+    cols = ["#f4f1e8", "#1a1a1a", "#7a1420", "#20304a", "#c9a227", "#2a6a4a", "#d87aa0", "#6a6a6a"]
+    for i in range(13):
+        x = -L / 2 + 0.1 + i * 0.11
+        m = mat("Cloth%d" % (i % len(cols)), cols[(i * 3) % len(cols)], 0.0, 0.8)
+        torus(0.03, 0.004, (x, 0, 1.55), chrome, (math.pi / 2, 0, 0), 10, 4)
+        rbox((0.04, 0.42, 0.04), (x, 0, 1.49), chrome, 0.004, 1)
+        rbox((0.05, 0.46, 0.66), (x, 0, 1.12), m, 0.02, 2)
+        for sy in (-1, 1):
+            rbox((0.045, 0.12, 0.42), (x, sy * 0.27, 1.22), m, 0.015, 2)
+    export("clothes_rack")
+
+
+def p_mirror_stand():
+    """Full-length shop mirror in a gold frame."""
+    gold = mat("GoldFrame", "#c9a227", 0.9, 0.3)
+    rbox((0.7, 0.06, 1.9), (0, 0, 1.0), gold, 0.02, 2)
+    rbox((0.62, 0.02, 1.82), (0, 0.035, 1.0), mat("Mirror", "#e8eef0", 1.0, 0.02), 0, 1)
+    rbox((0.5, 0.4, 0.04), (0, -0.1, 0.02), gold, 0.01, 1)
+    export("mirror_stand")
+
+
+def p_ceiling_fan():
+    """Three-blade ceiling fan (static model; the game spins it)."""
+    m = mat("FanBody", "#6a5c4c", 0.4, 0.4)
+    cyl(0.015, 0.4, (0, 0, -0.2), m, 8)
+    cyl(0.09, 0.08, (0, 0, -0.44), m, 16)
+    for k in range(3):
+        a = k * 2 * math.pi / 3
+        rbox((0.62, 0.11, 0.012), (math.cos(a) * 0.38, math.sin(a) * 0.38, -0.46), m, 0.004, 1, (0, 0.05, a))
+    export("ceiling_fan")
+
+
+def p_mall_store():
+    """Mall shopfront module (8 m wide): glass front with chrome mullions, a
+    lit fascia panel (text added in game), interior back wall glow, display
+    plinths with mannequins."""
+    chrome = mat("Chrome", "#d8d8d8", 1.0, 0.15)
+    W, H = 8.0, 4.2
+    for x in (-W / 2, -W / 4, 0, W / 4, W / 2):
+        rbox((0.08, 0.1, H - 0.9), (x, 0, (H - 0.9) / 2), chrome, 0.01, 1)
+    rbox((W, 0.04, H - 0.9), (0, 0, (H - 0.9) / 2), mat("ShopGlass", "#b8d0d8", 0.0, 0.03), 0, 1)
+    rbox((W + 0.2, 0.3, 0.9), (0, 0.05, H - 0.45), mat("Fascia", "#1a1a1e", 0.3, 0.3), 0.02, 2)
+    rbox((W - 0.6, 0.02, 0.5), (0, 0.21, H - 0.45), mat("FasciaGlow", "#fff4e0", 0.0, 0.4, 1.2), 0, 1)
+    rbox((W, 4.0, 0.05), (0, -2.0, 0.025), mat("StoreFloor", "#e8e0d0", 0.0, 0.15), 0, 1)
+    rbox((W, 0.1, H), (0, -4.0, H / 2), mat("StoreBack", "#f4efe4", 0.0, 0.5, 0.35), 0, 1)
+    for sx in (-1, 1):
+        rbox((0.1, 4.0, H), (sx * W / 2, -2.0, H / 2), mat("StoreSide", "#e8e2d4", 0.0, 0.5), 0, 1)
+    mann = mat("Mannequin", "#f0ece6", 0.0, 0.3)
+    for i, x in enumerate((-2.2, 0.0, 2.2)):
+        cyl(0.4, 0.3, (x, -1.2, 0.15), mat("Plinth", "#2a2a2e", 0.2, 0.3), 20)
+        sphere(0.12, (x, -1.2, 1.95), mann, 12, 8, (1, 1, 1.2))
+        rbox((0.4, 0.22, 0.65), (x, -1.2, 1.45), mat("Cloth%d" % i, ["#7a1420", "#20304a", "#c9a227"][i], 0.0, 0.8), 0.06, 2)
+        for sx in (-1, 1):
+            cyl(0.05, 0.85, (x + sx * 0.1, -1.2, 0.72), mann, 8)
+    export("mall_store")
+
+
+def p_escalator():
+    """Mall escalator: 4.6 m rise over 8 m, steel side panels, glass
+    balustrades with black rubber handrails, ridged steps."""
+    steel = mat("Steel", "#b8b8bc", 0.9, 0.3)
+    rise, run, w = 4.6, 8.0, 1.2
+    ang = math.atan2(rise, run)
+    Lr = math.hypot(rise, run)
+    for sx in (-1, 1):
+        rbox((0.12, Lr + 2.0, 0.9), (sx * (w / 2 + 0.06), run / 2, rise / 2 + 0.2), steel, 0.02, 1, (ang, 0, 0))
+        rbox((0.03, Lr + 1.6, 0.9), (sx * (w / 2 + 0.06), run / 2, rise / 2 + 1.05), mat("Balustrade", "#c8dce0", 0.0, 0.04), 0, 1, (ang, 0, 0))
+        rbox((0.08, Lr + 1.7, 0.06), (sx * (w / 2 + 0.06), run / 2, rise / 2 + 1.52), mat("Handrail", "#141414", 0.0, 0.4), 0.02, 2, (ang, 0, 0))
+    n = 24
+    for i in range(n):
+        t = (i + 0.5) / n
+        rbox((w, run / n + 0.02, rise / n + 0.02), (0, t * run, t * rise - rise / n / 2), mat("Step", "#5a5a5e", 0.7, 0.35), 0, 1)
+    rbox((w + 0.4, 1.2, 0.06), (0, -0.5, 0.0), steel, 0.01, 1)
+    rbox((w + 0.4, 1.2, 0.06), (0, run + 0.5, rise), steel, 0.01, 1)
+    export("escalator")
+
+
+def p_fountain():
+    """Mall atrium fountain: round marble basin, tiered centre, water."""
+    marble = mat("Marble", "#f0ece4", 0.0, 0.15)
+    lathe([(2.2, 0.0), (2.3, 0.05), (2.3, 0.5), (2.1, 0.55), (2.05, 0.2), (0.0, 0.2)], (0, 0, 0), marble, 40)
+    cyl(2.05, 0.02, (0, 0, 0.42), mat("Water", "#4a8ab0", 0.0, 0.02), 40)
+    lathe([(0.3, 0.2), (0.25, 1.2), (0.9, 1.3), (0.85, 1.4), (0.2, 1.4), (0.15, 2.2), (0.45, 2.3), (0.0, 2.35)], (0, 0, 0), marble, 24)
+    cyl(0.85, 0.02, (0, 0, 1.36), mat("Water", "#4a8ab0", 0.0, 0.02), 24)
+    export("fountain")
+
+
+def p_planter():
+    """Mall planter: square stone box with a palm."""
+    rbox((1.2, 1.2, 0.6), (0, 0, 0.3), mat("PlanterStone", "#8a8278", 0.0, 0.6), 0.03, 2)
+    rbox((1.1, 1.1, 0.02), (0, 0, 0.58), mat("Soil", "#3a2a1a", 0.0, 0.9), 0, 1)
+    trunk = mat("PalmTrunk", "#7a5a3a", 0.0, 0.8)
+    tube([Vector((0, 0, 0.55)), Vector((0.05, 0.02, 1.4)), Vector((0.08, 0.03, 2.3))], [0.08, 0.07, 0.05], trunk, 8)
+    leaf = mat("PalmLeaf", "#2f7a32", 0.0, 0.6)
+    for k in range(8):
+        a = k * math.pi / 4
+        d = Vector((math.cos(a), math.sin(a), 0))
+        root = Vector((0.08, 0.03, 2.3))
+        tube([root, root + d * 0.5 + Vector((0, 0, 0.25)), root + d * 1.0 + Vector((0, 0, 0.05)), root + d * 1.3 - Vector((0, 0, 0.3))], [0.06, 0.09, 0.07, 0.01], leaf, 4)
+    export("planter")
+
+
 PROPS = {"plastic_chair": p_plastic_chair, "stone_bench": p_stone_bench, "auction_chair": p_auction_chair, "chandelier": p_chandelier, "curtain": p_curtain, "podium": p_podium,
-         "police_chowki": p_police_chowki, "column": p_column, "rope_post": p_rope_post, "stage": p_stage, "wall_panel": p_wall_panel}
+         "police_chowki": p_police_chowki, "column": p_column, "rope_post": p_rope_post, "stage": p_stage, "wall_panel": p_wall_panel,
+         "shop_shelf": p_shop_shelf, "shop_counter": p_shop_counter, "shop_fridge": p_shop_fridge, "medicine_shelf": p_medicine_shelf,
+         "cafe_table": p_cafe_table, "clothes_rack": p_clothes_rack, "mirror_stand": p_mirror_stand, "ceiling_fan": p_ceiling_fan,
+         "mall_store": p_mall_store, "escalator": p_escalator, "fountain": p_fountain, "planter": p_planter}
 for name, fn in PROPS.items():
     if ONLY and name not in ONLY:
         continue

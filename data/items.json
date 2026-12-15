@@ -1,13 +1,111 @@
 {
-  "_note": "Item catalogue. Part I is melee-only; WeaponPolicy refuses firearm, ammo, explosive, projectile and mounted_weapon categories on every grant path. No firearm items exist in Part I data.",
-  "items": {
-    "fists":    {"name": "Fists", "category": "melee", "damage": 10, "heavy_damage": 22, "range": 1.6, "cooldown": 0.35},
-    "knuckles": {"name": "Knuckles", "category": "melee", "damage": 15, "heavy_damage": 30, "range": 1.6, "cooldown": 0.38},
-    "knife":    {"name": "Knife", "category": "melee", "damage": 20, "heavy_damage": 34, "range": 1.8, "cooldown": 0.45},
-    "wrench":   {"name": "Sandu's Wrench", "category": "melee", "damage": 18, "heavy_damage": 32, "range": 1.9, "cooldown": 0.5},
-    "phone":    {"name": "Phone", "category": "gadget"},
-    "chai":     {"name": "Cutting Chai", "category": "consumable", "heal": 20, "price": 15},
-    "vada_pav": {"name": "Vada Pav", "category": "consumable", "heal": 35, "price": 25},
-    "room_key": {"name": "First Key", "category": "keepsake"}
+ "_note": "Item catalogue. Part I is melee-only; WeaponPolicy refuses firearm, ammo, explosive, projectile and mounted_weapon categories on every grant path. No firearm items exist in Part I data.",
+ "items": {
+  "fists": {
+   "name": "Fists",
+   "category": "melee",
+   "damage": 10,
+   "heavy_damage": 22,
+   "range": 1.6,
+   "cooldown": 0.35
+  },
+  "knuckles": {
+   "name": "Knuckles",
+   "category": "melee",
+   "damage": 15,
+   "heavy_damage": 30,
+   "range": 1.6,
+   "cooldown": 0.38
+  },
+  "knife": {
+   "name": "Knife",
+   "category": "melee",
+   "damage": 20,
+   "heavy_damage": 34,
+   "range": 1.8,
+   "cooldown": 0.45
+  },
+  "wrench": {
+   "name": "Sandu's Wrench",
+   "category": "melee",
+   "damage": 18,
+   "heavy_damage": 32,
+   "range": 1.9,
+   "cooldown": 0.5
+  },
+  "phone": {
+   "name": "Phone",
+   "category": "gadget"
+  },
+  "chai": {
+   "name": "Cutting Chai",
+   "category": "consumable",
+   "heal": 20,
+   "price": 15
+  },
+  "vada_pav": {
+   "name": "Vada Pav",
+   "category": "consumable",
+   "heal": 35,
+   "price": 25
+  },
+  "room_key": {
+   "name": "First Key",
+   "category": "keepsake"
+  },
+  "biscuit": {
+   "name": "Glucose Biscuit",
+   "category": "consumable",
+   "heal": 10,
+   "price": 10
+  },
+  "thanda": {
+   "name": "Thanda (cold drink)",
+   "category": "consumable",
+   "heal": 15,
+   "price": 20
+  },
+  "bandage": {
+   "name": "Patti (bandage)",
+   "category": "consumable",
+   "heal": 40,
+   "price": 60
+  },
+  "first_aid": {
+   "name": "First-aid kit",
+   "category": "consumable",
+   "heal": 100,
+   "price": 200
+  },
+  "irani_chai": {
+   "name": "Irani Chai",
+   "category": "consumable",
+   "heal": 20,
+   "price": 20
+  },
+  "bun_maska": {
+   "name": "Bun Maska",
+   "category": "consumable",
+   "heal": 30,
+   "price": 30
+  },
+  "shades": {
+   "name": "New shades",
+   "category": "style",
+   "followers": 200,
+   "price": 300
+  },
+  "gold_chain": {
+   "name": "Gold chain",
+   "category": "style",
+   "followers": 600,
+   "price": 1000
+  },
+  "white_shirt": {
+   "name": "Crisp white shirt",
+   "category": "style",
+   "followers": 120,
+   "price": 150
   }
+ }
 }

@@ -11,6 +11,7 @@ signal player_respawned(anchor_id: String)
 
 # Crime and police
 signal crime_committed(kind: String, position: Vector3, victim: Node)
+signal street_incident(kind: String, position: Vector3, source: Node)   # v0.6 street life: "crash", "fight"
 signal wanted_changed(stars: int)
 
 # Money and progression

@@ -474,6 +474,8 @@ func _on_impact(dv: float, dvec: Vector3 = Vector3.ZERO) -> void:
 	# depenetration), not a crash a vehicle could survive: clamp it
 	dv = minf(dv, 45.0)
 	crash_count += 1
+	if dv > 9.0:
+		Events.street_incident.emit("crash", global_position, self)
 	Audio.play_varied("crash", global_position, clampf((dv - 7.0) * 1.5 - 6.0, -10.0, 3.0))
 	if dv > 16.0:
 		Audio.play_varied("glass", global_position, clampf((dv - 16.0) - 8.0, -8.0, 0.0))
