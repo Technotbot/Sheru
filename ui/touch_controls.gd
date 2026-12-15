@@ -15,6 +15,8 @@ var _btn_touch := {}          # touch index -> action name
 var _buttons: Array = []      # [{action, label, pos(anchor-relative), r, hold}]
 var _tap_mode := false
 var _sprint_toggle := false
+var _auto_sprint := false
+var _tilt_steer := false
 const STICK_R := 110.0
 const DEAD := 0.18
 
@@ -35,9 +37,16 @@ func _layout() -> void:
 		return
 	var p: Player = hud.world.player if hud and hud.world else null
 	var in_vehicle := p != null and p.vehicle != null
+	_tilt_steer = in_vehicle and str(Settings.get_value("steering", "stick")) == "tilt" and OS.has_feature("mobile")
+	if _tilt_steer:
+		# tilt steering: the phone is the wheel, the left thumb gets pedals
+		_buttons.append({"action": "move_forward", "label": "GAS", "pos": Vector2(330, s.y - 150), "r": 72.0, "hold": true, "anchor": Vector2(0, s.y)})
+		_buttons.append({"action": "move_back", "label": "REV", "pos": Vector2(140, s.y - 135), "r": 56.0, "hold": true, "anchor": Vector2(0, s.y)})
 	if in_vehicle:
 		_buttons.append({"action": "handbrake", "label": "BRAKE", "pos": br, "r": 70.0, "hold": true})
 		_buttons.append({"action": "horn", "label": "HORN", "pos": br + Vector2(-160, 10), "r": 52.0, "hold": false})
+		if Music.vehicle_has_radio(p.vehicle):
+			_buttons.append({"action": "radio", "label": "📻", "pos": Vector2(s.x - 90, s.y * 0.42 - 210), "r": 40.0, "hold": false, "anchor": Vector2(s.x, s.y * 0.42)})
 		_buttons.append({"action": "enter_vehicle", "label": "EXIT", "pos": br + Vector2(-10, -170), "r": 50.0, "hold": false})
 		if _any_job_unlocked():
 			_buttons.append({"action": "job", "label": "KAAM", "pos": br + Vector2(-150, -150), "r": 48.0, "hold": false})
@@ -48,10 +57,22 @@ func _layout() -> void:
 		_buttons.append({"action": "jump", "label": "JUMP", "pos": br + Vector2(-200, -110), "r": 46.0, "hold": false})
 		_buttons.append({"action": "enter_vehicle", "label": "GAADI", "pos": br + Vector2(-20, -290), "r": 46.0, "hold": false})
 		_buttons.append({"action": "interact", "label": "BAAT", "pos": br + Vector2(-150, -250), "r": 46.0, "hold": false})
-		_buttons.append({"action": "sprint", "label": "BHAAG" if not _sprint_toggle else "BHAAG ●", "pos": Vector2(230, s.y - 330), "r": 46.0, "hold": false})
+		_buttons.append({"action": "sprint", "label": "BHAAG" if not _sprint_toggle else "BHAAG ●", "pos": Vector2(230, s.y - 330), "r": 46.0, "hold": false, "anchor": Vector2(0, s.y)})
+	var side := Vector2(s.x, s.y * 0.42)
 	if GameState.is_unlocked("chashma"):
-		_buttons.append({"action": "chashma", "label": "😎", "pos": Vector2(s.x - 90, s.y * 0.42), "r": 44.0, "hold": false})
-	_buttons.append({"action": "map", "label": "MAP", "pos": Vector2(s.x - 90, s.y * 0.42 - 105), "r": 40.0, "hold": false})
+		_buttons.append({"action": "chashma", "label": "😎", "pos": Vector2(s.x - 90, s.y * 0.42), "r": 44.0, "hold": false, "anchor": side})
+	_buttons.append({"action": "map", "label": "MAP", "pos": Vector2(s.x - 90, s.y * 0.42 - 105), "r": 40.0, "hold": false, "anchor": side})
+	# player's layout options: button size grows away from the screen corner,
+	# left-handed mirrors everything
+	var k := clampf(float(Settings.get_value("button_scale", 1.0)), 0.75, 1.35)
+	var mirror := bool(Settings.get_value("left_handed", false))
+	for b: Dictionary in _buttons:
+		var anchor: Vector2 = b.get("anchor", Vector2(s.x, s.y))
+		var bp: Vector2 = anchor + (Vector2(b["pos"]) - anchor) * k
+		if mirror:
+			bp.x = s.x - bp.x
+		b["pos"] = bp
+		b["r"] = float(b["r"]) * k
 
 func _any_job_unlocked() -> bool:
 	for j: String in Registry.jobs.keys():
@@ -64,9 +85,20 @@ func _process(_delta: float) -> void:
 		_release_all()
 		return
 	_layout()
-	if _sprint_toggle:
+	if _sprint_toggle or _auto_sprint:
 		Input.action_press("sprint")
+	if _tilt_steer:
+		_apply_tilt()
 	queue_redraw()
+
+## Tilt steering: rolling the phone like a wheel steers. Uses the direction
+## of gravity on the screen plane, so it works the same on every phone.
+func _apply_tilt() -> void:
+	var g := Input.get_accelerometer()
+	if g.length() < 0.5:
+		return
+	var x := g.normalized().x * 2.4 * float(Settings.get_value("tilt_sens", 1.0))
+	_set_axis("move_right", "move_left", clampf(x, -1.0, 1.0) if absf(x) > 0.08 else 0.0)
 
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
@@ -99,7 +131,10 @@ func _on_press(idx: int, pos: Vector2) -> void:
 	var s := get_viewport_rect().size
 	if pos.y < 150:
 		return  # top strip belongs to HUD buttons
-	if pos.x < s.x * 0.45 and _stick_id == -1 and not _tap_mode:
+	var stick_side := pos.x < s.x * 0.45
+	if Settings.get_value("left_handed", false):
+		stick_side = pos.x > s.x * 0.55
+	if stick_side and _stick_id == -1 and not _tap_mode and not _tilt_steer:
 		_stick_id = idx
 		_stick_origin = pos
 		_stick_pos = pos
@@ -112,8 +147,7 @@ func _on_press(idx: int, pos: Vector2) -> void:
 func _press_button(idx: int, b: Dictionary) -> void:
 	var a := str(b["action"])
 	get_viewport().set_input_as_handled()
-	if Settings.get_value("vibration", true):
-		Input.vibrate_handheld(15)
+	Settings.vibrate(15)
 	if a == "_tap":
 		if hud:
 			hud.tap()
@@ -135,6 +169,10 @@ func _on_release(idx: int) -> void:
 		_stick_id = -1
 		for a: String in ["move_left", "move_right", "move_forward", "move_back"]:
 			Input.action_release(a)
+		if _auto_sprint:
+			_auto_sprint = false
+			if not _sprint_toggle:
+				Input.action_release("sprint")
 	elif idx == _look_id:
 		_look_id = -1
 	if _btn_touch.has(idx):
@@ -147,6 +185,13 @@ func _apply_stick() -> void:
 		v = v.normalized()
 	_set_axis("move_right", "move_left", v.x)
 	_set_axis("move_back", "move_forward", v.y)
+	# auto sprint: stick pushed to the edge on foot = run
+	var on_foot: bool = hud != null and hud.world != null and hud.world.player.vehicle == null
+	var want := bool(Settings.get_value("auto_run", false)) and on_foot and v.length() > 0.92
+	if want != _auto_sprint:
+		_auto_sprint = want
+		if not want and not _sprint_toggle:
+			Input.action_release("sprint")
 
 func _set_axis(pos_a: String, neg_a: String, v: float) -> void:
 	if v > DEAD:
@@ -176,21 +221,25 @@ func _draw() -> void:
 		draw_arc(_stick_origin, STICK_R, 0, TAU, 48, Color(1, 1, 1, 0.4), 3.0)
 		var knob := _stick_origin + (_stick_pos - _stick_origin).limit_length(STICK_R)
 		draw_circle(knob, 44, Color(1, 0.8, 0.2, 0.55))
-	elif not _tap_mode:
+	elif not _tap_mode and not _tilt_steer:
 		var ghost := Vector2(200, s.y - 200)
+		if Settings.get_value("left_handed", false):
+			ghost.x = s.x - ghost.x
 		draw_arc(ghost, STICK_R, 0, TAU, 48, Color(1, 1, 1, 0.18), 2.0)
 		draw_circle(ghost, 40, Color(1, 1, 1, 0.12))
+	var op := clampf(float(Settings.get_value("button_opacity", 1.0)), 0.3, 1.0)
 	for b: Dictionary in _buttons:
 		var held: bool = _btn_touch.values().has(b["action"])
 		var col := Color(0.08, 0.08, 0.1, 0.55) if not held else Color(1, 0.75, 0.1, 0.7)
 		if b["action"] == "_tap":
 			col = Color(1, 0.55, 0.1, 0.75)
+		col.a *= op
 		draw_circle(b["pos"], b["r"], col)
-		draw_arc(b["pos"], b["r"], 0, TAU, 40, Color(1, 1, 1, 0.5), 2.5)
-		var fs := 22 if float(b["r"]) > 60 else 17
+		draw_arc(b["pos"], b["r"], 0, TAU, 40, Color(1, 1, 1, 0.5 * op), 2.5)
+		var fs := int((22 if float(b["r"]) > 60 else 17) * clampf(float(b["r"]) / (72.0 if float(b["r"]) > 60 else 48.0), 0.8, 1.35))
 		var lbl := str(b["label"])
 		var w := font.get_string_size(lbl, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
-		draw_string(font, b["pos"] + Vector2(-w * 0.5, fs * 0.35), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+		draw_string(font, b["pos"] + Vector2(-w * 0.5, fs * 0.35), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, maxf(op, 0.6)))
 
 ## True if a visible, clickable GUI control (button, slider, text field, list)
 ## sits under this screen point.

@@ -65,7 +65,15 @@ func _run_from(start: int) -> void:
 			push_error("Unknown mission step type: " + fn)
 			i += 1
 			continue
+		# score cues: chases and fights get their music, any step may name one
+		var cue := str(st.get("music", {"chase": "chase", "brawl": "fight"}.get(str(st.get("type", "")), "")))
+		if cue != "":
+			Music.play_score(cue, 1.0, -5.0)
+			Music.set_meta("mission_chase", cue == "chase")
 		await call(fn, st)
+		if cue != "" and not st.get("music_hold", false):
+			Music.stop_score(2.5)
+			Music.set_meta("mission_chase", false)
 		if failed:
 			return
 		i += 1
@@ -98,6 +106,9 @@ func _finish() -> void:
 		world.actors.erase(id)
 	Engine.time_scale = 1.0
 	world.population.enabled = true
+	Music.stop_score(2.0)
+	if mission.get("boss", false):
+		Music.sting("boss_win")
 	Missions.complete(str(mission.get("id", "")))
 
 func fail(reason: String) -> void:
@@ -108,6 +119,7 @@ func fail(reason: String) -> void:
 	running = false
 	_clear_watchers()
 	Engine.time_scale = 1.0
+	Music.stop_score(1.0)
 	world.hud.set_timer(-1)
 	world.hud.set_objective("")
 	world.hud.show_fail(reason, func(): retry(), func(): quit_mission())
@@ -184,15 +196,33 @@ func _step_cutscene(st: Dictionary) -> void:
 
 func _step_say(st: Dictionary) -> void:
 	## In-game dialogue: the player keeps control (phone calls, car talk).
+	var call := false
+	for line in st.get("lines", []):
+		if str(line.get("via", "")) == "phone":
+			call = true
+	var pm: CharacterModel = world.player.model
+	if call and world.player.vehicle == null:
+		pm.hold("phone")
+		pm.on_phone = true
 	for line in st.get("lines", []):
 		if failed:
-			return
+			break
 		var txt := Registry.format_text(str(line.get("text", "")))
-		world.hud.show_subtitle(str(line.get("speaker", "")), txt, str(line.get("via", "")))
+		world.hud.show_subtitle(str(line.get("speaker", "")), txt, str(line.get("via", "")), Registry.format_text(str(line.get("text_en", ""))))
 		Audio.say(str(line.get("speaker", "")), str(line.get("text", "")), CutscenePlayer.guess_mood(txt), txt)
-		await get_tree().create_timer(clampf(1.0 + txt.length() * 0.055, 2.0, 6.0)).timeout
+		var dur := Audio.line_time(str(line.get("speaker", "")), str(line.get("text", "")), clampf(1.0 + txt.length() * 0.055, 2.0, 6.0))
+		var t_start := Time.get_ticks_msec()
+		var t_end := t_start + int(dur * 1000.0 / maxf(Engine.time_scale, 0.05))
+		world.hud.take_line_skip()
+		while Time.get_ticks_msec() < t_end and not failed:
+			await get_tree().process_frame
+			if world.hud.take_line_skip() and Time.get_ticks_msec() - t_start > 500:
+				break
 		Audio.stop_voice()
 	world.hud.hide_subtitle()
+	if pm.on_phone:
+		pm.on_phone = false
+		pm.hold("")
 
 func _step_wait(st: Dictionary) -> void:
 	await get_tree().create_timer(float(st.get("time", 1.0))).timeout
@@ -260,12 +290,12 @@ func _paparazzi(dest: Vector3) -> void:
 		if Vector2(p.x - dest.x, p.z - dest.z).length() < 4.0:
 			break
 		var l := OmniLight3D.new()
-		l.light_energy = 6.0
+		l.light_energy = 1.5 if Settings.get_value("flash_reduce", false) else 6.0
 		l.omni_range = 5.0
 		l.light_color = Color(1, 1, 1)
 		world.add_child(l)
 		l.global_position = p + Vector3(randf_range(-6, 6), 1.7, randf_range(-6, 6))
-		Audio.play_varied("ui_click", l.global_position, -8.0)
+		Audio.play_varied("camera_click", l.global_position, -4.0)
 		var tw := l.create_tween()
 		tw.tween_property(l, "light_energy", 0.0, 0.12)
 		tw.tween_callback(l.queue_free)
@@ -372,7 +402,10 @@ func _step_carry(st: Dictionary) -> void:
 func _step_mash(st: Dictionary) -> void:
 	## Strength challenge: tap fast to fill the bar before time runs out.
 	_objective(st)
+	var assist := bool(Settings.get_value("minigame_assist", false))
 	var need := int(st.get("presses", 25))
+	if assist:
+		need = maxi(5, int(need * 0.65))
 	var t := float(st.get("time", 8.0))
 	var opp: Node3D = world.get_actor(str(st.get("opponent", "")))
 	world.player.controls_enabled = false
@@ -384,7 +417,7 @@ func _step_mash(st: Dictionary) -> void:
 		await get_tree().process_frame
 		var dt := get_process_delta_time()
 		t -= dt
-		got = maxf(0.0, got - dt * float(st.get("drain", 2.0)))
+		got = maxf(0.0, got - dt * float(st.get("drain", 2.0)) * (0.6 if assist else 1.0))
 		if Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("interact") or world.hud.consume_tap():
 			got += 1.0
 			world.camera_rig.shake = 0.3
@@ -407,10 +440,11 @@ func _step_timing(st: Dictionary) -> void:
 	while hits < rounds and not failed and tries < rounds + 4:
 		tries += 1
 		var zone_c := randf_range(0.3, 0.75)
-		var zone_w := float(st.get("zone", 0.16))
+		var assist := bool(Settings.get_value("minigame_assist", false))
+		var zone_w := float(st.get("zone", 0.16)) * (1.6 if assist else 1.0)
 		var x := 0.0
 		var dir := 1.0
-		var speed := float(st.get("speed", 1.2)) + hits * 0.25
+		var speed := (float(st.get("speed", 1.2)) + hits * 0.25) * (0.8 if assist else 1.0)
 		var pressed := false
 		while not pressed and not failed:
 			await get_tree().process_frame
@@ -447,7 +481,7 @@ func _step_boli(st: Dictionary) -> void:
 		world.hud.show_subtitle(rival, Registry.format_text(str(r.get("rival_line", ""))))
 		Audio.say(rival, str(r.get("rival_line", "")), "smug", Registry.format_text(str(r.get("rival_line", ""))))
 		Audio.play("bid_ding", null, -8.0)
-		await get_tree().create_timer(2.4).timeout
+		await get_tree().create_timer(Audio.line_time(rival, str(r.get("rival_line", "")), 2.4)).timeout
 		var opts: Array = r.get("options", [])
 		cs.manual_shot({"type": "medium", "a": "player", "side": -1}, 8.0)
 		var choice: int = await world.hud.choose(Registry.format_text(str(r.get("prompt", "Boli lagao!"))), opts.map(func(o): return Registry.format_text(str(o))))
@@ -457,7 +491,7 @@ func _step_boli(st: Dictionary) -> void:
 		Audio.play("gavel", null, -4.0)
 		cs.shake(0.12)
 		world.camera_rig.shake = 0.2
-		await get_tree().create_timer(2.2).timeout
+		await get_tree().create_timer(Audio.line_time("sheru", str(opts[choice]), 2.2)).timeout
 		var reactions: Array = r.get("reactions", [])
 		if reactions.size() > choice:
 			var rx: Dictionary = reactions[choice]
@@ -468,7 +502,7 @@ func _step_boli(st: Dictionary) -> void:
 				cs.manual_shot({"type": "wide", "anchor": str(st["crowd_anchor"]), "dist": 12, "height": 4, "yaw": 3.1}, 2.6)
 			world.hud.show_subtitle(who, Registry.format_text(str(rx.get("text", ""))))
 			Audio.say(who, str(rx.get("text", "")), CutscenePlayer.guess_mood(str(rx.get("text", ""))), Registry.format_text(str(rx.get("text", ""))))
-			await get_tree().create_timer(2.4).timeout
+			await get_tree().create_timer(Audio.line_time(who, str(rx.get("text", "")), 2.4)).timeout
 	world.hud.hide_subtitle()
 	cs.end_cinematic()
 	if st.has("pose"):

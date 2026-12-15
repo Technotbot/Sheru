@@ -14,6 +14,7 @@ func _ready() -> void:
 	var holder := Node3D.new()
 	add_child(holder)
 	Interiors.build_auction_hall(holder)
+	Interiors.build_shared_room(holder)
 	_test_missions()
 	_test_weapon_policy()
 	_test_economy()

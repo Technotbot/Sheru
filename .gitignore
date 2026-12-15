@@ -1,4 +1,5 @@
-.godot/
 *.import
-export/
+.godot/
+__pycache__/
 builds/
+export/

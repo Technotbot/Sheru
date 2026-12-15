@@ -191,3 +191,133 @@ static func build_rusty_taxi(parent: Node3D, pos: Vector3) -> Node3D:
 	plate.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	plate.rotation.y = PI
 	return holder
+
+## Sheru's first room in Dharavi (M08): 5 x 4 m, cement floor, teal distemper
+## walls, tin roof, a slow ceiling fan, one bare bulb, a charpai to sit on, a
+## steel trunk, a calendar, clothes on hooks, a barred window and a wooden door
+## with a gap under it (the envelope slides in there).
+static func build_shared_room(parent: Node3D) -> Node3D:
+	var o := Vector3(1350, 400, -5300)
+	var n := Node3D.new()
+	n.name = "SharedRoom"
+	n.position = o
+	parent.add_child(n)
+	var W := 4.0
+	var L := 5.0
+	var H := 3.0
+	# floor + rug
+	MeshKit.box(n, Vector3(W, 0.3, L), Vector3(0, -0.15, 0), "#8c8a84")
+	MeshKit.static_box(n, Vector3(W, 0.3, L), Vector3(0, -0.15, 0))
+	var rug := MeshKit.box(n, Vector3(1.4, 0.012, 0.9), Vector3(0.2, 0.006, 0.2), "#7a3b2e")
+	rug.material_override = MeshKit.mat("#7a3b2e", false, 0.98)
+	# walls (collision + plaster + darker skirting)
+	var walls := [[Vector3(W + 0.3, H, 0.15), Vector3(0, H * 0.5, L * 0.5 + 0.075)],
+		[Vector3(0.15, H, L), Vector3(-W * 0.5 - 0.075, H * 0.5, 0)],
+		[Vector3(0.15, H, L), Vector3(W * 0.5 + 0.075, H * 0.5, 0)]]
+	for w: Array in walls:
+		MeshKit.box(n, w[0], w[1], "#4f8f8c")
+		MeshKit.static_box(n, w[0], w[1])
+	# front wall with the door opening (door at x = 0.9)
+	for seg: Array in [[Vector3(2.45, H, 0.15), Vector3(-0.775, H * 0.5, -L * 0.5 - 0.075)],
+			[Vector3(0.65, H, 0.15), Vector3(1.675, H * 0.5, -L * 0.5 - 0.075)],
+			[Vector3(0.9, 0.6, 0.15), Vector3(0.9, H - 0.3, -L * 0.5 - 0.075)]]:
+		MeshKit.box(n, seg[0], seg[1], "#4f8f8c")
+		MeshKit.static_box(n, seg[0], seg[1])
+	for sk: Array in [[Vector3(W, 0.14, 0.02), Vector3(0, 0.07, L * 0.5 - 0.01)],
+			[Vector3(0.02, 0.14, L), Vector3(-W * 0.5 + 0.01, 0.07, 0)],
+			[Vector3(0.02, 0.14, L), Vector3(W * 0.5 - 0.01, 0.07, 0)]]:
+		MeshKit.box(n, sk[0], sk[1], "#2f5654")
+	# a damp patch and a crack: lived-in, not new
+	MeshKit.box(n, Vector3(0.9, 0.6, 0.01), Vector3(-1.1, 2.1, L * 0.5 - 0.005), "#467e7b")
+	# door (closed), with a 3 cm gap at the floor
+	var door := MeshKit.box(n, Vector3(0.86, 2.07, 0.05), Vector3(0.9, 0.035 + 1.035, -L * 0.5 - 0.02), "#5a3a22")
+	door.name = "RoomDoor"
+	MeshKit.static_box(n, Vector3(0.86, 2.07, 0.05), Vector3(0.9, 1.07, -L * 0.5 - 0.02))
+	MeshKit.box(n, Vector3(0.05, 0.05, 0.05), Vector3(0.6, 1.0, -L * 0.5 + 0.03), "#b8b8b8")   # latch
+	# envelope (hidden until it slides in under the door)
+	var env := MeshKit.box(n, Vector3(0.22, 0.004, 0.12), Vector3(0.95, 0.004, -L * 0.5 + 0.22), "#e8dcc0", 0.25)
+	env.name = "RoomEnvelope"
+	env.visible = false
+	# barred window on the left wall, night outside
+	var win_c := Vector3(-W * 0.5 + 0.01, 1.55, -0.4)
+	var night := MeshKit.box(n, Vector3(0.02, 0.8, 0.9), win_c, "#0e1a33")
+	night.material_override = MeshKit.mat("#16264a", true, 0.9)
+	for i in 5:
+		MeshKit.box(n, Vector3(0.03, 0.82, 0.02), win_c + Vector3(0.02, 0, -0.36 + i * 0.18), "#3a3a3a")
+	MeshKit.box(n, Vector3(0.05, 0.06, 1.0), win_c + Vector3(0.02, -0.43, 0), "#3e6f6c")
+	# tin roof with ribs
+	MeshKit.box(n, Vector3(W + 0.3, 0.04, L + 0.3), Vector3(0, H + 0.02, 0), "#7d7f80")
+	for i in 9:
+		MeshKit.box(n, Vector3(0.05, 0.03, L), Vector3(-W * 0.5 + 0.25 + i * 0.44, H - 0.015, 0), "#6b6d6e")
+	# ceiling fan ("Ek pankha"), turning slowly
+	var fan := Node3D.new()
+	fan.name = "Fan"
+	n.add_child(fan)
+	fan.position = Vector3(0, H - 0.42, 0.2)
+	MeshKit.box(n, Vector3(0.03, 0.4, 0.03), Vector3(0, H - 0.21, 0.2), "#4a4a4a")
+	MeshKit.box(fan, Vector3(0.16, 0.08, 0.16), Vector3.ZERO, "#5c5246")
+	for k in 3:
+		var blade := MeshKit.box(fan, Vector3(0.62, 0.012, 0.11), Vector3(0.38, 0, 0), "#6a5c4c")
+		var piv := Node3D.new()
+		fan.add_child(piv)
+		piv.rotation.y = k * TAU / 3.0
+		blade.reparent(piv, false)
+	var tw := fan.create_tween().set_loops()
+	tw.tween_property(fan, "rotation:y", TAU, 1.6).from(0.0)
+	# bare bulb, warm
+	MeshKit.box(n, Vector3(0.01, 0.35, 0.01), Vector3(1.2, H - 0.17, -1.0), "#202020")
+	var bulb := MeshKit.box(n, Vector3(0.07, 0.09, 0.07), Vector3(1.2, H - 0.38, -1.0), "#ffd890")
+	bulb.material_override = MeshKit.mat("#ffd890", true, 0.5)
+	var lamp := OmniLight3D.new()
+	lamp.light_color = Color(1.0, 0.8, 0.55)
+	lamp.light_energy = 1.6
+	lamp.omni_range = 7.0
+	lamp.shadow_enabled = true
+	lamp.position = Vector3(1.2, H - 0.5, -1.0)
+	n.add_child(lamp)
+	# charpai along the back wall: wooden frame, woven top, the seat
+	var cot := Vector3(-0.4, 0, 1.75)
+	for lx: float in [-0.9, 0.9]:
+		for lz: float in [-0.38, 0.38]:
+			MeshKit.box(n, Vector3(0.07, 0.4, 0.07), cot + Vector3(lx, 0.2, lz), "#5e3d22")
+	for lz2: float in [-0.4, 0.4]:
+		MeshKit.box(n, Vector3(1.95, 0.06, 0.06), cot + Vector3(0, 0.4, lz2), "#6b4628")
+	var weave := MeshKit.box(n, Vector3(1.85, 0.03, 0.76), cot + Vector3(0, 0.42, 0), "#c9b48a")
+	weave.material_override = MeshKit.mat("#c9b48a", false, 0.95)
+	MeshKit.box(n, Vector3(0.5, 0.1, 0.3), cot + Vector3(-0.65, 0.48, 0.15), "#d8d2c4")   # pillow
+	MeshKit.static_box(n, Vector3(1.95, 0.44, 0.8), cot + Vector3(0, 0.22, 0))
+	var seat := Node3D.new()
+	seat.name = "CotSeat"
+	n.add_child(seat)
+	seat.position = cot + Vector3(0.25, 0.0, -0.22)
+	seat.add_to_group("seat")
+	# steel trunk, calendar, hooks with clothes
+	MeshKit.box(n, Vector3(0.75, 0.42, 0.45), Vector3(1.5, 0.21, 1.95), "#8f9496")
+	MeshKit.box(n, Vector3(0.77, 0.03, 0.47), Vector3(1.5, 0.43, 1.95), "#a9aeb0")
+	MeshKit.box(n, Vector3(0.38, 0.5, 0.01), Vector3(1.4, 1.6, L * 0.5 - 0.01), "#e9e2d0")
+	MeshKit.box(n, Vector3(0.3, 0.2, 0.012), Vector3(1.4, 1.72, L * 0.5 - 0.012), "#b0403a")
+	for hx: float in [-1.6, -1.2]:
+		MeshKit.box(n, Vector3(0.03, 0.03, 0.08), Vector3(hx, 1.75, L * 0.5 - 0.05), "#777777")
+	MeshKit.box(n, Vector3(0.45, 0.7, 0.05), Vector3(-1.6, 1.35, L * 0.5 - 0.1), "#5a6a8a")   # shirt
+	MeshKit.box(n, Vector3(0.35, 0.8, 0.05), Vector3(-1.2, 1.3, L * 0.5 - 0.1), "#3a3a3a")    # trousers
+	# matka with a steel glass by the door
+	MeshKit.box(n, Vector3(0.3, 0.34, 0.3), Vector3(-1.6, 0.17, -L * 0.5 + 0.4), "#9a5a34")
+	MeshKit.box(n, Vector3(0.07, 0.09, 0.07), Vector3(-1.35, 0.045, -L * 0.5 + 0.4), "#b8bcbe")
+	# interior volume, so ambience, footsteps and rain know this is indoors
+	var area := Area3D.new()
+	area.add_to_group("interior")
+	area.set_meta("ambience", "room_small")
+	var acs := CollisionShape3D.new()
+	var abs_ := BoxShape3D.new()
+	abs_.size = Vector3(W, H, L)
+	acs.shape = abs_
+	acs.position = Vector3(0, H * 0.5, 0)
+	area.add_child(acs)
+	area.monitoring = false
+	area.monitorable = false
+	n.add_child(area)
+	Registry.register_anchor("ROOM_IN", o + Vector3(0.9, 0.05, -L * 0.5 + 0.8), "Sheru's room")
+	Registry.register_anchor("ROOM_COT", o + cot + Vector3(0.25, 0.05, -0.75))
+	Registry.register_anchor("ROOM_VIEW", o + Vector3(0.0, 0.0, 0.6))
+	Registry.register_anchor("ROOM_ENVELOPE", o + Vector3(0.95, 0.0, -L * 0.5 + 0.22))
+	return n

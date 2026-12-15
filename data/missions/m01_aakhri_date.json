@@ -22,7 +22,7 @@
     ]},
     {"type": "goto", "anchor": "MARINE_DRIVE_BREAKUP", "radius": 3.5, "on_foot": true, "text": "Meera se milo (Marine Drive bench)"},
     {"type": "cutscene", "beats": [
-      {"do": [{"face": "player", "target": "meera"}, {"face": "meera", "target": "player"}], "shot": {"type": "two_shot", "a": "player", "b": "meera"}, "line": {"speaker": "meera", "text": "Aa gaye? Bhutta laaye ho?"}},
+      {"do": [{"pose": "sit", "actor": "player"}], "shot": {"type": "two_shot", "a": "player", "b": "meera"}, "line": {"speaker": "meera", "text": "Aa gaye? Bhutta laaye ho?"}},
       {"do": [{"cash": 247}], "shot": {"type": "medium", "a": "player"}, "line": {"speaker": "sheru", "text": "Bhutta bhi. Gajra bhi. Aaj tera din hai."}},
       {"do": [{"cash": 47}], "shot": {"type": "closeup", "a": "meera"}, "line": {"speaker": "meera", "text": "{sheru}... tum acche ho. Par acche hone se ghar nahi chalta."}},
       {"shot": {"type": "over_shoulder", "a": "meera", "b": "player"}, "line": {"speaker": "sheru", "text": "Ghar chalega. Thoda time de."}},
@@ -37,7 +37,7 @@
         {"spawn": "goon_b", "cast": "goon", "anchor": "GOONS_BENCH", "offset": [1.5, 1.5], "face": "player"}
       ], "shot": {"type": "over_shoulder", "a": "player", "b": "goon_a"}, "line": {"speaker": "goon", "text": "Oye hero! Ladki gayi. Ab paisa bhi de de."}},
       {"shot": {"type": "two_shot", "a": "goon_a", "b": "goon_b"}, "line": {"speaker": "goon", "text": "Dholu bhai ka ilaaka hai. Yahan baithne ka bhi kiraya lagta hai."}},
-      {"shot": {"type": "low_hero", "a": "player"}, "line": {"speaker": "sheru", "text": "Jeb mein ₹47 hai. Gin ke lo... ya gin ke khao."}},
+      {"do": [{"pose": "stand", "actor": "player"}], "shot": {"type": "low_hero", "a": "player"}, "line": {"speaker": "sheru", "text": "Jeb mein ₹47 hai. Gin ke lo... ya gin ke khao."}},
       {"do": [{"despawn": "goon_a"}, {"despawn": "goon_b"}], "time": 0.1}
     ]},
     {"type": "brawl", "text": "Dholu ke gundon ko sabak sikhao", "enemies": [

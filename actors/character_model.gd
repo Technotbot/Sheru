@@ -4,6 +4,9 @@ extends Node3D
 ## height, build). Placeholder art that stays swappable: a future artist model
 ## only needs the same public functions (animate, punch, set_pose).
 
+## Called on every heel strike: footstep_hook.call(model, run_amount). Audio sets it.
+static var footstep_hook: Callable
+var _step_i := 0
 var cast_id := ""
 var species := "dog"
 var height := 1.8
@@ -599,6 +602,149 @@ func set_glasses(on: bool) -> void:
 		glasses.queue_free()
 		glasses = null
 
+## Prop in the right paw: "phone" (lit screen, for calls and video calls) or "" to
+## put it away. Parented to the rig's forearm, so it follows both the procedural
+## body and sculpted models whose bones the rig drives.
+var held: Node3D
+var held_id := ""
+var on_phone := false
+
+func hold(prop: String, caller_color: String = "") -> void:
+	if held:
+		held.queue_free()
+		held = null
+	held_id = prop
+	if prop == "" or elbow_r == null:
+		return
+	held = Node3D.new()
+	held.name = "Held_" + prop
+	elbow_r.add_child(held)
+	held.position = Vector3(0.0, -0.4, -0.07)
+	if prop == "phone":
+		var body := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.075, 0.155, 0.009)
+		body.mesh = bm
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color("#15161a")
+		mat.metallic = 0.6
+		mat.roughness = 0.3
+		body.material_override = mat
+		held.add_child(body)
+		var scr := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(0.066, 0.142)
+		scr.mesh = qm
+		var sm := StandardMaterial3D.new()
+		sm.albedo_color = Color(0.55, 0.75, 1.0)
+		sm.emission_enabled = true
+		sm.emission = Color(0.55, 0.75, 1.0)
+		sm.emission_energy_multiplier = 1.6
+		sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		scr.material_override = sm
+		scr.name = "Screen"
+		# the screen faces the holder (+Z of the forearm frame points back at the face)
+		scr.position = Vector3(0, 0, 0.0052)
+		held.add_child(scr)
+		if caller_color != "":
+			# video call: the caller's face fills the screen (round face, two dark stripes, eyes)
+			var face_m := MeshInstance3D.new()
+			var fm := SphereMesh.new()
+			fm.radius = 0.026
+			fm.height = 0.052
+			face_m.mesh = fm
+			face_m.scale = Vector3(1, 1, 0.12)
+			face_m.material_override = MeshKit.mat(caller_color, true, 0.6)
+			face_m.position = Vector3(0, 0.012, 0.007)
+			held.add_child(face_m)
+			for sx: float in [-1.0, 1.0]:
+				var eye := MeshKit.box(held, Vector3(0.008, 0.005, 0.002), Vector3(sx * 0.01, 0.018, 0.0105), "#101010")
+				eye.material_override = MeshKit.mat("#101010", true, 0.6)
+				var stripe := MeshKit.box(held, Vector3(0.004, 0.016, 0.002), Vector3(sx * 0.019, 0.012, 0.0105), "#2a1608")
+				stripe.material_override = MeshKit.mat("#2a1608", true, 0.6)
+		var glow := OmniLight3D.new()
+		glow.light_color = Color(0.6, 0.78, 1.0)
+		glow.light_energy = 0.5
+		glow.omni_range = 0.6
+		glow.position = Vector3(0, 0, 0.12)
+		held.add_child(glow)
+	if prop == "ring":
+		# heavy gold signet ring with an engraved 'S' on the knuckle side (faces away
+		# from the wearer, so a front insert reads it). Band axis runs along the finger.
+		var band := MeshInstance3D.new()
+		var tm := TorusMesh.new()
+		tm.inner_radius = 0.02
+		tm.outer_radius = 0.03
+		band.mesh = tm
+		band.rotation.z = PI * 0.5   # finger runs across the fist
+		band.material_override = MeshKit.mat("#e3b544", true, 0.25)
+		held.add_child(band)
+		var seal := MeshKit.box(held, Vector3(0.04, 0.034, 0.014), Vector3(0, 0.0, 0.034), "#e8c050")
+		seal.material_override = MeshKit.mat("#f0c858", true, 0.2)
+		var s_lbl := Label3D.new()
+		s_lbl.text = "S"
+		s_lbl.font_size = 40
+		s_lbl.pixel_size = 0.0009
+		s_lbl.modulate = Color(0.3, 0.16, 0.02)
+		s_lbl.outline_size = 0
+		s_lbl.position = Vector3(0, 0, 0.0415)
+		held.add_child(s_lbl)
+		held.position = Vector3(0.0, -0.47, 0.04)
+		held.rotation = Vector3.ZERO
+		return
+	if prop == "photo" or prop == "photo_out":
+		# photo_out: the same print turned round, picture to the world (showing it / the
+		# insert from the front); "photo": picture to the holder, red ink outward
+		var pc: Node3D = held
+		if prop == "photo_out":
+			pc = Node3D.new()
+			pc.rotation.y = PI
+			held.add_child(pc)
+		# old print, white border, faded sepia picture facing the holder
+		var card := MeshInstance3D.new()
+		var cb := BoxMesh.new()
+		cb.size = Vector3(0.1, 0.14, 0.002)
+		card.mesh = cb
+		card.material_override = MeshKit.mat("#efe6d2")
+		pc.add_child(card)
+		var pic := MeshInstance3D.new()
+		var pq := QuadMesh.new()
+		pq.size = Vector2(0.084, 0.1)
+		pic.mesh = pq
+		pic.material_override = MeshKit.mat("#8a6a44")
+		pic.position = Vector3(0, 0.012, 0.0015)
+		pc.add_child(pic)
+		# a black-and-yellow taxi and a man beside it, plate 47 (sepia-faded)
+		MeshKit.box(pc, Vector3(0.05, 0.014, 0.001), Vector3(-0.008, -0.012, 0.0022), "#c9a23a")
+		MeshKit.box(pc, Vector3(0.05, 0.012, 0.001), Vector3(-0.008, 0.002, 0.0022), "#2a2218")
+		MeshKit.box(pc, Vector3(0.008, 0.034, 0.001), Vector3(0.028, 0.0, 0.0022), "#3a2a1c")
+		MeshKit.sphere(pc, 0.007, Vector3(0.028, 0.024, 0.0022), "#5a4030")
+		var plate := Label3D.new()
+		plate.text = "47"
+		plate.font_size = 24
+		plate.pixel_size = 0.0004
+		plate.modulate = Color(0.1, 0.08, 0.05)
+		plate.outline_size = 0
+		plate.double_sided = false
+		plate.position = Vector3(-0.008, -0.022, 0.0026)
+		pc.add_child(plate)
+		# the back: red ink
+		var ink := Label3D.new()
+		ink.text = "Hisaab baaki hai.\n— S"
+		ink.font_size = 22
+		ink.pixel_size = 0.00035
+		ink.modulate = Color(0.7, 0.05, 0.05)
+		ink.outline_size = 0
+		ink.double_sided = false
+		ink.position = Vector3(0, 0, -0.0016)
+		ink.rotation.y = PI
+		pc.add_child(ink)
+	# the phone stands up in the paw with its screen to the face
+	held.rotation = Vector3(-PI * 0.5, 0, 0)
+	if prop == "photo" or prop == "photo_out":
+		# pinched at its bottom edge, so the print stands clear above the fingers
+		held.position = Vector3(0.0, -0.42, -0.15)
+
 func punch(heavy: bool) -> void:
 	punch_t = 0.34 if heavy else 0.24
 	if is_inside_tree():
@@ -691,6 +837,12 @@ func animate(speed: float, delta: float) -> void:
 		var amp := lerpf(0.42, 0.72, run) * clampf(speed / 1.3, 0.35, 1.0)
 		var stride := 4.0 * 0.84 * sin(maxf(amp, 0.2))
 		phase += delta * TAU * speed / stride
+		# heel strike = the hip at its swing extreme (phase = pi/2 + n*pi)
+		var si := int(floor((phase - PI * 0.5) / PI))
+		if si != _step_i:
+			_step_i = si
+			if footstep_hook.is_valid():
+				footstep_hook.call(self, run)
 		var s := sin(phase)
 		var c := cos(phase)
 		hip_l = amp * s
@@ -811,13 +963,39 @@ func animate(speed: float, delta: float) -> void:
 			sh_lz = -0.35
 			sh_rz = 0.35
 			head_x = -0.2
+		"show_ring":
+			# back of the paw raised to the camera: the ring is the shot
+			sh_r = 1.15
+			el_r = 1.35
+			sh_rz = -0.2
+			head_x = 0.1
+		"phone_video":
+			# video call: phone up in front of the chin, eyes on the screen
+			sh_r = 0.85
+			el_r = 1.25
+			sh_rz = -0.25
+			head_x = 0.18
+		"phone_ear":
+			# phone call: paw at the ear
+			sh_r = 0.55
+			el_r = 2.45
+			sh_rz = 0.45
+			head_y = -0.12
 		"chashma":
 			# adjust the shades: right hand up to the face, chin raised
 			sh_r = 1.75
 			el_r = 2.15
 			sh_rz = -0.3
 			head_x = -0.12
+	# on a phone call: the right paw stays at the ear, even while walking
+	if on_phone:
+		sh_r = 0.55
+		el_r = 2.45
+		sh_rz = 0.45
 	# acting gesture, blended in and out over the pose
+	# a phone or a ring held up to camera owns the right arm: no acting gestures over it
+	if gesture != "" and (on_phone or pose in ["phone_video", "phone_ear", "show_ring"]):
+		gesture = ""
 	if gesture != "":
 		_gest_t += delta
 		var gw := clampf(_gest_t / 0.25, 0.0, 1.0) * clampf((_gest_len - _gest_t) / 0.35, 0.0, 1.0)
@@ -915,6 +1093,28 @@ func animate(speed: float, delta: float) -> void:
 		tail.rotation.z = sin(_breath * (2.0 if moving else 0.9)) * 0.3
 	if _skel:
 		_drive_skeleton()
+	_aim_held()
+
+## A photo or a video-call phone held up to look at turns its face to the
+## holder's eyes, whatever rig or sculpted model carries it.
+func _aim_held() -> void:
+	if held == null or head == null or not held.is_inside_tree():
+		return
+	if not (held_id.begins_with("photo") or (held_id == "phone" and not on_phone)):
+		return
+	if pose != "phone_video":
+		return
+	var c := held.global_position
+	var z := head.global_position - c
+	if z.length() < 0.05:
+		return
+	z = z.normalized()
+	var up := Vector3.UP - z * z.dot(Vector3.UP)
+	if up.length() < 0.05:
+		return
+	up = up.normalized()
+	var sc := held.global_basis.get_scale()
+	held.global_basis = Basis(up.cross(z), up, z).scaled(sc)
 
 # ------------------------------------------------------------ sculpted model
 

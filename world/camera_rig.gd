@@ -18,6 +18,7 @@ var _cur_look := Vector3.ZERO
 
 func _ready() -> void:
 	cam = Camera3D.new()
+	cam.doppler_tracking = Camera3D.DOPPLER_TRACKING_PHYSICS_STEP   # passing cars and sirens bend in pitch
 	cam.fov = 62.0
 	cam.near = 0.1
 	cam.far = 1400.0
@@ -48,8 +49,10 @@ func _process(delta: float) -> void:
 	if player and player.vehicle:
 		veh = player.vehicle
 	if look_drag.length() > 0.0:
-		yaw -= look_drag.x * 0.006
-		pitch = clampf(pitch - look_drag.y * 0.004, -1.1, 0.25)
+		var sx := float(Settings.get_value("look_sens_x", 1.0)) * (-1.0 if Settings.get_value("invert_x", false) else 1.0)
+		var sy := float(Settings.get_value("look_sens_y", 1.0)) * (-1.0 if Settings.get_value("invert_y", false) else 1.0)
+		yaw -= look_drag.x * 0.006 * sx
+		pitch = clampf(pitch - look_drag.y * 0.004 * sy, -1.1, 0.25)
 		look_drag = Vector2.ZERO
 		idle_look = 0.0
 	else:
@@ -57,22 +60,27 @@ func _process(delta: float) -> void:
 	var focus := target.global_position
 	var want_dist := 4.6
 	var want_h := 1.6
-	var fov := 62.0
+	var base_fov := float(Settings.get_value("fov", 62.0))
+	var fov := base_fov
+	var auto_c := bool(Settings.get_value("auto_center", true))
+	cam.far = {"near": 650.0, "medium": 1000.0, "far": 1600.0}.get(str(Settings.get_value("draw_distance", "medium")), 1000.0)
 	if veh:
 		focus = veh.global_position
 		var l: float = veh._size.z
 		want_dist = 4.0 + l * 0.9
 		want_h = 1.2 + veh._size.y * 0.6
 		var sp := veh.speed()
-		fov = 62.0 + clampf(sp / 30.0, 0.0, 1.0) * 14.0
+		if Settings.motion_ok():
+			fov = base_fov + clampf(sp / 30.0, 0.0, 1.0) * 14.0
 		# recentre behind the vehicle when moving
-		if idle_look > 0.8 and absf(veh.forward_speed()) > 3.0:
+		if auto_c and idle_look > 0.8 and absf(veh.forward_speed()) > 3.0:
 			var behind := veh.global_rotation.y if veh.forward_speed() > 0 else veh.global_rotation.y + PI
 			yaw = lerp_angle(yaw, behind, minf(1.0, 2.5 * delta))
 			pitch = lerpf(pitch, -0.22, delta)
 	else:
-		if idle_look > 2.5 and player and Vector3(player.velocity.x, 0, player.velocity.z).length() > 1.0:
+		if auto_c and idle_look > 2.5 and player and Vector3(player.velocity.x, 0, player.velocity.z).length() > 1.0:
 			yaw = lerp_angle(yaw, player.rotation.y, minf(1.0, 1.2 * delta))
+	want_dist *= float(Settings.get_value("cam_distance", 1.0))
 	distance = lerpf(distance, want_dist, minf(1.0, 3.0 * delta))
 	height = lerpf(height, want_h, minf(1.0, 3.0 * delta))
 	cam.fov = lerpf(cam.fov, fov, minf(1.0, 3.0 * delta))
@@ -91,7 +99,7 @@ func _process(delta: float) -> void:
 	_cur_pos = _cur_pos.lerp(want_pos, minf(1.0, 12.0 * delta))
 	_cur_look = _cur_look.lerp(look, minf(1.0, 16.0 * delta))
 	var shake_off := Vector3.ZERO
-	if shake > 0.0 and Settings.get_value("camera_shake", true):
+	if shake > 0.0 and Settings.get_value("camera_shake", true) and Settings.motion_ok():
 		shake = maxf(0.0, shake - delta * 2.0)
 		shake_off = Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * shake * 0.15
 	cam.global_position = _cur_pos + shake_off

@@ -28,6 +28,7 @@ func build(parent: Node3D, g: RoadGraph, lay: Dictionary, quality: String) -> No
 	rng.seed = 47
 	chunk_size = float(layout.get("chunk_size", 600))
 	vis_range = {"low": 450.0, "medium": 650.0, "high": 950.0}.get(quality, 650.0)
+	vis_range *= {"near": 0.75, "medium": 1.0, "far": 1.35}.get(str(Settings.get_value("draw_distance", "medium")), 1.0)
 	tree_density = {"low": 0.4, "medium": 0.8, "high": 1.0}.get(quality, 0.8)
 	root = Node3D.new()
 	root.name = "City"
@@ -76,6 +77,7 @@ func _build_ground() -> void:
 	var z := 30.0
 	var step := 50.0
 	var north := graph.north_z - 60.0
+	var faces := PackedVector3Array()
 	while z > north:
 		var z1 := maxf(z - step, north)
 		var a := Vector3(graph.coast_x(z) - 6.0, 0, z)
@@ -86,12 +88,17 @@ func _build_ground() -> void:
 		for v in [a, c, b, a, d, c]:  # clockwise from above = front face in Godot
 			st.set_uv(Vector2(v.x, v.z) * 0.1)
 			st.add_vertex(v)
-		var shape := ConvexPolygonShape3D.new()
-		shape.points = PackedVector3Array([a, b, c, d, a + Vector3.DOWN * 3, b + Vector3.DOWN * 3, c + Vector3.DOWN * 3, d + Vector3.DOWN * 3])
-		var cs := CollisionShape3D.new()
-		cs.shape = shape
-		body.add_child(cs)
+			faces.append(v)
 		z = z1
+	# One seamless collision mesh for the whole road surface. (Separate slabs
+	# per 50 m left seams that wheels and car bodies caught on: the P0 van
+	# stopped dead at z = -620 and -570.)
+	var shape := ConcavePolygonShape3D.new()
+	shape.set_faces(faces)
+	shape.backface_collision = true
+	var cs := CollisionShape3D.new()
+	cs.shape = shape
+	body.add_child(cs)
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
 	mi.material_override = MeshKit.mat("#8f8a7c")
@@ -561,6 +568,11 @@ func _build_anchor_props() -> void:
 				_stall(n, back * 2.0, canopy)
 				if prop == "tea_stall":
 					MeshKit.cyl(n, 0.25, 0.4, back * 2.0 + Vector3(0.6, 1.2, 0), "#b0b0b0")
+				# stalls play their own music: a tinny transistor at the chai stall, a shop tune elsewhere
+				var spk := Node3D.new()
+				spk.position = back * 2.0 + Vector3(0, 1.6, 0)
+				n.add_child(spk)
+				Music.add_place(spk, "chai" if prop == "tea_stall" else "shop")
 			"door":
 				var d := back * 3.5
 				MeshKit.box(n, Vector3(2.0, 3.0, 0.3), d + Vector3(0, 1.5, 0), "#6a4a2a")
@@ -598,6 +610,10 @@ func _build_anchor_props() -> void:
 				dl.outline_size = 0
 				dl.rotation.y = fy
 				MeshKit.static_box(n, Vector3(14, 4.2, 0.4), c + back * 5.0 + Vector3(0, 2.1, 0))
+				var dspk := Node3D.new()
+				dspk.position = c + Vector3(5, 1.8, -2)
+				n.add_child(dspk)
+				Music.add_place(dspk, "chai")
 			"debris":
 				for i in 3:
 					var m := MeshKit.box(n, Vector3(1.4, 0.4, 0.5), Vector3(i * 0.3, 0.2 + i * 0.25, 0), "#5a4a30", i * 0.7)

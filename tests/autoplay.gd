@@ -62,7 +62,9 @@ func _tick() -> void:
 		return
 	if world.cutscenes.playing:
 		# cinema QA lets every shot play so each beat gets a reviewed frame
-		if OS.get_environment("CINE_QA_DIR") == "":
+		# QA_ONLY=P0,M08 renders just those missions' shots (the rest are skipped)
+		var only := OS.get_environment("QA_ONLY")
+		if OS.get_environment("CINE_QA_DIR") == "" or (only != "" and not Missions.active_id.to_upper() in only.to_upper().split(",")):
 			world.cutscenes.request_skip()
 		return
 	if Missions.active_id == "":

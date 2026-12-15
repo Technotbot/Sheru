@@ -10,6 +10,11 @@ step "2. story continuity lint";    python3 tools/continuity_check.py | grep -v 
 step "3. data + save/load tests";   timeout 300 "$G" --headless --path . res://tests/test_data.tscn 2>&1 | grep -E "checks=|FAIL|ERROR" | head -20; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 step "4. vehicle occupants";        timeout 300 "$G" --headless --path . res://tests/occupants.tscn 2>&1 | grep -E "OCCUPANTS|CLIP|SUNK"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 step "5. van chase, real play";     FULL=1 FOLLOW=1 timeout 600 "$G" --headless --path . res://tests/van_chase.tscn 2>&1 | grep -E "REACHED|FAIL"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5a. van chase, player idle"; FULL=1 timeout 600 "$G" --headless --path . res://tests/van_chase.tscn 2>&1 | grep -E "REACHED|FAIL"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5b. radio + music check";   timeout 120 "$G" --headless --path . res://tests/radio_check.tscn 2>&1 | grep -E "RADIO|ERROR"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5c. police vs parked car";  timeout 200 "$G" --headless --path . res://tests/police_car.tscn 2>&1 | grep -E "POLICE_CAR"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5d. loose street props";    timeout 200 "$G" --headless --path . res://tests/street_props.tscn 2>&1 | grep -E "PROPS"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5e. sound physics check";   timeout 200 "$G" --headless --path . res://tests/sound_check.tscn 2>&1 | grep -E "SOUND"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 step "6. story autoplay P0..M08";   timeout 900 "$G" --headless --path . res://tests/autoplay.tscn 2>&1 | grep -E "AUTOPLAY|\[bot\] DONE|SCRIPT ERROR" | head -30; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 if [ "$1" == "--render" ]; then
   step "7. render every cutscene shot to /tmp/cineqa"

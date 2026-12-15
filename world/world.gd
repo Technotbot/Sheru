@@ -17,6 +17,7 @@ var rain: CPUParticles3D
 var actors: Dictionary = {}       # actor id -> Node3D (mission/cutscene actors)
 var markers: Dictionary = {}      # marker id -> {node, pos, kind}
 var interiors: Node3D
+var loose_props: LooseProps
 var _death_busy := false
 var chashma_cd := 0.0
 var _water_check_t := 0.0
@@ -32,6 +33,7 @@ func _ready() -> void:
 	interiors.name = "Interiors"
 	add_child(interiors)
 	Interiors.build_auction_hall(interiors)
+	Interiors.build_shared_room(interiors)
 	player = Player.new()
 	player.name = "Player"
 	add_child(player)
@@ -42,6 +44,10 @@ func _ready() -> void:
 	camera_rig.target = player
 	population = Population.new()
 	add_child(population)
+	loose_props = LooseProps.new()
+	loose_props.name = "LooseProps"
+	add_child(loose_props)
+	loose_props.setup(graph)
 	population.setup(self, graph)
 	cutscenes = CutscenePlayer.new()
 	add_child(cutscenes)
@@ -58,6 +64,8 @@ func _ready() -> void:
 	Events.marker_cleared.connect(clear_marker)
 	Clock.weather_changed.connect(_on_weather)
 	_on_weather(Clock.weather)
+	Settings.changed.connect(_apply_gfx)
+	_apply_gfx()
 
 func start(new_game: bool) -> void:
 	if new_game:
@@ -100,6 +108,17 @@ func _process(delta: float) -> void:
 func is_indoors(p: Vector3) -> bool:
 	if p.y > 300.0:
 		return true
+	return interior_at(p) != null
+
+## What kind of indoors p is: the "ambience" meta of the interior volume it is
+## in ("room_small", "shop", ...), "hall" for the auction hall, "" outdoors.
+func interior_kind(p: Vector3) -> String:
+	var a := interior_at(p)
+	if a:
+		return str(a.get_meta("ambience", "shop"))
+	return "hall" if p.y > 300.0 else ""
+
+func interior_at(p: Vector3) -> Area3D:
 	for a: Node in get_tree().get_nodes_in_group("interior"):
 		if a is Area3D:
 			for cs: Node in a.get_children():
@@ -107,8 +126,8 @@ func is_indoors(p: Vector3) -> bool:
 					var local := (cs as Node3D).global_transform.affine_inverse() * p
 					var half := ((cs as CollisionShape3D).shape as BoxShape3D).size * 0.5
 					if absf(local.x) < half.x and absf(local.y) < half.y and absf(local.z) < half.z:
-						return true
-	return false
+						return a as Area3D
+	return null
 
 # ------------------------------------------------------------ seats
 ## Nobody ever sits on thin air: a sitting actor is moved onto the nearest
@@ -128,6 +147,9 @@ func ensure_seat(a: Node3D) -> void:
 		if d < bd and absf(s.global_position.y - a.global_position.y) < 0.8:
 			bd = d
 			best = s
+	if best == null and _distance_to_sea(a.global_position) < 30.0:
+		_sit_on_sea_wall(a)
+		return
 	if best == null:
 		var prop := "stone_bench" if _distance_to_sea(a.global_position) < 12.0 else "plastic_chair"
 		var holder := Node3D.new()
@@ -145,6 +167,42 @@ func ensure_seat(a: Node3D) -> void:
 	a.global_position = Vector3(best.global_position.x, best.global_position.y + 0.02, best.global_position.z)
 	a.global_rotation.y = best.global_rotation.y
 
+## Marine Drive style: sit on the sea wall with the legs over the promenade side.
+## The body stays on the paving right in front of the wall (physics untouched);
+## only the model is lifted onto the 0.9 m wall top. Neighbours keep ~0.95 m apart.
+var _wall_sitters: Array = []
+
+const WALL_TOP := 0.9
+
+func _sit_on_sea_wall(a: Node3D) -> void:
+	var z := a.global_position.z
+	_wall_sitters = _wall_sitters.filter(func(s): return is_instance_valid(s) and s != a and s.get("model") and s.model.pose == "sit")
+	# someone already on the wall within a few steps: sit right beside them
+	var near: Node3D = null
+	for s: Node3D in _wall_sitters:
+		if absf(z - s.global_position.z) < 12.0 and (near == null or absf(z - s.global_position.z) < absf(z - near.global_position.z)):
+			near = s
+	if near:
+		var dz := z - near.global_position.z
+		z = near.global_position.z + (0.95 if dz >= 0.0 else -0.95)
+		for s2: Node3D in _wall_sitters:
+			if s2 != near and absf(s2.global_position.z - z) < 0.9:
+				z = near.global_position.z - (0.95 if dz >= 0.0 else -0.95)
+	var wall_x := graph.coast_x(z) - 1.0          # wall centre line, 0.7 m thick
+	var lift := WALL_TOP - 0.45                    # sit pose has its seat ~0.45 m up
+	a.global_position = Vector3(wall_x + 0.35 + 0.32, a.global_position.y, z)
+	a.global_rotation.y = -PI * 0.5                # facing the road, back to the sea
+	var m: Variant = a.get("model")
+	if m is Node3D:
+		(m as Node3D).position = Vector3(0, lift, 0.3)
+	_wall_sitters.append(a)
+
+## Undo a sea-wall seat lift when someone stands up.
+func clear_seat_lift(a: Node3D) -> void:
+	var m: Variant = a.get("model") if a else null
+	if m is Node3D:
+		(m as Node3D).position = Vector3.ZERO
+
 # ------------------------------------------------------------ ambience
 var _amb_t := 0.0
 var _thunder_t := 20.0
@@ -159,8 +217,20 @@ func _update_ambience() -> void:
 	var indoors := is_indoors(p)
 	var raining := Clock.weather == "rain"
 	if indoors:
-		Audio.layer("room", -10.0)
-		Audio.layer("murmur", -14.0 if cutscenes.playing else -12.0)
+		Audio.layer("room", -15.0)
+		var kind := interior_kind(p)
+		var bed := "murmur" if kind == "hall" else ("shop" if kind == "shop" else "")
+		for l: String in ["murmur", "shop"]:
+			if l == bed:
+				Audio.layer(l, -21.0 if cutscenes.playing else -18.0)
+			else:
+				Audio.layer_off(l)
+		if kind == "room_small":
+			# a small room at night: the city and rain heard faintly through the tin
+			Audio.layer("city", -34.0)
+			if Clock.weather == "rain":
+				Audio.layer("rain", -20.0)
+			return
 		Audio.layer_off("city")
 		Audio.layer_off("sea")
 		Audio.layer_off("rain")
@@ -168,13 +238,15 @@ func _update_ambience() -> void:
 		return
 	Audio.layer_off("room")
 	Audio.layer_off("murmur")
+	Audio.layer_off("shop")
 	# sea front: the coast runs along the map's west side (sea plane west of x ~ 0..)
 	var sea_d := _distance_to_sea(p)
-	Audio.layer("sea", lerpf(-6.0, -40.0, clampf(sea_d / 120.0, 0.0, 1.0)))
-	Audio.layer("city", lerpf(-20.0, -9.0, clampf(sea_d / 150.0, 0.0, 1.0)))
-	Audio.layer("wind", -18.0 if p.y > 25.0 else -40.0)
+	# background stays well under dialogue and engines (mix by ear: ambience is a bed, not a wall)
+	Audio.layer("sea", lerpf(-11.0, -42.0, clampf(sea_d / 120.0, 0.0, 1.0)))
+	Audio.layer("city", lerpf(-26.0, -16.0, clampf(sea_d / 150.0, 0.0, 1.0)))
+	Audio.layer("wind", -22.0 if p.y > 25.0 else -42.0)
 	if raining:
-		Audio.layer("rain", -4.0)
+		Audio.layer("rain", -11.0)
 		_thunder_t -= 0.5
 		if _thunder_t <= 0.0:
 			_thunder_t = randf_range(18.0, 45.0)
@@ -204,6 +276,7 @@ func try_chashma() -> bool:
 	player.model.pose = "chashma"
 	hud.sting("chashma")
 	Audio.play("slowmo")
+	Music.sting("sheru_slowmo", -3.0)
 	camera_rig.shake = 0.6
 	Engine.time_scale = 0.3
 	Analytics.event("chashma_used")
@@ -256,6 +329,40 @@ func _setup_environment() -> void:
 	sun.light_energy = 1.2
 	add_child(sun)
 
+## Graphics and display options from the Settings menu, applied live.
+func _apply_gfx(key: String = "", _v: Variant = null) -> void:
+	if env == null or sun == null:
+		return
+	env.glow_enabled = bool(Settings.get_value("glow", true))
+	env.fog_enabled = bool(Settings.get_value("fog", true))
+	var sh := str(Settings.get_value("shadows", "high"))
+	sun.shadow_enabled = sh != "off"
+	if sh == "low":
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+		sun.directional_shadow_max_distance = 45.0
+	else:
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		sun.directional_shadow_max_distance = 80.0
+	if key == "" or key == "shadows":
+		RenderingServer.directional_shadow_atlas_set_size(1024 if sh == "low" else 2048, true)
+	get_viewport().mesh_lod_threshold = {"near": 2.0, "medium": 1.0, "far": 0.6}.get(str(Settings.get_value("draw_distance", "medium")), 1.0)
+	if cutscenes and cutscenes.playing:
+		cutscenes.call("_grade", true)
+	else:
+		env.adjustment_enabled = true
+		env.adjustment_brightness = float(Settings.get_value("brightness", 1.0))
+		env.adjustment_contrast = float(Settings.get_value("contrast", 1.0))
+		env.adjustment_saturation = float(Settings.get_value("saturation", 1.0))
+	if rain and (key == "" or key == "rain_detail"):
+		rain.amount = _rain_amount()
+	for id: String in markers.keys():
+		var mn: Variant = markers[id]["node"]
+		if is_instance_valid(mn):
+			(mn as Node3D).visible = bool(Settings.get_value("markers", true))
+
+func _rain_amount() -> int:
+	return 600 if str(Settings.get_value("rain_detail", "high")) == "high" else 220
+
 func _update_sky() -> void:
 	var t := Clock.time_of_day
 	var day_k := clampf(sin((t - 6.0) / 12.0 * PI), -1.0, 1.0)     # 1 at noon, <0 at night
@@ -289,7 +396,7 @@ func _on_weather(w: String) -> void:
 	RenderingServer.global_shader_parameter_set("wetness", 0.8 if w == "rain" else 0.0)
 	if w == "rain" and rain == null:
 		rain = CPUParticles3D.new()
-		rain.amount = 600 if Settings.quality_tier() != "low" else 250
+		rain.amount = _rain_amount()
 		rain.lifetime = 0.8
 		rain.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
 		rain.emission_box_extents = Vector3(18, 1, 18)
@@ -356,6 +463,7 @@ func set_marker(id: String, pos: Vector3, kind: String) -> void:
 	add_child(m)
 	m.setup(kind, kind == "mission")
 	m.global_position = pos
+	m.visible = bool(Settings.get_value("markers", true))
 	markers[id] = {"node": m, "pos": pos, "kind": kind}
 
 func clear_marker(id: String) -> void:
@@ -406,10 +514,15 @@ func run_action(act: Dictionary, instant: bool = false) -> void:
 				dummy.global_position = to
 				(w as NPC).target = dummy
 				(w as NPC).state = "follow"
+				var wid := w.get_instance_id()
+				var did := dummy.get_instance_id()
 				get_tree().create_timer(float(act.get("time", 4.0))).timeout.connect(func():
-					if is_instance_valid(w):
-						(w as NPC).state = "idle"
-					dummy.queue_free())
+					var ww := instance_from_id(wid) as NPC
+					if ww != null:
+						ww.state = "idle"
+					var dd := instance_from_id(did) as Node
+					if dd != null:
+						dd.queue_free())
 		elif w is Player:
 			if instant:
 				player.teleport(to, player.rotation.y)
@@ -432,6 +545,17 @@ func run_action(act: Dictionary, instant: bool = false) -> void:
 			p.model.pose = str(act["pose"])
 			if p.model.pose == "sit":
 				ensure_seat(p)
+			else:
+				clear_seat_lift(p)
+	if act.has("reveal") or act.has("conceal"):
+		var nm := str(act.get("reveal", act.get("conceal", "")))
+		var nd := interiors.find_child(nm, true, false) as Node3D
+		if nd:
+			nd.visible = act.has("reveal")
+	if act.has("hold"):
+		var h := get_actor(str(act.get("actor", "player")))
+		if h and h.get("model"):
+			h.model.hold(str(act["hold"]), str(act.get("caller_color", "")))
 	if act.has("glasses"):
 		var g := get_actor(str(act["glasses"]))
 		if g and g.get("model"):
@@ -507,6 +631,13 @@ func run_action(act: Dictionary, instant: bool = false) -> void:
 		camera_rig.shake = float(act["shake"])
 	if act.has("flash") and not instant:
 		hud.flash(float(act["flash"]))
+	if act.has("score"):
+		Music.play_score(str(act["score"]), float(act.get("score_fade", 1.5)), float(act.get("score_vol", -4.0)))
+	if act.has("score_stop"):
+		var sv: Variant = act["score_stop"]
+		Music.stop_score(float(sv) if (sv is float or sv is int) else 2.0)
+	if act.has("music_sting") and not instant:
+		Music.sting(str(act["music_sting"]))
 	if act.has("cash"):
 		Economy.wallet = int(act["cash"])
 		Events.cash_changed.emit(Economy.wallet, 0, "story")

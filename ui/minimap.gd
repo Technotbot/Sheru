@@ -1,11 +1,13 @@
 class_name Minimap
 extends Control
 ## Round radar drawn from the road graph (cheap: no second camera).
-## North-up, player arrow, coloured blips for markers, police and contacts.
+## Rotates with the camera (or north-up, per settings), player arrow,
+## coloured blips for markers, police and contacts.
 
 var world: Node
 var radius_m := 220.0
 var full_map := false
+var rotate_with_camera := true
 var _t := 0.0
 
 func _ready() -> void:
@@ -30,13 +32,19 @@ func _draw() -> void:
 	if full_map:
 		focus = Vector3(1200, 0, -4200)
 	var scale := r / rad
+	# rotate so the camera's view direction points up (GTA-style radar)
+	var rot := 0.0
+	if rotate_with_camera and not full_map and world.camera_rig and world.camera_rig.cam:
+		var f: Vector3 = -world.camera_rig.cam.global_basis.z
+		if Vector2(f.x, f.z).length() > 0.01:
+			rot = -PI * 0.5 - atan2(f.z, f.x)
 	if full_map:
 		draw_rect(Rect2(Vector2.ZERO, sz), Color(0.1, 0.12, 0.14, 0.95))
 	else:
 		draw_circle(c, r, Color(0.13, 0.15, 0.17, 0.85))
 	# sea (west of coast) as a tint strip
 	var to_px := func(v: Vector3) -> Vector2:
-		return c + Vector2(v.x - focus.x, v.z - focus.z) * scale
+		return c + (Vector2(v.x - focus.x, v.z - focus.z) * scale).rotated(rot)
 	var pts := PackedVector2Array()
 	var z := focus.z + rad
 	while z > focus.z - rad:
@@ -78,12 +86,13 @@ func _draw() -> void:
 	# player arrow
 	var pp: Vector2 = to_px.call(focus)
 	var yaw: float = (p.vehicle.global_rotation.y if p.vehicle else p.rotation.y)
-	var fwd := Vector2(-sin(yaw), -cos(yaw))
+	var fwd := Vector2(-sin(yaw), -cos(yaw)).rotated(rot)
 	var side := Vector2(fwd.y, -fwd.x)
 	draw_colored_polygon(PackedVector2Array([pp + fwd * 10, pp - fwd * 6 + side * 6, pp - fwd * 6 - side * 6]), Color(1, 0.95, 0.6))
 	if not full_map:
 		draw_arc(c, r, 0, TAU, 48, Color(1, 0.8, 0.3, 0.8), 2.0)
-		draw_string(get_theme_default_font(), c + Vector2(-5, -r + 16), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 0.9, 0.6))
+		var npos := c + Vector2(0, -(r - 12)).rotated(rot)
+		draw_string(get_theme_default_font(), npos + Vector2(-5, 5), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 0.9, 0.6))
 
 func _clip(p: Vector2, c: Vector2, r: float) -> Vector2:
 	if full_map or p.distance_to(c) <= r:

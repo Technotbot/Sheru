@@ -257,11 +257,15 @@ func _physics_process(delta: float) -> void:
 		# --- tyre grip: one friction budget (mu * g) shared by all forces.
 		# Dry tarmac ~0.85 g for a normal car; rain cuts it (Clock.road_grip).
 		var mu := 0.85 * float(data.get("grip", 7.0)) / 7.0 * Clock.road_grip()
+		# aquaplaning: a puddle at speed lifts the tyres off the road for a moment
+		if player_driver and absf(fs) > 14.0 and _in_puddle():
+			mu *= 0.4
 		var limit := mu * G
 		# --- engine: strong at low speed, fading to zero at top speed
 		# (torque curve + gearing in one smooth curve)
 		var ratio := clampf(absf(fs) / max_s, 0.0, 1.0)
 		var engine := float(data.get("accel", 6.0)) * ENGINE_SCALE * (1.0 - ratio * ratio)
+		engine *= 0.55 + 0.45 * clampf(health / 100.0, 0.0, 1.0)   # a battered engine loses power
 		var braking := 0.0
 		if throttle > 0.05:
 			if fs < -0.8:
@@ -295,6 +299,9 @@ func _physics_process(delta: float) -> void:
 		var max_angle := lerpf(0.62, 0.1, clampf(absf(fs) / 30.0, 0.0, 1.0)) * float(data.get("steer", 1.2)) / 1.2
 		var yaw_target := -fs / wheelbase * tan(steer * max_angle)
 		var yaw_cap := limit / maxf(absf(fs), 2.0) * (1.6 if handbrake else 1.05)
+		# weight transfer: braking loads the front tyres (sharper turn-in),
+		# accelerating unloads them (the nose pushes wide)
+		yaw_cap *= clampf(1.0 - 0.35 * long_a / maxf(limit, 0.1), 0.7, 1.3)
 		yaw_target = clampf(yaw_target, -yaw_cap, yaw_cap)
 		angular_velocity.y = lerpf(angular_velocity.y, yaw_target, minf(1.0, 7.0 * delta))
 		_skid = absf(ls) > 3.0 or (braking > 0.8 and absf(fs) > 8.0 and float(data.get("brake", 10)) * BRAKE_SCALE > limit)
@@ -307,7 +314,7 @@ func _physics_process(delta: float) -> void:
 	# impact damage
 	var dv := (linear_velocity - _prev_vel).length()
 	if dv > 7.0 and _prev_vel.length() > 6.0:
-		_on_impact(dv)
+		_on_impact(dv, linear_velocity - _prev_vel)
 	_prev_vel = linear_velocity
 	# visuals
 	_wheel_spin += fs * delta * 2.0
@@ -323,6 +330,7 @@ func _physics_process(delta: float) -> void:
 		siren_light.light_energy = (2.5 if int(Time.get_ticks_msec() / 200) % 2 == 0 else 0.0) if siren else 0.0
 		siren_light.light_color = Color(0.2, 0.3, 1.0) if int(Time.get_ticks_msec() / 400) % 2 == 0 else Color(1.0, 0.15, 0.15)
 	_update_engine_sound(fs, max_s, delta)
+	_update_spray(fs)
 	if global_position.y < -3.0:
 		_sank()
 
@@ -334,20 +342,57 @@ func _update_engine_sound(fs: float, max_s: float, delta: float) -> void:
 	var active := not broken and (player_driver != null or ai != null)
 	var near := false
 	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	var cam_d := 1e9
 	if cam:
-		near = cam.global_position.distance_to(global_position) < 55.0
+		cam_d = cam.global_position.distance_to(global_position)
+		near = cam_d < 90.0   # only nearby engines run (cheap on phones); inverse-square falloff makes the cut silent
+	_update_siren(cam, cam_d, delta)
 	if not (active and near):
 		if _engine.playing:
 			_engine.stop()
 		return
 	if not _engine.playing:
 		_engine.play()
+	_update_occlusion(cam, cam_d, delta)
 	var r := clampf(absf(fs) / maxf(max_s, 1.0), 0.0, 1.0) * 4.0
 	var in_gear := r - floorf(minf(r, 3.999))
 	_gear_k = lerpf(_gear_k, in_gear, clampf(delta * 8.0, 0.0, 1.0))
 	var rpm := 0.75 + 0.9 * _gear_k + 0.12 * minf(r, 4.0) / 4.0
 	_engine.pitch_scale = clampf(rpm * (1.15 if is_two_wheeler() else 1.0), 0.5, 2.6)
-	_engine.volume_db = lerpf(-14.0, -4.0, clampf(absf(throttle), 0.0, 1.0)) + (2.0 if player_driver else -3.0)
+	_engine.volume_db = lerpf(-14.0, -4.0, clampf(absf(throttle), 0.0, 1.0)) + (2.0 if player_driver else -3.0) + _occl_db
+
+# Buildings between the camera and a sound muffle it: highs drop and it gets
+# quieter, like hearing traffic round a corner. One cheap ray every 0.3 s.
+var _occl_t := 0.0
+var _occl_db := 0.0
+var _occl_k := 0.0
+func _update_occlusion(cam: Camera3D, cam_d: float, delta: float) -> void:
+	_occl_t -= delta
+	if _occl_t <= 0.0 and cam and player_driver == null:
+		_occl_t = 0.3
+		var q := PhysicsRayQueryParameters3D.create(cam.global_position, global_position + Vector3(0, 1.0, 0), 1)
+		q.exclude = [get_rid()]
+		var hit := get_world_3d().direct_space_state.intersect_ray(q)
+		var blocked := not hit.is_empty() and not (hit["collider"] is Node and (hit["collider"] as Node).name == "Ground")
+		_occl_k = 1.0 if blocked else 0.0
+	elif player_driver != null:
+		_occl_k = 0.0
+	var k := lerpf(0.0, 1.0, _occl_k)
+	_occl_db = lerpf(_occl_db, -7.0 * k, minf(1.0, delta * 4.0))
+	_engine.attenuation_filter_cutoff_hz = lerpf(_engine.attenuation_filter_cutoff_hz, 6500.0 - 5300.0 * k, minf(1.0, delta * 4.0))
+	if _siren_p:
+		_siren_p.attenuation_filter_cutoff_hz = _engine.attenuation_filter_cutoff_hz + 1500.0
+
+var _siren_p: AudioStreamPlayer3D
+func _update_siren(_cam: Camera3D, cam_d: float, _delta: float) -> void:
+	var on := siren and not broken and cam_d < 230.0
+	if on and _siren_p == null:
+		_siren_p = Audio.siren_player(self)
+	if _siren_p:
+		if on and not _siren_p.playing:
+			_siren_p.play(randf() * 3.0)
+		elif not on and _siren_p.playing:
+			_siren_p.stop()
 
 func _read_player_input() -> void:
 	var p: Node = player_driver
@@ -364,6 +409,8 @@ func _read_player_input() -> void:
 	handbrake = Input.is_action_pressed("handbrake")
 	if Input.is_action_just_pressed("horn") and _horn_cd <= 0.0:
 		honk()
+	if Input.is_action_just_pressed("radio") and Music.vehicle_has_radio(self):
+		Music.next_station()
 	if Input.is_action_just_pressed("enter_vehicle"):
 		p.exit_vehicle()
 
@@ -380,18 +427,88 @@ func _on_body_entered(body: Node) -> void:
 		if player_driver:
 			Events.crime_committed.emit("hit_police_vehicle" if body.is_in_group("police") else "hit_pedestrian", global_position, body)
 
-func _on_impact(dv: float) -> void:
+func _on_impact(dv: float, dvec: Vector3 = Vector3.ZERO) -> void:
 	# a speed change above ~45 m/s in one step is a physics glitch (teleport,
 	# depenetration), not a crash a vehicle could survive: clamp it
 	dv = minf(dv, 45.0)
 	crash_count += 1
 	Audio.play_varied("crash", global_position, clampf((dv - 7.0) * 1.5 - 6.0, -10.0, 3.0))
+	if dv > 16.0:
+		Audio.play_varied("glass", global_position, clampf((dv - 16.0) - 8.0, -8.0, 0.0))
 	var dmg := (dv - 7.0) * 3.0 * (1500.0 / maxf(mass, 300.0)) * 0.5
 	health -= dmg
-	if player_driver and Settings.get_value("vibration", true) and OS.has_feature("mobile"):
-		Input.vibrate_handheld(80)
+	if dvec != Vector3.ZERO:
+		_dent(dvec, dv)
+	if health < 45.0 and health > 0.0:
+		_light_smoke()
+	if player_driver:
+		Settings.vibrate(80)
 	if health <= 0.0 and not broken:
 		break_down()
+
+## Crash damage you can see: panels near the hit get pushed in and bent (each
+## part only so far), the body sags on that side.
+func _dent(dvec: Vector3, dv: float) -> void:
+	if model == null:
+		return
+	var hit_dir := (global_transform.basis.inverse() * -dvec).normalized()
+	var hit := hit_dir * _size * 0.5
+	var push := minf(0.012 + dv * 0.003, 0.09)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = crash_count * 977 + get_instance_id()
+	for c in model.find_children("*", "MeshInstance3D", true, false):
+		var mi := c as MeshInstance3D
+		if mi in wheels or mi.get_parent() in wheels:
+			continue
+		var lp := model.global_transform.affine_inverse() * mi.global_position
+		if lp.distance_to(hit) > 1.0:
+			continue
+		var done: float = mi.get_meta("dent", 0.0)
+		if done > 0.16:
+			continue
+		var amt := minf(push * (1.0 - lp.distance_to(hit)), 0.16 - done)
+		if not mi.has_meta("rest_xf"):
+			mi.set_meta("rest_xf", mi.transform)
+		mi.set_meta("dent", done + amt)
+		mi.position -= mi.get_parent().global_transform.basis.inverse() * (global_transform.basis * hit_dir) * amt
+		mi.rotation += Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * amt * 0.9
+
+var _smoke_light: CPUParticles3D
+
+func _light_smoke() -> void:
+	if _smoke_light and is_instance_valid(_smoke_light):
+		_smoke_light.amount = 10 if health > 25.0 else 16
+		return
+	_smoke_light = CPUParticles3D.new()
+	_smoke_light.amount = 8
+	_smoke_light.lifetime = 1.6
+	_smoke_light.direction = Vector3.UP
+	_smoke_light.spread = 20.0
+	_smoke_light.initial_velocity_min = 0.6
+	_smoke_light.initial_velocity_max = 1.4
+	_smoke_light.gravity = Vector3(0, 0.4, 0)
+	_smoke_light.scale_amount_min = 0.4
+	_smoke_light.scale_amount_max = 1.0
+	var sm := SphereMesh.new()
+	sm.radius = 0.25
+	sm.height = 0.5
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.75, 0.75, 0.75, 0.45)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sm.material = m
+	_smoke_light.mesh = sm
+	_smoke_light.position = Vector3(0, _size.y * 0.8, -_size.z * 0.38)
+	add_child(_smoke_light)
+
+func _in_puddle() -> bool:
+	var w := get_tree().get_first_node_in_group("world")
+	if w == null or w.get("loose_props") == null:
+		return false
+	for pm: Node3D in w.loose_props._puddles.values():
+		if Vector2(pm.global_position.x - global_position.x, pm.global_position.z - global_position.z).length() < 1.3:
+			return true
+	return false
 
 func break_down() -> void:
 	broken = true
@@ -416,14 +533,65 @@ func break_down() -> void:
 	if player_driver:
 		Events.toast.emit("Gaadi ka dum nikal gaya! Vehicle broken down.")
 
+## Wet roads: a fine spray kicked up behind the rear wheels at speed in the
+## rain (only near the camera, a handful of particles: cheap on phones).
+var _spray: CPUParticles3D
+
+func _update_spray(fs: float) -> void:
+	var want := Clock.weather == "rain" and absf(fs) > 7.0 and global_position.y < 3.0
+	if want:
+		var cam := get_viewport().get_camera_3d()
+		want = cam != null and cam.global_position.distance_to(global_position) < 60.0
+	if not want:
+		if _spray and is_instance_valid(_spray):
+			_spray.emitting = false
+		return
+	if _spray == null or not is_instance_valid(_spray):
+		_spray = CPUParticles3D.new()
+		_spray.name = "WetSpray"
+		_spray.amount = 24
+		_spray.lifetime = 0.55
+		_spray.local_coords = false
+		_spray.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+		_spray.emission_box_extents = Vector3(_size.x * 0.45, 0.05, 0.1)
+		_spray.direction = Vector3(0, 0.6, 1)
+		_spray.spread = 25.0
+		_spray.initial_velocity_min = 1.5
+		_spray.initial_velocity_max = 3.5
+		_spray.gravity = Vector3(0, -6, 0)
+		_spray.scale_amount_min = 0.5
+		_spray.scale_amount_max = 1.2
+		var qm := QuadMesh.new()
+		qm.size = Vector2(0.18, 0.18)
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(0.85, 0.9, 0.95, 0.35)
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		qm.material = m
+		_spray.mesh = qm
+		_spray.position = Vector3(0, 0.15, _size.z * 0.45)
+		add_child(_spray)
+	_spray.emitting = true
+
 func repair() -> void:
 	broken = false
 	health = 100.0
+	# garage work: panels straightened
+	if model:
+		for c in model.find_children("*", "MeshInstance3D", true, false):
+			if c.has_meta("rest_xf"):
+				(c as Node3D).transform = c.get_meta("rest_xf")
+				c.remove_meta("rest_xf")
+			if c.has_meta("dent"):
+				c.remove_meta("dent")
+		_smoke_light = null
 	for c in get_children():
 		if c is CPUParticles3D:
 			c.queue_free()
 
 func _sank() -> void:
+	Audio.play("splash", Vector3(global_position.x, 0.0, global_position.z), 3.0, 0.7)
 	if player_driver:
 		var p := player_driver
 		p.exit_vehicle(true)
