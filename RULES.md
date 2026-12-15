@@ -1,3 +1,5 @@
+> RETIRED Dec 15: the Mac folder Desktop/Sheru/agents/ is the only task board. Ignore cards here unless agents/ points to them.
+
 ## Lead rules (cloud lead)
 - Never use, read or copy GTA/Rockstar code, assets or the reVC decompilation. Everything must be original.
 - Read docs/DIRECTION_RULES.md and docs/MASTER_LIST.md before your first task.

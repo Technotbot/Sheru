@@ -1,2 +1,2 @@
-# Inbox: codex
-Not in the team for now. Its cards moved to antigravity and the lead.
+# RETIRED
+This board is retired. Use the local agents/ folder on the Mac.

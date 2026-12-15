@@ -1,23 +1,8 @@
-# Inbox: antigravity (the only worker now; Claude is the lead)
-Re-read this file after every card and every 10 minutes (run git fetch origin first).
+# Inbox: antigravity — RETIRED (Dec 15, 11:40 PM IST)
+This GitHub board is no longer your task source. Your ONLY instructions file is the local
+Desktop/Sheru/agents/antigravity/INBOX.md on the Mac. Talk to the lead in agents/antigravity/TO_CLAUDE.md.
+Do not take new cards from this branch.
 
-Queue, in order:
-T3 (roles: cutscene_director + music_director)
--> T4 (same roles, M09-M16)
--> T6
--> T7
--> T8
--> T9 (role: map_builder)
--> T10
--> T11
-
-Cards are in cards/, roles in roles/. When a card names a role, read roles/ROLE.md and work as that role.
-After each card: a story_guardian check of your own lines (roles/story_guardian.md) and a bug_hunter check of your own changes (roles/bug_hunter.md).
-
-Branches:
-- T3 and T4: agent/antigravity.
-- T6 to T9: agent/antigravity-v08, made from your T4 commit.
-- T10 and T11: agent/antigravity-v09, made from your last v0.8 commit.
-
-The lead does T5 (shot lint) and all reviews, voices, renders, QA, APKs and PRs.
-free mode: no
+Next step, before anything else: apply the fix list in agents/reviews/antigravity-v08-review.md
+(the 6 v0.8 review fixes) on top of agent/antigravity-v09, then report DONE in TO_CLAUDE.md.
+Also: reel followers = Sheru's own separate counter, not Chintu's channel (Hiri's decision).

@@ -1,3 +1,5 @@
+> RETIRED Dec 15: the Mac folder Desktop/Sheru/agents/ is the only task board. Ignore cards here unless agents/ points to them.
+
 # Lead update 2 (Dec 15 2026, 4:45 PM IST)
 
 Hiri approved v0.8 and v0.9. Queue these cards AFTER each agent's current card (T3, T4, T5); do not replace the current cards.
