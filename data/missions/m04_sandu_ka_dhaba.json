@@ -8,6 +8,9 @@
   ],
   "start_anchor": "DADAR_SHELTER",
   "oneliner": "Dosti mein haarna bhi jeetna hai.",
+  "episode": 4,
+  "question": "Sandu kisse darta hai?",
+  "recap": "Ammi ka kamra doob gaya. Asha Tai ne unhe ghar diya. Aur Ammi ab bhi Abba ka intezaar karti hain.",
   "rewards": {
     "cash": 150,
     "flags": [
@@ -148,6 +151,29 @@
         {
           "shot": {
             "type": "medium",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Upar se supplier bolta hai, gareeb ka dhaba, gareeb ka rate. Daam dugna!",
+            "mood": "angry",
+            "gesture": "shake_head"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Rate ab hum tay karenge.",
+            "gesture": "nod"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
             "a": "sandu",
             "side": -1
           },
@@ -174,9 +200,22 @@
       "beats": [
         {
           "do": [
-            {"teleport": "sandu", "at_actor": "player", "offset": [1.6, 0.4]},
-            {"face": "sandu", "target": "player"},
-            {"face": "player", "target": "sandu"}
+            {
+              "teleport": "sandu",
+              "at_actor": "player",
+              "offset": [
+                1.6,
+                0.4
+              ]
+            },
+            {
+              "face": "sandu",
+              "target": "player"
+            },
+            {
+              "face": "player",
+              "target": "sandu"
+            }
           ],
           "shot": {
             "type": "two_shot",
@@ -253,7 +292,7 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Tu haara nahi. Tu haar gaya. Jaan-boojh ke."
+            "text": "Tu haara nahi, {sandu}. Tune mujhe jitaaya. Jaan-boojh ke."
           }
         },
         {
@@ -275,10 +314,89 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Garage ka kona tera. Aaj se tu yahin sota hai. Aur haan, bartan main dhoonga."
+            "text": "Garage ka kona tera. Aaj se tu yahin soyega. Aur haan... bartan main dhoonga."
           }
         }
       ]
     }
-  ]
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 23.0
+        },
+        {
+          "spawn": "sandu_s",
+          "cast": "sandu",
+          "anchor": "MAHIM_DHABA",
+          "offset": [
+            -4,
+            3
+          ],
+          "pose": "phone_ear"
+        },
+        {
+          "hold": "phone",
+          "actor": "sandu_s"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "a": "sandu_s",
+            "dist": 10,
+            "height": 2.4,
+            "yaw": 3.0
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Raat. Dhabe ke peeche. Sandu phone pe, awaaz dabaa ke.)"
+          },
+          "time": 3.0
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "sandu_s"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Haan bhai... paisa aa jayega. Bas ek hafta aur do.",
+            "via": "phone",
+            "mood": "sad"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "sandu_s",
+            "side": -1
+          },
+          "do": [
+            {
+              "flag": "clue_sandu_call"
+            }
+          ],
+          "line": {
+            "speaker": "sandu",
+            "text": "Sheru ko kuch mat bolna. Please.",
+            "via": "phone",
+            "mood": "sad"
+          }
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Toota hua sheesha",
+    "\"Hafta ya haath?\"",
+    "Ek punch. Poori gali chup."
+  ],
+  "start_in_vehicle": true
 }

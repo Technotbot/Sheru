@@ -782,13 +782,29 @@ func head_top() -> float:
 
 func set_emotion(e: String) -> void:
 	emotion = e
+	_emotion_hold = 0.0
+
+## Real people keep a feeling for a moment after they stop talking: the face
+## eases back to neutral after `hold` seconds instead of snapping (v0.7 acting).
+var _emotion_hold := 0.0
+func fade_emotion(hold: float = 1.4) -> void:
+	if emotion != "neutral":
+		_emotion_hold = maxf(hold, 0.01)
+
+## A blink on demand (on a cut, or when a line lands).
+func blink() -> void:
+	_blink_left = 0.13
+	_blink_t = randf_range(2.0, 5.5)
 
 ## Acting: a short upper-body gesture layered over the current pose.
-## point / shrug / cross_arms / fist / open_arms / head_down / nod / facepalm
+## point / shrug / cross_arms / fist / open_arms / head_down / nod / facepalm,
+## and (v0.7 acting) hand_heart / wipe_tears / shake_head / wave / count /
+## scratch_head / lean_in / beckon / palm_up / tilt
 var gesture := ""
 var _gest_t := 0.0
 var _gest_len := 0.0
-const GESTURES := ["point", "shrug", "cross_arms", "fist", "open_arms", "head_down", "nod", "facepalm"]
+const GESTURES := ["point", "shrug", "cross_arms", "fist", "open_arms", "head_down", "nod", "facepalm",
+	"hand_heart", "wipe_tears", "shake_head", "wave", "count", "scratch_head", "lean_in", "beckon", "palm_up", "tilt"]
 
 func play_gesture(g: String, length: float = 2.2) -> void:
 	if not g in GESTURES:
@@ -1039,6 +1055,26 @@ func animate(speed: float, delta: float) -> void:
 				g = {"hx": -0.12 + 0.16 * sin(_gest_t * 9.0)}
 			"facepalm":
 				g = {"sh_r": 1.85, "el_r": 2.35, "sh_rz": -0.38, "hx": -0.25, "lean": 0.06}
+			"hand_heart":
+				g = {"sh_r": 0.42, "el_r": 1.95, "sh_rz": -0.6, "hx": -0.1, "lean": 0.03}
+			"wipe_tears":
+				g = {"sh_r": 1.6, "el_r": 2.45, "sh_rz": -0.22 + 0.06 * sin(_gest_t * 7.0), "hx": -0.22, "hy": 0.1, "lean": 0.05}
+			"shake_head":
+				g = {"hy": 0.22 * sin(_gest_t * 8.5), "hx": -0.04}
+			"wave":
+				g = {"sh_r": 2.4, "el_r": 0.5, "sh_rz": 0.35 + 0.25 * sin(_gest_t * 9.0), "hx": 0.04}
+			"count":
+				g = {"sh_l": 0.7, "sh_r": 0.7, "el_l": 1.35, "el_r": 1.35 + 0.18 * sin(_gest_t * 10.0), "sh_lz": 0.12, "sh_rz": -0.12, "hx": -0.28, "lean": 0.08}
+			"scratch_head":
+				g = {"sh_r": 2.55, "el_r": 2.2, "sh_rz": 0.1, "hx": -0.06, "hy": -0.12}
+			"lean_in":
+				g = {"sh_l": 0.08, "sh_r": 0.08, "el_l": 0.2, "el_r": 0.2, "hx": 0.06, "lean": 0.16}
+			"beckon":
+				g = {"sh_r": 0.9, "el_r": 1.1 + 0.45 * sin(_gest_t * 7.0), "sh_rz": 0.1, "hx": 0.06, "lean": -0.04}
+			"palm_up":
+				g = {"sh_r": 0.75, "el_r": 1.25, "sh_rz": 0.32, "sh_l": 0.2, "hx": 0.05, "hy": 0.08}
+			"tilt":
+				g = {"hy": 0.14, "hx": 0.07}
 		sh_l = lerpf(sh_l, float(g.get("sh_l", sh_l)), gw)
 		sh_r = lerpf(sh_r, float(g.get("sh_r", sh_r)), gw)
 		el_l = lerpf(el_l, float(g.get("el_l", el_l)), gw)
@@ -1226,6 +1262,10 @@ func _drive_skeleton() -> void:
 			_skel.set_bone_pose_position(b, local.origin)
 
 func _update_face(delta: float) -> void:
+	if _emotion_hold > 0.0:
+		_emotion_hold -= delta
+		if _emotion_hold <= 0.0:
+			emotion = "neutral"
 	if face == null:
 		return
 	_blink_t -= delta

@@ -6,7 +6,7 @@ extends Node3D
 var kind := "mission"
 var _arrow: Node3D
 var _t := 0.0
-const COLORS := {"mission": "#ffcc33", "contact": "#4fa8ff", "job": "#55dd77", "enemy": "#ff4444", "shop": "#ff9f43", "save": "#c77dff"}
+const COLORS := {"mission": "#ffcc33", "contact": "#4fa8ff", "job": "#55dd77", "enemy": "#ff4444", "shop": "#ff9f43", "save": "#c77dff", "waypoint": "#c65bff", "tape": "#e0b050"}
 
 func setup(k: String, big: bool = false) -> void:
 	kind = k

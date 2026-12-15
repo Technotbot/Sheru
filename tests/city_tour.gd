@@ -42,6 +42,14 @@ func _setup_views() -> void:
 		["churchgate_day", cg + Vector3(10, 1.8, 20), cg + Vector3(-5, 6, -20), 9.0, "clear"],
 		["traffic_day", Vector3.ZERO, Vector3.ZERO, 11.0, "clear"],
 		["traffic_night", Vector3.ZERO, Vector3.ZERO, 21.0, "clear"],
+		["arterial_day", Vector3(1203.5, 1.7, -4300), Vector3(1203.5, 0.5, -4420), 11.0, "clear"],
+		["arterial_side", Vector3(1222, 1.7, -4320), Vector3(1190, 1.0, -4360), 11.0, "clear"],
+		["local_day", Vector3(1052, 1.7, -4380), Vector3(1052, 0.5, -4480), 15.0, "clear"],
+		["oval_day", Vector3(760, 6.0, -760), Vector3(900, 0, -900), 10.0, "clear"],
+		# boot-banner plate: Marine Drive's lit curve at blue hour, low and wide
+		["key_plate", md + Vector3(-12, 2.2, 40), md + Vector3(-40, 6, -260), 19.4, "clear"],
+		["oval_top", Vector3(830, 40, -830), Vector3(900, 0, -900), 10.0, "clear"],
+		["aerial_dadar", Vector3(1300, 70, -4200), Vector3(1150, 0, -4400), 12.0, "clear"],
 		["aerial_day", md + Vector3(-120, 90, 120), md + Vector3(-300, 0, -300), 15.0, "clear"],
 		["aerial_night", md + Vector3(-120, 90, 120), md + Vector3(-300, 0, -300), 21.5, "clear"],
 	]

@@ -6,7 +6,7 @@ extends Node
 ## Optional env STOP_AFTER=M03 to stop early.
 
 var world: GameWorld
-var stop_after := "M08"
+var stop_after := "M16"
 var started := {}
 var t0 := 0.0
 var _press := ""
@@ -97,7 +97,7 @@ func _put_player(pos: Vector3) -> void:
 func _drive(st: Dictionary) -> void:
 	var m: Dictionary = world.markers
 	match str(st.get("type", "")):
-		"goto", "escort":
+		"goto", "escort", "race":
 			if st.get("on_foot", false) and world.player.vehicle:
 				world.player.exit_vehicle(true)
 			if m.has("m_goto"):

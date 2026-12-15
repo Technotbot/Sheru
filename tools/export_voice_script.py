@@ -36,6 +36,8 @@ rows, seen = [], set()
 def add(mission, speaker, text, mood=None):
     if not speaker or not text or speaker in ("narrator", "crowd"):
         return
+    if text.startswith("(") and text.endswith(")"):
+        return   # a stage direction, not a spoken line
     i = lid(speaker, text)
     if i in seen:
         return
@@ -49,6 +51,9 @@ def walk(mission, x):
         ln = x.get("line")
         if isinstance(ln, dict):
             add(mission, ln.get("speaker"), ln.get("text"), ln.get("mood"))
+        # say-step "lines" arrays, branch tables and other {speaker, text} entries
+        if isinstance(x.get("speaker"), str) and isinstance(x.get("text"), str):
+            add(mission, x.get("speaker"), x.get("text"), x.get("mood"))
         if x.get("type") == "boli":
             for r in x.get("rounds", []):
                 add(mission, r.get("rival"), r.get("rival_line"), "smug")
@@ -66,6 +71,8 @@ def walk(mission, x):
 
 for f in sorted(glob.glob(os.path.join(ROOT, "data/missions/*.json"))):
     walk(os.path.basename(f)[:-5], json.load(open(f)))
+# story v3: Abba's cassettes
+walk("tapes", json.load(open(os.path.join(ROOT, "data/tapes.json"))))
 
 out_dir = os.path.join(ROOT, "docs/voice")
 os.makedirs(out_dir, exist_ok=True)

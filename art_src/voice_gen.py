@@ -54,6 +54,21 @@ PROFILES = {
     "chota_sheru": {"mix": {"hf_alpha": 1.0}, "speed": 1.04, "pitch": 1.25, "fx": []},
     "goon":        {"mix": {"hm_psi": 0.8, "am_eric": 0.2}, "speed": 1.05, "pitch": 0.93, "fx": []},
     "stranded":    {"mix": {"hm_omega": 0.5, "hm_psi": 0.5}, "speed": 1.02, "pitch": 1.0, "fx": []},
+    # minor speakers (v0.7): the passer-by voices from street_barks_gen.py
+    "passenger":   {"mix": {"hm_psi": 0.6, "am_michael": 0.4}, "speed": 1.05, "pitch": 1.0, "fx": []},
+    "customer":    {"mix": {"hm_omega": 0.7, "am_adam": 0.3}, "speed": 1.0, "pitch": 0.94, "fx": ["warm"]},
+    "town_5":      {"mix": {"hf_alpha": 0.7, "af_bella": 0.3}, "speed": 1.05, "pitch": 1.03, "fx": []},
+    "town_9":      {"mix": {"hf_beta": 0.8, "af_nicole": 0.2}, "speed": 1.0, "pitch": 0.98, "fx": []},
+    # story v3 (v0.7): Ammi, the man in the back seat, Abba on cassette
+    "ammi":        {"mix": {"hf_beta": 0.7, "hf_alpha": 0.3}, "speed": 0.86, "pitch": 0.87, "fx": ["room", "warm"]},
+    "back_seat":   {"mix": {"hm_omega": 0.6, "bm_lewis": 0.4}, "speed": 0.84, "pitch": 0.84, "fx": ["velvet"]},
+    "abba_tape":   {"mix": {"hm_omega": 0.75, "bm_george": 0.25}, "speed": 0.9, "pitch": 0.93, "fx": ["warm", "tape"]},
+    # Chapter 2 (v0.7): minor speakers
+    "town_1":      {"mix": {"hm_psi": 1.0}, "speed": 1.1, "pitch": 1.2, "fx": ["bright"]},
+    "town_2":      {"mix": {"hm_psi": 0.7, "am_puck": 0.3}, "speed": 1.12, "pitch": 1.02, "fx": ["bright", "hall"]},
+    "town_7":      {"mix": {"hm_psi": 0.7, "bm_fable": 0.3}, "speed": 0.98, "pitch": 1.04, "fx": ["nasal"]},
+    "town_8":      {"mix": {"hm_omega": 0.7, "am_eric": 0.3}, "speed": 1.08, "pitch": 0.92, "fx": []},
+    "rich_guest":  {"mix": {"hm_omega": 0.6, "bm_daniel": 0.4}, "speed": 0.98, "pitch": 0.9, "fx": []},
     "_default":    {"mix": {"hm_omega": 0.5, "hm_psi": 0.5}, "speed": 1.0, "pitch": 1.0, "fx": []},
 }
 
@@ -75,6 +90,7 @@ FX = {
     "mask": "lowpass=f=2800,highpass=f=120,chorus=0.6:0.8:40:0.3:0.25:2",
     "room": "aecho=0.8:0.6:28|47:0.14|0.09",
     "hall": "aecho=0.8:0.7:60|110|170:0.22|0.14|0.08",
+    "tape": "highpass=f=260,lowpass=f=4200,acrusher=bits=13:mix=0.06",
     "memory": "aecho=0.8:0.7:80|160:0.25|0.15,lowpass=f=6000",
 }
 

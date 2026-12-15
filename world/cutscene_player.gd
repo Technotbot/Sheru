@@ -33,8 +33,14 @@ var _cine_t := 0.0
 var _attrs: CameraAttributesPractical
 var _gesture_n := 0
 var _env_saved := {}
-const MOOD_GESTURES := {"angry": ["point", "fist"], "surprised": ["shrug"], "happy": ["open_arms"],
-	"sad": ["head_down"], "smug": ["cross_arms"], "neutral": ["", "nod", ""]}
+const MOOD_GESTURES := {"angry": ["point", "fist", "shake_head", "point"], "surprised": ["shrug", "lean_in", "scratch_head"],
+	"happy": ["open_arms", "nod", "palm_up", "wave"], "sad": ["head_down", "hand_heart", "head_down", "wipe_tears"],
+	"smug": ["cross_arms", "beckon", "tilt"], "neutral": ["", "nod", "palm_up", "", "tilt"]}
+## How listeners take a line (v0.7 acting): their face and a small gesture.
+const LISTEN_FACE := {"angry": "surprised", "sad": "sad", "happy": "happy", "surprised": "surprised", "smug": "angry"}
+const LISTEN_GESTURE := {"angry": ["", "head_down", "shake_head"], "sad": ["head_down", "hand_heart", ""],
+	"happy": ["nod", "", "open_arms"], "surprised": ["lean_in", "scratch_head", ""], "smug": ["cross_arms", "shake_head", ""],
+	"neutral": ["nod", "", "tilt", ""]}
 
 func setup(w: Node) -> void:
 	world = w
@@ -74,6 +80,10 @@ func _process(delta: float) -> void:
 		if _shake > 0.0:
 			pos += Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * _shake * 0.6
 			_shake = maxf(0.0, _shake - delta * 0.35)
+	_set_clear_t -= delta
+	if _set_clear_t <= 0.0:
+		_set_clear_t = 0.5
+		_clear_set(false)
 	cam.global_position = pos
 	if pos.distance_to(look) > 0.01:
 		cam.look_at(look, Vector3.UP)
@@ -88,6 +98,25 @@ func _process(delta: float) -> void:
 		_attrs.dof_blur_far_distance = lerpf(_attrs.dof_blur_far_distance, fd + 1.2, clampf(delta * 6.0, 0.0, 1.0))
 	if Input.is_action_just_pressed("skip") or Input.is_action_just_pressed("pause"):
 		skip_requested = true
+
+## Keep the set clear: ambient traffic (never mission, parked or player cars)
+## near the scene is removed. At a cut everything within SET_R goes (a cut hides
+## the pop); between cuts only cars the camera can't see, so nothing vanishes on
+## screen, and no stray bus parks in front of the lens.
+const SET_R := 45.0
+var _set_clear_t := 0.0
+
+func _clear_set(at_cut: bool) -> void:
+	var c: Vector3 = world.player.global_position
+	for v in get_tree().get_nodes_in_group("vehicles"):
+		if v.persistent or v.mission_owned or v.player_driver != null:
+			continue
+		var p: Vector3 = v.global_position
+		var near_set := p.distance_to(c) < SET_R or p.distance_to(cam.global_position) < 18.0
+		if not near_set:
+			continue
+		if at_cut or not cam.is_position_in_frustum(p):
+			v.queue_free()
 
 func request_skip() -> void:
 	if playing:
@@ -104,9 +133,10 @@ func play(beats: Array) -> void:
 		_run_actions(beat.get("do", []), false)
 		if beat.has("shot"):
 			_set_shot(beat["shot"], _beat_duration(beat))
+			_clear_set(true)
 		var line: Dictionary = beat.get("line", {})
 		if not line.is_empty():
-			world.hud.show_subtitle(str(line.get("speaker", "")), Registry.format_text(str(line.get("text", ""))), str(line.get("via", "")), Registry.format_text(str(line.get("text_en", ""))))
+			world.hud.show_subtitle(str(line.get("speaker", "")), Registry.format_text(str(line.get("text", ""))), str(line.get("via", "")), Registry.format_text(str(line.get("text_en", ""))), str(line.get("name", "")))
 			var mood := str(line.get("mood", guess_mood(Registry.format_text(str(line.get("text", ""))))))
 			_set_talking(str(line.get("speaker", "")), true, mood)
 			_act_line(line, mood, _beat_duration(beat))
@@ -225,6 +255,21 @@ func _act_line(line: Dictionary, mood: String, dur: float) -> void:
 			if d < best_d:
 				best_d = d
 				best = m
+			# listeners react: a face that takes the line, never the same beat twice
+			if m.pose in ["stand", "sit", "talk"] and not line.get("no_react", false):
+				var lf := str(LISTEN_FACE.get(mood, ""))
+				if lf != "":
+					m.set_emotion(lf)
+					m.fade_emotion(dur + 0.8)
+	if best and not line.get("no_react", false):
+		var lg: Array = LISTEN_GESTURE.get(mood, [""])
+		var react := str(lg[(_gesture_n + 1) % lg.size()])
+		if react != "" and best.gesture == "" and best.pose in ["stand", "sit"]:
+			# the reaction lands a moment after the line starts, like a real listener
+			var bm := best
+			get_tree().create_timer(minf(0.6 + dur * 0.25, 1.6)).timeout.connect(func():
+				if is_instance_valid(bm) and bm.gesture == "":
+					bm.play_gesture(react, minf(dur, 2.4)))
 	if best:
 		sm.look_at_point(best.head.global_position if best.head else best.global_position + Vector3(0, 1.7, 0))
 	else:
@@ -267,17 +312,27 @@ func _set_talking(speaker: String, on: bool, mood: String = "neutral") -> void:
 			m.pose = "talk"
 		elif not on and m.pose == "talk":
 			m.pose = "stand"
-		m.set_emotion(mood if on else "neutral")
+		if on:
+			m.set_emotion(mood)
+			m.blink()
+		else:
+			m.fade_emotion(1.4)   # the feeling stays on the face for a beat
 
 ## Facial mood for a line when the mission data gives none ("mood" overrides).
 static func guess_mood(text: String) -> String:
 	var t := text.to_lower().strip_edges()
-	for w in ["haha", "hehe", "wah", "mast", "badhai"]:
+	for w in ["haha", "hehe", "wah", "mast", "badhai", "shabaash", "shukriya", "five star", "khushkhabri", "zinda"]:
 		if w in t:
 			return "happy"
-	for w in ["saala", "kutt", "maar", "bhaag", "chup", "khabardar", "himmat"]:
+	for w in ["saala", "kutt", "maar", "bhaag", "chup", "khabardar", "himmat", "hafta", "tu gaya", "dekh lunga", "nikal"]:
 		if w in t:
 			return "angry"
+	for w in ["sorry", "maaf", "doob", "rone", "aakhri", "thandi", "yaad rakh"]:
+		if w in t:
+			return "sad"
+	for w in ["darling", "billion", "crore", "arab"]:
+		if w in t:
+			return "smug"
 	if t.ends_with("?!") or t.ends_with("!?"):
 		return "surprised"
 	if t.ends_with("!"):
@@ -435,21 +490,100 @@ func _set_shot(s: Dictionary, dur: float) -> void:
 			var o2: Array = s.get("offset", [0, 3, 6])
 			var lk: Array = s.get("look", [0, 1.5, 0])
 			var lb := Registry.anchor_pos(str(s.get("look_anchor", ""))) if s.has("look_anchor") else base
-			_from_pos = base + Vector3(float(o2[0]), float(o2[1]), float(o2[2]))
+			if s.has("look_at") and world.get_actor(str(s["look_at"])) != null:
+				lb = (world.get_actor(str(s["look_at"])) as Node3D).global_position
 			var o3: Array = s.get("offset_end", o2)
-			_to_pos = base + Vector3(float(o3[0]), float(o3[1]), float(o3[2]))
-			_from_look = lb + Vector3(float(lk[0]), float(lk[1]), float(lk[2]))
+			# "local": offsets in the actor's own frame (x right, z behind), for cars
+			var bas := a.global_transform.basis.orthonormalized() if s.get("local", false) else Basis.IDENTITY
+			_from_pos = base + bas * Vector3(float(o2[0]), float(o2[1]), float(o2[2]))
+			_to_pos = base + bas * Vector3(float(o3[0]), float(o3[1]), float(o3[2]))
+			_from_look = lb + (bas * Vector3(float(lk[0]), float(lk[1]), float(lk[2])) if not s.has("look_at") else Vector3(float(lk[0]), float(lk[1]), float(lk[2])))
 			_to_look = _from_look
 	if s.has("raise"):
 		_from_pos.y += float(s["raise"])
 		_to_pos.y += float(s["raise"])
 	# film language defaults per shot type (data can override each one)
+	if type in ["closeup", "medium", "over_shoulder", "two_shot", "low_hero"] and not s.get("no_avoid", false):
+		_avoid_blockers(a, b, type in ["closeup", "medium", "low_hero"])
 	var hh_def := {"closeup": 0.012, "medium": 0.018, "over_shoulder": 0.016, "two_shot": 0.014, "low_hero": 0.01}
 	_handheld = float(s.get("handheld", hh_def.get(type, 0.0)))
 	_dutch = deg_to_rad(float(s.get("dutch", 0.0)))
 	_focus = a if type in ["closeup", "medium", "over_shoulder", "low_hero", "orbit", "track"] else null
 	if s.has("shake"):
 		shake(float(s["shake"]))
+
+## Lens check: a shot must not start inside a wall, a stall, a car or another
+## person, and nothing may stand between the lens and the subject. If the
+## planned angle is blocked, swing around the subject (small turns first) to
+## the nearest clear angle; failing that, move in in front of the blocker.
+const AVOID_TURNS := [0.0, 0.4, -0.4, 0.8, -0.8, 1.25, -1.25, 1.75, -1.75, 2.4, -2.4, PI]
+
+func _avoid_blockers(a: Node3D, b: Node3D, face_shot: bool) -> void:
+	var space := cam.get_world_3d().direct_space_state
+	var ex: Array[RID] = []
+	for n in [a, b]:
+		if n is CollisionObject3D:
+			ex.append((n as CollisionObject3D).get_rid())
+	for turn in AVOID_TURNS:
+		# a face shot never swings round to the back of the head
+		if face_shot and absf(turn) > 1.3:
+			continue
+		var f := _turned(_from_pos, _from_look, turn)
+		var t := _turned(_to_pos, _to_look, turn)
+		if _lens_clear(space, _from_look, f, ex) and _lens_clear(space, _to_look, t, ex):
+			_from_pos = f
+			_to_pos = t
+			return
+	# nowhere clear all round: come in close, in front of whatever blocks
+	_from_pos = _pull_in(space, _from_look, _from_pos, ex)
+	_to_pos = _pull_in(space, _to_look, _to_pos, ex)
+
+func _turned(pos: Vector3, look: Vector3, turn: float) -> Vector3:
+	if turn == 0.0:
+		return pos
+	return look + Basis(Vector3.UP, turn) * (pos - look)
+
+func _lens_clear(space: PhysicsDirectSpaceState3D, look: Vector3, pos: Vector3, ex: Array[RID]) -> bool:
+	## a ball the size of a head travels from the subject to the lens: manes,
+	## shoulders and stall poles beside the line of sight count as blockers too
+	var d := pos - look
+	if d.length() < 0.05:
+		return true
+	var ball := SphereShape3D.new()
+	ball.radius = 0.28 if pos.y - look.y > -0.9 else 0.12
+	var sq := PhysicsShapeQueryParameters3D.new()
+	sq.shape = ball
+	sq.transform = Transform3D(Basis(), look)
+	sq.motion = d + d.normalized() * 0.2
+	sq.exclude = ex
+	var frac := space.cast_motion(sq)
+	if frac.is_empty() or frac[0] < 1.0:
+		return false
+	var pq := PhysicsPointQueryParameters3D.new()
+	pq.position = pos
+	pq.exclude = ex
+	if not space.intersect_point(pq, 1).is_empty():
+		return false
+	# nobody's head or shoulder filling the edge of the frame right at the lens
+	var near := SphereShape3D.new()
+	near.radius = 0.85
+	var nq := PhysicsShapeQueryParameters3D.new()
+	nq.shape = near
+	nq.transform = Transform3D(Basis(), pos)
+	nq.collision_mask = 2
+	nq.exclude = ex
+	return space.intersect_shape(nq, 1).is_empty()
+
+func _pull_in(space: PhysicsDirectSpaceState3D, look: Vector3, pos: Vector3, ex: Array[RID]) -> Vector3:
+	var q := PhysicsRayQueryParameters3D.create(look, pos)
+	q.exclude = ex
+	var hit := space.intersect_ray(q)
+	if hit.is_empty():
+		return pos
+	var dd := look.distance_to(hit["position"]) - 0.3
+	if dd < 0.7:
+		return pos
+	return look + (pos - look).normalized() * dd
 
 func _center(s: Dictionary, a: Node3D) -> Vector3:
 	if s.has("anchor"):

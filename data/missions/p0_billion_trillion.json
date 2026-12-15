@@ -245,7 +245,7 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Ek purani cheez. Jo meri thi."
+            "text": "Ek purani cheez... jo kabhi humari thi."
           }
         }
       ]
@@ -703,7 +703,7 @@
           },
           "line": {
             "speaker": "bagha",
-            "text": "Hello hello! Chhote, papa ko hi bolo.",
+            "text": "Hello hello! Chal chhote, papa ko 'hi' bol.",
             "via": "phone"
           }
         },
@@ -952,8 +952,13 @@
           },
           "line": {
             "speaker": "sultan",
-            "text": "Main tujhe tab se jaanta hoon... jab tu ₹47 ka tha."
-          }
+            "text": "Main tujhe tab se jaanta hoon... jab tere paas sirf ₹47 the."
+          },
+          "do": [
+            {
+              "flag": "clue_sultan"
+            }
+          ]
         },
         {
           "shot": {

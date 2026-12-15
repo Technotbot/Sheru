@@ -174,7 +174,7 @@ func _build_pause() -> void:
 	root.add_child(shade)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
-	UIKit.place(v, Control.PRESET_CENTER, Vector2(-200, -230), Vector2(400, 460))
+	UIKit.place(v, Control.PRESET_CENTER, Vector2(-220, -270), Vector2(440, 540))
 	root.add_child(v)
 	v.add_child(UIKit.label("RUKO ZARA", 48, UIKit.GOLD, 10))
 	var info := UIKit.label("", 20)
@@ -184,6 +184,15 @@ func _build_pause() -> void:
 	v.add_child(UIKit.button("Map", func():
 		toggle_pause()
 		world.hud.toggle_full_map()))
+	v.add_child(UIKit.button("Sheru ka board (suraag, tapes)", func():
+		var sbd := StoryBoard.new()
+		sbd.theme = UIKit.theme()
+		root.add_child(sbd)
+		sbd.open(world)
+		sbd.play_tape.connect(func(id: int):
+			sbd.queue_free()
+			toggle_pause()
+			world.tapes.play(id))))
 	v.add_child(UIKit.button("Game Save karo", _save_from_pause))
 	v.add_child(UIKit.button("Settings", func(): _show_settings(root)))
 	v.add_child(UIKit.button("Save karke Menu", _quit_to_menu))

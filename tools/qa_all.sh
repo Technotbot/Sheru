@@ -20,7 +20,11 @@ step "5g. street life";              timeout 300 "$G" --headless --path . res://
 step "5h. gang turf";                timeout 300 "$G" --headless --path . res://tests/gang_turf.tscn 2>&1 | grep -E "GANG "; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 step "5i. stores";                    timeout 300 "$G" --headless --path . res://tests/stores.tscn 2>&1 | grep -E "STORES "; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 step "5j. save + back to menu";      timeout 300 "$G" --headless --path . res://tests/quit_menu.tscn 2>&1 | grep -E "QUITMENU (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "6. story autoplay P0..M08";   timeout 900 "$G" --headless --path . res://tests/autoplay.tscn 2>&1 | grep -E "AUTOPLAY|\[bot\] DONE|SCRIPT ERROR" | head -30; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5k. tyres on the road";       timeout 300 "$G" --headless --path . res://tests/wheel_contact.tscn 2>&1 | grep -E "WHEELS (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5l. carjack + owner reactions"; for r in fight flee call photo; do CARJACK_FORCE=$r timeout 120 "$G" --headless --path . res://tests/carjack.tscn 2>&1 | grep -E "CARJACK (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1; done
+step "5m. full city map (pause, centre on player, tap waypoint, GPS route, zoom, close)"; timeout 120 "$G" --headless --path . res://tests/world_map.tscn 2>&1 | grep -E "MAP (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "5n. story v3: episode stingers, next-episode card, recap, Abba's tapes, theory board"; timeout 400 "$G" --headless --path . res://tests/stingers.tscn 2>&1 | grep -E "STINGERS (ok|FAIL)|^  "; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "6. story autoplay P0..M16";   timeout 1800 "$G" --headless --path . res://tests/autoplay.tscn 2>&1 | grep -E "AUTOPLAY|\[bot\] DONE|SCRIPT ERROR" | head -30; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 if [ "$1" == "--render" ]; then
   step "7. render every cutscene shot to /tmp/cineqa"
   rm -rf /tmp/cineqa; mkdir -p /tmp/cineqa

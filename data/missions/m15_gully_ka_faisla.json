@@ -1,0 +1,381 @@
+{
+  "id": "M15",
+  "order": 15,
+  "chapter": 2,
+  "title": "Gully Ka Faisla",
+  "requires": [
+    "M14"
+  ],
+  "start_anchor": "MAHIM_GARAGE",
+  "oneliner": "Bhai banaye nahi jaate. Gully bana deti hai.",
+  "episode": 15,
+  "question": "Sandu kahan hai?",
+  "recap": "Sheru ne Panther ko ek punch mein haraya. Taxi 47 ki photo dekh ke Panther toot gaya, aur Sheru ke saath aa gaya.",
+  "rewards": {
+    "cash": 800,
+    "flags": [
+      "chant_first"
+    ],
+    "standing": {
+      "neighbourhood": 15,
+      "kutta_gang": -15
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 6.0
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            2,
+            1
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            -2,
+            1.5
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "neighbour_a",
+          "cast": "town_5",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            5,
+            4
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "neighbour_b",
+          "cast": "town_9",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            6,
+            2
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "dog_don",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            0,
+            -12
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "MAHIM_GARAGE",
+            "dist": 16,
+            "height": 5,
+            "yaw": 0.3
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Subah ke chhe baje. Garage ke chaaron taraf Kutta Gang.)"
+          },
+          "time": 2.8,
+          "do": [
+            {
+              "face": "dog_don",
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "dog_don"
+          },
+          "line": {
+            "speaker": "dog_don",
+            "text": "Sher ki maand mein kutte! Bura laga? Tera Abba bhi aise hi bhaga tha. Raat ke andhere mein.",
+            "mood": "smug",
+            "gesture": "beckon"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Mere Abba bhaage nahi the. Aur main bhi nahi bhaagunga.",
+            "mood": "angry"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Pehle logon ko nikaal. Ladai baad mein.",
+            "gesture": "point"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "dog_don"
+        }
+      ]
+    },
+    {
+      "type": "escort",
+      "actor": "neighbour_a",
+      "anchor": "DHARAVI_SAFE",
+      "radius": 8,
+      "max_distance": 45,
+      "text": "Padosiyon ko gully se safe nikaalo"
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "MAHIM_GARAGE"
+    },
+    {
+      "type": "goto",
+      "anchor": "MAHIM_GARAGE",
+      "radius": 6,
+      "text": "Garage wapas jao",
+      "on_foot": true
+    },
+    {
+      "type": "brawl",
+      "text": "Garage bachao (Kutta Gang ki pehli lehar)",
+      "music": "fight",
+      "enemies": [
+        {
+          "cast": "gang_kutta_gang_0",
+          "anchor": "MAHIM_DEBRIS_1",
+          "count": 3,
+          "health": 50
+        }
+      ]
+    },
+    {
+      "type": "brawl",
+      "text": "Garage bachao (doosri lehar)",
+      "music": "fight",
+      "enemies": [
+        {
+          "cast": "gang_kutta_gang_1",
+          "anchor": "MAHIM_DEBRIS_3",
+          "count": 3,
+          "health": 55
+        },
+        {
+          "cast": "dholu",
+          "anchor": "MAHIM_DEBRIS_2",
+          "count": 1,
+          "health": 90,
+          "damage": 8
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "crowd_a",
+          "cast": "town_11",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            7,
+            5
+          ],
+          "face": "player",
+          "pose": "cheer"
+        },
+        {
+          "spawn": "crowd_b",
+          "cast": "town_12",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            -7,
+            6
+          ],
+          "face": "player",
+          "pose": "cheer"
+        },
+        {
+          "spawn": "crowd_c",
+          "cast": "town_13",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            0,
+            8
+          ],
+          "face": "player",
+          "pose": "cheer"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "slowmo": 0.7
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Kutta Gang bhaagti hai. Gully chup. Phir ek awaaz.)"
+          },
+          "time": 2.4
+        },
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "MAHIM_GARAGE",
+            "dist": 10,
+            "height": 2.5,
+            "yaw": 2.0
+          },
+          "do": [
+            {
+              "slowmo": 1.0
+            },
+            {
+              "sfx": "crowd_cheer"
+            },
+            {
+              "flag": "named_sheru_bhai"
+            }
+          ],
+          "line": {
+            "speaker": "crowd",
+            "text": "Sheru Bhai! Sheru Bhai!",
+            "mood": "happy"
+          },
+          "time": 3.0
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "do": [
+            {
+              "sting": "chashma"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Pehli baar. \"Bhai.\")"
+          },
+          "time": 2.2
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "panther_s",
+          "cast": "panther",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            -2,
+            1.5
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "medium",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Shaam. Garage khaali. Sandu ka phone zameen pe. Screen tooti hui.)"
+          },
+          "time": 2.8
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther_s"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Darwaze pe chitthi. Neeche kutte ka panja.",
+            "gesture": "palm_up"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "do": [
+            {
+              "flag": "clue_sandu_taken"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(\"Tera dost humare paas hai. Dharavi ki chhaton pe aa. Akela.\")"
+          },
+          "time": 3.0
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player",
+            "side": -1
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Akela nahi jaunga. Poori gully ke saath jaunga.",
+            "mood": "angry"
+          }
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Chhaton pe Chintu live",
+    "Dog Don, aamne saamne",
+    "\"47 wala zinda hai.\""
+  ]
+}

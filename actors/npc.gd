@@ -197,6 +197,13 @@ func _chase(_delta: float) -> Vector3:
 				bust_timer = 0.0
 		else:
 			bust_timer = maxf(0.0, bust_timer - get_physics_process_delta_time())
+	if role == "ped" and carjack_reaction == "fight" and target is Player and (target as Player).vehicle != null:
+		if dist > 14.0:
+			carjack_reaction = "gave_up"
+			_bark("carjack_call")
+			_start_report(target, 6.0)
+			return Vector3.ZERO
+		return to.normalized() * speed_run   # runs after the car, banging on it
 	if target is Player and (target as Player).vehicle != null:
 		return _police_vs_car(target as Player, to, dist)
 	if dist > 1.5:
@@ -454,6 +461,10 @@ func _gather_watchers() -> void:
 func watch_fight(center: Vector3) -> void:
 	if role != "ped" or dead or protected or state == "flee" or activity == "police_call":
 		return
+	# a carjack victim busy fighting, filming or calling keeps at it (a crash
+	# nearby, e.g. the car bumping a kerb, must not turn them into a watcher)
+	if state == "chase" or activity == "carjack_photo" or carjack_reaction in ["fight", "photo", "call", "gave_up"]:
+		return
 	if activity != "":
 		_clear_activity()
 	if state != "watch" and rng.randf() < 0.25:
@@ -665,7 +676,10 @@ func _chat_partner_near() -> NPC:
 func _activity(delta: float) -> Vector3:
 	activity_time -= delta
 	if activity_time <= 0.0:
+		var was := activity
 		_clear_activity()
+		if was == "carjack_photo" and not dead:
+			_start_report(face_target if face_target else get_tree().get_first_node_in_group("player"), 6.0)
 		return Vector3.ZERO
 	match activity:
 		"chat":
@@ -690,14 +704,80 @@ func _activity(delta: float) -> Vector3:
 				var d := graph.nodes[route_b] - graph.nodes[route_a]
 				var perp := Vector3(-d.z, 0, d.x).normalized() * side
 				rotation.y = lerp_angle(rotation.y, atan2(perp.x, perp.z), minf(1.0, 4.0 * delta))
-		"fan", "police_call":
+		"fan", "police_call", "carjack_photo":
 			if face_target and is_instance_valid(face_target):
 				var tf := face_target.global_position - global_position
 				rotation.y = lerp_angle(rotation.y, atan2(-tf.x, -tf.z), minf(1.0, 6.0 * delta))
 	return Vector3.ZERO
 
+## v0.7: the owner of a car Sheru takes reacts like a person, not a siren.
+## Some fight him, some run off shouting, some ring the police on the spot,
+## some film him first and then call. Only a call that goes through brings
+## the police.
+var _report_kind := ""
+var _carjack_car: Node3D
+var carjack_reaction := ""
+
+func carjacked(by: Node, car: Node) -> void:
+	if dead:
+		return
+	_carjack_car = car as Node3D
+	var r := rng.randf()
+	var cfg: Dictionary = Registry.street_life.get("carjack", {})
+	var p_fight := float(cfg.get("fight", 0.3))
+	var p_flee := float(cfg.get("flee", 0.25))
+	var p_call := float(cfg.get("call", 0.25))
+	if OS.has_environment("CARJACK_FORCE"):
+		carjack_reaction = OS.get_environment("CARJACK_FORCE")
+	elif r < p_fight:
+		carjack_reaction = "fight"
+	elif r < p_fight + p_flee:
+		carjack_reaction = "flee"
+	elif r < p_fight + p_flee + p_call:
+		carjack_reaction = "call"
+	else:
+		carjack_reaction = "photo"
+	model.hit_react(true, true)   # hauled out of the seat
+	match carjack_reaction:
+		"fight":
+			_bark("carjack_fight")
+			target = by as Node3D
+			state = "chase"
+			model.pose = "fight"
+			attack_damage = 5.0
+			speed_run = 4.6
+		"flee":
+			_bark("carjack_flee")
+			flee_from(by)
+			flee_time = 8.0
+		"call":
+			_bark("carjack_shout")
+			_start_report(by, 7.0)
+		"photo":
+			_bark("carjack_shout")
+			_clear_activity()
+			_begin("carjack_photo", 2.4)
+			face_target = by as Node3D
+			model.hold("phone")
+			model.pose = "phone_video"
+			get_tree().create_timer(0.9, false).timeout.connect(func():
+				if is_instance_valid(self) and not dead and activity == "carjack_photo":
+					Audio.play("camera_click", global_position, -4.0))
+
+func _start_report(by: Node, t: float) -> void:
+	_clear_activity()
+	_begin("police_call", t)
+	face_target = by as Node3D
+	model.hold("phone")
+	model.on_phone = true
+	_report_kind = "vehicle_theft"
+	get_tree().create_timer(1.2, false).timeout.connect(func():
+		if is_instance_valid(self) and not dead and activity == "police_call":
+			_bark("carjack_call"))
+
 func _clear_activity() -> void:
 	var was := activity
+	var finished := activity_time <= 0.0
 	activity = ""
 	activity_time = 0.0
 	if model:
@@ -715,11 +795,16 @@ func _clear_activity() -> void:
 		state = "walk"
 		_pick_route()
 	if was == "police_call" and not dead:
+		if _report_kind != "" and finished:
+			# the call went through: now the police know (stars come from here,
+			# not the moment the car was taken)
+			Events.crime_committed.emit(_report_kind, global_position, self)
+		_report_kind = ""
 		flee_from(null)
 
 ## Every ~0.3 s: cars coming at us, and Sheru walking past.
 func _sense() -> void:
-	if state == "flee":
+	if state == "flee" or (state == "chase" and carjack_reaction == "fight"):
 		return
 	for v in get_tree().get_nodes_in_group("vehicles"):
 		var vv := v as Node3D
@@ -734,6 +819,11 @@ func _sense() -> void:
 		var along := off.dot(vel.normalized())
 		var lateral := (off - vel.normalized() * along).length()
 		if along > 0.0 and along < 6.0 and lateral < 2.2:
+			if activity == "carjack_photo" or activity == "police_call":
+				# filming the thief or on the phone to the police: jump
+				# aside but keep the evidence / the call going
+				startle(vv.global_position)
+				return
 			_clear_activity()
 			startle(vv.global_position)
 			_bark("near_miss")
@@ -762,6 +852,14 @@ func _on_street_incident(kind: String, pos: Vector3, _src: Node) -> void:
 		return
 	var d := global_position.distance_to(pos)
 	if d > 32.0 or state == "flee":
+		return
+	if carjack_reaction in ["fight", "photo", "call", "gave_up"]:
+		return
+	if kind == "carjack" and _src != self:
+		if d < 22.0 and rng.randf() < 0.5:
+			_clear_activity()
+			watch_fight(pos)
+			watch_time = 6.0
 		return
 	if kind == "crash":
 		if d < 9.0:
@@ -812,6 +910,14 @@ var _warned := false
 signal gang_knocked(n: NPC)
 
 func gang_tick(delta: float, player: Node3D) -> void:
+	# street crews leave Sheru alone while a story mission plays (its own
+	# goons do the fighting); one already swinging backs off
+	if mission_tag == "" and Missions.active_id != "":
+		if state == "chase" and target == player:
+			target = null
+			state = "idle"
+			model.pose = "stand"
+		return
 	if dead or state == "chase":
 		return
 	# rival gang member close by: go for them

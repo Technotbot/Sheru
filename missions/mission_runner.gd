@@ -20,6 +20,7 @@ var watch_actor_max := 0.0
 var _carrying := false
 var current_step: Dictionary = {}
 var autoplay := false      # tests: mini-games auto-win, choices pick option 1
+var stinger_on := false    # story v3: the after-credits stinger + next-episode card are playing
 
 func setup(w: Node) -> void:
 	world = w
@@ -48,7 +49,16 @@ func run(m: Dictionary) -> void:
 	running = true
 	checkpoint_index = 0
 	wallet_at_checkpoint = Economy.wallet
-	world.hud.mission_banner(Registry.format_text(str(m.get("title", ""))), "Chapter %d" % int(m.get("chapter", 1)) if int(m.get("chapter", 0)) > 0 else "Prologue")
+	# a scene opens on foot: park and step out (no close-ups through a car roof)
+	if world.player.vehicle and not m.get("start_in_vehicle", false):
+		world.player.exit_vehicle(true)
+	var head := "Chapter %d" % int(m.get("chapter", 1)) if int(m.get("chapter", 0)) > 0 else "Prologue"
+	if m.has("episode"):
+		head += " · Episode %d" % int(m["episode"])
+	# story v3: "Pichhle episode mein..." recap card before the cold open
+	if str(m.get("recap", "")) != "" and not autoplay:
+		await world.hud.recap(Registry.format_text(str(m["recap"])))
+	world.hud.mission_banner(Registry.format_text(str(m.get("title", ""))), head, Registry.format_text(str(m.get("question", ""))))
 	await _run_from(0)
 
 func _run_from(start: int) -> void:
@@ -77,7 +87,7 @@ func _run_from(start: int) -> void:
 		if failed:
 			return
 		i += 1
-	_finish()
+	await _finish()
 
 func _finish() -> void:
 	running = false
@@ -109,7 +119,42 @@ func _finish() -> void:
 	Music.stop_score(2.0)
 	if mission.get("boss", false):
 		Music.sting("boss_win")
-	Missions.complete(str(mission.get("id", "")))
+	var done_mission := mission
+	stinger_on = not done_mission.get("stinger", []).is_empty() or not done_mission.get("teaser", []).is_empty()
+	Missions.complete(str(done_mission.get("id", "")))
+	if stinger_on:
+		await _play_stinger(done_mission)
+
+func _play_stinger(m: Dictionary) -> void:
+	## Story v3 episode engine: after "TADBAN!" a new problem lands (a threat,
+	## a photo, a call), then "Agle episode mein..." flashes the next episode.
+	## Actors the stinger spawns are cleared again afterwards.
+	while is_instance_valid(world) and world.hud and world.hud.get("tadban_on"):
+		await get_tree().process_frame
+	if not is_instance_valid(world) or not stinger_on:
+		stinger_on = false
+		return
+	var before: Array = world.actors.keys()
+	failed = false
+	for st in m.get("stinger", []):
+		if not stinger_on or not is_instance_valid(world):
+			break
+		var fn := "_step_" + str(st.get("type", "wait"))
+		if has_method(fn):
+			await call(fn, st)
+	if is_instance_valid(world):
+		for id in world.actors.keys():
+			if id in before or id in ["player", "sheru"]:
+				continue
+			var a = world.actors[id]
+			if is_instance_valid(a) and not (a is Vehicle and a.player_driver != null):
+				a.queue_free()
+			world.actors.erase(id)
+		var teaser: Array = m.get("teaser", [])
+		if not teaser.is_empty() and stinger_on:
+			var nxt := Missions.next_after(str(m.get("id", "")))
+			await world.hud.next_episode(teaser, nxt, autoplay)
+	stinger_on = false
 
 func fail(reason: String) -> void:
 	if failed or not running:
@@ -208,9 +253,15 @@ func _step_say(st: Dictionary) -> void:
 		if failed:
 			break
 		var txt := Registry.format_text(str(line.get("text", "")))
-		world.hud.show_subtitle(str(line.get("speaker", "")), txt, str(line.get("via", "")), Registry.format_text(str(line.get("text_en", ""))))
-		Audio.say(str(line.get("speaker", "")), str(line.get("text", "")), CutscenePlayer.guess_mood(txt), txt)
+		world.hud.show_subtitle(str(line.get("speaker", "")), txt, str(line.get("via", "")), Registry.format_text(str(line.get("text_en", ""))), str(line.get("name", "")))
+		var mood := str(line.get("mood", CutscenePlayer.guess_mood(txt)))
+		Audio.say(str(line.get("speaker", "")), str(line.get("text", "")), mood, txt)
 		var dur := Audio.line_time(str(line.get("speaker", "")), str(line.get("text", "")), clampf(1.0 + txt.length() * 0.055, 2.0, 6.0))
+		# in-game talk acts too: face, gesture, listeners turn (not over a phone line)
+		var acted := str(line.get("via", "")) != "phone" and world.get_actor(str(line.get("speaker", ""))) != null
+		if acted:
+			world.cutscenes._set_talking(str(line.get("speaker", "")), true, mood)
+			world.cutscenes._act_line(line, mood, dur)
 		var t_start := Time.get_ticks_msec()
 		var t_end := t_start + int(dur * 1000.0 / maxf(Engine.time_scale, 0.05))
 		world.hud.take_line_skip()
@@ -219,6 +270,8 @@ func _step_say(st: Dictionary) -> void:
 			if world.hud.take_line_skip() and Time.get_ticks_msec() - t_start > 500:
 				break
 		Audio.stop_voice()
+		if acted:
+			world.cutscenes._set_talking(str(line.get("speaker", "")), false)
 	world.hud.hide_subtitle()
 	if pm.on_phone:
 		pm.on_phone = false
@@ -624,6 +677,46 @@ func _step_chase(st: Dictionary) -> void:
 	if story_chase:
 		Wanted.enabled = true
 	world.clear_marker("m_chase")
+
+func _step_race(st: Dictionary) -> void:
+	## Street race (v0.7, M11): rival cars drive to the finish on the road graph;
+	## reach it first. Rivals rubber-band so it stays close all the way.
+	_objective(st)
+	var dest := Registry.anchor_pos(str(st.get("anchor", "")))
+	var radius := float(st.get("radius", 14.0))
+	var rivals: Array = []
+	for rid in st.get("rivals", []):
+		world.run_action({"drive": str(rid), "to": str(st.get("anchor", "")), "speed": float(st.get("speed", 17.0))})
+		var rv := world.get_actor(str(rid)) as Vehicle
+		if rv:
+			rivals.append(rv)
+	world.set_marker("m_goto", dest, "mission")
+	var base := float(st.get("speed", 17.0))
+	while not failed:
+		await get_tree().process_frame
+		var p: Player = world.player
+		var at: Vector3 = p.vehicle.global_position if p.vehicle else p.global_position
+		var my_d := Vector2(at.x - dest.x, at.z - dest.z).length()
+		if p.vehicle and my_d < radius:
+			break
+		for rv: Vehicle in rivals:
+			if not is_instance_valid(rv):
+				continue
+			var rd := Vector2(rv.global_position.x - dest.x, rv.global_position.z - dest.z).length()
+			if rd < radius + 6.0 and not autoplay:
+				fail(Registry.format_text(str(st.get("fail", "Woh pehle pahunch gaye. Phir se!"))))
+				return
+			var drv := rv.ai as TrafficDriver
+			if drv:
+				var lead := my_d - rd   # > 0: rival is ahead
+				var k := 1.0
+				if lead > 120.0:
+					k = 0.7
+				elif lead < -80.0:
+					k = 1.25
+				drv.cruise = lerpf(drv.cruise, base * k, clampf(get_process_delta_time() * 2.0, 0.0, 1.0))
+	world.clear_marker("m_goto")
+	world.hud.set_objective("")
 
 func _step_followers(st: Dictionary) -> void:
 	GameState.flags["followers_%d" % int(st.get("count", 0))] = true

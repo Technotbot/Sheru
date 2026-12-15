@@ -31,6 +31,7 @@ var big_l: Label
 var big_sub: Label
 var toast_box: VBoxContainer
 var minimap: Minimap
+var world_map: WorldMap
 var hud_items: Control
 var skip_btn: Button
 var banner: VBoxContainer
@@ -379,7 +380,7 @@ func set_letterbox(on: bool) -> void:
 func show_skip(on: bool) -> void:
 	skip_btn.visible = on
 
-func show_subtitle(speaker_id: String, text: String, via: String = "", text_en: String = "") -> void:
+func show_subtitle(speaker_id: String, text: String, via: String = "", text_en: String = "", name_override: String = "") -> void:
 	match str(Settings.get_value("subtitles", "hinglish")):
 		"off":
 			text = ""
@@ -395,6 +396,8 @@ func show_subtitle(speaker_id: String, text: String, via: String = "", text_en: 
 		nm = Registry.char_name(speaker_id)
 		if speaker_id == "sheru" and GameState.has_flag("named_sheru_bhai"):
 			nm = str(Registry.character("sheru").get("title", nm))
+	if name_override != "":
+		nm = name_override
 	if via == "phone" and nm != "":
 		nm += "  ☎ phone pe"
 	sub_name.text = nm
@@ -494,7 +497,7 @@ func toast(t: String) -> void:
 		toast_box.get_child(0).queue_free()
 		break
 
-func mission_banner(t: String, chapter: String) -> void:
+func mission_banner(t: String, chapter: String, question: String = "") -> void:
 	# don't fight the opening cutscene's title card: show the banner after it
 	await get_tree().process_frame
 	while world.cutscenes.playing:
@@ -507,6 +510,11 @@ func mission_banner(t: String, chapter: String) -> void:
 	var b := UIKit.label(t, 52, UIKit.GOLD, 10)
 	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner.add_child(b)
+	if question != "":
+		# story v3 episode card: the question this episode plants
+		var q := UIKit.label(question, 26, Color(1, 0.92, 0.78), 6)
+		q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		banner.add_child(q)
 	banner.visible = true
 	banner.modulate.a = 0.0
 	var tw := create_tween()
@@ -539,6 +547,189 @@ func sting(kind: String) -> void:
 		tw.tween_interval(1.2)
 		tw.tween_property(l, "modulate:a", 0.0, 0.5)
 		tw.tween_callback(l.queue_free)
+
+# ---------------------------------------------------------------- story v3 episode engine
+
+func _episode_layer() -> CanvasLayer:
+	var cl := CanvasLayer.new()
+	cl.layer = 55
+	add_child(cl)
+	var bg := ColorRect.new()
+	bg.color = Color(0, 0, 0, 0.0)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_STOP
+	bg.name = "Bg"
+	cl.add_child(bg)
+	return cl
+
+func recap(text: String) -> void:
+	## "Pichhle episode mein..." : one card before the cold open; tap skips.
+	var cl := _episode_layer()
+	var bg := cl.get_node("Bg") as ColorRect
+	var v := VBoxContainer.new()
+	UIKit.place(v, Control.PRESET_CENTER, Vector2(-580, -140), Vector2(1160, 280))
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 16)
+	cl.add_child(v)
+	var h := UIKit.label("PICHHLE EPISODE MEIN...", 30, UIKit.GOLD, 6)
+	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(h)
+	var t := UIKit.label(text, 32, UIKit.CREAM, 6)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(t)
+	v.modulate.a = 0.0
+	var skip := [false]
+	bg.gui_input.connect(func(e: InputEvent):
+		if (e is InputEventMouseButton and e.pressed) or (e is InputEventScreenTouch and e.pressed):
+			skip[0] = true)
+	var tw := create_tween()
+	tw.tween_property(bg, "color:a", 0.82, 0.4)
+	tw.parallel().tween_property(v, "modulate:a", 1.0, 0.6)
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 4200 and not skip[0]:
+		await get_tree().process_frame
+	var tw2 := create_tween()
+	tw2.tween_property(cl.get_node("Bg"), "color:a", 0.0, 0.4)
+	tw2.parallel().tween_property(v, "modulate:a", 0.0, 0.4)
+	await tw2.finished
+	cl.queue_free()
+
+func next_episode(flashes: Array, next_id: String, auto: bool = false) -> void:
+	## "Agle episode mein..." : three 1-second flashes of the next episode,
+	## then its card with "Agla episode" (sets the GPS to it) and "Baad mein".
+	## After 8 seconds the GPS is set anyway, so the story keeps pulling.
+	var cl := _episode_layer()
+	var bg := cl.get_node("Bg") as ColorRect
+	var tw := create_tween()
+	tw.tween_property(bg, "color:a", 0.9, 0.35)
+	await tw.finished
+	var head := UIKit.label("AGLE EPISODE MEIN...", 40, UIKit.GOLD, 8)
+	UIKit.place(head, Control.PRESET_CENTER_TOP, Vector2(-600, 90), Vector2(1200, 60))
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cl.add_child(head)
+	var fl := UIKit.label("", 46, Color.WHITE, 10)
+	UIKit.place(fl, Control.PRESET_CENTER, Vector2(-600, -80), Vector2(1200, 160))
+	fl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	fl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cl.add_child(fl)
+	for f in flashes:
+		fl.text = Registry.format_text(str(f))
+		fl.modulate.a = 1.0
+		flash(0.35)
+		Audio.play("slowmo", null, -8.0, 1.6)
+		var tf := create_tween()
+		tf.tween_interval(0.85)
+		tf.tween_property(fl, "modulate:a", 0.0, 0.2)
+		await tf.finished
+	fl.queue_free()
+	var m: Dictionary = Registry.mission(next_id) if next_id != "" else {}
+	if m.is_empty():
+		head.text = "KAHANI JAARI HAI..."
+		await get_tree().create_timer(1.6).timeout
+		cl.queue_free()
+		return
+	var v := VBoxContainer.new()
+	UIKit.place(v, Control.PRESET_CENTER, Vector2(-520, -150), Vector2(1040, 340))
+	v.theme = UIKit.theme()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 14)
+	cl.add_child(v)
+	var ep := UIKit.label(("EPISODE %d" % int(m.get("episode", 0))) if m.has("episode") else "AGLA EPISODE", 26, UIKit.CREAM, 6)
+	ep.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(ep)
+	var ti := UIKit.label(Registry.format_text(str(m.get("title", ""))), 60, UIKit.GOLD, 10)
+	ti.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(ti)
+	if str(m.get("question", "")) != "":
+		var q := UIKit.label(Registry.format_text(str(m["question"])), 28, Color(1, 0.92, 0.78), 6)
+		q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(q)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 24)
+	v.add_child(row)
+	var done := [false, false]   # [closed, set gps]
+	var b1 := UIKit.button("▶  Agla episode", func(): done[0] = true; done[1] = true)
+	var b2 := UIKit.button("Baad mein", func(): done[0] = true)
+	b1.custom_minimum_size = Vector2(320, 84)
+	b2.custom_minimum_size = Vector2(240, 84)
+	row.add_child(b1)
+	row.add_child(b2)
+	var cnt := UIKit.label("", 22, Color(0.8, 0.8, 0.75), 4)
+	cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(cnt)
+	var t0 := Time.get_ticks_msec()
+	var limit := 1500 if auto else 8000
+	while not done[0]:
+		var left := limit - (Time.get_ticks_msec() - t0)
+		if left <= 0:
+			done[0] = true
+			done[1] = true
+			break
+		cnt.text = "GPS %d second mein lag jayega" % int(ceil(left / 1000.0))
+		await get_tree().process_frame
+	if done[1]:
+		var an := str(m.get("start_anchor", ""))
+		if an != "" and Registry.has_anchor(an) and minimap:
+			var ap := Registry.anchor_pos(an)
+			if world.player.global_position.distance_to(ap) < 40.0:
+				toast("Agla episode yahin se: " + Registry.format_text(str(m.get("title", ""))))
+			else:
+				minimap.set_waypoint(ap)
+				toast("GPS laga: " + Registry.format_text(str(m.get("title", ""))))
+	var tw2 := create_tween()
+	tw2.tween_property(bg, "color:a", 0.0, 0.35)
+	tw2.parallel().tween_property(v, "modulate:a", 0.0, 0.3)
+	tw2.parallel().tween_property(head, "modulate:a", 0.0, 0.3)
+	await tw2.finished
+	cl.queue_free()
+
+func polaroid(caption: String, tint: Color = Color(1, 1, 1)) -> void:
+	## A freeze-frame of what the camera sees right now, pinned like a photo
+	## (black-car stingers: someone is photographing Sheru).
+	for old in get_tree().get_nodes_in_group("polaroid"):
+		old.queue_free()
+	var was := visible
+	visible = false
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	visible = was
+	var cl := CanvasLayer.new()
+	cl.layer = 54
+	cl.add_to_group("polaroid")
+	get_parent().add_child(cl)
+	var frame := ColorRect.new()
+	frame.color = Color(0.95, 0.94, 0.9)
+	var w := 520.0
+	var h := w * img.get_height() / maxf(img.get_width(), 1.0)
+	UIKit.place(frame, Control.PRESET_CENTER, Vector2(-w * 0.5 - 18, -h * 0.5 - 40), Vector2(w + 36, h + 110))
+	frame.pivot_offset = Vector2(w * 0.5 + 18, h * 0.5 + 55)
+	frame.rotation = deg_to_rad(randf_range(-6.0, 6.0))
+	cl.add_child(frame)
+	var tr := TextureRect.new()
+	tr.texture = ImageTexture.create_from_image(img)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	tr.position = Vector2(18, 18)
+	tr.size = Vector2(w, h)
+	tr.modulate = tint
+	frame.add_child(tr)
+	var cap := UIKit.label(caption, 26, Color(0.12, 0.1, 0.1), 0)
+	cap.position = Vector2(18, h + 30)
+	cap.size = Vector2(w, 50)
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	frame.add_child(cap)
+	frame.scale = Vector2(1.4, 1.4)
+	flash(0.8)
+	Audio.play("camera_click", null, -2.0)
+	var tw := create_tween()
+	tw.tween_property(frame, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(2.6)
+	tw.tween_property(frame, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(cl.queue_free)
 
 func tadban(mission_title: String, reward: int, oneliner: String) -> void:
 	## The mission-passed screen: chant sting, comic money counter, one-liner card.
@@ -678,16 +869,23 @@ func hide_timing() -> void:
 	if touch:
 		touch.show_tap(false)
 
+## Full-screen GTA-style city map (ui/world_map.gd, v0.7).
 func toggle_full_map() -> void:
-	minimap.full_map = not minimap.full_map
-	minimap.visible = minimap.full_map or bool(Settings.get_value("minimap", true))
-	if minimap.full_map:
-		var vs := get_viewport().get_visible_rect().size
-		var side := minf(vs.x, vs.y) * 0.86
-		UIKit.place(minimap, Control.PRESET_CENTER, Vector2(-side * 0.5, -side * 0.5), Vector2(side, side))
+	if world_map == null:
+		world_map = WorldMap.new()
+		world_map.world = world
+		world_map.minimap = minimap
+		# its own layer, above cutscene bars and touch controls
+		var ml := CanvasLayer.new()
+		ml.name = "MapLayer"
+		ml.layer = 60
+		ml.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(ml)
+		ml.add_child(world_map)
+	if world_map.visible:
+		world_map.close()
 	else:
-		UIKit.place(minimap, Control.PRESET_BOTTOM_LEFT, Vector2(20, -250), Vector2(230, 230))
-	minimap.queue_redraw()
+		world_map.open()
 
 func tap() -> void:
 	_tap = true

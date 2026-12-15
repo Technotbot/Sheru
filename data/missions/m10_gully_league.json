@@ -1,0 +1,375 @@
+{
+  "id": "M10",
+  "order": 10,
+  "chapter": 2,
+  "title": "Gully League",
+  "requires": [
+    "M09"
+  ],
+  "start_anchor": "MATUNGA_GULLY",
+  "oneliner": "Ladai se pehle team banana seekh.",
+  "episode": 10,
+  "question": "Raja kisse darta hai?",
+  "recap": "Sandu ne apni saari bachat Sheru ke scooter pe laga di. Aur kisi ne Ammi ko chupke se paise bheje.",
+  "rewards": {
+    "cash": 300,
+    "contacts": [
+      "raja"
+    ],
+    "flags": [
+      "met_raja"
+    ],
+    "standing": {
+      "neighbourhood": 5
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "player"
+        },
+        {
+          "traffic": false
+        },
+        {
+          "hour": 17.0
+        },
+        {
+          "spawn": "bowler",
+          "cast": "town_3",
+          "anchor": "MATUNGA_GULLY",
+          "offset": [
+            0,
+            12
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "kid_a",
+          "cast": "town_1",
+          "anchor": "MATUNGA_GULLY",
+          "offset": [
+            -4,
+            3
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "kid_b",
+          "cast": "town_4",
+          "anchor": "MATUNGA_GULLY",
+          "offset": [
+            4,
+            4
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "rich_car",
+          "class": "sedan",
+          "variant": "sedan_fast",
+          "color": "#d8d8d0",
+          "anchor": "MATUNGA_GULLY",
+          "on_road": true,
+          "along": 24
+        },
+        {
+          "spawn": "rich_boy",
+          "cast": "rich_guest",
+          "beside_vehicle": "rich_car",
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "MATUNGA_GULLY",
+            "dist": 14,
+            "height": 4,
+            "yaw": 0.8
+          },
+          "do": [
+            {
+              "sfx": "glass"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Matunga. Gully cricket. Ek six... seedha ek safed gaadi ke sheeshe pe.)"
+          },
+          "time": 2.8
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "rich_boy"
+          },
+          "line": {
+            "speaker": "rich_guest",
+            "text": "Kiska shot tha? Pachaas hazaar ka sheesha hai. Paise do, ya bat do.",
+            "name": "Ameer ladka",
+            "mood": "angry",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "kid_a"
+          },
+          "line": {
+            "speaker": "town_1",
+            "text": "Bhaiya, bat hi toh sab kuch hai humara...",
+            "name": "Gully ka ladka",
+            "mood": "sad"
+          }
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "rich_boy"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Ek over. Agar humne match jeeta, sheesha tera, bat humara.",
+            "gesture": "lean_in"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "rich_boy",
+            "side": -1
+          },
+          "line": {
+            "speaker": "rich_guest",
+            "text": "Aur haare toh? ...Chal. Chhe ball, chhattees run.",
+            "name": "Ameer ladka",
+            "mood": "smug"
+          }
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "MATUNGA_GULLY"
+    },
+    {
+      "type": "timing",
+      "text": "Batting! Ball sahi waqt pe maaro",
+      "rounds": 4,
+      "speed": 1.35,
+      "zone": 0.15
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "raja",
+          "anchor": "MATUNGA_GULLY",
+          "offset": [
+            -6,
+            -4
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "MATUNGA_GULLY",
+            "dist": 9,
+            "height": 2.2,
+            "yaw": 2.2
+          },
+          "do": [
+            {
+              "sfx": "crowd_cheer"
+            },
+            {
+              "slowmo": 0.6
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Aakhri ball. Chhakka. Poori gully chillati hai.)"
+          },
+          "time": 2.4
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "rich_boy"
+          },
+          "do": [
+            {
+              "slowmo": 1.0
+            }
+          ],
+          "line": {
+            "speaker": "rich_guest",
+            "text": "Yeh... yeh fluke tha.",
+            "name": "Ameer ladka",
+            "mood": "surprised"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "raja"
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Fluke ek baar hota hai, bhai. Yeh chhe baar hua.",
+            "gesture": "palm_up"
+          }
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "raja"
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Raja. Matunga mera hai. Tune akele maara, par jeeti poori gully. Ladai se pehle team banana seekh."
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Team banane ka shauk hai. Par pehle bharosa."
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "raja",
+            "side": -1
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Toh race kar. Matunga ke us chhor tak. Jeeta toh baat karenge.",
+            "gesture": "beckon"
+          }
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "MATUNGA_RACE_END",
+      "radius": 6,
+      "text": "Raja se pehle gully ke us chhor tak bhaago",
+      "on_foot": true
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "raja",
+          "text": "Saans phooli nahi? Theek hai, sher. Mera number rakh.",
+          "via": "phone"
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "traffic": true
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "raja_s",
+          "cast": "raja",
+          "anchor": "MATUNGA_RACE_END",
+          "on_footpath": true,
+          "pose": "phone_ear"
+        },
+        {
+          "hold": "phone",
+          "actor": "raja_s"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "a": "raja_s",
+            "dist": 9,
+            "height": 2.2,
+            "yaw": 2.0
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Raja ka phone bajta hai. Uski hansi ruk jaati hai.)"
+          },
+          "time": 2.6
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "raja_s"
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Bhainsa ka paisa? Mere bhai ne liya? ...Kitna?",
+            "via": "phone",
+            "mood": "sad"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "raja_s",
+            "side": -1
+          },
+          "do": [
+            {
+              "flag": "clue_raja_debt"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Raja phone kaan se hatata hai. Aur Sheru ki taraf dekhta hai. Der tak.)"
+          },
+          "time": 2.8
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Raat. Sadak band.",
+    "\"Yahan mere bina koi Bhai nahi.\"",
+    "Steering pe ek kaala panja"
+  ],
+  "on_quit": [
+    {
+      "traffic": true
+    }
+  ]
+}

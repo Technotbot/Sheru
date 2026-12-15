@@ -3,49 +3,485 @@
   "order": 5,
   "chapter": 1,
   "title": "Kutta Gang Ki Entry",
-  "requires": ["M04"],
+  "requires": [
+    "M04"
+  ],
   "start_anchor": "MAHIM_GARAGE",
-  "oneliner": "Hafta? Main toh mahina bhi nahi dekh paata.",
-  "rewards": {"cash": 300, "flags": ["marked_by_kutta_gang"], "standing": {"kutta_gang": -20, "neighbourhood": 15}},
+  "oneliner": "Hafta? Aaj se is gali ka hafta band.",
+  "episode": 5,
+  "question": "Dog Don ne Sheru ko kaise pehchana?",
+  "recap": "Sandu ne dhaba bachaya aur garage ka kona diya. Par raat ko kisi se phone pe gidgida raha tha.",
+  "rewards": {
+    "cash": 300,
+    "flags": [
+      "marked_by_kutta_gang"
+    ],
+    "standing": {
+      "kutta_gang": -20,
+      "neighbourhood": 15
+    }
+  },
   "steps": [
-    {"type": "act", "do": [{"spawn": "sandu", "anchor": "MAHIM_GARAGE", "offset": [2, 1], "face": "player"}]},
-    {"type": "cutscene", "beats": [
-      {"shot": {"type": "two_shot", "a": "player", "b": "sandu"}, "line": {"speaker": "sandu", "text": "Bhai, Dharavi mein Kareem chacha ki kirana dukaan hai."}},
-      {"shot": {"type": "medium", "a": "sandu"}, "line": {"speaker": "sandu", "text": "Har hafte {dholu} aata hai. Hafta leta hai. Na do toh dukaan tod deta hai."}},
-      {"shot": {"type": "closeup", "a": "sandu"}, "line": {"speaker": "sandu", "text": "Aaj chacha ke paas paise nahi hain. Bas unhe safe jagah chhod de. Ladai mat karna."}},
-      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Ladai main shuru nahi karta."}}
-    ]},
-    {"type": "goto", "anchor": "DHARAVI_SHOP", "radius": 6, "text": "Dharavi mein Kareem chacha ki dukaan jao"},
-    {"type": "act", "do": [
-      {"spawn": "kareem", "cast": "shopkeeper", "anchor": "DHARAVI_SHOP_FRONT", "face": "player"},
-      {"spawn": "onlooker1", "cast": "crowd", "anchor": "DHARAVI_SHOP_FRONT", "offset": [-5, 5], "face": "DHARAVI_SHOP"},
-      {"spawn": "onlooker2", "cast": "customer", "anchor": "DHARAVI_SHOP_FRONT", "offset": [-6, -4], "face": "DHARAVI_SHOP"}
-    ]},
-    {"type": "cutscene", "beats": [
-      {"do": [{"unseat": "player"}], "shot": {"type": "two_shot", "a": "player", "b": "kareem"}, "line": {"speaker": "shopkeeper", "text": "Beta, tum {sandu} ke dost ho? Jaldi chalo, {dholu} aata hi hoga..."}},
-      {"do": [{"spawn": "dholu", "anchor": "DHOLU_ENTRY", "face": "player"}, {"spawn": "goon_c", "cast": "goon", "anchor": "DHOLU_ENTRY", "offset": [2, 2], "face": "player"}, {"spawn": "goon_d", "cast": "goon", "anchor": "DHOLU_ENTRY", "offset": [2, -2], "face": "player"}], "shot": {"type": "low_hero", "a": "dholu"}, "line": {"speaker": "dholu", "text": "Aaya hi hoon, chacha. Hafta."}},
-      {"shot": {"type": "over_shoulder", "a": "dholu", "b": "player"}, "line": {"speaker": "dholu", "text": "Aur yeh kaun? Naam kya hai tera? Hafta kab dega?"}},
-      {"shot": {"type": "wide", "anchor": "DHARAVI_SHOP_FRONT", "dist": 12, "height": 3, "yaw": 3.6}, "line": {"speaker": "crowd", "text": "(Poori gali ruk gayi hai. Sab dekh rahe hain.)"}},
-      {"shot": {"type": "closeup", "a": "player"}, "do": [{"slowmo": 0.7}], "line": {"speaker": "sheru", "text": "Hafta? Main toh mahina bhi nahi dekh paata."}},
-      {"do": [{"slowmo": 1.0}], "shot": {"type": "closeup", "a": "dholu"}, "line": {"speaker": "dholu", "text": "Bahut bolta hai. Maaro isko!"}},
-      {"do": [{"despawn": "dholu"}, {"despawn": "goon_c"}, {"despawn": "goon_d"}, {"walk": "kareem", "to": "DHARAVI_SHOP", "time": 2}], "time": 0.1}
-    ]},
-    {"type": "checkpoint", "retry_at": "DHARAVI_SHOP_FRONT"},
-    {"type": "brawl", "text": "Dholu aur uske gundon ko haraao", "enemies": [
-      {"cast": "dholu", "anchor": "DHOLU_ENTRY", "count": 1, "health": 110, "damage": 9},
-      {"cast": "goon", "anchor": "DHOLU_ENTRY", "count": 3, "health": 45, "damage": 6}
-    ]},
-    {"type": "act", "do": [{"spawn": "dholu_down", "cast": "dholu", "anchor": "DHOLU_ENTRY", "pose": "knocked"}]},
-    {"type": "cutscene", "beats": [
-      {"shot": {"type": "medium", "a": "dholu_down"}, "line": {"speaker": "dholu", "text": "{dog_don} ko pata chalega... tu gaya, sher."}},
-      {"shot": {"type": "low_hero", "a": "player"}, "line": {"speaker": "sheru", "text": "Usse bolna. Naam {sheru} hai."}},
-      {"shot": {"type": "wide", "anchor": "DHARAVI_SHOP_FRONT", "dist": 10, "height": 2.5, "yaw": 2.2}, "do": [{"pose": "cheer", "actor": "onlooker1"}, {"pose": "cheer", "actor": "onlooker2"}], "line": {"speaker": "crowd", "text": "Pehli baar kisi ne {dholu} ko mana kiya!"}},
-      {"do": [{"despawn": "dholu_down"}], "shot": {"type": "two_shot", "a": "player", "b": "kareem"}, "line": {"speaker": "shopkeeper", "text": "Beta... ab woh wapas aayenge. Mujhe Sion wale rishtedaar ke yahan chhod do."}}
-    ]},
-    {"type": "escort", "actor": "kareem", "anchor": "DHARAVI_SAFE", "radius": 6, "max_distance": 40, "text": "Kareem chacha ko safe jagah le jao (saath chalo)"},
-    {"type": "say", "lines": [
-      {"speaker": "shopkeeper", "text": "Allah tumhe salamat rakhe, beta. Yeh lo, ₹300. Mana mat karna."},
-      {"speaker": "sandu", "text": "(phone) Bhai! Poori Dharavi mein teri baat ho rahi hai. Aur {dog_don} ke kutte bhi bhaunk rahe hain..."}
-    ]}
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "sandu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            2,
+            1
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Bhai, Dharavi mein Kareem chacha ki kirana dukaan hai."
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Har hafte {dholu} aata hai. Hafta leta hai. Na do toh dukaan tod deta hai."
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Aaj chacha ke paas paise nahi hain. Bas unhe safe jagah chhod de. Ladai mat karna."
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Ladaai main shuru nahi karta... khatam karta hoon."
+          }
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "DHARAVI_SHOP",
+      "radius": 6,
+      "text": "Dharavi mein Kareem chacha ki dukaan jao"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "kareem",
+          "cast": "shopkeeper",
+          "anchor": "DHARAVI_SHOP_FRONT",
+          "face": "player"
+        },
+        {
+          "spawn": "onlooker1",
+          "cast": "crowd",
+          "anchor": "DHARAVI_SHOP_FRONT",
+          "offset": [
+            -5,
+            5
+          ],
+          "face": "DHARAVI_SHOP"
+        },
+        {
+          "spawn": "onlooker2",
+          "cast": "customer",
+          "anchor": "DHARAVI_SHOP_FRONT",
+          "offset": [
+            -6,
+            -4
+          ],
+          "face": "DHARAVI_SHOP"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "do": [
+            {
+              "unseat": "player"
+            }
+          ],
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "kareem"
+          },
+          "line": {
+            "speaker": "shopkeeper",
+            "text": "Beta, tum {sandu} ke dost ho? Jaldi chalo, {dholu} aata hi hoga..."
+          }
+        },
+        {
+          "do": [
+            {
+              "spawn": "dholu",
+              "anchor": "DHOLU_ENTRY",
+              "face": "player"
+            },
+            {
+              "spawn": "goon_c",
+              "cast": "goon",
+              "anchor": "DHOLU_ENTRY",
+              "offset": [
+                2,
+                2
+              ],
+              "face": "player"
+            },
+            {
+              "spawn": "goon_d",
+              "cast": "goon",
+              "anchor": "DHOLU_ENTRY",
+              "offset": [
+                2,
+                -2
+              ],
+              "face": "player"
+            },
+            {
+              "sfx": "glass"
+            }
+          ],
+          "shot": {
+            "type": "low_hero",
+            "a": "dholu"
+          },
+          "line": {
+            "speaker": "dholu",
+            "text": "Aaya hi hoon, chacha. Hafta."
+          }
+        },
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "dholu",
+            "b": "player"
+          },
+          "line": {
+            "speaker": "dholu",
+            "text": "Aur yeh kaun? Naam kya hai tera? Hafta kab dega?",
+            "gesture": "beckon"
+          }
+        },
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "DHARAVI_SHOP_FRONT",
+            "dist": 12,
+            "height": 3,
+            "yaw": 3.6
+          },
+          "line": {
+            "speaker": "crowd",
+            "text": "(Poori gali ruk gayi hai. Sab dekh rahe hain.)"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "do": [
+            {
+              "slowmo": 0.7
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "Hafta? Aaj se is gali ka hafta band."
+          }
+        },
+        {
+          "do": [
+            {
+              "slowmo": 1.0
+            }
+          ],
+          "shot": {
+            "type": "closeup",
+            "a": "dholu"
+          },
+          "line": {
+            "speaker": "dholu",
+            "text": "Bahut bolta hai. Maaro isko!"
+          }
+        },
+        {
+          "do": [
+            {
+              "despawn": "dholu"
+            },
+            {
+              "despawn": "goon_c"
+            },
+            {
+              "despawn": "goon_d"
+            },
+            {
+              "walk": "kareem",
+              "to": "DHARAVI_SHOP",
+              "time": 2
+            }
+          ],
+          "time": 0.1
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "DHARAVI_SHOP_FRONT"
+    },
+    {
+      "type": "brawl",
+      "text": "Dholu aur uske gundon ko haraao",
+      "enemies": [
+        {
+          "cast": "dholu",
+          "anchor": "DHOLU_ENTRY",
+          "count": 1,
+          "health": 110,
+          "damage": 9
+        },
+        {
+          "cast": "goon",
+          "anchor": "DHOLU_ENTRY",
+          "count": 3,
+          "health": 45,
+          "damage": 6
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "dholu_down",
+          "cast": "dholu",
+          "anchor": "DHOLU_ENTRY",
+          "pose": "knocked"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "medium",
+            "a": "dholu_down"
+          },
+          "line": {
+            "speaker": "dholu",
+            "text": "{dog_don} ko pata chalega... tu gaya, sher."
+          }
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Usse bolna. Naam {sheru} hai."
+          }
+        },
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "DHARAVI_SHOP_FRONT",
+            "dist": 10,
+            "height": 2.5,
+            "yaw": 2.2
+          },
+          "do": [
+            {
+              "pose": "cheer",
+              "actor": "onlooker1"
+            },
+            {
+              "pose": "cheer",
+              "actor": "onlooker2"
+            }
+          ],
+          "line": {
+            "speaker": "crowd",
+            "text": "Pehli baar kisi ne {dholu} ko mana kiya!"
+          }
+        },
+        {
+          "do": [
+            {
+              "despawn": "dholu_down"
+            }
+          ],
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "kareem"
+          },
+          "line": {
+            "speaker": "shopkeeper",
+            "text": "Beta... ab woh wapas aayenge. Mujhe Sion wale rishtedaar ke yahan chhod do."
+          }
+        }
+      ]
+    },
+    {
+      "type": "escort",
+      "actor": "kareem",
+      "anchor": "DHARAVI_SAFE",
+      "radius": 6,
+      "max_distance": 40,
+      "text": "Kareem chacha ko safe jagah le jao (saath chalo)"
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "shopkeeper",
+          "text": "Allah tumhe salamat rakhe, beta. Yeh lo, ₹300. Mana mat karna."
+        },
+        {
+          "speaker": "sandu",
+          "text": "(phone) Bhai! Poori Dharavi mein teri baat ho rahi hai. Aur {dog_don} ke kutte bhi bhaunk rahe hain..."
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "dog_don",
+          "anchor": "DHARAVI_BRAWL",
+          "on_footpath": true,
+          "pose": "phone_video"
+        },
+        {
+          "spawn": "kutta_a",
+          "cast": "gang_kutta_gang_0",
+          "at_actor": "dog_don",
+          "offset": [
+            1.6,
+            1.1
+          ],
+          "face": "dog_don"
+        },
+        {
+          "spawn": "kutta_b",
+          "cast": "gang_kutta_gang_1",
+          "at_actor": "dog_don",
+          "offset": [
+            -1.5,
+            1.2
+          ],
+          "face": "dog_don"
+        },
+        {
+          "hold": "phone",
+          "actor": "dog_don"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "a": "dog_don",
+            "dist": 9,
+            "height": 2.2,
+            "yaw": 0.4
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Usi raat. Kutta Gang ka adda. Phone pe Dholu ki pitai ka video.)"
+          },
+          "time": 3.0
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "dog_don"
+          },
+          "line": {
+            "speaker": "dog_don",
+            "text": "Hahaha! Dholu ko ek akele sher ne lita diya? Dobara chala!",
+            "mood": "happy",
+            "gesture": "open_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "dog_don"
+          },
+          "do": [
+            {
+              "slowmo": 0.8
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Dog Don video rokta hai. Zoom karta hai. Hansi ruk jaati hai.)"
+          },
+          "time": 2.6
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "dog_don",
+            "side": -1
+          },
+          "do": [
+            {
+              "slowmo": 1.0
+            },
+            {
+              "flag": "clue_dog_don"
+            }
+          ],
+          "line": {
+            "speaker": "dog_don",
+            "text": "Yeh chehra... maine pehle dekha hai. Isko dhoondo.",
+            "gesture": "lean_in"
+          }
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Ek mara hua phone",
+    "Nakli parts, asli dhokha",
+    "Chashma."
   ]
 }

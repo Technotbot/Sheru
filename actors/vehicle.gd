@@ -115,6 +115,7 @@ func _ready() -> void:
 	center_of_mass = Vector3(0, 0.3, 0)
 	model = VehicleModel.build(self, class_id, data, color_hex, _size)
 	wheels = VehicleModel.last_wheels.duplicate()
+	_add_wheel_contacts()
 	if data.get("police", false):
 		siren_light = OmniLight3D.new()
 		siren_light.position = Vector3(0, _size.y + 0.4, 0)
@@ -123,6 +124,90 @@ func _ready() -> void:
 		add_child(siren_light)
 	body_entered.connect(_on_body_entered)
 	_engine = Audio.engine_player(self, "rickshaw" if class_id == "auto" else ("bike" if is_two_wheeler() else "car"))
+
+## The car stands on its tyres: a sphere collider at every wheel, as big as
+## the wheel, so the tyres touch the road instead of the body box carrying
+## the car with the wheels sunk into the tarmac (Hiri, v0.7). Spheres roll
+## over kerb edges, and friction stays 0 (tyre forces are computed by hand).
+func _add_wheel_contacts() -> void:
+	for w: Node3D in wheels:
+		if not is_instance_valid(w):
+			continue
+		var lo := INF
+		var meshes: Array = w.find_children("*", "MeshInstance3D", true, false)
+		if w is MeshInstance3D:
+			meshes.append(w)
+		for c in meshes:
+			var mi := c as MeshInstance3D
+			var ab := mi.get_aabb()
+			for k in 8:
+				lo = minf(lo, (global_transform.affine_inverse() * mi.global_transform * ab.get_endpoint(k)).y)
+		var centre := global_transform.affine_inverse() * w.global_position
+		var r := centre.y - lo
+		if lo == INF or r < 0.08 or r > 0.9:
+			continue
+		var sc := CollisionShape3D.new()
+		var sp := SphereShape3D.new()
+		sp.radius = r
+		sc.shape = sp
+		sc.position = centre
+		sc.name = "Tyre"
+		add_child(sc)
+
+## Driver's door (right side, India is right-hand drive): a panel in the
+## body colour with its window, hinged at the front edge, plus a dark door
+## opening behind it that only shows while the door is open.
+var _door_pivot: Node3D
+var _door_gap: MeshInstance3D
+
+func _ensure_door() -> void:
+	if _door_pivot != null and is_instance_valid(_door_pivot):
+		return
+	var seat := driver_seat_local()
+	var fl := float(data.get("floor", 0.04))
+	var y0 := fl + 0.22
+	var y1 := roof_inner_y() - 0.06
+	var h := maxf(0.6, y1 - y0)
+	var l := 1.0 if _size.z > 3.2 else 0.85
+	var zf := seat.z - l * 0.6
+	var xs := _size.x * 0.5 + 0.012
+	_door_pivot = Node3D.new()
+	_door_pivot.name = "DriverDoor"
+	_door_pivot.position = Vector3(xs, y0, zf)
+	add_child(_door_pivot)
+	var low := MeshKit.box(_door_pivot, Vector3(0.05, h * 0.58, l), Vector3(0.0, h * 0.29, l * 0.5), color_hex)
+	low.material_override = MeshKit.mat(color_hex, false, 0.35)
+	var glass := MeshKit.box(_door_pivot, Vector3(0.035, h * 0.4, l * 0.92), Vector3(0.0, h * 0.79, l * 0.52), "#1c2228")
+	glass.material_override = MeshKit.mat("#1c2228", false, 0.1)
+	MeshKit.box(_door_pivot, Vector3(0.06, 0.03, 0.16), Vector3(0.03, h * 0.5, l * 0.82), "#9a9a9a")
+	_door_gap = MeshKit.box(self, Vector3(0.02, h, l), Vector3(xs - 0.004, y0 + h * 0.5, zf + l * 0.5), "#0d0c0b")
+	_door_pivot.visible = false
+	_door_gap.visible = false
+
+func door_open(t: float = 0.32) -> void:
+	if is_two_wheeler() or is_open_vehicle():
+		return
+	_ensure_door()
+	_door_pivot.visible = true
+	_door_gap.visible = true
+	Audio.play_varied("car_door", global_position, -6.0)
+	var tw := _door_pivot.create_tween()
+	tw.tween_property(_door_pivot, "rotation:y", 1.15, t).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func door_close(t: float = 0.28) -> void:
+	if _door_pivot == null or not is_instance_valid(_door_pivot):
+		return
+	var tw := _door_pivot.create_tween()
+	tw.tween_property(_door_pivot, "rotation:y", 0.0, t).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func():
+		Audio.play_varied("car_door", global_position, -4.0)
+		_door_pivot.visible = false
+		_door_gap.visible = false)
+
+func door_spot() -> Vector3:
+	## Where someone stands to open the driver's door (just behind its swing).
+	var seat := driver_seat_local()
+	return global_transform * Vector3(_size.x * 0.5 + 0.75, 0.05, seat.z + 0.35)
 
 func display_name() -> String:
 	return str(data.get("name", class_id))
@@ -274,7 +359,10 @@ func eject_driver(by: Node) -> void:
 	if world and cast_id != "":
 		var npc: Node = world.spawn_npc(cast_id, exit_position(), "ped")
 		if npc:
-			npc.flee_from(by)
+			if npc.has_method("carjacked"):
+				npc.carjacked(by, self)
+			else:
+				npc.flee_from(by)
 
 func _physics_process(delta: float) -> void:
 	_horn_cd = maxf(0.0, _horn_cd - delta)

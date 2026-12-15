@@ -10,10 +10,63 @@ var full_map := false
 var rotate_with_camera := true
 var _t := 0.0
 
+var _map_focus := Vector3.ZERO
+var _map_scale := 1.0
+var _route: Array[Vector3] = []
+var _route_t := 0.0
+var _zoom_r := 220.0
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+## The full map is ui/world_map.gd (v0.7); the radar keeps the waypoint and
+## the GPS route so both maps show the same purple route.
+func set_full(on: bool) -> void:
+	full_map = on
+
+func set_waypoint(pos: Vector3) -> void:
+	world.set_marker("waypoint", pos, "waypoint")
+	Audio.play("ui_click", null, -8.0)
+	_route_t = 0.0
+	_update_route()
+
+func clear_waypoint() -> void:
+	world.clear_marker("waypoint")
+	_route.clear()
+	queue_redraw()
+
+func _update_route() -> void:
+	_route.clear()
+	if world == null or not world.markers.has("waypoint"):
+		return
+	var p: Node3D = world.player.vehicle if world.player.vehicle else world.player
+	var goal: Vector3 = world.markers["waypoint"]["pos"]
+	if p.global_position.distance_to(goal) < 25.0:
+		clear_waypoint()
+		Events.toast.emit("Pahunch gaye 📍")
+		return
+	var g: RoadGraph = world.graph
+	var a := g.nearest_node(p.global_position)
+	var b := g.nearest_node(goal)
+	var path: Array = g.find_path(a, b)
+	_route.append(p.global_position)
+	for i in path:
+		_route.append(g.nodes[int(i)])
+	if path.is_empty():
+		_route.append(goal)
+
 func _process(delta: float) -> void:
+	_route_t -= delta
+	if _route_t <= 0.0:
+		_route_t = 1.0
+		_update_route()
+	# the radar zooms out with speed so you can see the turns coming (v0.7)
+	if world and world.player:
+		var want := radius_m
+		var v: Node = world.player.vehicle
+		if v and v is RigidBody3D:
+			want = radius_m + clampf((v as RigidBody3D).linear_velocity.length() - 8.0, 0.0, 30.0) * 8.0
+		_zoom_r = lerpf(_zoom_r, want, clampf(delta * 1.5, 0.0, 1.0))
 	_t += delta
 	if _t > 0.05:
 		_t = 0.0
@@ -25,13 +78,16 @@ func _draw() -> void:
 	var g: RoadGraph = world.graph
 	var p: Player = world.player
 	var focus: Vector3 = p.vehicle.global_position if p.vehicle else p.global_position
+	var me := focus   # the player's own position (the full map re-centres focus)
 	var sz := size
 	var c := sz * 0.5
 	var r := minf(sz.x, sz.y) * 0.5
-	var rad := radius_m if not full_map else 4600.0
+	var rad := _zoom_r if not full_map else 4600.0
 	if full_map:
 		focus = Vector3(1200, 0, -4200)
 	var scale := r / rad
+	_map_focus = focus
+	_map_scale = scale
 	# rotate so the camera's view direction points up (GTA-style radar)
 	var rot := 0.0
 	if rotate_with_camera and not full_map and world.camera_rig and world.camera_rig.cam:
@@ -104,8 +160,14 @@ func _draw() -> void:
 			var lp: Vector2 = to_px.call(Vector3((float(lr[0]) + float(lr[2])) * 0.5, 0, (float(lr[1]) + float(lr[3])) * 0.5))
 			draw_circle(lp, 4.0, Color(1, 0.9, 0.6))
 			draw_string(get_theme_default_font(), lp + Vector2(7, 5), str(lm.get("label", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(1, 0.95, 0.8))
-	# player arrow
-	var pp: Vector2 = to_px.call(focus)
+	# GPS route to the waypoint, along the roads (purple, like a sat-nav)
+	if _route.size() > 1:
+		var rp := PackedVector2Array()
+		for q: Vector3 in _route:
+			rp.append(_clip(to_px.call(q), c, r))
+		draw_polyline(rp, Color(0.78, 0.35, 1.0, 0.95), 4.0 if full_map else 3.0)
+	# player arrow (at the player: the full map is centred on the city)
+	var pp: Vector2 = to_px.call(me)
 	var yaw: float = (p.vehicle.global_rotation.y if p.vehicle else p.rotation.y)
 	var fwd := Vector2(-sin(yaw), -cos(yaw)).rotated(rot)
 	var side := Vector2(fwd.y, -fwd.x)
