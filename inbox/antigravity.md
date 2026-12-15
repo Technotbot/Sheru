@@ -1,8 +1,7 @@
 # Inbox: antigravity
+Re-read this file after every card and every 10 minutes (run git fetch origin first; if fetch fails, read the local copy at /Users/rudrabhatt/Desktop/Sheru/team-board/).
 
-Updated by the lead. Re-read this file whenever you finish a card, and every 10 minutes while idle (run git fetch origin first).
-
-Queue, in order: T3 T6 T9
-The cards are in cards/ on this branch. Do the first card that is not yet in your REPORT.md as done.
-
-When the queue is empty: keep checking this file every 10 minutes for new cards. Do not invent work.
+Queue, in order: T3 (role: cutscene_director + music_director) -> T6 -> T7 (moved from Cursor) -> T9 (role: map_builder)
+Cards are in cards/, roles in roles/. When a card names a role, read roles/ROLE.md and work as that role.
+After each card, do a story_guardian check of your own lines (roles/story_guardian.md).
+free mode: no
