@@ -319,26 +319,58 @@ for s_i, dip in enumerate((1.53, 1.46, 1.38) if not STREET else ()):
 parts_l, parts_r = [], []
 for sx, lst in ((-1, parts_l), (1, parts_r)):
     x = 0.395 * sx
-    hand = metaball("Hand", [
-        ("ELLIPSOID", (x, 0.025, 0.86), 0.12, (0.62, 0.42, 0.85), 1.6),     # palm
-        ("ELLIPSOID", (x, 0.025, 0.92), 0.1, (0.6, 0.55, 0.6), 1.6),        # wrist
-        ("ELLIPSOID", (x - 0.022 * sx, 0.035, 0.785), 0.052, (0.8, 0.8, 1.3), 2.0),   # four fat fingers
-        ("ELLIPSOID", (x - 0.007 * sx, 0.04, 0.778), 0.054, (0.8, 0.8, 1.35), 2.0),
-        ("ELLIPSOID", (x + 0.009 * sx, 0.04, 0.78), 0.052, (0.8, 0.8, 1.3), 2.0),
-        ("ELLIPSOID", (x + 0.024 * sx, 0.033, 0.79), 0.048, (0.8, 0.8, 1.2), 2.0),
-        ("ELLIPSOID", (x - 0.04 * sx, 0.065, 0.845), 0.05, (0.8, 0.9, 1.2), 2.0),     # thumb
-    ], M["fur"], 0.007)
+    # a real lion paw-hand: broad furry palm, a forearm stub that tucks into
+    # the sleeve (no gap at the wrist), four jointed fingers with knuckle
+    # bulges, a thumb, and short dark claws at the tips
+    els = [
+        ("ELLIPSOID", (x, 0.025, 0.865), 0.11, (0.6, 0.42, 0.75), 1.6),      # palm
+        ("ELLIPSOID", (x, 0.022, 0.93), 0.095, (0.62, 0.56, 0.7), 1.6),      # wrist
+        ("ELLIPSOID", (x, 0.02, 0.99), 0.085, (0.7, 0.66, 0.9), 1.6),        # forearm stub (inside the cuff)
+    ]
+    tips = []
+    for k, (dx, ln) in enumerate(((-0.03, 0.95), (-0.01, 1.0), (0.01, 0.98), (0.029, 0.88))):
+        fx = x + dx * sx
+        fy = 0.03 + (0.006 if k in (1, 2) else 0.0)
+        els.append(("ELLIPSOID", (fx, fy, 0.8), 0.04, (0.62, 0.7, 1.05), 2.0))              # knuckle
+        els.append(("ELLIPSOID", (fx, fy + 0.004, 0.8 - 0.05 * ln), 0.034, (0.6, 0.66, 1.2), 2.0))   # middle
+        els.append(("ELLIPSOID", (fx, fy + 0.008, 0.8 - 0.093 * ln), 0.028, (0.62, 0.66, 1.0), 2.0))  # tip pad
+        tips.append(Vector((fx, fy + 0.012, 0.8 - 0.116 * ln)))
+    els.append(("ELLIPSOID", (x - 0.045 * sx, 0.06, 0.85), 0.04, (0.75, 0.8, 1.0), 2.0))    # thumb base
+    els.append(("ELLIPSOID", (x - 0.052 * sx, 0.078, 0.81), 0.032, (0.7, 0.75, 1.0), 2.0))  # thumb tip
+    tips.append(Vector((x - 0.054 * sx, 0.088, 0.787)))
+    hand = metaball("Hand", els, M["fur"], 0.006)
+    claw_m = mat("Claw", "#3a3430", 0.0, 0.3)
+    for tp in tips:
+        bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.0085, radius2=0.0, depth=0.03, location=tp)
+        cl = bpy.context.active_object
+        cl.name = "Claw"
+        cl.rotation_euler = (math.pi + 0.35, 0, 0)    # point down, curling toward the palm side
+        bpy.context.view_layer.objects.active = cl
+        cl.select_set(True)
+        bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
+        cl.select_set(False)
+        for p in cl.data.polygons:
+            p.use_smooth = True
+        set_mat(cl, claw_m)
+        lst.append(cl)
     lst.append(hand)
     if STREET:
         if sx > 0:
             lst.append(torus("Kada", (x, 0.02, 0.925), 0.068, 0.009, M["steel"], (0, 0, 0), 18, 5))
         continue
-    lst.append(torus("Cuff", (x, 0.02, 0.935), 0.07, 0.012, M["shirt"], (0, 0, 0), 18, 5))
+    bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=0.07, depth=0.05, location=(x, 0.02, 0.985))
+    cuff = bpy.context.active_object
+    cuff.name = "Cuff"
+    cuff.scale = (0.95, 0.88, 1.0)
+    for p in cuff.data.polygons:
+        p.use_smooth = len(p.vertices) == 4
+    set_mat(cuff, M["shirt"])
+    lst.append(cuff)
     for kb in range(3):
         lst.append(ellipsoid("SleeveBtn", (x + 0.045 * sx, 0.06, 0.985 + kb * 0.022), (0.007, 0.004, 0.007), M["lapel"], 8, 5))
     if sx < 0:
-        lst.append(torus("Watch", (x, 0.02, 0.915), 0.072, 0.012, M["gold"], (0, 0, 0), 18, 5))
-        lst.append(ellipsoid("WatchFace", (x - 0.0, 0.09, 0.915), (0.026, 0.01, 0.026), M["gold"], 12, 6))
+        lst.append(torus("Watch", (x, 0.02, 0.935), 0.062, 0.01, M["gold"], (0, 0, 0), 18, 5))
+        lst.append(ellipsoid("WatchFace", (x - 0.0, 0.078, 0.935), (0.024, 0.009, 0.024), M["gold"], 12, 6))
 # shoes
 # white leather dress shoes: toe box, vamp, heel and a tan sole
 def shoe(sx):
@@ -350,12 +382,12 @@ def shoe(sx):
     ], M["shoe"], 0.008)
     bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0.05, 0.012))
     sole = bpy.context.active_object
-    sole.scale = (0.1, 0.3, 0.022)
+    sole.scale = (0.088, 0.27, 0.02)
     bev = sole.modifiers.new("bev", "BEVEL")
     bev.width = 0.01
     bev.segments = 3
     apply_mods(sole)
-    set_mat(sole, mat("Sole", "#a8835a", 0.0, 0.6))
+    set_mat(sole, mat("Sole", "#5e4630", 0.0, 0.7))
     return [up, sole]
 
 shoes_l = shoe(-1)

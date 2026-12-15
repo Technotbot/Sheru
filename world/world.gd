@@ -12,12 +12,15 @@ var cutscenes: CutscenePlayer
 var hud: Node            # HUD (CanvasLayer)
 var runner: Node         # MissionRunner
 var sun: DirectionalLight3D
+var sky_mat: ShaderMaterial
+var sea_near: MeshInstance3D
 var env: Environment
 var rain: CPUParticles3D
 var actors: Dictionary = {}       # actor id -> Node3D (mission/cutscene actors)
 var markers: Dictionary = {}      # marker id -> {node, pos, kind}
 var interiors: Node3D
 var loose_props: LooseProps
+var sea_fx: SeaFx
 var _death_busy := false
 var chashma_cd := 0.0
 var _water_check_t := 0.0
@@ -48,6 +51,9 @@ func _ready() -> void:
 	loose_props.name = "LooseProps"
 	add_child(loose_props)
 	loose_props.setup(graph)
+	sea_fx = SeaFx.new()
+	add_child(sea_fx)
+	sea_fx.setup(graph)
 	population.setup(self, graph)
 	cutscenes = CutscenePlayer.new()
 	add_child(cutscenes)
@@ -82,8 +88,16 @@ func start(new_game: bool) -> void:
 	Events.player_spawned.emit(player)
 	Missions.world_ready(self)
 
+var _sky_t := 0.0
+
 func _process(delta: float) -> void:
-	_update_sky()
+	# the sky, sun and fog move slowly: phones refresh them 4x a second
+	# (each change re-renders the sky's light), high-end PCs every frame
+	_sky_t -= delta
+	if _sky_t <= 0.0:
+		_sky_t = 0.0 if Settings.quality_tier() == "high" else 0.25
+		_update_sky()
+	_follow_sea()
 	_amb_t -= delta
 	if _amb_t <= 0.0:
 		_amb_t = 0.5
@@ -105,6 +119,24 @@ func _process(delta: float) -> void:
 
 ## True when p is inside an interior: the floating interiors above y=300, or
 ## any Area3D in the "interior" group (shops and rooms built at street level).
+## Keeps the fine wave grid under the camera (snapped to its cells so the swell
+## doesn't swim), and only near the coast.
+func _follow_sea() -> void:
+	if sea_near == null:
+		sea_near = city.get_node_or_null("SeaNear") as MeshInstance3D if city else null
+		if sea_near == null:
+			return
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var c: float = sea_near.get_meta("cell", 5.0)
+	var p := cam.global_position
+	var cx := graph.coast_x(clampf(p.z, graph.north_z, 20.0)) if graph else p.x
+	# centre the grid at most 250 m out to sea from the camera's side of the coast
+	var x := minf(p.x, cx + 40.0)
+	sea_near.global_position = Vector3(snappedf(x, c), Ocean.SEA_Y, snappedf(p.z, c))
+	sea_near.visible = absf(p.x - cx) < 900.0
+
 func is_indoors(p: Vector3) -> bool:
 	if p.y > 300.0:
 		return true
@@ -303,22 +335,27 @@ func _setup_environment() -> void:
 	var we := WorldEnvironment.new()
 	env = Environment.new()
 	var sky := Sky.new()
-	var psm := ProceduralSkyMaterial.new()
-	psm.sky_top_color = Color(0.35, 0.55, 0.85)
-	psm.sky_horizon_color = Color(0.85, 0.8, 0.72)
-	psm.ground_horizon_color = Color(0.7, 0.68, 0.62)
-	psm.ground_bottom_color = Color(0.3, 0.3, 0.3)
-	sky.sky_material = psm
+	sky_mat = ShaderMaterial.new()
+	sky_mat.shader = preload("res://shaders/sky.gdshader")
+	sky.sky_material = sky_mat
+	sky.process_mode = Sky.PROCESS_MODE_REALTIME if Settings.quality_tier() == "high" else Sky.PROCESS_MODE_INCREMENTAL
+	sky.radiance_size = Sky.RADIANCE_SIZE_32
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.78, 0.8, 0.86)
-	env.ambient_light_energy = 0.9
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.ambient_light_color = Color(0.7, 0.74, 0.82)
+	env.ambient_light_energy = 0.55
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	# AgX keeps bright sun and white suits from clipping to flat white
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.tonemap_exposure = 1.0
 	env.fog_enabled = true
+	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
 	env.fog_light_color = Color(0.8, 0.78, 0.72)
 	env.fog_density = 0.0016
-	env.fog_sky_affect = 0.4
+	env.fog_sky_affect = 0.25
+	env.fog_sun_scatter = 0.25
+	env.fog_aerial_perspective = 0.35
 	env.glow_enabled = Settings.quality_tier() != "low"
 	env.glow_intensity = 0.6
 	we.environment = env
@@ -327,6 +364,10 @@ func _setup_environment() -> void:
 	sun.shadow_enabled = Settings.quality_tier() != "low"
 	sun.directional_shadow_max_distance = 80.0
 	sun.light_energy = 1.2
+	sun.light_angular_distance = 0.8   # soft shadow edges
+	sun.shadow_blur = 1.2
+	sun.shadow_bias = 0.08
+	sun.shadow_normal_bias = 2.2
 	add_child(sun)
 
 ## Graphics and display options from the Settings menu, applied live.
@@ -374,22 +415,29 @@ func _update_sky() -> void:
 	# street stays readable on a phone screen
 	if night > 0.0:
 		sun.rotation = Vector3(-lerpf(elev + 0.15, 0.95, night), deg_to_rad(-60.0), 0)
-	var sun_e := maxf(0.05, day_k) * 1.3 * (0.6 if Clock.weather != "clear" else 1.0)
-	sun.light_energy = lerpf(sun_e, 0.32, night)
-	sun.light_color = Color(1.0, 0.95, 0.88).lerp(Color(1.0, 0.6, 0.35), dusk).lerp(Color(0.62, 0.72, 1.0), night)
-	var psm := env.sky.sky_material as ProceduralSkyMaterial
-	var top := Color(0.35, 0.55, 0.85).lerp(Color(0.02, 0.03, 0.08), night)
-	var hor := Color(0.85, 0.8, 0.72).lerp(Color(0.95, 0.55, 0.35), dusk * 0.7).lerp(Color(0.08, 0.08, 0.14), night)
-	if Clock.weather != "clear":
-		top = top.lerp(Color(0.45, 0.48, 0.52), 0.6 * (1.0 - night))
-		hor = hor.lerp(Color(0.6, 0.62, 0.64), 0.6 * (1.0 - night))
-	psm.sky_top_color = top
-	psm.sky_horizon_color = hor
-	env.fog_light_color = hor
-	# warm sodium-lamp city glow at night instead of black
-	env.ambient_light_color = Color(0.78, 0.8, 0.86).lerp(Color(0.62, 0.5, 0.42), night)
-	env.ambient_light_energy = lerpf(0.9, 0.78, night)
-	env.fog_density = 0.0016 + (0.0025 if Clock.weather == "rain" else 0.0)
+	var wet := 0.0 if Clock.weather == "clear" else (1.0 if Clock.weather == "rain" else 0.5)
+	var sun_e := maxf(0.05, day_k) * 1.6 * (1.0 - wet * 0.55)
+	sun.light_energy = lerpf(sun_e, 0.38, night)
+	VehicleModel.set_lights(maxf(night, dusk * 0.6))
+	sun.light_color = Color(1.0, 0.94, 0.84).lerp(Color(1.0, 0.55, 0.28), dusk).lerp(Color(0.62, 0.72, 1.0), night)
+	# Mumbai air: humid, warm haze by day, sodium-orange glow by night
+	var top := Color(0.30, 0.48, 0.76).lerp(Color(0.32, 0.30, 0.42), dusk * 0.6).lerp(Color(0.02, 0.03, 0.07), night)
+	var hor := Color(0.86, 0.80, 0.68).lerp(Color(1.0, 0.56, 0.30), dusk * 0.8).lerp(Color(0.12, 0.10, 0.13), night)
+	top = top.lerp(Color(0.42, 0.45, 0.5).lerp(Color(0.05, 0.05, 0.07), night), 0.75 * wet)
+	hor = hor.lerp(Color(0.58, 0.6, 0.62).lerp(Color(0.1, 0.09, 0.1), night), 0.75 * wet)
+	if sky_mat:
+		sky_mat.set_shader_parameter("top_color", top)
+		sky_mat.set_shader_parameter("horizon_color", hor)
+		sky_mat.set_shader_parameter("ground_color", hor.darkened(0.55))
+		sky_mat.set_shader_parameter("night", night)
+		sky_mat.set_shader_parameter("dusk", dusk)
+		sky_mat.set_shader_parameter("overcast", wet)
+		sky_mat.set_shader_parameter("cloud_shade", Color(0.55, 0.57, 0.62).lerp(Color(0.62, 0.42, 0.40), dusk))
+	env.fog_light_color = hor.lerp(Color(0.9, 0.85, 0.75), 0.2 * (1.0 - night))
+	# fill light: sky-blue by day, warm sodium street glow by night
+	env.ambient_light_color = Color(0.66, 0.72, 0.84).lerp(Color(0.62, 0.48, 0.38), night).lerp(Color(0.7, 0.72, 0.76), wet * (1.0 - night))
+	env.ambient_light_energy = lerpf(0.55, 0.42, night) + wet * 0.2 * (1.0 - night)
+	env.fog_density = 0.0012 + dusk * 0.0006 + wet * 0.0026
 	RenderingServer.global_shader_parameter_set("night_factor", night)
 
 func _on_weather(w: String) -> void:
@@ -427,9 +475,9 @@ func spawn_npc(cast_id: String, pos: Vector3, role: String = "ped") -> NPC:
 	n.global_position = pos + Vector3(0, 0.1, 0)
 	return n
 
-func spawn_vehicle(cls: String, pos: Vector3, facing: Vector3 = Vector3.FORWARD, color: String = "") -> Vehicle:
+func spawn_vehicle(cls: String, pos: Vector3, facing: Vector3 = Vector3.FORWARD, color: String = "", variant: String = "") -> Vehicle:
 	var v := Vehicle.new()
-	v.setup(cls, color)
+	v.setup(cls, color, variant)
 	add_child(v)
 	v.global_position = pos + Vector3(0, 0.3, 0)
 	if facing.length() > 0.01:
@@ -606,7 +654,12 @@ func run_action(act: Dictionary, instant: bool = false) -> void:
 			facing = Registry.anchor_pos(str(act["face_anchor"])) - vp
 		elif act.has("yaw"):
 			facing = Vector3.FORWARD.rotated(Vector3.UP, deg_to_rad(float(act["yaw"])))
-		var v := spawn_vehicle(str(act.get("class", "hatchback")), vp, facing, str(act.get("color", "")))
+		# story vehicles keep one look: the taxi Sheru drives is always the
+		# black-and-yellow kaali-peeli (Abba's taxi 47 is one), unless a
+		# mission names its own design
+		var vcls := str(act.get("class", "hatchback"))
+		var vvar := str(act.get("variant", "taxi_kaalipeeli" if vcls == "taxi" and str(act.get("color", "")) == "" else ""))
+		var v := spawn_vehicle(vcls, vp, facing, str(act.get("color", "")), vvar)
 		v.mission_owned = true
 		actors[vid] = v
 	if act.has("seat"):

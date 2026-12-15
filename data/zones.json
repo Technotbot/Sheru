@@ -3,35 +3,156 @@
   "zones": {
     "Z02": {
       "name": "Fort, Churchgate, Marine Drive",
-      "rect": [-1200, -1900, 3000, 400],
-      "height": [10, 34], "density": 0.75, "tower_chance": 0.08,
-      "palette": ["#d9cbb0", "#cdb892", "#e3dccb", "#b8a68a", "#c9b99d"],
-      "traffic": {"taxi": 30, "hatchback": 20, "sedan": 15, "suv": 8, "scooter": 15, "bus": 8, "van": 4},
-      "peds": 1.0
+      "rect": [
+        -1200,
+        -1900,
+        3000,
+        400
+      ],
+      "height": [
+        10,
+        34
+      ],
+      "density": 0.75,
+      "tower_chance": 0.08,
+      "palette": [
+        "#d9cbb0",
+        "#cdb892",
+        "#e3dccb",
+        "#b8a68a",
+        "#c9b99d"
+      ],
+      "traffic": {
+        "taxi": 30,
+        "hatchback": 20,
+        "sedan": 15,
+        "suv": 8,
+        "scooter": 15,
+        "bus": 8,
+        "van": 4
+      },
+      "peds": 1.0,
+      "styles": {
+        "deco": 0.7,
+        "chawl": 0.15,
+        "modern": 0.15
+      }
     },
     "Z04": {
       "name": "Byculla, Mazgaon",
-      "rect": [-1200, -3700, 3000, -1900],
-      "height": [8, 26], "density": 0.85, "tower_chance": 0.05,
-      "palette": ["#c7a27c", "#b9907a", "#d2b48c", "#a98f74", "#cfa98a"],
-      "traffic": {"taxi": 18, "hatchback": 18, "sedan": 10, "scooter": 22, "van": 12, "truck": 8, "bus": 8, "pickup": 4},
-      "peds": 1.1
+      "rect": [
+        -1200,
+        -3700,
+        3000,
+        -1900
+      ],
+      "height": [
+        8,
+        26
+      ],
+      "density": 0.85,
+      "tower_chance": 0.05,
+      "palette": [
+        "#c7a27c",
+        "#b9907a",
+        "#d2b48c",
+        "#a98f74",
+        "#cfa98a"
+      ],
+      "traffic": {
+        "taxi": 18,
+        "hatchback": 18,
+        "sedan": 10,
+        "scooter": 22,
+        "van": 12,
+        "truck": 8,
+        "bus": 8,
+        "pickup": 4
+      },
+      "peds": 1.1,
+      "styles": {
+        "chawl": 0.7,
+        "deco": 0.2,
+        "modern": 0.1
+      }
     },
     "Z05": {
       "name": "Dadar, Matunga, Parel, Worli",
-      "rect": [-1200, -6100, 3000, -3700],
-      "height": [9, 30], "density": 0.85, "tower_chance": 0.12,
-      "palette": ["#e0c9a6", "#c4b5a0", "#d8d0c0", "#b5a48e", "#e6d3b3", "#9fb3c2"],
-      "traffic": {"taxi": 22, "hatchback": 20, "sedan": 12, "suv": 8, "scooter": 20, "bus": 10, "van": 6, "truck": 2},
-      "peds": 1.2
+      "rect": [
+        -1200,
+        -6100,
+        3000,
+        -3700
+      ],
+      "height": [
+        9,
+        30
+      ],
+      "density": 0.85,
+      "tower_chance": 0.12,
+      "palette": [
+        "#e0c9a6",
+        "#c4b5a0",
+        "#d8d0c0",
+        "#b5a48e",
+        "#e6d3b3",
+        "#9fb3c2"
+      ],
+      "traffic": {
+        "taxi": 22,
+        "hatchback": 20,
+        "sedan": 12,
+        "suv": 8,
+        "scooter": 20,
+        "bus": 10,
+        "van": 6,
+        "truck": 2
+      },
+      "peds": 1.2,
+      "styles": {
+        "chawl": 0.5,
+        "modern": 0.3,
+        "deco": 0.2
+      }
     },
     "Z06": {
       "name": "Mahim, Dharavi, Sion",
-      "rect": [-1200, -8700, 3000, -6100],
-      "height": [5, 18], "density": 0.95, "tower_chance": 0.03,
-      "palette": ["#b3876b", "#9b8574", "#c49a6c", "#8f7f6f", "#a6927d", "#7f9aa8"],
-      "traffic": {"auto": 22, "taxi": 10, "hatchback": 14, "scooter": 24, "van": 10, "pickup": 8, "truck": 6, "bus": 6},
-      "peds": 1.3
+      "rect": [
+        -1200,
+        -8700,
+        3000,
+        -6100
+      ],
+      "height": [
+        5,
+        18
+      ],
+      "density": 0.95,
+      "tower_chance": 0.03,
+      "palette": [
+        "#b3876b",
+        "#9b8574",
+        "#c49a6c",
+        "#8f7f6f",
+        "#a6927d",
+        "#7f9aa8"
+      ],
+      "traffic": {
+        "auto": 22,
+        "taxi": 10,
+        "hatchback": 14,
+        "scooter": 24,
+        "van": 10,
+        "pickup": 8,
+        "truck": 6,
+        "bus": 6
+      },
+      "peds": 1.3,
+      "styles": {
+        "basti": 0.55,
+        "chawl": 0.4,
+        "modern": 0.05
+      }
     }
   }
 }

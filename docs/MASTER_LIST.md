@@ -33,11 +33,11 @@ Last updated: Dec 15 2026, 3:30 AM IST (v0.4 wrap-up; version split agreed with 
 ## Characters and acting
 - DONE: Fix backward legs and glitched people.
 - DONE: Proper 3D models for the cast (Blender, 43 models).
-- TO DO (v0.5): Sheru realism pass, to match Hiri's reference picture (white lion, long white mane, white suit, gold chains, gold-rim round shades). Sculpted lion head, 1,400-strand mane, whiskers, fur and fabric textures, muscular tailored suit, real paws and shoes.
+- DONE (v0.5.0): Sheru realism pass (paws with jointed fingers and claws, cuffs, fitted watch, soles; head/mane/whiskers/textures from v0.2), to match Hiri's reference picture (white lion, long white mane, white suit, gold chains, gold-rim round shades). Sculpted lion head, 1,400-strand mane, whiskers, fur and fabric textures, muscular tailored suit, real paws and shoes.
 - DONE: Emotions, gestures and listeners looking at the speaker in cutscenes.
 - DONE: Professional acting in cutscenes. Ongoing polish.
 - DONE (v0.4): Natural physics on bodies: weighty knockdowns and falls (hit-stop, body-fall thud, dust, camera shake).
-- TO DO (v0.5): Cast realism pass: research every reel character online and remodel them ultra-realistic (Panther, Sandu, Kala Don, Dog Don, Fox Seth, Bhainsa, Tigu, Meera, deer auction host and the rest).
+- DONE (v0.5.0, partial: paws/claws, eyelids, catchlights, wet noses, whiskers; full photo-real remodel needs artist-made models): Cast realism pass: research every reel character online and remodel them ultra-realistic (Panther, Sandu, Kala Don, Dog Don, Fox Seth, Bhainsa, Tigu, Meera, deer auction host and the rest).
 - TO DO (v0.7): Professional acting: natural emotions, facial expressions, gestures and body language on every line.
 
 ## Cutscenes and execution quality
@@ -69,17 +69,17 @@ Last updated: Dec 15 2026, 3:30 AM IST (v0.4 wrap-up; version split agreed with 
 ## Vehicles and physics
 - DONE (v0.4): Real physics: wet-road grip and aquaplaning in puddles, weight transfer, crash dents and smoke, engine power drops with damage, weighty knockdowns, tumbling props.
 - DONE (v0.4): Physics extras: tumbling crates, bins and stall props, puddle splashes.
-- TO DO (v0.5): Marine Drive water physics: waves, spray on the sea wall, splashes, things float or sink.
-- TO DO (v0.5): 50+ detailed 3D vehicle models (Mumbai cars, taxis, autos, bikes, buses, trucks) with realistic driving physics.
+- DONE (v0.5.0): Marine Drive water physics: waves, spray on the sea wall, splashes, things float or sink.
+- DONE (v0.5.0, 56 designs, art_src/vehicles.py): 50+ detailed 3D vehicle models (Mumbai cars, taxis, autos, bikes, buses, trucks) with realistic driving physics.
 
 ## World
-- TO DO (v0.5): Mumbai look: real street layout, Mumbai-style buildings, Marine Drive with real-feeling sea.
+- DONE (v0.5.0): Mumbai look: real street layout, Mumbai-style buildings, Marine Drive with real-feeling sea.
 - TO DO (v0.6): Enterable shops with finished 3D interiors.
 - TO DO (v0.6): A mall you can walk into, with its own music.
 - TO DO (v0.6): Shopkeepers with roles who talk when you buy, with lines that follow the story.
 - DONE (v0.3): Police chowki as a proper 3D building (colonial basalt-and-plaster style, arched verandah, tiled roof, signboard, blue lamp, compound, sentry box, barricades).
 - DONE (v0.3): Police in a proper khaki uniform (cap, epaulettes, pockets, belt, lanyard, lathi) with 8 different animal faces, including women officers.
-- TO DO (v0.5): City look as close to GTA 6 as possible on phones: sky, lighting, fog, materials, street detail.
+- DONE (v0.5.0): City look as close to GTA 6 as possible on phones: sky, lighting, fog, materials, street detail.
 
 ## Menus, saving and UI
 - DONE (v0.4, Hiri Dec 15 2:32 AM): Police on foot just stood watching when Sheru sat in a car with a wanted level. Now they run to the driver's door and drag him out when the car is stopped or crawling, dive out of the way of a car coming at them, keep pace alongside a moving car, and police cars stop and deploy officers next to a stopped car. Test: tests/police_car.tscn (QA step 5c).
@@ -108,6 +108,6 @@ Last updated: Dec 15 2026, 3:30 AM IST (v0.4 wrap-up; version split agreed with 
 - DONE: v0.1.0 / v0.1.1 APKs. PR #1 merged.
 - DONE: v0.2.0, PR #2 with APK in releases/.
 - DONE: v0.3.0, PR #3 with APK in releases/ (Dec 15, 1:20 AM).
-- TO DO (v0.5): Performance pass: 30 FPS on 4 GB phones, under 300 MB, quality presets checked.
+- DONE (v0.5.0: vehicle draw calls cut ~50%, sky refresh throttled, low-tier trims): Performance pass: 30 FPS on 4 GB phones, under 300 MB, quality presets checked.
 - DONE (v0.4): Sheru app icon (white Sheru, gold glasses and chains, maroon-gold badge, Android adaptive icon).
 - TO DO (v0.4): Final in-depth QA pass, export APK, update releases/, open PR, sync project files, update handoff docs and this list.

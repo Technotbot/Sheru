@@ -317,6 +317,16 @@ def splash():
     return mix(body, plop)
 
 
+def wave_crash():
+    # a swell slapping the sea wall: low thump, then a hissing sheet of spray falling back
+    d = 2.6
+    n = noise(d)
+    slap = onepole_lp(noise(0.25), 400) * env(int(SR * 0.25), 0.004, 0.12) * 1.6
+    hiss = onepole_lp(hp(n, 900), np.linspace(6000, 1800, len(n))) * env(len(n), 0.08, 1.1, 2.5)
+    rumble = onepole_lp(n, 160) * env(len(n), 0.02, 0.9) * 1.2
+    return reverb(mix(slap, hiss * 0.8, rumble), 0.3, 1.0)
+
+
 def thunder():
     d = 4.5
     n = noise(d)
@@ -563,7 +573,7 @@ def main():
         "step_carpet_0": lambda: step_surface("carpet", 0), "step_carpet_1": lambda: step_surface("carpet", 1),
         "step_wet_0": lambda: step_surface("wet", 0), "step_wet_1": lambda: step_surface("wet", 1),
         "thud_wood": thud_wood, "clang_bin": clang_bin, "thud_box": thud_box,
-        "body_fall": body_fall, "camera_click": camera_click, "car_door": car_door, "shop_bell": shop_bell,
+        "body_fall": body_fall, "wave_crash": wave_crash, "camera_click": camera_click, "car_door": car_door, "shop_bell": shop_bell,
     }
     for name, fn in one.items():
         if want(name):

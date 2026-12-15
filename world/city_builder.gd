@@ -8,6 +8,17 @@ extends RefCounted
 const BUILDING_SHADER := preload("res://shaders/building.gdshader")
 const ROAD_SHADER := preload("res://shaders/road.gdshader")
 const WATER_SHADER := preload("res://shaders/water.gdshader")
+const PAVING_SHADER := preload("res://shaders/paving.gdshader")
+
+## Paving material for open ground, footpaths and promenades (world-space tiles).
+static func paving(base: String, joint: String, tile: Vector2, grime: float = 0.35) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = PAVING_SHADER
+	m.set_shader_parameter("base_color", Color(base))
+	m.set_shader_parameter("joint_color", Color(joint))
+	m.set_shader_parameter("tile", tile)
+	m.set_shader_parameter("grime", grime)
+	return m
 
 var graph: RoadGraph
 var layout: Dictionary
@@ -41,6 +52,7 @@ func build(parent: Node3D, g: RoadGraph, lay: Dictionary, quality: String) -> No
 	_build_blocks()
 	_flush_chunks()
 	_build_landmarks()
+	_build_necklace()
 	_build_anchor_props()
 	_build_sea_link()
 	_build_boundaries()
@@ -75,15 +87,15 @@ func _build_ground() -> void:
 	body.name = "Ground"
 	root.add_child(body)
 	var z := 30.0
-	var step := 50.0
+	var step := 10.0
 	var north := graph.north_z - 60.0
 	var faces := PackedVector3Array()
 	while z > north:
 		var z1 := maxf(z - step, north)
-		var a := Vector3(graph.coast_x(z) - 6.0, 0, z)
+		var a := Vector3(graph.coast_x(z) - 1.0, 0, z)
 		var b := Vector3(graph.east_x(z) + 6.0, 0, z)
 		var c := Vector3(graph.east_x(z1) + 6.0, 0, z1)
-		var d := Vector3(graph.coast_x(z1) - 6.0, 0, z1)
+		var d := Vector3(graph.coast_x(z1) - 1.0, 0, z1)
 		st.set_normal(Vector3.UP)
 		for v in [a, c, b, a, d, c]:  # clockwise from above = front face in Godot
 			st.set_uv(Vector2(v.x, v.z) * 0.1)
@@ -101,11 +113,12 @@ func _build_ground() -> void:
 	body.add_child(cs)
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
-	mi.material_override = MeshKit.mat("#8f8a7c")
+	mi.material_override = paving("#6f6a60", "#5e5a52", Vector2(3.0, 3.0), 0.55)
 	mi.name = "GroundMesh"
 	root.add_child(mi)
 
 func _build_sea() -> void:
+	# far sea: flat (no swell) out to the horizon
 	var sea := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(9000, 14000)
@@ -114,14 +127,70 @@ func _build_sea() -> void:
 	sea.mesh = pm
 	var sm := ShaderMaterial.new()
 	sm.shader = WATER_SHADER
+	sm.set_shader_parameter("amp", 0.0)
 	sea.material_override = sm
-	sea.position = Vector3(900, -0.7, -4200)
+	sea.position = Vector3(900, Ocean.SEA_Y - 0.6, -4200)
 	sea.name = "Sea"
 	sea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(sea)
+	# near sea: a fine grid that follows the camera and carries the swell
+	var near := MeshInstance3D.new()
+	var nm := PlaneMesh.new()
+	nm.size = Vector2(600, 600)
+	var sub := 119 if tree_density >= 0.8 else 79
+	nm.subdivide_width = sub
+	nm.subdivide_depth = sub
+	near.mesh = nm
+	var nmat := ShaderMaterial.new()
+	nmat.shader = WATER_SHADER
+	near.material_override = nmat
+	near.position = Vector3(0, Ocean.SEA_Y, 0)
+	near.name = "SeaNear"
+	near.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	near.set_meta("cell", 600.0 / float(sub + 1))
+	near.extra_cull_margin = 4.0
+	root.add_child(near)
+	_build_surf()
 	# Sea bed far below: anything that falls in the sea is caught by the world's water check.
 	var bed := MeshKit.static_box(root, Vector3(9000, 2, 14000), Vector3(900, -12, -4200))
 	bed.name = "SeaBed"
+
+## Breaking-wave foam strip along the sea wall (UV.x along, UV.y outward).
+func _build_surf() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var z := 20.0
+	var north := graph.north_z - 40.0
+	var along := 0.0
+	const W := 7.0
+	while z > north:
+		var z1 := maxf(z - 10.0, north)
+		var x0 := graph.coast_x(z) - 1.35
+		var x1 := graph.coast_x(z1) - 1.35
+		var seg := Vector2(x1 - x0, z1 - z).length()
+		var y := Ocean.SEA_Y + 0.12
+		var a := Vector3(x0, y, z)
+		var b := Vector3(x0 - W, y, z)
+		var c := Vector3(x1 - W, y, z1)
+		var d := Vector3(x1, y, z1)
+		var ua := Vector2(along, 0.0)
+		var ub := Vector2(along, 1.0)
+		var uc := Vector2(along + seg, 1.0)
+		var ud := Vector2(along + seg, 0.0)
+		for pair: Array in [[a, ua], [c, uc], [b, ub], [a, ua], [d, ud], [c, uc]]:
+			st.set_normal(Vector3.UP)
+			st.set_uv(pair[1])
+			st.add_vertex(pair[0])
+		along += seg
+		z = z1
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://shaders/surf.gdshader")
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.name = "Surf"
+	root.add_child(mi)
 
 func _build_coast_wall() -> void:
 	var st := SurfaceTool.new()
@@ -145,12 +214,12 @@ func _build_coast_wall() -> void:
 		cs.position = mid + Vector3(0, 0.7, 0)
 		cs.rotation.y = ang
 		body.add_child(cs)
-		_add_box_to(st, mid + Vector3(0, 0.45, 0), Vector3(0.7, 0.9, length), ang)
+		_add_box_to(st, mid + Vector3(0, -0.8, 0), Vector3(0.7, 3.4, length), ang)   # down into the sea
 		# promenade paving between wall and coastal road
 		z = z1
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
-	mi.material_override = MeshKit.mat("#b9b3a5")
+	mi.material_override = MeshKit.mat("#8e877a")
 	mi.name = "CoastWallMesh"
 	root.add_child(mi)
 	# Promenade strip (Marine Drive / Worli style) as a paved quad band
@@ -169,7 +238,7 @@ func _build_coast_wall() -> void:
 		z = z2
 	var pmi := MeshInstance3D.new()
 	pmi.mesh = pst.commit()
-	pmi.material_override = MeshKit.mat("#c8bfae")
+	pmi.material_override = paving("#8a8174", "#57524a", Vector2(0.5, 0.5), 0.4)
 	pmi.name = "Promenade"
 	root.add_child(pmi)
 
@@ -208,7 +277,7 @@ func _build_roads() -> void:
 		var key := _chunk_key((pa + pb) * 0.5)
 		var left := Vector3(dir.z, 0, -dir.x)
 		var art := 1.0 if w > 12.0 else 0.0
-		var y := 0.02
+		var y := 0.045
 		var st := _road_st(key)
 		var l0 := s + left * w * 0.5 + Vector3.UP * y
 		var r0 := s - left * w * 0.5 + Vector3.UP * y
@@ -223,10 +292,10 @@ func _build_roads() -> void:
 		for side: float in [1.0, -1.0]:
 			var inner := w * 0.5
 			var outer := w * 0.5 + sw
-			var a0 := pa + dir * (trim_a - sw) + left * side * inner + Vector3.UP * 0.05
-			var a1 := pa + dir * (trim_a - sw) + left * side * outer + Vector3.UP * 0.05
-			var b1 := pb - dir * (trim_b - sw) + left * side * outer + Vector3.UP * 0.05
-			var b0 := pb - dir * (trim_b - sw) + left * side * inner + Vector3.UP * 0.05
+			var a0 := pa + dir * (trim_a - sw) + left * side * inner + Vector3.UP * 0.09
+			var a1 := pa + dir * (trim_a - sw) + left * side * outer + Vector3.UP * 0.09
+			var b1 := pb - dir * (trim_b - sw) + left * side * outer + Vector3.UP * 0.09
+			var b0 := pb - dir * (trim_b - sw) + left * side * inner + Vector3.UP * 0.09
 			_quad_uv(ws, a0, a1, b1, b0, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Color.WHITE)
 		# trees along arterials
 		if art > 0.5 and length > 60.0:
@@ -242,7 +311,7 @@ func _build_roads() -> void:
 		var nw := graph.node_width(i)
 		var st2 := _road_st(_chunk_key(p))
 		var h := nw * 0.5
-		var y2 := 0.02
+		var y2 := 0.055
 		_quad_uv(st2, p + Vector3(-h, y2, -h), p + Vector3(h, y2, -h), p + Vector3(h, y2, h), p + Vector3(-h, y2, h),
 			Vector2(0, 0.35), Vector2(0, 0.35), Vector2(0, 0.35), Vector2(0, 0.35), Color(0, 0, 0))
 	var road_mat := ShaderMaterial.new()
@@ -257,7 +326,7 @@ func _build_roads() -> void:
 		mi.visibility_range_end = vis_range + 400.0
 		mi.name = "Roads_%d_%d" % [key.x, key.y]
 		root.add_child(mi)
-	var walk_mat := MeshKit.mat("#a8a294")
+	var walk_mat := paving("#7d776c", "#4f4b45", Vector2(0.4, 0.4), 0.45)
 	for key in walk_surfaces.keys():
 		var mi2 := MeshInstance3D.new()
 		var st4: SurfaceTool = walk_surfaces[key]
@@ -284,7 +353,7 @@ func _quad_uv(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, u
 
 func _chunk(key: Vector2i) -> Dictionary:
 	if not chunks.has(key):
-		chunks[key] = {"buildings": [], "tanks": [], "trees": [], "boxes": []}
+		chunks[key] = {"buildings": [], "tanks": [], "trees": [], "boxes": [], "hoardings": []}
 	return chunks[key]
 
 func _road_half(col_index: int, is_row: bool) -> float:
@@ -355,13 +424,41 @@ func _fill_block(rect: Rect2) -> void:
 				fp = fp.grow(-fp.size.x * 0.12)
 			var col := Color(str(palette[rng.randi() % palette.size()]))
 			col = col.lerp(Color(0.5, 0.5, 0.5), rng.randf_range(0.0, 0.15))
-			_add_building(Vector3(c.x, 0, c.y), Vector3(fp.size.x, h, fp.size.y), col)
+			var style := 0 if h > 40.0 else _pick_style(zone.get("styles", {}), h)
+			_add_building(Vector3(c.x, 0, c.y), Vector3(fp.size.x, h, fp.size.y), col, style)
 
-func _add_building(base: Vector3, size: Vector3, col: Color) -> void:
+const STYLE_IDS := {"modern": 0, "deco": 1, "chawl": 2, "basti": 3}
+
+## Facade style from the zone's weights (data/zones.json "styles"). Basti
+## homes are only ever low-rise.
+func _pick_style(weights: Dictionary, h: float) -> int:
+	if weights.is_empty():
+		return 1
+	var total := 0.0
+	for k: String in weights.keys():
+		if k == "basti" and h > 12.0:
+			continue
+		total += float(weights[k])
+	var r := rng.randf() * total
+	for k: String in weights.keys():
+		if k == "basti" and h > 12.0:
+			continue
+		r -= float(weights[k])
+		if r <= 0.0:
+			return int(STYLE_IDS.get(k, 1))
+	return 1
+
+func _add_building(base: Vector3, size: Vector3, col: Color, style: int = 1) -> void:
 	var ch := _chunk(_chunk_key(base))
-	ch["buildings"].append([base, size, col])
+	ch["buildings"].append([base, size, col, style])
 	ch["boxes"].append([base + Vector3(0, size.y * 0.5, 0), size])
 	building_count += 1
+	if size.y > 11.0 and size.y < 36.0 and minf(size.x, size.z) > 14.0 and rng.randf() < (0.08 if tree_density < 0.5 else 0.16):
+		# rooftop hoarding facing the longer side's street
+		var face_x := size.x < size.z
+		var off := (Vector3(size.x * 0.5 - 1.0, 0, 0) if face_x else Vector3(0, 0, size.z * 0.5 - 1.0)) * (1.0 if rng.randf() < 0.5 else -1.0)
+		var yaw := (PI * 0.5 if off.x > 0.0 else -PI * 0.5) if face_x else (0.0 if off.z > 0.0 else PI)
+		ch["hoardings"].append([base + off + Vector3(0, size.y, 0), yaw, rng.randf() * 100.0])
 	if size.y < 32.0 and rng.randf() < 0.35:
 		var tp := base + Vector3(rng.randf_range(-size.x, size.x) * 0.3, size.y, rng.randf_range(-size.z, size.z) * 0.3)
 		ch["tanks"].append(tp)
@@ -411,7 +508,7 @@ func _flush_chunks() -> void:
 				var t := Transform3D(Basis.from_scale(size), base + Vector3(0, size.y * 0.5, 0))
 				mm.set_instance_transform(i, t)
 				mm.set_instance_color(i, bl[i][2])
-				mm.set_instance_custom_data(i, Color(size.x, size.y, size.z, 0))
+				mm.set_instance_custom_data(i, Color(size.x, size.y, size.z, float(bl[i][3]) if bl[i].size() > 3 else 1.0))
 			var mmi := MultiMeshInstance3D.new()
 			mmi.multimesh = mm
 			mmi.material_override = bmat
@@ -419,6 +516,9 @@ func _flush_chunks() -> void:
 			mmi.visibility_range_end_margin = 60.0
 			mmi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 			holder.add_child(mmi)
+		var hd: Array = ch["hoardings"]
+		if hd.size() > 0:
+			_flush_hoardings(holder, hd)
 		var tk: Array = ch["tanks"]
 		if tk.size() > 0:
 			var mm2 := MultiMesh.new()
@@ -479,9 +579,28 @@ func _build_landmarks() -> void:
 		match str(lm["type"]):
 			"station":
 				var sz := Vector3(rect.size.x * 0.9, 14, rect.size.y * 0.6)
-				MeshKit.box(n, sz, Vector3(0, 7, 0), col)
-				MeshKit.box(n, Vector3(sz.x * 0.3, 8, sz.z * 0.3), Vector3(0, 18, 0), col)
-				MeshKit.sphere(n, sz.z * 0.14, Vector3(0, 22, 0), "#8a6a40")
+				# heritage terminus (inspired by Mumbai's Gothic stations, not a copy):
+				# stone block, arcade of pointed arches, gables, clock tower and dome
+				_facade_box(n, sz, Vector3(0, 0, 0), Color(col), 1)
+				for i in int(sz.x / 7.0):
+					var ax := -sz.x * 0.5 + 3.5 + i * 7.0
+					for face2: float in [1.0, -1.0]:
+						MeshKit.box(n, Vector3(4.2, 5.2, 0.4), Vector3(ax, 2.6, face2 * (sz.z * 0.5 + 0.05)), "#2a2018")
+						MeshKit.box(n, Vector3(2.6, 1.2, 0.42), Vector3(ax, 5.6, face2 * (sz.z * 0.5 + 0.05)), "#2a2018")
+						MeshKit.box(n, Vector3(0.9, 9.0, 0.9), Vector3(ax + 3.5, 4.5, face2 * (sz.z * 0.5 + 0.3)), "#8a7a62")
+				MeshKit.box(n, Vector3(sz.x + 1.0, 0.8, sz.z + 1.0), Vector3(0, 14.2, 0), "#6e5a44")
+				for gx: float in [-0.33, 0.0, 0.33]:
+					var gable := MeshKit.box(n, Vector3(9, 9, 0.8), Vector3(sz.x * gx, 15.5, sz.z * 0.5), col)
+					gable.rotation.z = PI * 0.25
+				_facade_box(n, Vector3(sz.x * 0.22, 12, sz.z * 0.3), Vector3(0, 14, 0), Color(col).darkened(0.08), 1)
+				MeshKit.sphere(n, sz.z * 0.13, Vector3(0, 27.5, 0), "#5f7a62", Vector3(1, 1.25, 1))
+				MeshKit.cyl(n, 0.25, 4.0, Vector3(0, 33.5, 0), "#c9a040", 0.05, 6)
+				for face3: float in [1.0, -1.0]:
+					var clock := MeshKit.cyl(n, 2.2, 0.3, Vector3(0, 21.5, face3 * (sz.z * 0.15 + 0.12)), "#f4ecd8", 2.2, 24)
+					clock.rotation.x = PI * 0.5
+					clock.material_override = MeshKit.mat("#f4ecd8", true, 0.4)
+					var hand := MeshKit.box(n, Vector3(0.18, 1.6, 0.1), Vector3(0, 22.1, face3 * (sz.z * 0.15 + 0.3)), "#1a1a1a")
+					hand.rotation.z = 0.6
 				MeshKit.box(n, Vector3(sz.x * 0.8, 0.6, 4), Vector3(0, 4.2, sz.z * 0.5 + 2), "#6a5a48")
 				for face: float in [1.0, -1.0]:
 					var st := MeshKit.label(n, str(lm["label"]).to_upper(), Vector3(0, 11.0, face * (sz.z * 0.5 + 0.06)), 150, Color(1, 0.95, 0.8))
@@ -506,8 +625,7 @@ func _build_landmarks() -> void:
 				for i in 3:
 					var h := 70.0 + i * 18.0
 					var p := Vector3((i - 1) * rect.size.x * 0.3, h * 0.5, (i % 2) * 20.0 - 10.0)
-					var t := MeshKit.box(n, Vector3(36, h, 36), p, col)
-					t.material_override = MeshKit.mat(col, false, 0.2)
+					_facade_box(n, Vector3(36, h, 36), p - Vector3(0, h * 0.5, 0), Color(col), 0)
 					_static(n, Vector3(36, h, 36), p)
 			"market":
 				var cols := ["#c0392b", "#e67e22", "#2980b9", "#27ae60", "#8e44ad"]
@@ -516,6 +634,132 @@ func _build_landmarks() -> void:
 					_stall(n, p2, str(cols[i % cols.size()]))
 			_:
 				pass
+
+## Marine Drive's "Queen's Necklace": curved lamp posts along the promenade
+## every 28 m, sodium heads that glow at night and warm pools on the paving.
+func _build_necklace() -> void:
+	var xs_post: Array = []
+	var xs_head: Array = []
+	var xs_pool: Array = []
+	var z := 10.0
+	var north := graph.north_z - 30.0
+	while z > north:
+		var cx := graph.coast_x(z)
+		var p := Vector3(cx + 26.5, 0.0, z)
+		var yaw := atan2(-1.0, 0.0)   # arm reaches over the road side
+		xs_post.append(Transform3D(Basis(), p + Vector3(0, 4.5, 0)))
+		xs_head.append(Transform3D(Basis(), p + Vector3(-1.4, 8.7, 0)))
+		xs_pool.append(Transform3D(Basis().scaled(Vector3(15, 1, 15)), p + Vector3(-1.2, 0.12, 0)))
+		z -= 28.0
+	var post := CylinderMesh.new()
+	post.top_radius = 0.08
+	post.bottom_radius = 0.14
+	post.height = 9.0
+	post.radial_segments = 6
+	post.material = MeshKit.mat("#3c4046")
+	var arm := BoxMesh.new()
+	arm.size = Vector3(1.6, 0.08, 0.08)
+	var head := BoxMesh.new()
+	head.size = Vector3(0.9, 0.22, 0.4)
+	var hm := ShaderMaterial.new()
+	hm.shader = preload("res://shaders/lamp_head.gdshader")
+	head.material = hm
+	var pool := PlaneMesh.new()
+	pool.size = Vector2(1, 1)
+	var pm := ShaderMaterial.new()
+	pm.shader = preload("res://shaders/light_pool.gdshader")
+	pool.material = pm
+	var holder := Node3D.new()
+	holder.name = "Necklace"
+	root.add_child(holder)
+	for spec: Array in [[post, xs_post, true], [head, xs_head, false], [pool, xs_pool, false]]:
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = spec[0]
+		var xs: Array = spec[1]
+		mm.instance_count = xs.size()
+		for i in xs.size():
+			mm.set_instance_transform(i, xs[i])
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if spec[2] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		holder.add_child(mmi)
+	# arms (post top to head)
+	var mma := MultiMesh.new()
+	mma.transform_format = MultiMesh.TRANSFORM_3D
+	arm.material = post.material
+	mma.mesh = arm
+	mma.instance_count = xs_post.size()
+	for i in xs_post.size():
+		var t: Transform3D = xs_post[i]
+		mma.set_instance_transform(i, Transform3D(Basis(), t.origin + Vector3(-0.75, 4.4, 0)))
+	var mmia := MultiMeshInstance3D.new()
+	mmia.multimesh = mma
+	holder.add_child(mmia)
+
+var _hoard_mat: ShaderMaterial
+
+func _flush_hoardings(holder: Node3D, hd: Array) -> void:
+	if _hoard_mat == null:
+		_hoard_mat = ShaderMaterial.new()
+		_hoard_mat.shader = preload("res://shaders/hoarding.gdshader")
+	var panel := QuadMesh.new()
+	panel.size = Vector2(12.0, 5.0)
+	var frame := BoxMesh.new()
+	frame.size = Vector3(12.4, 5.4, 0.3)
+	frame.material = MeshKit.mat("#2b2d30")
+	var leg := BoxMesh.new()
+	leg.size = Vector3(0.25, 2.6, 0.25)
+	leg.material = frame.material
+	var mp := MultiMesh.new()
+	mp.transform_format = MultiMesh.TRANSFORM_3D
+	mp.use_custom_data = true
+	mp.mesh = panel
+	mp.instance_count = hd.size()
+	var mf := MultiMesh.new()
+	mf.transform_format = MultiMesh.TRANSFORM_3D
+	mf.mesh = frame
+	mf.instance_count = hd.size()
+	var ml := MultiMesh.new()
+	ml.transform_format = MultiMesh.TRANSFORM_3D
+	ml.mesh = leg
+	ml.instance_count = hd.size() * 3
+	for i in hd.size():
+		var b := Basis(Vector3.UP, float(hd[i][1]))
+		var o: Vector3 = hd[i][0]
+		var centre := o + Vector3(0, 2.6 + 2.7, 0)
+		mf.set_instance_transform(i, Transform3D(b, centre))
+		mp.set_instance_transform(i, Transform3D(b, centre + b.z * 0.16))
+		mp.set_instance_custom_data(i, Color(float(hd[i][2]), 0, 0, 0))
+		for k in 3:
+			ml.set_instance_transform(i * 3 + k, Transform3D(b, o + b.x * (k - 1) * 5.0 + Vector3(0, 1.3, 0)))
+	for spec: Array in [[mp, _hoard_mat], [mf, null], [ml, null]]:
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = spec[0]
+		if spec[1]:
+			mmi.material_override = spec[1]
+		mmi.visibility_range_end = vis_range
+		holder.add_child(mmi)
+
+## One block drawn with the procedural facade shader (base at pos, size in m).
+func _facade_box(parent: Node3D, size: Vector3, pos: Vector3, col: Color, style: int) -> void:
+	var cube := BoxMesh.new()
+	cube.size = Vector3.ONE
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.use_custom_data = true
+	mm.mesh = cube
+	mm.instance_count = 1
+	mm.set_instance_transform(0, Transform3D(Basis.from_scale(size), pos + Vector3(0, size.y * 0.5, 0)))
+	mm.set_instance_color(0, col)
+	mm.set_instance_custom_data(0, Color(size.x, size.y, size.z, float(style)))
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	var m := ShaderMaterial.new()
+	m.shader = BUILDING_SHADER
+	mmi.material_override = m
+	parent.add_child(mmi)
 
 func _static(parent: Node3D, size: Vector3, pos: Vector3) -> void:
 	MeshKit.static_box(parent, size, pos)

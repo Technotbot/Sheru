@@ -185,7 +185,7 @@ static func build_rusty_taxi(parent: Node3D, pos: Vector3) -> Node3D:
 	var holder := Node3D.new()
 	parent.add_child(holder)
 	holder.position = pos  # local to parent
-	VehicleModel.build(holder, "taxi", {"taxi": true, "roof_color": "#9a7a2a"}, "#4a3a2a", Vector3(1.6, 1.5, 3.7))
+	VehicleModel.build(holder, "taxi", {"taxi": true, "roof_color": "#9a7a2a", "variant": "taxi_kaalipeeli", "grime": 0.55}, "#4a3a2a", Vector3(1.6, 1.5, 3.7))
 	holder.rotation.y = 0.6
 	var plate := MeshKit.label(holder, "47", Vector3(0, 0.6, -1.9), 70, Color(1, 1, 1))
 	plate.billboard = BaseMaterial3D.BILLBOARD_DISABLED
