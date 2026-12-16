@@ -145,7 +145,7 @@ func _show_credits() -> void:
 	menu_root.add_child(box)
 	var v := VBoxContainer.new()
 	box.add_child(v)
-	var l := UIKit.label("SHERU BHAI: MUMBAI ORIGINS\n\nOriginal game built with Godot Engine (MIT licence).\nCharacters based on the Sheru Bhai reels (licence pending).\nCity, story missions, code: original work.\n\nGodot Engine: godotengine.org/license", 22)
+	var l := UIKit.label("SHERU BHAI: MUMBAI ORIGINS\n\nOriginal game built with Godot Engine (MIT licence).\nCharacters based on the Sheru Bhai reels (licence pending).\nCity, story missions, code: original work.\nMap data © OpenStreetMap contributors, ODbL.\n\nGodot Engine: godotengine.org/license", 22)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
 	v.add_child(l)
 	v.add_child(UIKit.button("Wapas", box.queue_free))
