@@ -1,0 +1,479 @@
+{
+  "id": "M21",
+  "order": 21,
+  "chapter": 3,
+  "episode": 21,
+  "title": "Pehli Boli",
+  "requires": [
+    "M20"
+  ],
+  "start_anchor": "BOLI_HALL_EXT",
+  "question": "Kya gully ka paisa sheher ki boli jeet sakta hai?",
+  "recap": "{bhainsa} zameen par. Jeb mein mehnat ki kamaai. Aaj pehli baar Sone Ki Boli mein {sheru} ka naam pukaara jayega.",
+  "oneliner": "Haar us din hoti hai jab aadmi kursi chhod ke bhaag jaaye. Main wahin khada tha.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "BOLI_HALL_EXT"
+    }
+  ],
+  "rewards": {
+    "cash": 500,
+    "contacts": [
+      "boli_master"
+    ],
+    "flags": [
+      "first_boli_lost",
+      "saw_meera_with_fox"
+    ],
+    "standing": {
+      "gold_circle": -15
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 21.5
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "BOLI_HALL_CAR",
+          "face_anchor": "BOLI_HALL_EXT"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "BOLI_HALL_CAR",
+          "offset": [
+            2.2,
+            1.4
+          ],
+          "face": "BOLI_HALL_EXT"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "BOLI_HALL_CAR",
+          "offset": [
+            -2.0,
+            1.2
+          ],
+          "face": "BOLI_HALL_EXT"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "BOLI_HALL_EXT",
+            "dist": 10,
+            "height": 2.4,
+            "yaw": 0.5
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Bhai, andar sab crorepati baithe hain... mera toh haath kaanp raha hai!",
+            "mood": "surprised"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Paanch lakh hain. Izzat se kam nahi, aur kisi ki bheekh nahi.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "{sandu} aur {panther} ke saath Sone Ki Boli ke gate par chalo"
+    },
+    {
+      "type": "goto",
+      "anchor": "BOLI_HALL_EXT",
+      "radius": 3.5,
+      "on_foot": true,
+      "escort": [
+        "sandu",
+        "panther"
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "fade": "out",
+          "fade_time": 0.4
+        },
+        {
+          "teleport": "player",
+          "anchor": "AUCTION_SEAT_SHERU",
+          "face_anchor": "AUCTION_LOT"
+        },
+        {
+          "teleport": "sandu",
+          "anchor": "AUCTION_SANDU",
+          "face_anchor": "AUCTION_LOT"
+        },
+        {
+          "teleport": "panther",
+          "anchor": "AUCTION_PANTHER",
+          "face_anchor": "AUCTION_LOT"
+        },
+        {
+          "spawn": "boli_master",
+          "anchor": "AUCTION_HOST",
+          "face": "AUCTION_SEAT_SHERU"
+        },
+        {
+          "spawn": "fox_seth",
+          "anchor": "AUCTION_FOX",
+          "pose": "sit",
+          "face": "AUCTION_STAGE_VIEW"
+        },
+        {
+          "spawn": "meera",
+          "anchor": "AUCTION_MEERA",
+          "pose": "sit",
+          "face": "AUCTION_STAGE_VIEW"
+        },
+        {
+          "spawn": "kala_don",
+          "anchor": "AUCTION_KALA",
+          "pose": "sit",
+          "face": "AUCTION_STAGE_VIEW"
+        },
+        {
+          "fade": "in",
+          "fade_time": 0.5
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "AUCTION_STAGE_VIEW",
+            "dist": 14,
+            "height": 3.5,
+            "yaw": 3.14
+          },
+          "line": {
+            "speaker": "boli_master",
+            "text": "Agla lot — Lot Athrah! Dharavi aur Mahim ke saat godown leases!",
+            "mood": "smug"
+          }
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "fox_seth",
+            "b": "meera"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ],
+          "line": {
+            "speaker": "fox_seth",
+            "text": "Look who walked in, {meera} darling... sadak ka sher aaj cheque leke aaya hai.",
+            "mood": "smug",
+            "gesture": "lean_in"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "meera"
+          },
+          "line": {
+            "speaker": "meera",
+            "text": "Boli sab ke liye khuli hai, {fox_seth}. Dekhte hain.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Chupchaap baitho. Boli mein awaaz nahi, dum bolta hai.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "boli",
+      "mode": "v2",
+      "lot_title": "Lot 18 — Dharavi & Mahim Godown Leases",
+      "starting_bid": "₹5 Lakh",
+      "outcome": "loss",
+      "pose": "sit",
+      "crowd_anchor": "AUCTION_STAGE_VIEW",
+      "bidders": [
+        "fox_seth",
+        "kala_don"
+      ],
+      "rounds": [
+        {
+          "rival": "fox_seth",
+          "rival_line": "Chalo shuruwat karte hain — Das lakh.",
+          "rival_personality": "posh_shark",
+          "prompt": "Pehli boli lagao:",
+          "options": [
+            "Pandra lakh.",
+            "Bees lakh. Cash tayyar hai.",
+            "(seedhi nazar se Fox ko dekho) Pandra lakh."
+          ],
+          "bluff_indices": [
+            2
+          ],
+          "reactions": [
+            {
+              "speaker": "boli_master",
+              "text": "Pandra lakh! Naya naam aaya hai — {sheru}!"
+            },
+            {
+              "speaker": "sandu",
+              "text": "(Dheere se) Bhai poori jama-poonji daal rahe ho!"
+            },
+            {
+              "speaker": "meera",
+              "text": "({meera} dheere se apni diary mein kuch likhti hai...)"
+            }
+          ]
+        },
+        {
+          "rival": "kala_don",
+          "rival_line": "Bachchon ka khel band karo. Teess lakh.",
+          "rival_personality": "ice_cold",
+          "prompt": "{kala_don} ko jawab do:",
+          "options": [
+            "Pachchees lakh nahi... paanch lakh upar. Paintis lakh.",
+            "Chaalis lakh. Haath peeche nahi hatega.",
+            "[BLUFF] Pachaas lakh — poori gully saath khadi hai."
+          ],
+          "bluff_indices": [
+            2
+          ],
+          "reactions": [
+            {
+              "speaker": "kala_don",
+              "text": "Himmat achi hai. Jeb kamzor lagti hai."
+            },
+            {
+              "speaker": "crowd",
+              "text": "Chaalis lakh! Yeh ladka rukega nahi!"
+            },
+            {
+              "speaker": "fox_seth",
+              "text": "Hmm... bluffing with empty pockets? Charming, darling."
+            }
+          ]
+        },
+        {
+          "rival": "fox_seth",
+          "rival_line": "Cute effort! Ek crore. Ab pocket check kar lo.",
+          "rival_personality": "posh_shark",
+          "prompt": "Aakhri dum lagao (Bluff ya Seedhi Boli):",
+          "options": [
+            "[BLUFF] Ek crore paanch lakh. Baki kal subah.",
+            "[BLUFF] Do crore. Likh lo.",
+            "Mere paas sirf itna hi tha. Par boli abhi khatam nahi."
+          ],
+          "bluff_indices": [
+            0,
+            1
+          ],
+          "reactions": [
+            {
+              "speaker": "fox_seth",
+              "text": "Kal subah? Yahan udhaar nahi chalta! Paanch crore!"
+            },
+            {
+              "speaker": "fox_seth",
+              "text": "Do crore? Proof dikhao! ...Paanch crore! Hammer maar, Boli Baba!"
+            },
+            {
+              "speaker": "fox_seth",
+              "text": "Exactly. Paanch crore! Sold to Gold Circle!"
+            }
+          ]
+        },
+        {
+          "rival": "boli_master",
+          "rival_line": "Paanch crore! Sold to {fox_seth}! ...Maaf karna, {sheru} bhai.",
+          "rival_personality": "host",
+          "prompt": "Sab dekh rahe hain — kaise baahar jaoge?",
+          "options": [
+            "Aaj ka din tera tha, {fox_seth}. Agli baar seat meri hogi.",
+            "(chupchaap khade hokar {meera} ki taraf dekho)",
+            "Chashma utar ke baat karne ka waqt jaldi aayega."
+          ],
+          "reactions": [
+            {
+              "speaker": "fox_seth",
+              "text": "Jab paise kama lo, tab aana, darling."
+            },
+            {
+              "speaker": "meera",
+              "text": "({meera} kuch nahi kehti... bas nazar jhuka leti hai.)"
+            },
+            {
+              "speaker": "kala_don",
+              "text": "Interesting ladka hai."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "fade": "out",
+          "fade_time": 0.4
+        },
+        {
+          "despawn": "fox_seth"
+        },
+        {
+          "despawn": "meera"
+        },
+        {
+          "despawn": "kala_don"
+        },
+        {
+          "despawn": "boli_master"
+        },
+        {
+          "teleport": "player",
+          "anchor": "BOLI_HALL_EXT",
+          "face_anchor": "BOLI_HALL_CAR"
+        },
+        {
+          "teleport": "sandu",
+          "anchor": "BOLI_HALL_EXT",
+          "offset": [
+            2.0,
+            1.2
+          ],
+          "face": "player"
+        },
+        {
+          "teleport": "panther",
+          "anchor": "BOLI_HALL_EXT",
+          "offset": [
+            -2.0,
+            1.2
+          ],
+          "face": "player"
+        },
+        {
+          "fade": "in",
+          "fade_time": 0.5
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Bhai... woh {meera} bhabhi... {fox_seth} ke saath baithi thi?! Aur sab humein dekh ke hass rahe the!",
+            "mood": "angry"
+          }
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Hansne de. Aaj haar likhi thi. Kal ki tarikh hum likhenge.",
+            "mood": "calm",
+            "gesture": "point"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "sandu"
+        },
+        {
+          "despawn": "panther"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "meera_st",
+          "cast": "meera",
+          "anchor": "FOX_OFFICE_DESK"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "meera_st"
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Der raat. Khali BKC office. {meera} {fox_seth} ke desk ki file chupke se phone mein utaar rahi hai.)"
+          },
+          "time": 3.0,
+          "do": [
+            {
+              "despawn": "meera_st"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Agla Episode: Kaanch Ke Peechhe",
+    "BKC tower mein raat ka chhaapa",
+    "\"Sone Ki Boli mein jo dikha, woh poora sach nahi tha\""
+  ]
+}

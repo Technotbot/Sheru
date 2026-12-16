@@ -1,0 +1,376 @@
+{
+  "id": "M18",
+  "order": 18,
+  "chapter": 3,
+  "episode": 18,
+  "title": "Mazgaon Ka Doodh, Loha Ka Tax",
+  "requires": [
+    "M17"
+  ],
+  "start_anchor": "DADAR_TEA_STALL",
+  "question": "{bhainsa} ka dairy adda kahan hai?",
+  "recap": "{sheru} ne {fox_seth} ka deal thukra diya. BKC ke kaanch toote, ab baari Mazgaon ke lohe ki hai.",
+  "oneliner": "Doodh mein paani milane walon ko chai ki keemat kya pata.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "DADAR_TEA_STALL"
+    }
+  ],
+  "rewards": {
+    "cash": 1400,
+    "contacts": [
+      "bhainsa"
+    ],
+    "flags": [
+      "met_bhainsa",
+      "mazgaon_route_open"
+    ],
+    "standing": {
+      "iron_horns": -15,
+      "neighbourhood": 10
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 7.5
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "DADAR_TEA_STALL",
+          "face_anchor": "DADAR_STATION"
+        },
+        {
+          "spawn": "asha_tai",
+          "anchor": "DADAR_TEA_STALL",
+          "offset": [
+            1.6,
+            0.8
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "DADAR_TEA_STALL",
+          "offset": [
+            -1.8,
+            1.2
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "medium",
+            "a": "asha_tai"
+          },
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Subah se ek balti doodh nahi aaya, {sheru}! Mazgaon dairy ke paas hara jhanda gaad diya kisi ne.",
+            "mood": "angry",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Iron Horns ka ilaaqa hai bhai — {bhainsa} khud hafta vasool raha hai! Hamara tempo bhi rokh rakha hai.",
+            "mood": "sad"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Tai ki chai nahi rukegi. Tempo lekar aate hain.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "asha_tai"
+        },
+        {
+          "follow": "sandu"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "DADAR_TEA_STALL"
+    },
+    {
+      "type": "objective",
+      "text": "Mazgaon mein {bhainsa} ke Dairy Yard jao"
+    },
+    {
+      "type": "goto",
+      "anchor": "BHAINSA_DAIRY_GATE",
+      "radius": 12.0,
+      "stop": true
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "idle": "sandu"
+        },
+        {
+          "vehicle": "supply_van",
+          "class": "van",
+          "color": "#e8dfd0",
+          "anchor": "BHAINSA_DAIRY_YARD"
+        },
+        {
+          "spawn": "bhainsa",
+          "anchor": "BHAINSA_MILK_CRATES_2",
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "establishing",
+            "anchor": "BHAINSA_DAIRY_YARD"
+          },
+          "line": {
+            "speaker": "bhainsa",
+            "text": "BKC mein hawa bhar ke aaya hai? Yeh Mazgaon hai — yahan seengh chalta hai, sher nahi!",
+            "mood": "smug",
+            "gesture": "open_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Doodh aur tempo chhod de. Aaj sirf darwaza todne aaya hoon.",
+            "mood": "calm",
+            "gesture": "point"
+          }
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "BHAINSA_DAIRY_GATE"
+    },
+    {
+      "type": "objective",
+      "text": "Iron Horns ke ladkon ko Dairy Yard se bhagao"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_iron_horns_0",
+          "anchor": "BHAINSA_MILK_CRATES_1",
+          "count": 2,
+          "health": 85,
+          "damage": 12
+        },
+        {
+          "cast": "gang_iron_horns_1",
+          "anchor": "BHAINSA_DAIRY_YARD",
+          "count": 2,
+          "health": 90,
+          "damage": 13
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Yard mein band supply crates aur chabiyan jama karo"
+    },
+    {
+      "type": "collect",
+      "anchors": [
+        "BHAINSA_MILK_CRATES_1",
+        "BHAINSA_MILK_CRATES_2"
+      ],
+      "prompt": "E: Supply crate kholo",
+      "lines": {
+        "BHAINSA_MILK_CRATES_1": "Taala tod diya! Saaman sahi salamat hai.",
+        "BHAINSA_MILK_CRATES_2": "Tempo ki chabi bhi mil gayi!"
+      }
+    },
+    {
+      "type": "objective",
+      "text": "Dairy ka loha gate dhakel ke kholo!"
+    },
+    {
+      "type": "mash",
+      "presses": 18,
+      "time": 8.0,
+      "drain": 1.2,
+      "text": "Loha Gate Kholo!"
+    },
+    {
+      "type": "objective",
+      "text": "Supply tempo chalakar Dadar Chai Stall par le jao"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "supply_van"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "sandu",
+          "in": "supply_van"
+        }
+      ]
+    },
+    {
+      "type": "watch",
+      "vehicle": "supply_van"
+    },
+    {
+      "type": "goto",
+      "anchor": "DADAR_TEA_STALL",
+      "radius": 14.0,
+      "in_vehicle": "supply_van",
+      "stop": true
+    },
+    {
+      "type": "watch",
+      "clear": true
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "sandu",
+          "from": "supply_van"
+        },
+        {
+          "spawn": "asha_tai",
+          "anchor": "DADAR_TEA_STALL",
+          "offset": [
+            1.6,
+            0.8
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "asha_tai"
+          },
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Shabash beta! Garma-garam chai charha di hai, peele!",
+            "mood": "happy",
+            "gesture": "hand_heart"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Tai ke haath ki chai ke liye main dus baar Mazgaon chala jaaun!",
+            "mood": "happy"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "asha_tai"
+        },
+        {
+          "despawn": "sandu"
+        },
+        {
+          "despawn": "bhainsa"
+        },
+        {
+          "despawn": "supply_van"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "bhainsa_s",
+          "cast": "bhainsa",
+          "anchor": "BHAINSA_DAIRY_YARD"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "bhainsa_s"
+          },
+          "line": {
+            "speaker": "bhainsa",
+            "text": "Aaj sirf tempo le gaya hai, {sheru}. Kal poora yard tere ghar ke bahar launga.",
+            "mood": "angry"
+          },
+          "do": [
+            {
+              "despawn": "bhainsa_s"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Agla Episode: Gold Circle Ka Jaal",
+    "Matunga mein {raja} ki khabar",
+    "\"{fox_seth} ka asli hisaab kahan likha hai?\""
+  ]
+}

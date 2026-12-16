@@ -1,0 +1,401 @@
+{
+  "id": "M24",
+  "order": 24,
+  "chapter": 3,
+  "episode": 24,
+  "title": "Sheher Ka Naya Hisaab",
+  "requires": [
+    "M23"
+  ],
+  "start_anchor": "MAHIM_GARAGE",
+  "question": "Dharavi se BKC tak — ab kiski baari?",
+  "recap": "{kala_don} ne {sultan} ka phone uthaya aur {panther} se poocha: \"Tu us raat wahan tha na?\" Poori gang hili hui hai.",
+  "oneliner": "Gully jeet li, Boli dekh li — ab poora sheher hisaab dega.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "MAHIM_GARAGE"
+    }
+  ],
+  "rewards": {
+    "cash": 3500,
+    "flags": [
+      "chapter3_done",
+      "city_player"
+    ],
+    "chapter": 4,
+    "story_month": 6,
+    "standing": {
+      "gold_circle": -20,
+      "iron_horns": -15,
+      "neighbourhood": 25
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 22.0
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "MAHIM_GARAGE",
+          "face_anchor": "MAHIM_DHABA"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            2.0,
+            1.2
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "raja",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            -2.0,
+            1.4
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "sheru_sedan",
+          "class": "sedan",
+          "color": "#f4f1e8",
+          "anchor": "GARAGE_JOB_CAR"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "MAHIM_GARAGE",
+            "dist": 10,
+            "height": 2.4,
+            "yaw": 0.4
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "{fox_seth} aur {bhainsa} ne saath mein hamla bola hai — aaj safed panja ko jad se ukhaadne aaye hain!",
+            "mood": "angry",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Chalo. Pehle apna ghar bachao, phir BKC mein jhanda gaadenge.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "MAHIM_GARAGE"
+    },
+    {
+      "type": "objective",
+      "text": "Mahim Garage ke bahar Gold Circle aur Iron Horns ki fauj ko harao"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_iron_horns_0",
+          "anchor": "MAHIM_DHABA",
+          "count": 2,
+          "health": 90,
+          "damage": 13
+        },
+        {
+          "cast": "gang_gold_circle_0",
+          "anchor": "GARAGE_JOB_CAR",
+          "count": 2,
+          "health": 90,
+          "damage": 13
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "vehicle": "fox_escape",
+          "class": "sedan",
+          "color": "#c9a227",
+          "anchor": "SION_JUNCTION"
+        },
+        {
+          "spawn": "fox_driver2",
+          "cast": "bodyguard_a",
+          "anchor": "SION_JUNCTION"
+        },
+        {
+          "seat": "fox_driver2",
+          "in": "fox_escape"
+        },
+        {
+          "drive": "fox_driver2",
+          "to": "BKC_FOX_GATE",
+          "speed": 23.0
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Safed Sedan mein baitho aur BKC bhaag rahi {fox_seth} ki gaadi ko roko!"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "sheru_sedan"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "sandu",
+          "in": "sheru_sedan"
+        }
+      ]
+    },
+    {
+      "type": "chase",
+      "target": "fox_escape",
+      "anchor": "BKC_FOX_GATE",
+      "lose_distance": 220.0,
+      "cannot_fail": true
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "sandu",
+          "from": "sheru_sedan"
+        },
+        {
+          "unseat": "fox_driver2",
+          "from": "fox_escape"
+        },
+        {
+          "despawn": "fox_driver2"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "BKC_TOWER_PLAZA"
+    },
+    {
+      "type": "objective",
+      "text": "BKC Tower Plaza par {fox_seth} ke aakhri security squad ko chit karo"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "bodyguard_a",
+          "anchor": "BKC_FOX_GATE",
+          "count": 2,
+          "health": 100,
+          "damage": 14
+        },
+        {
+          "cast": "bodyguard_b",
+          "anchor": "BKC_TOWER_PLAZA",
+          "count": 2,
+          "health": 110,
+          "damage": 15
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "fox_seth",
+          "anchor": "BKC_FOX_GATE",
+          "face": "player"
+        },
+        {
+          "teleport": "sandu",
+          "anchor": "BKC_TOWER_PLAZA",
+          "offset": [
+            2.2,
+            0.8
+          ],
+          "face": "player"
+        },
+        {
+          "teleport": "raja",
+          "anchor": "BKC_TOWER_PLAZA",
+          "offset": [
+            2.0,
+            2.4
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "chintu",
+          "anchor": "BKC_TOWER_PLAZA",
+          "offset": [
+            -2.4,
+            1.8
+          ],
+          "face": "player",
+          "pose": "phone_video"
+        },
+        {
+          "hold": "phone",
+          "actor": "chintu"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "fox_seth"
+          },
+          "line": {
+            "speaker": "fox_seth",
+            "text": "Alright, alright... Dharavi routes tumhare. BKC ke bahar apna khel khelo, darling.",
+            "mood": "sad",
+            "gesture": "palm_up"
+          }
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "music_sting": "boss_win"
+            },
+            {
+              "slowmo": 0.6
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "Gully jeet li, Boli dekh li — ab poora sheher hisaab dega.",
+            "mood": "calm",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "chintu"
+          },
+          "do": [
+            {
+              "slowmo": 1.0
+            }
+          ],
+          "line": {
+            "speaker": "chintu",
+            "text": "BKC plaza pe LIVE! Safed Panja ab street crew nahi — poori Mumbai ka naya player hai!",
+            "mood": "happy",
+            "gesture": "open_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "raja"
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Khel bada ho gaya hai, {sheru}. Ab har dost aur har dushman pe nazar rakhni padegi.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "fox_seth"
+        },
+        {
+          "despawn": "chintu"
+        },
+        {
+          "despawn": "sandu"
+        },
+        {
+          "despawn": "raja"
+        },
+        {
+          "despawn": "sheru_sedan"
+        },
+        {
+          "despawn": "fox_escape"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "gajju_c4",
+          "cast": "gajju",
+          "anchor": "MARINE_DRIVE_TAXI_STAND"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "gajju_c4"
+          },
+          "line": {
+            "speaker": "gajju",
+            "text": "Taxi 47 ka maalik laut aaya hai sheher mein... ab mere chhupane se kuch nahi rukega.",
+            "mood": "sad"
+          },
+          "do": [
+            {
+              "despawn": "gajju_c4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Chapter 4: Mumbai Ka Hisaab",
+    "Taxi 47 aur Abba ki aakhri raat",
+    "\"Us raat asal mein kya hua tha?\""
+  ]
+}
