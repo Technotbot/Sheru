@@ -93,6 +93,9 @@ const SCHEMA := [
 	{"tab": "audio", "key": "ambience_volume", "label": "City ambience", "type": "slider", "default": 1.0, "min": 0.0, "max": 1.0, "step": 0.05, "fmt": "pct", "desc": "Rain, sea, traffic, crowd murmur."},
 	{"tab": "audio", "key": "mute_background", "label": "Mute when in background", "type": "toggle", "default": true, "desc": ""},
 	# ---- subtitles / language
+	{"tab": "language", "key": "ui_language", "label": "UI Language", "type": "cycle", "default": "hi_roman",
+		"options": ["hi_roman", "en"], "labels": ["Roman Hindi", "English"],
+		"desc": "Menus and UI labels only (story dialogue stays Roman Hindi)."},
 	{"tab": "language", "key": "subtitles", "label": "Subtitles", "type": "cycle", "default": "hinglish",
 		"options": ["hinglish", "english", "both", "off"], "labels": ["Hinglish", "English", "Hinglish + English", "Off"],
 		"desc": "English shows a translation where one exists."},

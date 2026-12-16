@@ -48,12 +48,12 @@ func open(w: Node) -> void:
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override("separation", 14)
 	col.add_child(top)
-	var t := UIKit.label("SHERU KA BOARD", 40, UIKit.GOLD, 8)
+	var t := UIKit.label(UIKit.t("board.title"), 40, UIKit.GOLD, 8)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(t)
-	top.add_child(UIKit.button("Suraag", func(): _show_clues()))
-	top.add_child(UIKit.button("Abba ki tapes", func(): _show_tapes()))
-	top.add_child(UIKit.button("Band karo ✕", queue_free))
+	top.add_child(UIKit.button(UIKit.t("board.clues_tab"), func(): _show_clues()))
+	top.add_child(UIKit.button(UIKit.t("board.tapes_tab"), func(): _show_tapes()))
+	top.add_child(UIKit.button(UIKit.t("board.close"), queue_free))
 	var sc := ScrollContainer.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -115,7 +115,7 @@ func _show_clues() -> void:
 		grid.add_child(_note(Registry.format_text(str(c.get("title", ""))) if ok else "?  ?  ?",
 			Registry.format_text(str(c.get("text", ""))) if ok else "Abhi nahi mila", [-3.0, 2.0, -1.5, 3.0][i % 4], not ok))
 		i += 1
-	var h := UIKit.label("Suraag mile: %d/%d. Apna shak pin karo:" % [found, data.get("clues", []).size()], 26, UIKit.CREAM, 6)
+	var h := UIKit.label(UIKit.t("board.clues_count") % [found, data.get("clues", []).size()], 26, UIKit.CREAM, 6)
 	_body.add_child(h)
 	for q: Dictionary in data.get("questions", []):
 		if str(q.get("flag", "")) != "" and not GameState.has_flag(str(q["flag"])):
@@ -140,9 +140,9 @@ func _show_tapes() -> void:
 	if tp == null:
 		return
 	if not GameState.has_flag(str(tp.data.get("unlock_flag", "abba_tapes"))):
-		_body.add_child(UIKit.label("Abhi koi tape nahi. (Gajju chacha se milo.)", 26, UIKit.CREAM, 6))
+		_body.add_child(UIKit.label(UIKit.t("board.tapes_empty"), 26, UIKit.CREAM, 6))
 		return
-	_body.add_child(UIKit.label("Abba ki tapes: %d/%d mili. Map pe 'T' wali jagah dhoondo." % [tp.found_count(), tp.total()], 26, UIKit.CREAM, 6))
+	_body.add_child(UIKit.label(UIKit.t("board.tapes_count") % [tp.found_count(), tp.total()], 26, UIKit.CREAM, 6))
 	for t: Dictionary in tp.tapes():
 		var id := int(t["id"])
 		var ok := GameState.has_flag("tape_%d" % id)
@@ -153,6 +153,6 @@ func _show_tapes() -> void:
 		l.custom_minimum_size.x = 560
 		row.add_child(l)
 		if ok:
-			row.add_child(UIKit.button("▶ Suno", func(): play_tape.emit(id)))
+			row.add_child(UIKit.button(UIKit.t("board.play"), func(): play_tape.emit(id)))
 	var last := UIKit.label("📼 Tape %d · ???  (kahani mein milegi)" % tp.total(), 26, Color(0.6, 0.55, 0.5), 5)
 	_body.add_child(last)

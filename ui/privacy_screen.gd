@@ -56,12 +56,8 @@ func _build() -> void:
 	v.add_theme_constant_override("separation", 12)
 	card.add_child(v)
 
-	v.add_child(UIKit.label("PRIVACY & CONSENT", 28, UIKit.GOLD, 0))
-	var intro := UIKit.label(
-		"Sheru Bhai aapki privacy ka sammaan karta hai. Game khelne ke liye tracking zaroori nahi hai. " +
-		"Neeche chunein kya share karna hai (Settings > Privacy mein kabhi bhi badal sakte hain):",
-		17, UIKit.CREAM, 0
-	)
+	v.add_child(UIKit.label(UIKit.t("privacy.title"), 28, UIKit.GOLD, 0))
+	var intro := UIKit.label(UIKit.t("privacy.intro"), 17, UIKit.CREAM, 0)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(intro)
 
@@ -77,9 +73,9 @@ func _build() -> void:
 	_ads_btn.custom_minimum_size = Vector2(660, 54)
 	v.add_child(_ads_btn)
 
-	var url_btn := UIKit.button("🔗 Privacy Policy: %s (Copy placeholder URL)" % PRIVACY_POLICY_URL, func():
+	var url_btn := UIKit.button(UIKit.t("privacy.policy_btn") % PRIVACY_POLICY_URL, func():
 		DisplayServer.clipboard_set(PRIVACY_POLICY_URL)
-		Events.toast.emit("Privacy policy placeholder URL copied."))
+		Events.toast.emit(UIKit.t("settings.policy_copied")))
 	url_btn.custom_minimum_size = Vector2(660, 44)
 	url_btn.add_theme_font_size_override("font_size", 15)
 	v.add_child(url_btn)
@@ -93,11 +89,11 @@ func _build() -> void:
 	actions.add_theme_constant_override("separation", 16)
 	v.add_child(actions)
 
-	var essential_b := UIKit.button("Essential Only (Off)", func(): _commit(false, false))
+	var essential_b := UIKit.button(UIKit.t("privacy.essential"), func(): _commit(false, false))
 	essential_b.custom_minimum_size = Vector2(300, 58)
 	actions.add_child(essential_b)
 
-	var agree_b := UIKit.button("Save & Continue ✓", func(): _commit(_analytics_on, _ads_on))
+	var agree_b := UIKit.button(UIKit.t("privacy.save"), func(): _commit(_analytics_on, _ads_on))
 	agree_b.custom_minimum_size = Vector2(300, 58)
 	actions.add_child(agree_b)
 
@@ -106,10 +102,10 @@ func _build() -> void:
 
 func _refresh_toggles() -> void:
 	if _ana_btn:
-		_ana_btn.text = "Share Anonymous Analytics: %s" % ("ON ✓" if _analytics_on else "OFF")
+		_ana_btn.text = UIKit.t("privacy.analytics_on") if _analytics_on else UIKit.t("privacy.analytics_off")
 		_ana_btn.modulate = Color(0.85, 1.0, 0.88) if _analytics_on else Color.WHITE
 	if _ads_btn:
-		_ads_btn.text = "Personalised Ads: %s" % ("ON ✓" if _ads_on else "OFF (Non-personalised)")
+		_ads_btn.text = UIKit.t("privacy.ads_on") if _ads_on else UIKit.t("privacy.ads_off")
 		_ads_btn.modulate = Color(1.0, 0.94, 0.78) if _ads_on else Color.WHITE
 
 func _commit(ana: bool, ads: bool) -> void:

@@ -55,6 +55,7 @@ var _letterbox_on := false
 var _cash_shown := 0.0
 var phone: PhoneUI
 var phone_btn: Button
+var tutorial: TutorialOverlay
 
 func setup(w: Node) -> void:
 	world = w
@@ -72,6 +73,9 @@ func setup(w: Node) -> void:
 	phone = PhoneUI.new()
 	phone_layer.add_child(phone)
 	phone.setup(w)
+	tutorial = TutorialOverlay.new()
+	hud_items.add_child(tutorial)
+	tutorial.setup(w)
 	Events.cash_changed.connect(func(_w, _d, _r): pass)
 	Events.wanted_changed.connect(_on_wanted)
 	Events.toast.connect(toast)
@@ -259,7 +263,7 @@ func _build() -> void:
 		touch.set_anchors_preset(Control.PRESET_FULL_RECT)
 		hud_items.add_child(touch)
 	# skip button (cutscenes)
-	skip_btn = UIKit.button("Skip ⏭", func(): world.cutscenes.request_skip())
+	skip_btn = UIKit.button(UIKit.t("hud.skip"), func(): world.cutscenes.request_skip())
 	UIKit.place(skip_btn, Control.PRESET_TOP_RIGHT, Vector2(-210, 20), Vector2(190, 56))
 	skip_btn.custom_minimum_size = Vector2(170, 56)
 	skip_btn.visible = false
@@ -356,6 +360,7 @@ func _apply_settings(_k: String = "", _v: Variant = null) -> void:
 		sub_sb.bg_color.a = clampf(float(Settings.get_value("subtitle_bg", 0.55)), 0.0, 1.0)
 	_apply_contrast(root, bool(Settings.get_value("high_contrast", false)))
 	skip_line_btn.visible = bool(Settings.get_value("subtitle_skip", false))
+	skip_btn.text = UIKit.t("hud.skip")
 	_apply_colorblind(str(Settings.get_value("colorblind", "off")))
 
 ## High-contrast HUD: every label gets a thick solid outline (originals kept
@@ -544,7 +549,7 @@ func mission_banner(t: String, chapter: String, question: String = "") -> void:
 
 func sting(kind: String) -> void:
 	if kind == "chashma":
-		var c := UIKit.label("😎  CHASHMA ON", 64, UIKit.GOLD, 10)
+		var c := UIKit.label(UIKit.t("hud.chashma_on"), 64, UIKit.GOLD, 10)
 		UIKit.place(c, Control.PRESET_CENTER_TOP, Vector2(-400, 150), Vector2(800, 90))
 		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		root.add_child(c)
@@ -555,7 +560,7 @@ func sting(kind: String) -> void:
 		tc.tween_callback(c.queue_free)
 		return
 	if kind == "tadban":
-		var l := UIKit.label("TADBAN!", 120, UIKit.GOLD, 16)
+		var l := UIKit.label(UIKit.t("hud.tadban"), 120, UIKit.GOLD, 16)
 		UIKit.place(l, Control.PRESET_CENTER, Vector2(-500, -90), Vector2(1000, 160))
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.pivot_offset = Vector2(500, 80)
@@ -590,7 +595,7 @@ func recap(text: String) -> void:
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_theme_constant_override("separation", 16)
 	cl.add_child(v)
-	var h := UIKit.label("PICHHLE EPISODE MEIN...", 30, UIKit.GOLD, 6)
+	var h := UIKit.label(UIKit.t("hud.recap_head"), 30, UIKit.GOLD, 6)
 	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(h)
 	var t := UIKit.label(text, 32, UIKit.CREAM, 6)
@@ -623,7 +628,7 @@ func next_episode(flashes: Array, next_id: String, auto: bool = false) -> void:
 	var tw := create_tween()
 	tw.tween_property(bg, "color:a", 0.9, 0.35)
 	await tw.finished
-	var head := UIKit.label("AGLE EPISODE MEIN...", 40, UIKit.GOLD, 8)
+	var head := UIKit.label(UIKit.t("hud.next_ep_head"), 40, UIKit.GOLD, 8)
 	UIKit.place(head, Control.PRESET_CENTER_TOP, Vector2(-600, 90), Vector2(1200, 60))
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cl.add_child(head)
@@ -655,7 +660,7 @@ func next_episode(flashes: Array, next_id: String, auto: bool = false) -> void:
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_theme_constant_override("separation", 14)
 	cl.add_child(v)
-	var ep := UIKit.label(("EPISODE %d" % int(m.get("episode", 0))) if m.has("episode") else "AGLA EPISODE", 26, UIKit.CREAM, 6)
+	var ep := UIKit.label((UIKit.t("hud.ep_num") % int(m.get("episode", 0))) if m.has("episode") else UIKit.t("hud.next_ep_fallback"), 26, UIKit.CREAM, 6)
 	ep.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(ep)
 	var ti := UIKit.label(Registry.format_text(str(m.get("title", ""))), 60, UIKit.GOLD, 10)
@@ -670,8 +675,8 @@ func next_episode(flashes: Array, next_id: String, auto: bool = false) -> void:
 	row.add_theme_constant_override("separation", 24)
 	v.add_child(row)
 	var done := [false, false]   # [closed, set gps]
-	var b1 := UIKit.button("▶  Agla episode", func(): done[0] = true; done[1] = true)
-	var b2 := UIKit.button("Baad mein", func(): done[0] = true)
+	var b1 := UIKit.button(UIKit.t("hud.next_ep_play"), func(): done[0] = true; done[1] = true)
+	var b2 := UIKit.button(UIKit.t("hud.next_ep_later"), func(): done[0] = true)
 	b1.custom_minimum_size = Vector2(320, 84)
 	b2.custom_minimum_size = Vector2(240, 84)
 	row.add_child(b1)
@@ -758,10 +763,10 @@ func tadban(mission_title: String, reward: int, oneliner: String) -> void:
 	panel.alignment = BoxContainer.ALIGNMENT_CENTER
 	panel.add_theme_constant_override("separation", 10)
 	root.add_child(panel)
-	var head := UIKit.label("TADBAN!", 128, UIKit.GOLD, 16)
+	var head := UIKit.label(UIKit.t("hud.tadban"), 128, UIKit.GOLD, 16)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	panel.add_child(head)
-	var mt := UIKit.label(mission_title + " — PASSED", 34, UIKit.CREAM, 8)
+	var mt := UIKit.label(mission_title + UIKit.t("hud.passed_suffix"), 34, UIKit.CREAM, 8)
 	mt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	panel.add_child(mt)
 	var money := UIKit.label("", 44, Color(0.55, 1, 0.55), 10)
@@ -776,7 +781,7 @@ func tadban(mission_title: String, reward: int, oneliner: String) -> void:
 	tw.tween_property(panel, "modulate:a", 1.0, 0.3)
 	var seq := ["₹1 lakh...", "₹1 crore...", "₹1 arab...", "Billion trillion ghop ghop...", "...nahi yaar. ₹%s" % _fmt_inr(reward)]
 	if reward <= 0:
-		seq = ["Izzat +1"]
+		seq = [UIKit.t("hud.respect_plus")]
 	for s in seq:
 		tw.tween_callback(func(): money.text = s)
 		tw.tween_interval(0.45)
@@ -796,7 +801,7 @@ func show_fail(reason: String, on_retry: Callable, on_quit: Callable) -> void:
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_theme_constant_override("separation", 14)
 	panel.add_child(v)
-	var t := UIKit.label("MISSION FAIL", 54, Color(1, 0.35, 0.3), 10)
+	var t := UIKit.label(UIKit.t("hud.mission_fail"), 54, Color(1, 0.35, 0.3), 10)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
 	var r := UIKit.label(reason, 26)
@@ -807,10 +812,10 @@ func show_fail(reason: String, on_retry: Callable, on_quit: Callable) -> void:
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_theme_constant_override("separation", 20)
 	v.add_child(h)
-	h.add_child(UIKit.button("Phir se (Retry)", func():
+	h.add_child(UIKit.button(UIKit.t("hud.retry"), func():
 		panel.queue_free()
 		on_retry.call()))
-	h.add_child(UIKit.button("Chhodo (Leave)", func():
+	h.add_child(UIKit.button(UIKit.t("hud.leave"), func():
 		panel.queue_free()
 		on_quit.call()))
 
@@ -935,9 +940,9 @@ func job_done(pay: int, on_double: Callable) -> void:
 	root.add_child(box)
 	var v := VBoxContainer.new()
 	box.add_child(v)
-	v.add_child(UIKit.label("Kaam poora! +₹%s" % _fmt_inr(pay), 28, Color(0.55, 1, 0.55)))
+	v.add_child(UIKit.label(UIKit.t("hud.job_done") % _fmt_inr(pay), 28, Color(0.55, 1, 0.55)))
 	if AdService.can_show_rewarded():
-		v.add_child(UIKit.button("Ad dekho, double karo", func():
+		v.add_child(UIKit.button(UIKit.t("hud.double_ad"), func():
 			box.queue_free()
 			on_double.call()))
 	var bid := box.get_instance_id()

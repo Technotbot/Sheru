@@ -136,12 +136,12 @@ func _build() -> void:
 	nh.add_theme_constant_override("separation", 8)
 	nav.add_child(nh)
 
-	_back_btn = _nav_button("◀ Back", func():
+	_back_btn = _nav_button(UIKit.t("phone.back"), func():
 		if not handle_back():
 			close_phone())
 	nh.add_child(_back_btn)
-	nh.add_child(_nav_button("● Home", go_home))
-	nh.add_child(_nav_button("✕ Band", close_phone))
+	nh.add_child(_nav_button(UIKit.t("phone.home"), go_home))
+	nh.add_child(_nav_button(UIKit.t("phone.close"), close_phone))
 
 	visible = false
 

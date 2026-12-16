@@ -62,8 +62,8 @@ func _build_buttons() -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
 	for spec in [["+", func(): _zoom_at(size * 0.5, 1.6)], ["−", func(): _zoom_at(size * 0.5, 1.0 / 1.6)],
-			["Mere paas", centre_on_me], ["Rasta hatao", func(): if minimap: minimap.clear_waypoint()],
-			["Legend", func(): _legend.visible = not _legend.visible], ["Band karo ✕", close]]:
+			[UIKit.t("map.near_me"), centre_on_me], [UIKit.t("map.clear_route"), func(): if minimap: minimap.clear_waypoint()],
+			[UIKit.t("map.legend"), func(): _legend.visible = not _legend.visible], [UIKit.t("map.close"), close]]:
 		var b := UIKit.button(str(spec[0]), spec[1])
 		b.custom_minimum_size = Vector2(190, 58)
 		b.focus_mode = Control.FOCUS_NONE
@@ -85,11 +85,11 @@ func _build_buttons() -> void:
 		icon.custom_minimum_size = Vector2(26, 26)
 		icon.draw.connect(func(): _draw_blip_on(icon, Vector2(13, 13), k, 1.0))
 		grid.add_child(icon)
-		grid.add_child(UIKit.label(str(KINDS[k][2]), 17, UIKit.CREAM, 3))
+		grid.add_child(UIKit.label(UIKit.t("map.kind." + k, str(KINDS[k][2])), 17, UIKit.CREAM, 3))
 	_legend.add_child(grid)
 	add_child(_legend)
 	UIKit.place(_legend, Control.PRESET_BOTTOM_LEFT, Vector2(20, -20 - 34 * KINDS.size() - 24))
-	_hint = UIKit.label("Ungli se khiskao · do ungli se zoom · tap karke manzil set karo", 18)
+	_hint = UIKit.label(UIKit.t("map.hint"), 18)
 	add_child(_hint)
 	UIKit.place(_hint, Control.PRESET_TOP_LEFT, Vector2(24, 18))
 

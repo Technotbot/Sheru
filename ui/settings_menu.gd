@@ -12,6 +12,9 @@ var _desc: Label
 var _tab_buttons := {}
 var _refreshers := {}          # key -> Callable that re-reads the value
 var _confirm_delete := false
+var _head_lbl: Label
+var _back_btn: Button
+var _reset_btn: Button
 
 static func open(parent: Control) -> SettingsMenu:
 	var m := SettingsMenu.new()
@@ -40,13 +43,14 @@ func _ready() -> void:
 	# header
 	var head := HBoxContainer.new()
 	outer.add_child(head)
-	head.add_child(UIKit.label("SETTINGS", 46, UIKit.GOLD, 10))
+	_head_lbl = UIKit.label(UIKit.t("settings.title"), 46, UIKit.GOLD, 10)
+	head.add_child(_head_lbl)
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(sp)
-	var back := UIKit.button("Wapas  ✕", _close)
-	back.custom_minimum_size = Vector2(200, 60)
-	head.add_child(back)
+	_back_btn = UIKit.button(UIKit.t("settings.back"), _close)
+	_back_btn.custom_minimum_size = Vector2(200, 60)
+	head.add_child(_back_btn)
 	# body: tabs | options
 	var body := HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -90,9 +94,19 @@ func _ready() -> void:
 	_desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_desc.custom_minimum_size = Vector2(0, 56)
 	foot.add_child(_desc)
-	var reset := UIKit.button("Reset tab", func(): Settings.reset_tab(_tab); _show_tab(_tab))
-	reset.custom_minimum_size = Vector2(200, 56)
-	foot.add_child(reset)
+	_reset_btn = UIKit.button(UIKit.t("settings.reset"), func(): Settings.reset_tab(_tab); _show_tab(_tab))
+	_reset_btn.custom_minimum_size = Vector2(200, 56)
+	foot.add_child(_reset_btn)
+	Settings.changed.connect(_on_setting_changed)
+
+func _on_setting_changed(k: String, _v: Variant) -> void:
+	if k == "ui_language" and is_inside_tree():
+		if _head_lbl:
+			_head_lbl.text = UIKit.t("settings.title")
+		if _back_btn:
+			_back_btn.text = UIKit.t("settings.back")
+		if _reset_btn:
+			_reset_btn.text = UIKit.t("settings.reset")
 	Settings.changed.connect(_on_changed)
 	_show_tab("graphics")
 
@@ -202,7 +216,7 @@ func _row(e: Dictionary) -> Control:
 			var refresh2 := func():
 				var on := bool(Settings.get_value(key, e.get("default", false)))
 				tb.set_pressed_no_signal(on)
-				tb.text = "ON" if on else "OFF"
+				tb.text = UIKit.t("settings.on") if on else UIKit.t("settings.off")
 				tb.add_theme_color_override("font_color", UIKit.GOLD if on else Color(0.7, 0.7, 0.7))
 			refresh2.call()
 			_refreshers[key] = refresh2
@@ -226,14 +240,14 @@ func _row(e: Dictionary) -> Control:
 							(_refreshers[rk] as Callable).call())
 				elif key == "privacy_policy":
 					DisplayServer.clipboard_set(PrivacyScreen.PRIVACY_POLICY_URL)
-					Events.toast.emit("Privacy policy placeholder URL copied.")
+					Events.toast.emit(UIKit.t("settings.policy_copied"))
 				elif key == "delete_save":
 					if not _confirm_delete:
 						_confirm_delete = true
-						ab.text = "Pakka? Dobara dabao"
+						ab.text = UIKit.t("settings.confirm_delete")
 						return
 					SaveSystem.delete_save(0)
-					ab.text = "Deleted ✓"
+					ab.text = UIKit.t("settings.deleted")
 					ab.disabled = true)
 			ab.focus_entered.connect(func(): _desc.text = desc)
 			row.add_child(ab)

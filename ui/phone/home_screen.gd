@@ -181,9 +181,9 @@ func refresh_status(world: Node) -> void:
 	var status_parts: PackedStringArray = []
 	if Missions.active_id != "":
 		var m: Dictionary = Registry.mission(Missions.active_id)
-		status_parts.append("Mission: " + Registry.format_text(str(m.get("title", Missions.active_id))))
+		status_parts.append(UIKit.t("phone.active_mission") % Registry.format_text(str(m.get("title", Missions.active_id))))
 	else:
-		status_parts.append("Free Roam")
+		status_parts.append(UIKit.t("phone.free_roam"))
 	if world and world.get("player"):
 		var zid: String = Registry.zone_at((world.player as Node3D).global_position)
 		var zname: String = str(Registry.zones.get(zid, {}).get("name", ""))
