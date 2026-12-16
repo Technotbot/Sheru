@@ -253,6 +253,118 @@
         {"user": "@fox_seth_luxury", "text": "Gully jeet li, sher. Par asli Mumbai abhi baaki hai. — Fox Seth"},
         {"user": "@m_private_acct", "text": "❤️ (liked and deleted comment after 3 seconds)"}
       ]
+    },
+    "M17": {
+      "id": "post_m17",
+      "handle": "@bkc_corporate_leaks",
+      "author": "BKC Lobby Watch",
+      "location": "BKC Glass Towers",
+      "caption": "BKC ke kaanch ke lobby mein suit walon ko zameen dikha kar wapas chala gaya Sheru Bhai! Fox Seth ka 40% deal seedha thukraya. 💼💥",
+      "likes": 1120000,
+      "tags": ["#BKCPlaza", "#SheruInBKC", "#NoHaftaInSuits"],
+      "comments": [
+        {"user": "@bkc_security_04", "text": "Bhai yeh lift mein chupchaap aaya aur 4 guards ko lobby mein sula ke chala gaya 😳"},
+        {"user": "@fox_seth_luxury", "text": "Gully ke sher kaanch ke shehar mein zyada der nahi tikte, darling."},
+        {"user": "@chintu_reels", "text": "Suit walon ka ghamand BKC ke fountain mein duba diya 🔥"}
+      ]
+    },
+    "M18": {
+      "id": "post_m18",
+      "handle": "@dadar_gully_updates",
+      "author": "Dadar Chawl Network",
+      "location": "Mazgaon Dairy Yard",
+      "caption": "Doodh ki supply roki thi Iron Horns ne — Sheru aur Sandu loha gate tod ke tempo wapas le aaye! Tai ki chai phir ubal rahi hai! ☕🔥",
+      "likes": 1185000,
+      "tags": ["#AshaTaiChai", "#MazgaonYard", "#IronHornsWarning"],
+      "comments": [
+        {"user": "@asha_tai_official", "text": "Chai thandi nahi hone di mere bete ne ❤️"},
+        {"user": "@sandu_mahim_dhaba", "text": "Gate ki kundi mere haath mein aa gayi thi, bhai ne bas dhakka maara 😂"},
+        {"user": "@bhainsa_dairy_fan", "text": "Bhainsa Don ko chhed diya ab... Mazgaon mein aage dekh kya hota hai."}
+      ]
+    },
+    "M19": {
+      "id": "post_m19",
+      "handle": "@matunga_insider",
+      "author": "Mumbai Cargo Pulse",
+      "location": "BKC -> Mazgaon Docks",
+      "caption": "Bina logo wali safed van BKC se Mazgaon tak pakdi gayi! Suna hai Gold Circle ke VIP list mein Dharavi ki zameen ki boli lagne wali hai! 📄🚨",
+      "likes": 1240000,
+      "tags": ["#GoldCircleJaal", "#SoneKiBoli", "#Lot18"],
+      "comments": [
+        {"user": "@raja_matunga", "text": "Sher sirf daudta nahi, ab hisaab bhi padhta hai."},
+        {"user": "@mystery_hunter_in", "text": "Sone Ki Boli mein Dharavi ke godowns?! Yeh bahut bada khel hai!"},
+        {"user": "@dharavi_courier_gossip", "text": "Kisi ke haath mein hamari dukaanon ke kagaz nahi jaane denge!"}
+      ]
+    },
+    "M20": {
+      "id": "post_m20",
+      "handle": "@mazgaon_docks_live",
+      "author": "Dockyard Beats",
+      "location": "Mazgaon Dairy Yard",
+      "caption": "TEZ BARISH MEIN BHAINSA DON CHIT!! Iron Horns ke sabse bade dairy adda mein Sheru ne akele maidaan jeet liya! 🐂⚡",
+      "likes": 1350000,
+      "tags": ["#BhainsaDown", "#IronHorns", "#MonsoonFight"],
+      "comments": [
+        {"user": "@dock_worker_22", "text": "Dairy ke steel drums kaanp gaye jab dono takraaye 💀🔥"},
+        {"user": "@chintu_reels", "text": "Ab kal Sone Ki Boli mein seedha crorepatiyon ke beech entry hai!!"},
+        {"user": "@gully_hater99", "text": "Ladne se kuch nahi hota, boli mein paisa bolta hai."}
+      ]
+    },
+    "M21": {
+      "id": "post_m21",
+      "handle": "@boli_insider_south",
+      "author": "Sone Ki Boli Live",
+      "location": "Marine Drive — Sone Ki Boli",
+      "caption": "PEHLI BOLI MEIN BADA JHATKA: Sheru ne poori kamaai daal di par Fox Seth ke 5 Crore ke aage haar gaya... aur Fox ke bagal mein kaun baitha tha?! 👀💔",
+      "likes": 1520000,
+      "tags": ["#PehliBoli", "#MeeraAtFoxSide", "#SoneKiBoli"],
+      "comments": [
+        {"user": "@south_meme_wala", "text": "Bhai ne 5 lakh ki jeb se 1 crore tak bluff kar diya, dil jeet liya par table Fox le gaya 😭"},
+        {"user": "@m_private_acct", "text": "... (comment paused before posting)"},
+        {"user": "@indore_boy_19", "text": "Woh ladki Fox ke saath kyun baithi thi?! Par haar ke bhi Sheru sir utha ke baahar nikla ❤️"}
+      ]
+    },
+    "M22": {
+      "id": "post_m22",
+      "handle": "@bkc_corporate_leaks",
+      "author": "BKC Night Watch",
+      "location": "Fox Holdings Tower",
+      "caption": "MIDNIGHT ALARM AT FOX HOLDINGS!! Kaanch ke upar chhaapa — suna hai Fox Seth ka poora paisa Black Claw Holdings ke through ghoomta hai! 🔍🚨",
+      "likes": 1610000,
+      "tags": ["#KaanchKePeechhe", "#BlackClawLink", "#BKC"],
+      "comments": [
+        {"user": "@mystery_hunter_in", "text": "Fox Seth sirf front hai — peeche Kala Don ka paisa chal raha hai!! 🤯"},
+        {"user": "@fox_seth_luxury", "text": "Fake rumours! Security breach ki complain file ho chuki hai."},
+        {"user": "@sandu_mahim_dhaba", "text": "Sach zyaada der kaanch ke peechhe nahi chhupta."}
+      ]
+    },
+    "M23": {
+      "id": "post_m23",
+      "handle": "@mumbai_underworld_x",
+      "author": "Midnight Wire",
+      "location": "North BKC Courtyard",
+      "caption": "KALA DON AUR SHERU FACE TO FACE!! Black Claw ke boss ne aakhri line boli: 'Safed suit pehenne se sher nahi banta.' Aur Panther ki taraf dekh kar kuch poocha... 🐆❄️",
+      "likes": 1790000,
+      "tags": ["#KalaDon", "#SafedSuit", "#PantherSecret", "#SultanCall"],
+      "comments": [
+        {"user": "@mystery_hunter_in", "text": "WAIT: Kala Don ne kiska phone uthaya tha aadhi raat ko?! 'Sultan bhai'?! 😳"},
+        {"user": "@black_panther_fan", "text": "'Tu us raat wahan tha na?' — Panther bilkul pathar ban gaya tha bhai!"},
+        {"user": "@chintu_reels", "text": "Bhai Black Claw ke guards bhi zameen pe! Ab poori Mumbai mein halchal hai 🔥"}
+      ]
+    },
+    "M24": {
+      "id": "post_m24",
+      "handle": "@chintu_reels",
+      "author": "Chintu Editz",
+      "location": "Mahim -> BKC Plaza",
+      "caption": "CHAPTER 3 FINALE: GULLY SE BKC TAK!! Fox aur Bhainsa ka joint hamla fail — BKC plaza ke bahar Safed Panja ka jhanda! Ab poora sheher hisaab dega! 👑🔥",
+      "likes": 2147000,
+      "tags": ["#SheherKeKhiladi", "#SafedPanja", "#SheruBhai"],
+      "comments": [
+        {"user": "@raja_matunga", "text": "Team sher sheher chalaane ke liye taiyaar hai."},
+        {"user": "@gajju_taxi47", "text": "Ab waqt aa gaya hai beta... Taxi 47 ka sach batana padega."},
+        {"user": "@indore_boy_19", "text": "Pehle Dharavi, ab BKC — agla Chapter Mumbai hila dega 🚀"}
+      ]
     }
   },
   "trends": {

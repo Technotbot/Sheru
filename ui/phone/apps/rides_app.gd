@@ -137,7 +137,7 @@ func _refresh() -> void:
 		vb.add_child(desc)
 
 		if unlocked:
-			var start_b := UIKit.button("🚗 Start Kaam" if matches_veh else ("Baitho: " + ", ".join(cls_names)), Callable())
+			var start_b := UIKit.button("🚗 Start Kaam" if matches_veh else ("Baitho: " + ", ".join(cls_names)), func(): pass)
 			start_b.custom_minimum_size = Vector2(280, 40)
 			start_b.focus_mode = Control.FOCUS_NONE
 			start_b.add_theme_font_size_override("font_size", 14)

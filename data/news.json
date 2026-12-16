@@ -85,6 +85,46 @@
       "beat": "SPECIAL EDITION",
       "headline": "DHARAVI ROOFTOP PAR DOG DON ZAMEEN PAR — 'SHERU BHAI' KA TADBAN!",
       "subhead": "Par police wire ke mutabik Dog Don ne aakhri phone par kaha: '47 wala zinda hai'. Fox Seth aur Kala Don alert par!"
+    },
+    "M17": {
+      "beat": "CORPORATE DESK",
+      "headline": "BKC FOX HOLDINGS TOWER MEIN HUNGAMA — SHERU NE THUKRAYA SYNDICATE DEAL",
+      "subhead": "Gold Circle ki 40% route deal inkaar karne ke baad plaza mein char private guards ghayal."
+    },
+    "M18": {
+      "beat": "MAZGAON BEAT",
+      "headline": "MAZGAON DAIRY YARD PAR IRON HORNS AUR SAFED PANJA KI TAKKAR",
+      "subhead": "Dadar-Dharavi supply line phir khuli; Bhainsa Don ne khuleaam badle ki dhamki di."
+    },
+    "M19": {
+      "beat": "INVESTIGATION",
+      "headline": "GOLD CIRCLE KE BINA LOGO VAN SE SONE KI BOLI VIP LIST LEAK",
+      "subhead": "Dharavi ke chhote godown leases par bade builders aur Fox Holdings ki nazar."
+    },
+    "M20": {
+      "beat": "DOCKYARD CRIME",
+      "headline": "BARISH KE BEECH BHAINSA DON APNE HI DAIRY YARD MEIN SHIKAST",
+      "subhead": "Iron Horns ke sabse mazboot adda par Safed Panja ki badi jeet; underworld samikaran badle."
+    },
+    "M21": {
+      "beat": "BOLI DESK",
+      "headline": "SONE KI BOLI MEIN GOLD CIRCLE NE 5 CRORE MEIN JEETA LOT 18 — GULLY KI HAAR",
+      "subhead": "Charchit chehra Fox Seth ke VIP table par dikha; Sheru Bhai bina jeete shant baahar nikle."
+    },
+    "M22": {
+      "beat": "NIGHT WIRE",
+      "headline": "BKC TOWER SECURITY BREACH: GOLD CIRCLE KE BLACK CLAW CONNECTION PAR SAWAL",
+      "subhead": "Police aur market sources ke beech shell-company accounts leak hone ki charcha tez."
+    },
+    "M23": {
+      "beat": "RED ALERT",
+      "headline": "NORTH BKC MEIN BLACK CLAW AUR SAFED PANJA KI AADHI RAAT KI MULAQAT",
+      "subhead": "Kala Don ki puchhtaachh ke baad guards ke beech purani kisi raat ke raaz par halla."
+    },
+    "M24": {
+      "beat": "CITY EDITION",
+      "headline": "BKC CORPORATE PLAZA TAK PAHUCH GAYA SAFED PANJA — FOX SETH PEECHE HATE",
+      "subhead": "Mahim aur Dharavi routes par ab naye city player Sheru Bhai ka asar; purane cases phir khulenge."
     }
   },
   "wanted_templates": {
