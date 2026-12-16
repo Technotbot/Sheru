@@ -49,6 +49,20 @@
       "icon_color": "#5d6d7e",
       "script": "res://ui/phone/apps/settings_app.gd",
       "order": 7
+    },
+    {
+      "id": "gram",
+      "title": "GullyGram",
+      "icon_color": "#e04f8a",
+      "script": "res://ui/phone/apps/gram_app.gd",
+      "order": 8
+    },
+    {
+      "id": "news",
+      "title": "Mumbai Khabar",
+      "icon_color": "#c0392b",
+      "script": "res://ui/phone/apps/news_app.gd",
+      "order": 9
     }
   ]
 }

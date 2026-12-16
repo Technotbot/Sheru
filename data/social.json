@@ -1,0 +1,311 @@
+{
+  "_note": "GullyGram feed data (v0.8): mission posts keyed by mission id, dynamic trend rules, and data-driven reel templates.",
+  "posts": {
+    "P0": {
+      "id": "post_p0",
+      "handle": "@boli_insider_south",
+      "author": "Boli Hall Live",
+      "location": "Marine Drive — Boli Hall",
+      "caption": "EK RAAT MEIN HERO SE ZERO! ₹1 Trillion ki boli lagane wala 'Sheru' aakhri bid ke baad gayab — haath mein sirf ek note? Aur bahar bina number plate ki kaali gaadi...",
+      "likes": 14820,
+      "tags": ["#BoliHall", "#WhoIsSheru", "#KaaliGaadi", "#Sirf47"],
+      "comments": [
+        {"user": "@south_meme_wala", "text": "Boli mein 1000 crore bola aur auto ka bhaada pooch raha tha bahar 💀😭"},
+        {"user": "@marine_nightowl", "text": "Wait 0:18 pe gate ke paas black sedan bina plate ki kyun khadi thi? 👀"},
+        {"user": "@dholu_official", "text": "Kagaz ka sher tha, hawa nikal gayi 🤡😂"},
+        {"user": "@boli_waiter_09", "text": "Bhai jab isne chashma utaara tha tab sach mein sabki bolti band thi."}
+      ]
+    },
+    "M01": {
+      "id": "post_m01",
+      "handle": "@marine_memes_mumbai",
+      "author": "Marine Lines Confessions",
+      "location": "Marine Drive",
+      "caption": "Marine Drive pe pyaar gaya, ₹47 jeb mein aaye, aur 3 goonde chaar foot door ud gaye. Yeh kaunsa breakup gym plan hai bhai?!",
+      "likes": 412,
+      "tags": ["#MarineDrive", "#47Rupees", "#BreakupAura"],
+      "comments": [
+        {"user": "@chintu_reels", "text": "Maine poora clip record kiya!! Yeh ladka aam nahi hai 🔥"},
+        {"user": "@marine_jogger", "text": "Bhai uss ladki ke jaane ke baad kisi ka phone aaya tha — bada ajeeb car tha."},
+        {"user": "@kutta_gang_fan", "text": "Dholu bhai ko touch kiya?! Ab dekh kya hota hai tera 😡"}
+      ]
+    },
+    "M02": {
+      "id": "post_m02",
+      "handle": "@taxi_union_dadar",
+      "author": "Kaali-Peeli Brotherhood",
+      "location": "Dadar Station",
+      "caption": "Purani Taxi number 47 phir sadak par dikhi!! Gajju chacha keh rahe hain yeh gaadi 12 saal se band thi. Peeche ek purana cassette bhi mila...",
+      "likes": 690,
+      "tags": ["#Taxi47", "#KaaliPeeli", "#Dadar", "#Mystery"],
+      "comments": [
+        {"user": "@old_dadar_bhau", "text": "Taxi 47?! Yeh toh Usi Driver ki thi jo uss raat bina bataye gayab hua tha..."},
+        {"user": "@midnight_commuter", "text": "Dadar bridge ke neeche wahi bina plate wali kaali gaadi peecha kar rahi thi 😳"},
+        {"user": "@indore_reel_07", "text": "47₹ aur ab Taxi 47... bhai koi bada connection hai pakka!"},
+        {"user": "@dholu_official", "text": "Khatara taxi chala ke don banega? Meter down kar apna 💀"}
+      ]
+    },
+    "M03": {
+      "id": "post_m03",
+      "handle": "@dadar_gully_updates",
+      "author": "Dadar Chawl Network",
+      "location": "Dadar Phool Galli",
+      "caption": "Baarish mein sabzi ladi, Ammi ko surakshit jagah mil gayi. Asha Tai ke haath ka pohe khaake kuch logon ka dil pighal gaya aaj.",
+      "likes": 920,
+      "tags": ["#DadarChawl", "#AmmiFirst", "#MumbaiMonsoon"],
+      "comments": [
+        {"user": "@asha_tai_official", "text": "Sheru jaisa beta sabko mile. Bhagwan salamat rakhe ❤️"},
+        {"user": "@chintu_reels", "text": "Ammi roz shaam ko do cup chai kiske liye bana ke rakhti hain bhai? 👀"},
+        {"user": "@dadar_watchman", "text": "Aaj mandi wala truck bhi isne akela set kar diya."}
+      ]
+    },
+    "M04": {
+      "id": "post_m04",
+      "handle": "@sandu_mahim_dhaba",
+      "author": "Sandu Ka Dhaba",
+      "location": "Mahim",
+      "caption": "Hafta maangne aaye the — tandoor ki garmi aur Sheru ke mukke saath le gaye!! Kal se Sabzi-Roti pe 47 rupaye ka special thaali chalu! 💪",
+      "likes": 1840,
+      "tags": ["#SanduKaDhaba", "#NoHafta", "#Mahim"],
+      "comments": [
+        {"user": "@mahim_foodie", "text": "Bhai free cutting chai milegi kya ₹47 wali thaali ke saath? ☕😂"},
+        {"user": "@gully_hater99", "text": "2 din ki hawa hai bas, Dog Don abhi soya hua hai."},
+        {"user": "@anon_mahim", "text": "Sandu bhai raat ko kisi se phone pe 'ek hafta aur do' bol rahe the... sab theek hai na?"},
+        {"user": "@chintu_reels", "text": "Solid collab!! Agle episode mein internet todna hai 🔥"}
+      ]
+    },
+    "M05": {
+      "id": "post_m05",
+      "handle": "@dharavi_pulse",
+      "author": "Dharavi Beat",
+      "location": "Dharavi",
+      "caption": "Kutta Gang ke 6 ladke aur Dholu ek saath zameen pe?! Kareem chacha ki dukaan bachi — aur gully mein ek hi naam goonja: SHERU.",
+      "likes": 4250,
+      "tags": ["#KuttaGangDown", "#Dharavi", "#Sheru"],
+      "comments": [
+        {"user": "@kareem_tailor", "text": "Yeh ladka kisi ke saamne jhukta nahi. Dua saath hai ❤️"},
+        {"user": "@dholu_official", "text": "Yeh sirf warm-up tha! Dog Don se milega toh hawa tight ho jayegi 😤"},
+        {"user": "@viral_checker", "text": "Camera angle aisa tha jaise koi film shoot chal rahi ho 🎬🔥"},
+        {"user": "@shadow_viewer", "text": "Dog Don ne screen dekh ke bola — 'Yeh chehra pehle dekha hai'... KAHAAN?!" }
+      ]
+    },
+    "M06": {
+      "id": "post_m06",
+      "handle": "@chintu_reels",
+      "author": "Chintu Editz",
+      "location": "Chor Bazaar -> Dadar",
+      "caption": "₹50 KA CHASHMA + SLOW MOTION ENTRY = VIRAL OVERNIGHT! 😎🔥 Jisne ab tak nahi dekha, woh abhi bhi pichhli sadi mein jee raha hai!",
+      "likes": 12400,
+      "tags": ["#ChashmaMove", "#SheruAura", "#ChorBazaar", "#ViralReel"],
+      "comments": [
+        {"user": "@indore_boy_19", "text": "Main Indore se yehi chashma style try kar raha hoon kal se 😎🔥"},
+        {"user": "@kaali_gaadi_spotter", "text": "Bhai reel ke peeche road pe wahi black car camera nikaal ke khadi thi 😳"},
+        {"user": "@unknown_s_47", "text": "Achhi photo hai, sher. Nazar lagi hai ab sabki. — S"},
+        {"user": "@mumbai_trollz", "text": "50 rupaye ke chashme mein itni garmi?? Respect hai boss 🙌"}
+      ]
+    },
+    "M07": {
+      "id": "post_m07",
+      "handle": "@dharavi_tiffin_express",
+      "author": "Mumbai Rain Heroes",
+      "location": "Mahim -> Dharavi",
+      "caption": "Ghonsoor barish mein jab auto-taxi sab ruke the, tab scooter pe garam tiffin aur stranded musafir dono pahuncha diye Sheru ne! 5,000+ fans live!",
+      "likes": 18900,
+      "tags": ["#MonsoonShift", "#5KFollowers", "#DilSeMumbai"],
+      "comments": [
+        {"user": "@mumbai_rain_club", "text": "Real hero sirf punch nahi maarta, tiffin bhi time pe pahunchata hai ❤️"},
+        {"user": "@chintu_reels", "text": "5,000 log subscribe kar chuke hain!! Ab koi rok ke dikhaye 🚀"},
+        {"user": "@byculla_bro", "text": "Bhai scooter pe wheelie maarke nikal gaya paani mein se 💀"},
+        {"user": "@hater_club_01", "text": "PR stunt hai sab, paisa fenka hoga."}
+      ]
+    },
+    "M08": {
+      "id": "post_m08",
+      "handle": "@sandu_mahim_dhaba",
+      "author": "Sandu & Sheru HQ",
+      "location": "Dharavi Naya Kamra",
+      "caption": "Chaar deewar, ek chhat, aur neeche darwaze pe ek laal syaahi wali photo... Abba aur Taxi 47 ki kahani abhi khatam nahi hui. 🔑",
+      "likes": 22600,
+      "tags": ["#ChhatMilGayi", "#Taxi47", "#HisaabBaakiHai"],
+      "comments": [
+        {"user": "@chintu_reels", "text": "Bhai kamre ke bahar woh lifafa kisne rakha tha?! CCTV lagao!"},
+        {"user": "@mystery_hunter_in", "text": "'Hisaab baaki hai — S'... bhai yeh S har jagah kyun aa raha hai?"},
+        {"user": "@ammi_duas", "text": "Ghar bas gaya mera beta ❤️"},
+        {"user": "@kala_don_spy", "text": "Naya kamra mubarak... zyada aaram mat kar lena."}
+      ]
+    },
+    "M09": {
+      "id": "post_m09",
+      "handle": "@dharavi_courier_gossip",
+      "author": "Dharavi Gully Times",
+      "location": "Dharavi Courier Stand",
+      "caption": "Do dost, ek purana scooter, aur Kutta Gang ka pura roadblock saaf! Udhaar nahi — Sandu aur Sheru ki dosti ab brand ban chuki hai.",
+      "likes": 27400,
+      "tags": ["#DoDostEkScooter", "#SheruSandu", "#SafedPanja"],
+      "comments": [
+        {"user": "@courier_boss_ram", "text": "Aaj pehli baar saaman bina toote time pe pahuncha! Salute."},
+        {"user": "@chawl_gossip_box", "text": "Suna hai Ammi ki dawai ke liye ₹5,000 ka anjaan lifafa aaya... kisi ladki ki likhawat thi 👀"},
+        {"user": "@dholu_official", "text": "Scooter pe don bante ho? Hasne ki baat hai 😂"},
+        {"user": "@indore_boy_19", "text": "Dost ho toh Sandu jaisa, warna akela hi sahi 💯"}
+      ]
+    },
+    "M10": {
+      "id": "post_m10",
+      "handle": "@matunga_gully_cricket",
+      "author": "Matunga Street League",
+      "location": "Matunga Cricket Gully",
+      "caption": "LAST BALL CHHAKKA!! Matunga ke ameer ladkon ka ghamand tennis ball ke saath boundary paar! Raja ne khud haath milaya Sheru se. 🏏💥",
+      "likes": 36800,
+      "tags": ["#GullyLeague", "#LastBallSix", "#Matunga", "#Sheru"],
+      "comments": [
+        {"user": "@matunga_batsman", "text": "Bat toot gaya par ball Sion pahunch gayi hogi bhai 💀😂"},
+        {"user": "@raja_matunga", "text": "Acha khela sher. Par yaad rakhna, game sirf maidan mein nahi khela jaata."},
+        {"user": "@cricket_paglu", "text": "Isko local team mein daalo yaar, kya swing tha!"},
+        {"user": "@bhainsa_bookie", "text": "Raja ke bhai ka hisaab abhi baaki hai... chup rehna hi behtar."}
+      ]
+    },
+    "M11": {
+      "id": "post_m11",
+      "handle": "@chintu_reels",
+      "author": "Chintu Editz",
+      "location": "Dharavi -> Worli Track",
+      "caption": "20,000 FOLLOWERS LIVE!! Kutta Gang ki race gaadi ne dhool chaati aur Sheru ne finish line tod di! Par woh kaale panje wala nishan kisne chhoda? 🐾",
+      "likes": 54200,
+      "tags": ["#20KFollowers", "#RaceWinner", "#KaalaPanja", "#SheruBhai"],
+      "comments": [
+        {"user": "@worli_drag_racer", "text": "Turn 3 pe drift dekh ke mera phone haath se gir gaya 🔥🚗"},
+        {"user": "@kaali_gaadi_spotter", "text": "Finish line pe wahi kaali gaadi khadi thi... aur bonnet pe kaala panja?!"},
+        {"user": "@dholu_official", "text": "Cheating ki hai tune!! Re-match kar dam hai toh!"},
+        {"user": "@indore_boy_19", "text": "20K toh jhaanki hai, 10 lakh baaki hai bhai 😎"}
+      ]
+    },
+    "M12": {
+      "id": "post_m12",
+      "handle": "@dadar_gully_updates",
+      "author": "Dadar & Dharavi Ekta",
+      "location": "Dharavi Market",
+      "caption": "Asha Tai ki dukaan kisi ne jalaani chaahi — poore mohalle ne milke phir khadi kar di! Suna hai kabhi Sheru ke Abba ne bhi unki madad ki thi...",
+      "likes": 62100,
+      "tags": ["#AshaTai", "#GullyEkta", "#AbbaKeRaaz"],
+      "comments": [
+        {"user": "@dharavi_resident", "text": "Tai ki dukaan ko haath lagane wale ki khair nahi ab!"},
+        {"user": "@mystery_hunter_in", "text": "Tai ko uss raat kisne chup rehne ki dhamki di thi jab Taxi 47 gayab hui?!"},
+        {"user": "@chintu_reels", "text": "Emotional ho gaya pura comment section 🥺❤️"},
+        {"user": "@sandu_mahim_dhaba", "text": "Asli taqat paise mein nahi, mohalle ke saath mein hoti hai."}
+      ]
+    },
+    "M13": {
+      "id": "post_m13",
+      "handle": "@lower_parel_watch",
+      "author": "Parel Night Dispatch",
+      "location": "Matunga -> Lower Parel",
+      "caption": "Pappu safe ghar pahuncha — par asli bomb Raja ke test mein phata: Kaali gaadi koi aur nahi, KAALA PANTHER chalata tha! 😱",
+      "likes": 78500,
+      "tags": ["#KaaliGaadiRevealed", "#BlackPanther", "#MatungaAlliance"],
+      "comments": [
+        {"user": "@south_meme_wala", "text": "PLOT TWIST OF THE YEAR!! Kaala Panther driver nikla?! 🤯"},
+        {"user": "@raja_matunga", "text": "Bola tha na Sheru — tu sirf apni sochta nahi, isliye Matunga tere saath hai."},
+        {"user": "@kaali_gaadi_spotter", "text": "Matlab pehle din se Boli Hall ke bahar Panther nazar rakh raha tha!!"},
+        {"user": "@gully_hater99", "text": "Panther se bhidna matlab maut ko dawat dena hai."}
+      ]
+    },
+    "M14": {
+      "id": "post_m14",
+      "handle": "@parel_ring_underground",
+      "author": "Lower Parel Fight Club",
+      "location": "Lower Parel Cage Ring",
+      "caption": "KAALA PANTHER KNOCKED OUT!! Fight khatam hone ke baad ring mein usne khud qubool kiya: 'Uss raat main wahan tha... aur main bhaag gaya tha.'",
+      "likes": 96400,
+      "tags": ["#PantherFallen", "#AbbaNight", "#LowerParelRing"],
+      "comments": [
+        {"user": "@underground_ref", "text": "Pura ring sannate mein tha jab Panther zameen pe gir ke bola 😳"},
+        {"user": "@mystery_hunter_in", "text": "Agar Panther bhaag gaya tha toh uss raat goli ya haadsa kisne kiya?! Sultan?!"},
+        {"user": "@indore_boy_19", "text": "Sheru ka left hook seedha itihaas likh gaya 🔥🥊"},
+        {"user": "@black_panther_fan", "text": "Fake fight! Panther jaan boojh ke gira!"}
+      ]
+    },
+    "M15": {
+      "id": "post_m15",
+      "handle": "@chintu_reels",
+      "author": "Chintu Editz",
+      "location": "All Mumbai Trending #1",
+      "caption": "SHERU BHAI TRENDING #1!! Poori Mumbai galiyon mein ek hi awaaz — aur ab Dog Don ne Sandu ko utha liya hai! Dharavi ki chhaton pe aakhri faisla! ⚡",
+      "likes": 148000,
+      "tags": ["#SheruBhai", "#SaveSandu", "#DharaviShowdown", "#Trending1"],
+      "comments": [
+        {"user": "@sandu_mahim_dhaba", "text": "(Last seen online 2 hours ago... 🙏)"},
+        {"user": "@raja_matunga", "text": "Matunga ke saare ladke taiyaar hain bhai, bas ek ishara de!"},
+        {"user": "@dog_don_official", "text": "Chhat pe akela aana, sher. Aaj tere 47 rupaye ka hisaab hoga."},
+        {"user": "@indore_boy_19", "text": "Pura desh live dekh raha hai!! Sandu bhai ko kuch nahi hona chahiye!!"}
+      ]
+    },
+    "M16": {
+      "id": "post_m16",
+      "handle": "@chintu_reels",
+      "author": "Chintu Editz",
+      "location": "Dharavi Rooftop",
+      "caption": "10 LAKH FOLLOWERS!! DOG DON CHIT! SANDU SURAKSHIT! SHERU BHAI TADBAN!! 🔥👑 Par Dog Don ne last call kis 'S' ring wale ko lagaya... '47 wala zinda hai'?!",
+      "likes": 1047000,
+      "tags": ["#1MillionSheru", "#SheruBhaiTadban", "#47ZindaHai", "#WhoIsS"],
+      "comments": [
+        {"user": "@south_meme_wala", "text": "₹47 SE 10 LAKH FOLLOWERS TAK! BOLI HALL WALON AB BOLI LAGAO 😭🔥"},
+        {"user": "@mystery_hunter_in", "text": "'47 wala zinda hai'... ABBA ZINDA HAIN?! SEASON 2 KAB AA RAHA HAI?! 🤯"},
+        {"user": "@fox_seth_luxury", "text": "Gully jeet li, sher. Par asli Mumbai abhi baaki hai. — Fox Seth"},
+        {"user": "@m_private_acct", "text": "❤️ (liked and deleted comment after 3 seconds)"}
+      ]
+    }
+  },
+  "trends": {
+    "base": [
+      {"tag": "#Sirf47", "sub": "₹47 note memes across Mumbai"},
+      {"tag": "#Taxi47Mystery", "sub": "Kaali-peeli drivers spotting no. 47"},
+      {"tag": "#KaaliGaadi", "sub": "Unplated black car spotted at night"}
+    ],
+    "gang_war_won": {
+      "tag": "#SafedPanjaRaj",
+      "sub": "Sheru ki gang ne naya ilaaka jeeta — turf battles trending"
+    },
+    "mall_visit": {
+      "tag": "#SitaraMallSpotted",
+      "sub": "Sitara Mall mein shoppers ne Sheru ke saath reels shoot ki"
+    },
+    "wanted_high": {
+      "tag": "#MumbaiPoliceAlert",
+      "sub": "High wanted stars! Heavy police nakabandi live clips"
+    }
+  },
+  "reels": {
+    "fight": {
+      "label": "Gully Fight Clip",
+      "caption": "Ek mukka aur rasta saaf! Gully mein hisaab barabar. 🥊🔥 #SheruBhai #GullyAction",
+      "base_views": 2400,
+      "target_views": 135000,
+      "follower_gain": 1800,
+      "viral_text": "Bhai! Tera Fight Reel 1 LAKH+ views paar kar gaya!! Sandu ke dost ne naya Delivery & Protection side-job bheja hai — map check kar!"
+    },
+    "stunt": {
+      "label": "Street Stunt Clip",
+      "caption": "Full speed drift aur police pichhe! Mumbai sadkon pe aag laga di. 🚗💨 #MumbaiDrift #SheruStunt",
+      "base_views": 3100,
+      "target_views": 165000,
+      "follower_gain": 2400,
+      "viral_text": "BHAI VIRAL HO GAYA! Stunt Reel pe 1 LAKH+ views! Chintu ne VIP Taxi Express side-job unlock karwaya hai!"
+    },
+    "chashma": {
+      "label": "Chashma Aura Clip",
+      "caption": "₹50 ka chashma, ₹1 Trillion ka attitude. Slow motion zaroori hai. 😎✨ #ChashmaAura #Sirf47",
+      "base_views": 4500,
+      "target_views": 210000,
+      "follower_gain": 3200,
+      "viral_text": "1 LAKH+ VIEWS ON CHASHMA REEL!! Sitara Mall boutique & garage promo side-job aa gaya tere paas!"
+    },
+    "default": {
+      "label": "Mumbai Street Clip",
+      "caption": "Dadar se Dharavi tak, har mod pe apni kahani. 🎥🔥 #SheruOS #MumbaiDiaries",
+      "base_views": 1800,
+      "target_views": 115000,
+      "follower_gain": 1400,
+      "viral_text": "1 LAKH+ VIEWS!! Tere reel se naya Street Courier side-job unlock ho gaya!"
+    }
+  }
+}

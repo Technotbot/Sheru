@@ -1,0 +1,144 @@
+{
+  "_note": "Mumbai Khabar (fictional crime & street news network) data (v0.8): mission headlines plus dynamic wanted-level and gang-turf templates.",
+  "missions": {
+    "P0": {
+      "beat": "BREAKING DESK",
+      "headline": "BOLI HALL KE NAYE KARORPATI 'SHERU' ACHANAK KANGAL — ₹47 LEKAR SADAK PAR",
+      "subhead": "Boli Hall ke bahar ek bina number plate ki kaali gaadi aur 'S' chhaap angoothi wale naqaabposh ki afwaah."
+    },
+    "M01": {
+      "beat": "MARINE BEAT",
+      "headline": "MARINE DRIVE PAR HALCHAL: TEEN HAMLAWAR ZAMEEN PAR",
+      "subhead": "Witnesses ke mutabik ek safed suit pehne naujawan ne teen ladkon ko seconds mein dhool chata di."
+    },
+    "M02": {
+      "beat": "TRANSPORT WATCH",
+      "headline": "DADAR STATION PAR PURANI 'TAXI 47' DUBARA DIKHI",
+      "subhead": "12 saal se band padi kaali-peeli phir sadak par; driver Gajju ne kisi bhi puraane case par chuppi saadhi."
+    },
+    "M03": {
+      "beat": "CIVIC DESK",
+      "headline": "MONSOON SABZI MANDI JAAM KHULA, DADAR CHAWL MEIN NAYE KIRAYEDAR",
+      "subhead": "Tez baarish ke beech aam logon ne ek unknown taxi helper ki tareef ki."
+    },
+    "M04": {
+      "beat": "MAHIM CRIME",
+      "headline": "MAHIM DHABA HAFTA VASOOLI GANG KO KHADEDA GAYA",
+      "subhead": "Local dhabewale Sandu ne dhamki ke baad bhi dukaan band karne se inkaar kiya."
+    },
+    "M05": {
+      "beat": "GANG WATCH",
+      "headline": "DHARAVI MEIN KUTTA GANG KO BHARI JHAATKA — DHOLU GHAYAL",
+      "subhead": "Kareem tailor ki dukaan bachane aaye 'Sheru' naam ke yuvak ki pehchaan par police aur underworld dono ki nazar."
+    },
+    "M06": {
+      "beat": "VIRAL DESK",
+      "headline": "CHASHMA SLOW-MO CLIP SE MUMBAI INTERNET MEIN HANGAMA",
+      "subhead": "Chor Bazaar se nikla ek sadharan youth ab gangs ki hit-list mein top par."
+    },
+    "M07": {
+      "beat": "CITY HEROES",
+      "headline": "TOOFANI BARISH MEIN SCOOTER RIDER NE BACHAYI MUSAFIRON KI JAAN",
+      "subhead": "Jahan sab ruke the, wahan tiffin aur madad dono time par pahunchi."
+    },
+    "M08": {
+      "beat": "MYSTERY FILE",
+      "headline": "TAXI 47 AUR PURANE DRIVER KA RAAZ PHIR KHULA?",
+      "subhead": "Dharavi mein ek band kamre ke neeche laal syaahi wali purani tasveer milne ki charcha."
+    },
+    "M09": {
+      "beat": "UNDERWORLD",
+      "headline": "DHARAVI COURIER ROUTE PAR KUTTA GANG KA NAKABANDI FAIL",
+      "subhead": "Sandu aur Sheru ki jodi ne courier trade mein apni pakad mazboot ki."
+    },
+    "M10": {
+      "beat": "GULLY SPORTS",
+      "headline": "MATUNGA GULLY LEAGUE MEIN BADA ULAT-PHER — RAJA KE SAATH NAYA ALLIANCE",
+      "subhead": "Matunga aur Dharavi ke youth ke beech naye rishte ne rival gangs ki neend udaayi."
+    },
+    "M11": {
+      "beat": "STREET RACE",
+      "headline": "WORLI MIDNIGHT RACE MEIN 'KAALA PANJA' SIGN — KUTTA GANG SHIKAST",
+      "subhead": "Finish line par unplated black car dikhne ke baad syndicate mein darar gehri."
+    },
+    "M12": {
+      "beat": "COMMUNITY",
+      "headline": "DHARAVI DUKAAN AGNI KAND: MOHALLE NE EK RAAT MEIN PHIR KHADI KI DUKAAN",
+      "subhead": "Asha Tai ki dukaan par humle ke baad poore gully ne ekjut ho kar jawab diya."
+    },
+    "M13": {
+      "beat": "CRIME EXCLUSIVES",
+      "headline": "LOWER PAREL KIDNAP CASE SOLVED: KAALI GAADI KA DRIVER KAUN?",
+      "subhead": "Sutraon ke mutabik underground fighter 'Kaala Panther' uss raat steering par tha."
+    },
+    "M14": {
+      "beat": "FIGHT NIGHT",
+      "headline": "CAGE RING MEIN PANTHER CHIT — PURANE HAADSE KA SACH BAHAR AANE LAGA",
+      "subhead": "Haar ke baad Panther ne kisi bade 'S' naqaabposh ka naam lene se pehle chuppi saadh li."
+    },
+    "M15": {
+      "beat": "BREAKING NEWS",
+      "headline": "SANDU APHARAN KAND: POORI MUMBAI KE REELS MEIN EK NAAM — 'SHERU BHAI'",
+      "subhead": "Dharavi ki chhaton par Kutta Gang aur Safed Panja ke beech aar-paar ki jung ki aahat."
+    },
+    "M16": {
+      "beat": "SPECIAL EDITION",
+      "headline": "DHARAVI ROOFTOP PAR DOG DON ZAMEEN PAR — 'SHERU BHAI' KA TADBAN!",
+      "subhead": "Par police wire ke mutabik Dog Don ne aakhri phone par kaha: '47 wala zinda hai'. Fox Seth aur Kala Don alert par!"
+    }
+  },
+  "wanted_templates": {
+    "0": {
+      "beat": "TRAFFIC & LAW",
+      "headline": "MUMBAI SADKON PAR SHANTI — PAR BINA PLATE KI KAALI GAADI KI TALASH JAARI",
+      "subhead": "Mumbai Police ne citizens se kisi bhi suspicious kala sedan ki khabar dene ki appeal ki."
+    },
+    "1": {
+      "beat": "PATROL ALERT",
+      "headline": "1-STAR ALERT: MINOR MARPEET KE BAAD POLICE PATROL TEZ",
+      "subhead": "Local beat constables foot-patrol par, saboot aur witnesses se poochhtaachh chalu."
+    },
+    "2": {
+      "beat": "POLICE BEAT",
+      "headline": "2-STAR ALERT: CONTROL ROOM NE MOBILE PCR GAADIYAN BHEJI",
+      "subhead": "Dadar aur Marine Beat par patrolling badhayi gayi, gaadiyon ki checking jaari."
+    },
+    "3": {
+      "beat": "CRIME FLASH",
+      "headline": "3-STAR WANTED: CENTRAL MUMBAI MEIN NAKABANDI AUR TEZ PEECHA",
+      "subhead": "Police ne 3-star wanted suspect ko gherne ke liye mukhya chaurahon par barricades lagaye."
+    },
+    "4": {
+      "beat": "HIGH ALERT",
+      "headline": "4-STAR ALERT: SPECIAL SQUAD AUR TEZ GAADIYAN SADKON PAR",
+      "subhead": "Purani Taxi 47 aur street fighters par Mumbai Police ki sakt nazar, sirf baton se gherabandi."
+    },
+    "5": {
+      "beat": "CITY EMERGENCY",
+      "headline": "5-STAR MANHUNT: CHARON TARAF SIREN — HIGHEST ALERT IN SECTOR",
+      "subhead": "Mumbai Khabar live camera: poore district mein traffic slow aur heavy police units deployed."
+    },
+    "6": {
+      "beat": "RED ALERT",
+      "headline": "6-STAR LOCKDOWN: POORI MUMBAI POLICE FORCE EK SHAKS KE PEECHE!",
+      "subhead": "Commissioner office se direct nigrani — har gali aur flyover par nigrani, khel abhi khatam nahi!"
+    }
+  },
+  "turf_templates": {
+    "peace": {
+      "beat": "GULLY MAP",
+      "headline": "UNDERWORLD BAZAAR THANDA: KUTTA GANG AUR BLACK CLAW APNI HADD MEIN",
+      "subhead": "Abhi kisi ilaaqe par Safed Panja ka jhanda nahi — par har chowk par tanaav barkarar."
+    },
+    "one_won": {
+      "beat": "TURF WAR",
+      "headline": "SAFED PANJA NE JEETA {turf_name} — RIVAL GANG KE HOSH UDE!",
+      "subhead": "Dabangg action ke baad {turf_name} ab Sheru ke Safed Panja ke kabze mein; hafta band."
+    },
+    "multi_won": {
+      "beat": "SYNDICATE SHIFT",
+      "headline": "MUMBAI KA NAKSHA BADAL RAHA HAI: SAFED PANJA KE HAATH MEIN {count} ILAAQE!",
+      "subhead": "Latest kabza: {turf_name}. Fox Seth aur Kala Don ne emergency baithak bulayi."
+    }
+  }
+}
