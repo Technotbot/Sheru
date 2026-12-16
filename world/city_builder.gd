@@ -34,6 +34,8 @@ var street_surfaces: Dictionary = {} # Vector2i -> SurfaceTool (medians, poles, 
 var street_solids: Dictionary = {}  # tile -> PackedVector3Array collision faces
 var furn_blocked: Array = []       # Rect2 kept clear of street furniture (story spots, shop doors)
 var blocked_rects: Array = []      # Rect2 in (x, z) that must stay free of buildings
+var _road_grid: Dictionary = {}    # Vector2i -> Array of [edge_idx, ax, az, bx, bz, half_clear]
+var _osm_mode := false
 var building_count := 0
 var tree_density := 1.0
 
@@ -48,7 +50,10 @@ func build(parent: Node3D, g: RoadGraph, lay: Dictionary, quality: String) -> No
 	root = Node3D.new()
 	root.name = "City"
 	parent.add_child(root)
+	_osm_mode = bool(layout.get("osm", false)) and not graph.edges.is_empty()
 	_collect_blocked()
+	if _osm_mode:
+		_build_road_grid()
 	_build_ground()
 	_build_sea()
 	_build_coast_wall()
@@ -73,6 +78,8 @@ func _collect_blocked() -> void:
 	for id in Registry.anchors.keys():
 		var a: Dictionary = Registry.anchors[id]
 		var rad: float = maxf(float(a.get("clear_radius", 0.0)), 9.0 if a.get("prop", "") != "" else 0.0)
+		if _osm_mode and rad <= 0.0:
+			rad = 8.0   # keep every existing anchor reachable / out of OSM building walls
 		if rad > 0.0:
 			var p: Vector3 = a["pos"]
 			blocked_rects.append(Rect2(Vector2(p.x - rad, p.z - rad), Vector2(rad * 2, rad * 2)))
@@ -96,6 +103,89 @@ func _furn_free(p: Vector3, r: float) -> bool:
 func _is_blocked(rect: Rect2) -> bool:
 	for b in blocked_rects:
 		if b.intersects(rect):
+			return true
+	if _osm_mode and _rect_hits_osm_road(rect):
+		return true
+	return false
+
+func _build_road_grid() -> void:
+	_road_grid.clear()
+	for ei in graph.edges.size():
+		var e: Array = graph.edges[ei]
+		var pa: Vector3 = graph.nodes[int(e[0])]
+		var pb: Vector3 = graph.nodes[int(e[1])]
+		var clear_r: float = float(e[2]) * 0.5 + graph.sidewalk_w + 2.5
+		var x0: int = floori((minf(pa.x, pb.x) - clear_r) / 150.0)
+		var x1: int = floori((maxf(pa.x, pb.x) + clear_r) / 150.0)
+		var z0: int = floori((minf(pa.z, pb.z) - clear_r) / 150.0)
+		var z1: int = floori((maxf(pa.z, pb.z) + clear_r) / 150.0)
+		var rec := [ei, pa.x, pa.z, pb.x, pb.z, clear_r]
+		for gx in range(x0, x1 + 1):
+			for gz in range(z0, z1 + 1):
+				var gk := Vector2i(gx, gz)
+				if not _road_grid.has(gk):
+					_road_grid[gk] = []
+				(_road_grid[gk] as Array).append(rec)
+
+static func _seg_intersects_aabb(ax: float, az: float, bx: float, bz: float, rx0: float, rz0: float, rx1: float, rz1: float) -> bool:
+	var t0 := 0.0
+	var t1 := 1.0
+	var dx := bx - ax
+	var dz := bz - az
+	for pair: Array in [[ax, dx, rx0, rx1], [az, dz, rz0, rz1]]:
+		var p0 := float(pair[0])
+		var d := float(pair[1])
+		var mn := float(pair[2])
+		var mx := float(pair[3])
+		if absf(d) < 1e-6:
+			if p0 < mn or p0 > mx:
+				return false
+		else:
+			var q0 := (mn - p0) / d
+			var q1 := (mx - p0) / d
+			if q0 > q1:
+				var tmp := q0; q0 = q1; q1 = tmp
+			t0 = maxf(t0, q0)
+			t1 = minf(t1, q1)
+			if t0 > t1:
+				return false
+	return true
+
+func _rect_hits_osm_road(rect: Rect2) -> bool:
+	var pad := 18.0
+	var gx0 := floori((rect.position.x - pad) / 150.0)
+	var gx1 := floori((rect.end.x + pad) / 150.0)
+	var gz0 := floori((rect.position.y - pad) / 150.0)
+	var gz1 := floori((rect.end.y + pad) / 150.0)
+	for gx in range(gx0, gx1 + 1):
+		for gz in range(gz0, gz1 + 1):
+			var gk := Vector2i(gx, gz)
+			if not _road_grid.has(gk):
+				continue
+			for rec: Array in _road_grid[gk]:
+				var cr := float(rec[5])
+				if _seg_intersects_aabb(float(rec[1]), float(rec[2]), float(rec[3]), float(rec[4]),
+						rect.position.x - cr, rect.position.y - cr, rect.end.x + cr, rect.end.y + cr):
+					return true
+	return false
+
+func _point_hits_other_road(p: Vector3, skip_edge: int, margin: float = 1.5) -> bool:
+	if not _osm_mode:
+		return false
+	var gk := Vector2i(floori(p.x / 150.0), floori(p.z / 150.0))
+	if not _road_grid.has(gk):
+		return false
+	for rec: Array in _road_grid[gk]:
+		if int(rec[0]) == skip_edge:
+			continue
+		var ax := float(rec[1]); var az := float(rec[2])
+		var bx := float(rec[3]); var bz := float(rec[4])
+		var vx := bx - ax; var vz := bz - az
+		var l2 := vx * vx + vz * vz
+		var t := clampf(((p.x - ax) * vx + (p.z - az) * vz) / l2, 0.0, 1.0) if l2 > 1e-4 else 0.0
+		var qx := ax + vx * t; var qz := az + vz * t
+		var cr := float(rec[5]) - 2.5 + margin
+		if Vector2(p.x - qx, p.z - qz).length() < cr:
 			return true
 	return false
 
@@ -283,22 +373,29 @@ func _walk_st(key: Vector2i) -> SurfaceTool:
 	return walk_surfaces[key]
 
 func _build_roads() -> void:
-	for e in graph.edges:
+	for ei in graph.edges.size():
+		var e: Array = graph.edges[ei]
 		var a: int = e[0]
 		var b: int = e[1]
 		var w: float = e[2]
 		var pa := graph.nodes[a]
 		var pb := graph.nodes[b]
-		var dir := (pb - pa).normalized()
 		var length := pa.distance_to(pb)
-		var trim_a := graph.node_width(a) * 0.5
-		var trim_b := graph.node_width(b) * 0.5
+		if length < 0.5:
+			continue
+		var dir := (pb - pa) / length
+		var trim_a := minf(graph.node_width(a) * 0.5, length * 0.42)
+		var trim_b := minf(graph.node_width(b) * 0.5, length * 0.42)
+		if trim_a + trim_b > length - 0.5:
+			var sc := (length - 0.5) / maxf(trim_a + trim_b, 0.01)
+			trim_a *= sc
+			trim_b *= sc
 		var s := pa + dir * trim_a
 		var t := pb - dir * trim_b
 		var key := _chunk_key((pa + pb) * 0.5)
 		var left := Vector3(dir.z, 0, -dir.x)
 		var art := 1.0 if w > 12.0 else 0.0
-		var y := 0.045
+		var y := 0.065 if _osm_mode else 0.045
 		var st := _road_st(key)
 		var l0 := s + left * w * 0.5 + Vector3.UP * y
 		var r0 := s - left * w * 0.5 + Vector3.UP * y
@@ -310,13 +407,16 @@ func _build_roads() -> void:
 		# sidewalks on both sides
 		var ws := _walk_st(key)
 		var sw := graph.sidewalk_w
+		var sw_ta := clampf(trim_a - sw, 0.0, length * 0.45)
+		var sw_tb := clampf(trim_b - sw, 0.0, length * 0.45)
+		var sw_y := 0.038 if _osm_mode else 0.09
 		for side: float in [1.0, -1.0]:
 			var inner := w * 0.5
 			var outer := w * 0.5 + sw
-			var a0 := pa + dir * (trim_a - sw) + left * side * inner + Vector3.UP * 0.09
-			var a1 := pa + dir * (trim_a - sw) + left * side * outer + Vector3.UP * 0.09
-			var b1 := pb - dir * (trim_b - sw) + left * side * outer + Vector3.UP * 0.09
-			var b0 := pb - dir * (trim_b - sw) + left * side * inner + Vector3.UP * 0.09
+			var a0 := pa + dir * sw_ta + left * side * inner + Vector3.UP * sw_y
+			var a1 := pa + dir * sw_ta + left * side * outer + Vector3.UP * sw_y
+			var b1 := pb - dir * sw_tb + left * side * outer + Vector3.UP * sw_y
+			var b0 := pb - dir * sw_tb + left * side * inner + Vector3.UP * sw_y
 			_quad_uv(ws, a0, a1, b1, b0, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Color.WHITE)
 		# trees along arterials
 		if art > 0.5 and length > 60.0:
@@ -325,15 +425,16 @@ func _build_roads() -> void:
 				if rng.randf() > tree_density:
 					continue
 				var p := pa + dir * (length * float(i) / n) + left * (w * 0.5 + sw * 0.6) * (1.0 if i % 2 == 0 else -1.0)
-				_add_tree(p)
-		_street_furniture(pa, dir, left, w, trim_a, length - trim_b, key)
+				if not _point_hits_other_road(p, ei, 2.5):
+					_add_tree(p)
+		_street_furniture(pa, dir, left, w, trim_a, length - trim_b, key, ei)
 	# junction patches
 	for i in graph.nodes.size():
 		var p := graph.nodes[i]
 		var nw := graph.node_width(i)
 		var st2 := _road_st(_chunk_key(p))
 		var h := nw * 0.5
-		var y2 := 0.055
+		var y2 := 0.072 if _osm_mode else 0.055
 		_quad_uv(st2, p + Vector3(-h, y2, -h), p + Vector3(h, y2, -h), p + Vector3(h, y2, h), p + Vector3(-h, y2, h),
 			Vector2(0, 0.35), Vector2(0, 0.35), Vector2(0, 0.35), Vector2(0, 0.35), Color(0, 0, 0))
 	var road_mat := ShaderMaterial.new()
@@ -427,7 +528,7 @@ func _fbox(_key: Vector2i, centre: Vector3, size: Vector3, rot_y: float, col: Co
 			faces.append_array([cs[f[0]], cs[f[1]], cs[f[2]], cs[f[0]], cs[f[2]], cs[f[3]]])
 		street_solids[tk] = faces
 
-func _street_furniture(pa: Vector3, dir: Vector3, left: Vector3, w: float, s0: float, s1: float, key: Vector2i) -> void:
+func _street_furniture(pa: Vector3, dir: Vector3, left: Vector3, w: float, s0: float, s1: float, key: Vector2i, edge_idx: int = -1) -> void:
 	var rot := atan2(dir.x, dir.z)
 	var sw := graph.sidewalk_w
 	var arterial := w > 12.0
@@ -441,7 +542,7 @@ func _street_furniture(pa: Vector3, dir: Vector3, left: Vector3, w: float, s0: f
 			# split the median round story spots so nothing sits on them
 			var b := minf(a + 24.0, m1)
 			var mid := pa + dir * ((a + b) * 0.5)
-			if _furn_free(mid, (b - a) * 0.5):
+			if _furn_free(mid, (b - a) * 0.5) and not _point_hits_other_road(mid, edge_idx, 1.5):
 				_fbox(key, mid + Vector3(0, 0.135, 0), Vector3(1.3, 0.18, b - a), rot, C_SOIL, true)
 				var u := a + 1.2
 				while u < b - 1.0:
@@ -451,7 +552,7 @@ func _street_furniture(pa: Vector3, dir: Vector3, left: Vector3, w: float, s0: f
 		var lp := m0 + 10.0
 		while lp < m1 - 6.0:
 			var p := pa + dir * lp
-			if _furn_free(p, 2.0):
+			if _furn_free(p, 2.0) and not _point_hits_other_road(p, edge_idx, 1.5):
 				_fbox(key, p + Vector3(0, 4.2, 0), Vector3(0.2, 8.0, 0.2), rot, C_POLE, true)
 				_fbox(key, p + Vector3(0, 8.1, 0), Vector3(3.6, 0.12, 0.14), rot, C_POLE)
 				for sd: float in [1.0, -1.0]:
@@ -465,8 +566,11 @@ func _street_furniture(pa: Vector3, dir: Vector3, left: Vector3, w: float, s0: f
 			var base := pa + dir * u
 			var kerb := base + left * side * (w * 0.5 + 0.4)
 			var behind := base + left * side * (w * 0.5 + sw + 1.0)
+			if _point_hits_other_road(behind, edge_idx, 2.0):
+				u += 9.0
+				continue
 			since_pole += 9.0
-			if not arterial and since_pole > 34.0 and _furn_free(kerb, 1.0):
+			if not arterial and since_pole > 34.0 and _furn_free(kerb, 1.0) and not _point_hits_other_road(kerb, edge_idx, 1.5):
 				since_pole = 0.0
 				# concrete electric pole with a crossbar and insulators
 				_fbox(key, kerb + Vector3(0, 4.5, 0), Vector3(0.24, 9.0, 0.24), rot, Color(0.62, 0.6, 0.56), true)
@@ -527,6 +631,9 @@ func _road_half(col_index: int, is_row: bool) -> float:
 	return (graph.arterial_w if art else graph.local_w) * 0.5
 
 func _build_blocks() -> void:
+	if _osm_mode:
+		_build_osm_blocks()
+		return
 	var s := graph.spacing
 	var rows := int(round(-graph.north_z / s))
 	for r in rows:
@@ -548,6 +655,21 @@ func _build_blocks() -> void:
 			if in_x1 - in_x0 > 18.0:
 				_fill_block(Rect2(Vector2(in_x0, in_z1), Vector2(in_x1 - in_x0, in_z0 - in_z1)))
 			k += 1
+
+func _build_osm_blocks() -> void:
+	const PLOT_STEP := 68.0
+	var z0 := 10.0
+	while z0 > graph.north_z + 10.0:
+		var z1 := maxf(z0 - PLOT_STEP, graph.north_z + 10.0)
+		var coastal_edge := maxf(graph.coast_x(z0), graph.coast_x(z1)) + 34.0
+		var east_lim := minf(graph.east_x(z0), graph.east_x(z1)) - 26.0
+		var x0 := coastal_edge
+		while x0 < east_lim - 18.0:
+			var x1 := minf(x0 + PLOT_STEP, east_lim)
+			if x1 - x0 > 18.0 and z0 - z1 > 18.0:
+				_fill_block(Rect2(Vector2(x0, z1), Vector2(x1 - x0, z0 - z1)))
+			x0 += PLOT_STEP
+		z0 = z1
 
 func _fill_block(rect: Rect2) -> void:
 	var centre := Vector3(rect.get_center().x, 0, rect.get_center().y)

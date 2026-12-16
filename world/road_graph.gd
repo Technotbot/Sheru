@@ -28,6 +28,8 @@ func build(layout: Dictionary) -> void:
 	sidewalk_w = float(layout.get("sidewalk_width", 3.0))
 	var every := int(layout.get("arterial_every", 4))
 	nodes.clear(); adj.clear(); edges.clear(); edge_width.clear(); _bucket.clear()
+	if bool(layout.get("osm", false)) and _build_osm(layout):
+		return
 	var rows := int(round(-north_z / spacing)) + 1
 	var row_nodes: Array = []     # per row: Dictionary column -> node index (column -1 = coastal)
 	for r in rows:
@@ -56,6 +58,44 @@ func build(layout: Dictionary) -> void:
 				if nxt.has(c):
 					var art: bool = c == -1 or (int(c) % every) == 0
 					_add_edge(cols[c], nxt[c], arterial_w if art else local_w)
+
+func _build_osm(layout: Dictionary) -> bool:
+	var path: String = str(layout.get("osm_path", "res://data/world/osm_roads.json"))
+	if not FileAccess.file_exists(path):
+		push_warning("RoadGraph: OSM file missing (%s), falling back to grid" % path)
+		return false
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return false
+	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return false
+	var data: Dictionary = parsed as Dictionary
+	var raw_nodes: Variant = data.get("nodes", [])
+	var raw_edges: Variant = data.get("edges", [])
+	if typeof(raw_nodes) != TYPE_ARRAY or typeof(raw_edges) != TYPE_ARRAY:
+		return false
+	var rn: Array = raw_nodes as Array
+	var re: Array = raw_edges as Array
+	if rn.is_empty() or re.is_empty():
+		return false
+	for p_v: Variant in rn:
+		if typeof(p_v) != TYPE_ARRAY:
+			return false
+		var p: Array = p_v as Array
+		_add_node(Vector3(float(p[0]), 0.0, float(p[1])))
+	for e_v: Variant in re:
+		if typeof(e_v) != TYPE_ARRAY:
+			continue
+		var e: Array = e_v as Array
+		if e.size() < 2:
+			continue
+		var a: int = int(e[0])
+		var b: int = int(e[1])
+		var w: float = float(e[2]) if e.size() >= 3 else local_w
+		if a >= 0 and b >= 0 and a < nodes.size() and b < nodes.size():
+			_add_edge(a, b, w)
+	return not edges.is_empty()
 
 func coast_x(z: float) -> float:
 	return _interp(coast, z)
@@ -173,14 +213,15 @@ func random_next(cur: int, prev: int, rng: RandomNumberGenerator) -> int:
 
 func find_path(start: int, goal: int, max_iter: int = 6000) -> Array:
 	## A* over the junction graph. Returns node indices start..goal, or [].
-	if start < 0 or goal < 0:
+	if start < 0 or goal < 0 or start >= nodes.size() or goal >= nodes.size():
 		return []
+	var iter_cap: int = maxi(max_iter, nodes.size() * 3) if max_iter >= 6000 else max_iter
 	var open := {start: true}
 	var came := {}
 	var g := {start: 0.0}
 	var f := {start: nodes[start].distance_to(nodes[goal])}
 	var it := 0
-	while not open.is_empty() and it < max_iter:
+	while not open.is_empty() and it < iter_cap:
 		it += 1
 		var cur := -1
 		var best := INF
