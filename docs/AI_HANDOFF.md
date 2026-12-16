@@ -194,6 +194,22 @@ touch layout on notched screens, FPS on 4 GB phones, AdMob (plugin not installed
 - Shops + mall: `data/shops.json` "stores" (4 shops + `sitara_mall`), `data/items.json`, `world/stores.gd` (shopfront on the street, interior far below the map at y=400, keeper with story lines once per flag, buy heals/adds followers; mall = two-level atrium, 22 store fronts, escalator, fountain, shoppers, guard, `mall` music). Props from `art_src/props.py`. Test: `tests/stores.tscn` (qa 5i; SHOTS_DIR=dir renders front/inside).
 - Aura stings: mall entrance, gang war win, counter-attack repelled, buying a style item; fight score during wars.
 
+## 8d. Status update (Dec 16, 2026, v0.7.0 story merge + v0.8.0 phone/map + v0.9.0 Ch3 & launch prep)
+- **Branch:** `agent/antigravity-v09` (version bumped to `0.9.0`, `version/code=10` in `project.godot` and `export_presets.cfg`).
+- **Director's Pass (`T3` + `T4`):** P0 and M01–M16 upgraded with acting moods, gestures, camera cuts, and continuity cleanups.
+- **Smartphone & Apps (`v0.8.0`):** `ui/phone/` framework (`phone.gd`, `home_screen.gd`, `apps/{contacts,chats,camera,maps,music,notes,settings,gram,news,pay,rides}_app.gd`), `data/{phone_apps,chats,social,news}.json`. Triggered via `Tab` (`phone` action) or HUD phone button (keeps `P` bound to Pause).
+  - **GullyGram (`gram_app.gd`):** Mission feed (`P0–M24`), live trends, post likes, and Reels with 30 s cooldown, 3/day cap, 10-reel history, and a separate `@sheru_official` follower counter stored in `GameState.evidence_flags["gram_followers"]` (leaving HUD `Chintu ka channel` story milestones untouched).
+  - **PaisaPay (`autoload/pay.gd`, `autoload/economy.gd`, `world/stores.gd`):** Cash Wallet + Bank balance, ledger history, transfer/deposit, and "Cash ya Scan?" shop QR checkout. Fictional brands only. Test: `tests/pay_check.tscn`.
+- **OpenStreetMap Pipeline (`v0.8.0`):** `art_src/osm_import.py`, `data/world/osm_roads.json`, `data/world/OSM_LICENSE.txt` (ODbL), `world/road_graph.gd` (binary min-heap A*, validated `_build_osm`), and ODbL credits in `scenes/main.gd` & `README.md`. Kept dormant (`"osm": false` in `data/world/layout.json`) until all zone blocks and anchors are snapped.
+- **Launch Prep (`v0.9.0`):**
+  - **Privacy / Ads / Analytics:** `autoload/analytics.gd` (off until `privacy_consented && analytics`), `autoload/ad_service.gd` (`>= 360 s` interstitial cap, mission/cutscene guards, `request_rewarded_checkpoint_retry`), `ui/privacy_screen.gd`, Settings Privacy tab, `docs/store_listing.md`. Test: `tests/ads_check.tscn`.
+  - **Onboarding & UI i18n:** `ui/tutorial.gd` + `data/tutorial.json` (7 non-blocking cards), `UIKit.t()` + `data/i18n/{hi_roman,en}.json` (81 keys), runtime `ui_language` toggle in `Settings`.
+- **Chapter 3 Content (`v0.9.0`):**
+  - **Missions M17–M24 (*Sheher Ke Khiladi*):** `data/missions/m17_*` through `m24_*` covering Fox Seth, Bhainsa Don, M21 auction loss with Meera at Fox's side, M23 Kala Don confrontation (`"Safed suit pehenne se sher nahi banta"` / `"Tu us raat wahan tha na?"`), plus matching `social.json` & `news.json` entries.
+  - **Places & Interiors (`world/interiors.gd`, `world/city_builder.gd`, `world/mesh_kit.gd`, `data/world/{layout,anchors}.json`):** BKC Glass Towers (`glass_towers` landmark), Fox Seth's Office interior (`build_fox_office`), Sone Ki Boli hall upgrade (`AUCTION_MEERA`, `AUCTION_FOYER`, batched sconces), and Bhainsa's Dairy Yard (`dairy_yard` prop) using `MultiMeshInstance3D` batching (`MeshKit.multi_box` / `multi_cyl`).
+  - **Boli v2 (`missions/boli_v2.gd`, `data/boli_presets.json`, `ui/hud.gd`, `missions/mission_runner.gd`):** Rival AI bidder personalities (`fox_seth`, `kala_don`, `bhainsa`), `[BLUFF]` evaluation & hype panel, and Indian number word ladder up to `"Billion Trillion Ghop Ghop Dollar"` for M21 & M43. Test: `tests/boli_check.tscn`.
+- **Pending Verification (Godot 4.8 not installed locally on Mac):** Run `bash tools/qa_all.sh` (includes `test_data.tscn`, `pay_check.tscn`, `ads_check.tscn`, `boli_check.tscn`, `autoplay.tscn`), generate Ch3 Kokoro voices (`art_src/voice_gen.py`), wire AdMob SDK (`docs/ADS.md`), and export signed AAB/APK.
+
 ## 9. Future plan (in order)
 
 1. **Phone playtest** of the APK, P0 → M08; tune timers, enemy health, car handling, traffic density, touch layout.
