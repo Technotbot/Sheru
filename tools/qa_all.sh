@@ -1,39 +1,135 @@
 #!/bin/bash
 # In-depth QA pass run at the end of every update (docs/DIRECTION_RULES.md §5).
+# Runs independent steps in parallel (up to MAX_JOBS=4) with logs in /tmp/qa/<step>.log.
 # Usage: tools/qa_all.sh [--render]   (--render also renders every cutscene shot)
 G=${G:-$HOME/tools/godot}
-cd "$(dirname "$0")/.."
-fail=0
-step() { echo; echo "=== $1"; }
-step "1. script parse check";       bash tools/check_all.sh "$G" || fail=1
-step "2. story continuity lint";    python3 tools/continuity_check.py | grep -v "^WARN" || fail=1
-step "3. data + save/load tests";   timeout 300 "$G" --headless --path . res://tests/test_data.tscn 2>&1 | grep -E "checks=|FAIL|ERROR" | head -20; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "4. vehicle occupants";        timeout 300 "$G" --headless --path . res://tests/occupants.tscn 2>&1 | grep -E "OCCUPANTS|CLIP|SUNK"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5. van chase, real play";     FULL=1 FOLLOW=1 timeout 600 "$G" --headless --path . res://tests/van_chase.tscn 2>&1 | grep -E "REACHED|FAIL"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5a. van chase, player idle"; FULL=1 timeout 600 "$G" --headless --path . res://tests/van_chase.tscn 2>&1 | grep -E "REACHED|FAIL"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5b. radio + music check";   timeout 120 "$G" --headless --path . res://tests/radio_check.tscn 2>&1 | grep -E "RADIO|ERROR"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5c. police vs parked car";  timeout 200 "$G" --headless --path . res://tests/police_car.tscn 2>&1 | grep -E "POLICE_CAR"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5d. loose street props";    timeout 200 "$G" --headless --path . res://tests/street_props.tscn 2>&1 | grep -E "PROPS"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5e. sound physics check";   timeout 200 "$G" --headless --path . res://tests/sound_check.tscn 2>&1 | grep -E "SOUND"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5f. sea: floating + sinking"; timeout 200 "$G" --headless --path . res://tests/sea_check.tscn 2>&1 | grep -E "SEA ok|SEA FAIL"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5g. street life";              timeout 300 "$G" --headless --path . res://tests/street_life.tscn 2>&1 | grep -E "STREET "; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5h. gang turf";                timeout 300 "$G" --headless --path . res://tests/gang_turf.tscn 2>&1 | grep -E "GANG "; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5i. stores";                    timeout 300 "$G" --headless --path . res://tests/stores.tscn 2>&1 | grep -E "STORES "; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5j. save + back to menu";      timeout 300 "$G" --headless --path . res://tests/quit_menu.tscn 2>&1 | grep -E "QUITMENU (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5k. tyres on the road";       timeout 300 "$G" --headless --path . res://tests/wheel_contact.tscn 2>&1 | grep -E "WHEELS (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5l. carjack + owner reactions"; for r in fight flee call photo; do CARJACK_FORCE=$r timeout 120 "$G" --headless --path . res://tests/carjack.tscn 2>&1 | grep -E "CARJACK (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1; done
-step "5m. full city map (pause, centre on player, tap waypoint, GPS route, zoom, close)"; timeout 120 "$G" --headless --path . res://tests/world_map.tscn 2>&1 | grep -E "MAP (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5n. story v3: episode stingers, next-episode card, recap, Abba's tapes, theory board"; timeout 400 "$G" --headless --path . res://tests/stingers.tscn 2>&1 | grep -E "STINGERS (ok|FAIL)|^  "; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5o. PaisaPay ledger & bank check"; timeout 120 "$G" --headless --path . res://tests/pay_check.tscn 2>&1 | grep -E "PAY (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5p. Privacy, consent analytics & ads rules"; timeout 120 "$G" --headless --path . res://tests/ads_check.tscn 2>&1 | grep -E "ADS (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5q. Boli v2 auction, bluff & scale check"; timeout 120 "$G" --headless --path . res://tests/boli_check.tscn 2>&1 | grep -E "BOLI (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "5r. Wanted v2 heat, witnesses & search"; timeout 120 "$G" --headless --path . res://tests/wanted_v2.tscn 2>&1 | grep -E "WANTED_V2 (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "6. story autoplay P0..M24";   STOP_AFTER=M24 timeout 1800 "$G" --headless --path . res://tests/autoplay.tscn 2>&1 | grep -E "AUTOPLAY|\[bot\] DONE|SCRIPT ERROR" | head -30; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-if [ "$1" == "--render" ]; then
-  step "7. render every cutscene shot to /tmp/cineqa"
-  rm -rf /tmp/cineqa; mkdir -p /tmp/cineqa
-  CINE_QA_DIR=/tmp/cineqa timeout 5600 xvfb-run -a -s "-screen 0 960x540x24" "$G" --rendering-driver opengl3 --path . --resolution 960x540 res://tests/autoplay.tscn 2>&1 | grep -E "AUTOPLAY|SCRIPT ERROR" | head
-  echo "frames: $(ls /tmp/cineqa | wc -l)  (review them all)"
+export G
+MAX_JOBS=${MAX_JOBS:-4}
+QA_LOG_DIR=${QA_LOG_DIR:-/tmp/qa}
+cd "$(dirname "$0")/.." || exit 1
+
+# shellcheck source=tools/qa_lib.sh
+source "tools/qa_lib.sh"
+qa_init
+
+# Pre-register deterministic report display order.
+for s in \
+  01_parse 02_continuity 03_test_data 04_occupants \
+  05_van_chase_play 05a_van_chase_idle \
+  05b_radio_check 05c_police_car 05d_street_props 05e_sound_check 05f_sea_check \
+  05g_street_life 05h_gang_turf 05i_stores 05j_quit_menu 05k_wheel_contact \
+  05l_carjack 05m_world_map 05n_stingers 05o_pay_check 05p_ads_check \
+  05q_boli_check 05r_wanted_v2 06_autoplay
+do
+  qa_register "$s"
+done
+
+# Queue fast checks and independent system tests first so long runs do not hold up the queue.
+qa_enqueue "01_parse" \
+  'bash tools/check_all.sh "$G"'
+
+qa_enqueue "02_continuity" \
+  'python3 tools/continuity_check.py' \
+  '^CONTINUITY|^ERR'
+
+qa_enqueue "03_test_data" \
+  'timeout 300 "$G" --headless --path . res://tests/test_data.tscn' \
+  'checks=|FAIL|ERROR'
+
+qa_enqueue "04_occupants" \
+  'timeout 300 "$G" --headless --path . res://tests/occupants.tscn' \
+  'OCCUPANTS|CLIP|SUNK'
+
+qa_enqueue "05b_radio_check" \
+  'timeout 120 "$G" --headless --path . res://tests/radio_check.tscn' \
+  'RADIO|ERROR'
+
+qa_enqueue "05c_police_car" \
+  'timeout 200 "$G" --headless --path . res://tests/police_car.tscn' \
+  'POLICE_CAR'
+
+qa_enqueue "05d_street_props" \
+  'timeout 200 "$G" --headless --path . res://tests/street_props.tscn' \
+  'PROPS'
+
+qa_enqueue "05e_sound_check" \
+  'timeout 200 "$G" --headless --path . res://tests/sound_check.tscn' \
+  'SOUND'
+
+qa_enqueue "05f_sea_check" \
+  'timeout 200 "$G" --headless --path . res://tests/sea_check.tscn' \
+  'SEA ok|SEA FAIL'
+
+qa_enqueue "05g_street_life" \
+  'timeout 300 "$G" --headless --path . res://tests/street_life.tscn' \
+  'STREET '
+
+qa_enqueue "05h_gang_turf" \
+  'timeout 300 "$G" --headless --path . res://tests/gang_turf.tscn' \
+  'GANG '
+
+qa_enqueue "05i_stores" \
+  'timeout 300 "$G" --headless --path . res://tests/stores.tscn' \
+  'STORES '
+
+qa_enqueue "05j_quit_menu" \
+  'timeout 300 "$G" --headless --path . res://tests/quit_menu.tscn' \
+  'QUITMENU (ok|FAIL)'
+
+qa_enqueue "05k_wheel_contact" \
+  'timeout 300 "$G" --headless --path . res://tests/wheel_contact.tscn' \
+  'WHEELS (ok|FAIL)'
+
+qa_enqueue "05l_carjack" \
+  'subfail=0; for r in fight flee call photo; do CARJACK_FORCE="$r" timeout 120 "$G" --headless --path . res://tests/carjack.tscn || subfail=1; done; exit $subfail' \
+  'CARJACK (ok|FAIL)'
+
+qa_enqueue "05m_world_map" \
+  'timeout 120 "$G" --headless --path . res://tests/world_map.tscn' \
+  'MAP (ok|FAIL)'
+
+qa_enqueue "05n_stingers" \
+  'timeout 400 "$G" --headless --path . res://tests/stingers.tscn' \
+  'STINGERS (ok|FAIL)|^  '
+
+qa_enqueue "05o_pay_check" \
+  'timeout 120 "$G" --headless --path . res://tests/pay_check.tscn' \
+  'PAY (ok|FAIL)'
+
+qa_enqueue "05p_ads_check" \
+  'timeout 120 "$G" --headless --path . res://tests/ads_check.tscn' \
+  'ADS (ok|FAIL)'
+
+qa_enqueue "05q_boli_check" \
+  'timeout 120 "$G" --headless --path . res://tests/boli_check.tscn' \
+  'BOLI (ok|FAIL)'
+
+qa_enqueue "05r_wanted_v2" \
+  'timeout 120 "$G" --headless --path . res://tests/wanted_v2.tscn' \
+  'WANTED_V2 (ok|FAIL)'
+
+# Keep van chase runs and long autoplay as separate parallel jobs.
+qa_enqueue "05_van_chase_play" \
+  'FULL=1 FOLLOW=1 timeout 600 "$G" --headless --path . res://tests/van_chase.tscn' \
+  'REACHED|FAIL'
+
+qa_enqueue "05a_van_chase_idle" \
+  'FULL=1 timeout 600 "$G" --headless --path . res://tests/van_chase.tscn' \
+  'REACHED|FAIL'
+
+qa_enqueue "06_autoplay" \
+  'STOP_AFTER=M24 timeout 1800 "$G" --headless --path . res://tests/autoplay.tscn' \
+  'AUTOPLAY|\[bot\] DONE|SCRIPT ERROR'
+
+qa_wait_all
+
+if [ "${1:-}" = "--render" ]; then
+  qa_register "07_render"
+  qa_enqueue "07_render" \
+    'rm -rf /tmp/cineqa && mkdir -p /tmp/cineqa && CINE_QA_DIR=/tmp/cineqa timeout 5600 xvfb-run -a -s "-screen 0 960x540x24" "$G" --rendering-driver opengl3 --path . --resolution 960x540 res://tests/autoplay.tscn; rc=$?; echo "frames: $(ls /tmp/cineqa 2>/dev/null | wc -l)  (review them all)"; exit $rc' \
+    'AUTOPLAY|SCRIPT ERROR|^frames:'
+  qa_wait_all
 fi
-echo; [ $fail -eq 0 ] && echo "QA PASS" || echo "QA FAIL"
-exit $fail
+
+qa_report
+exit $?
