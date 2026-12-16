@@ -1,0 +1,200 @@
+{
+  "_note": "Text messages unlocked as story missions complete (Ammi notes, allies, gang threats). Cast tokens are formatted via Registry.format_text().",
+  "missions": {
+    "M01": [
+      {
+        "id": "m01_ammi_1",
+        "sender": "ammi",
+        "text": "Beta, khaana bana ke rakha hai. Raat ko der mat karna."
+      },
+      {
+        "id": "m01_dholu_1",
+        "sender": "dholu",
+        "tag": "dhamki",
+        "text": "Marine Drive pe haath chalaya? Chehra yaad rakh liya hai tera, sher. — {dholu}"
+      }
+    ],
+    "M02": [
+      {
+        "id": "m02_gajju_1",
+        "sender": "gajju",
+        "text": "Pehli savari achhi rahi, beta. Meter hamesha imaan se chalana. Taxi subah stand pe rakh dena."
+      },
+      {
+        "id": "m02_ammi_1",
+        "sender": "ammi",
+        "text": "Chai mein adrak daali hai. Ghar aake pi lena, {sheru}."
+      }
+    ],
+    "M03": [
+      {
+        "id": "m03_asha_1",
+        "sender": "asha_tai",
+        "text": "Ammi so gayi hain, beta. Fikar mat kar. Kal subah garam pohe bana dungi."
+      },
+      {
+        "id": "m03_ammi_1",
+        "sender": "ammi",
+        "text": "Chhat pe paani nahi aata na? Tera tin ka baksa bacha liya maine."
+      }
+    ],
+    "M04": [
+      {
+        "id": "m04_sandu_1",
+        "sender": "sandu",
+        "text": "Bhai, aaj se garage ka kona tera. Subah cutting chai meri taraf se!"
+      },
+      {
+        "id": "m04_ammi_1",
+        "sender": "ammi",
+        "text": "Dawaai waqt pe kha li hai. Tu baarish mein bheegna mat, beta."
+      }
+    ],
+    "M05": [
+      {
+        "id": "m05_dog_1",
+        "sender": "dog_don",
+        "tag": "dhamki",
+        "text": "Kutta Gang ke ilaaqe mein haath daala? Teri ginti shuru ho gayi, taxi-wale ke bete. — {dog_don}"
+      },
+      {
+        "id": "m05_sandu_1",
+        "sender": "sandu",
+        "text": "Bhai, Kareem chacha dua de rahe hain. Par {dog_don} ke log ghoom rahe hain. Sambhal ke."
+      }
+    ],
+    "M06": [
+      {
+        "id": "m06_chintu_1",
+        "sender": "chintu",
+        "text": "BHAI! Chashma wala shot 100 views paar kar gaya! Comments mein aag lagi hai!"
+      },
+      {
+        "id": "m06_s_1",
+        "sender": "sultan",
+        "name": "Unknown",
+        "tag": "raaz",
+        "text": "Photo achhi aayi, chashme mein. — S"
+      }
+    ],
+    "M07": [
+      {
+        "id": "m07_sandu_1",
+        "sender": "sandu",
+        "text": "Toofan mein garam tiffin pahuncha diya! Customers 5 star de rahe hain bhai!"
+      },
+      {
+        "id": "m07_chintu_1",
+        "sender": "chintu",
+        "text": "5,000 followers! Poora auto stand tera status laga raha hai!"
+      },
+      {
+        "id": "m07_ammi_1",
+        "sender": "ammi",
+        "text": "Suniye ji... chhata le ke jaana. Baarish tez hai."
+      }
+    ],
+    "M08": [
+      {
+        "id": "m08_sandu_1",
+        "sender": "sandu",
+        "text": "Naya kamra mubarak ho, bhai! Chaar deewar, ek chhat... shuruaat ho gayi."
+      },
+      {
+        "id": "m08_ammi_1",
+        "sender": "ammi",
+        "text": "Asha ne bataya naya kamra mila. Nazrein na lagein mere {sheru} ko."
+      }
+    ],
+    "M09": [
+      {
+        "id": "m09_sandu_1",
+        "sender": "sandu",
+        "text": "Courier wala kaam pakka! Bola tha na — udhaar nahi, dosti hai."
+      },
+      {
+        "id": "m09_asha_1",
+        "sender": "asha_tai",
+        "text": "Ammi ke naam ek lifafa aaya hai, paanch hazaar ka. Likhawat kisi ladki ki lagti hai."
+      }
+    ],
+    "M10": [
+      {
+        "id": "m10_raja_1",
+        "sender": "raja",
+        "text": "Aaj achha khela, sher. Par sheher mein akela sher zyada din nahi chalta. — {raja}"
+      }
+    ],
+    "M11": [
+      {
+        "id": "m11_dog_1",
+        "sender": "dog_don",
+        "tag": "dhamki",
+        "text": "Ek race jeetne se sadak teri nahi hoti. Aakhri hisaab baaki hai. — {dog_don}"
+      },
+      {
+        "id": "m11_chintu_1",
+        "sender": "chintu",
+        "text": "20,000 followers bhai! {dholu} ki gaadi dhool chaat rahi thi!"
+      }
+    ],
+    "M12": [
+      {
+        "id": "m12_asha_1",
+        "sender": "asha_tai",
+        "text": "Dukaan phir khadi ho gayi, beta. Poori gully teri salamati ki dua karti hai."
+      },
+      {
+        "id": "m12_ammi_1",
+        "sender": "ammi",
+        "text": "Tere Abba bhi baarish mein kabhi late ho jaate the. Par laut aate the."
+      }
+    ],
+    "M13": [
+      {
+        "id": "m13_raja_1",
+        "sender": "raja",
+        "text": "Pappu bach gaya. Tune ek bhi beqasoor ko chot nahi di. Matunga saath hai tera."
+      }
+    ],
+    "M14": [
+      {
+        "id": "m14_panther_1",
+        "sender": "panther",
+        "text": "Us raat ke baare mein kisi se mat bolna. Raat ke raaz raat mein rehte hain. — {panther}"
+      }
+    ],
+    "M15": [
+      {
+        "id": "m15_chintu_1",
+        "sender": "chintu",
+        "text": "Bhai poori gully 'Sheru Bhai' bol rahi hai!! Video trending #1 hai!"
+      },
+      {
+        "id": "m15_dog_1",
+        "sender": "dog_don",
+        "tag": "dhamki",
+        "text": "Tera dost {sandu} humare paas hai. Dharavi ki chhaton pe aa. Akela."
+      }
+    ],
+    "M16": [
+      {
+        "id": "m16_chintu_1",
+        "sender": "chintu",
+        "text": "10 LAKH FOLLOWERS!! SHERU BHAI TADBAN!! Poora Mumbai dekh raha hai!!"
+      },
+      {
+        "id": "m16_fox_1",
+        "sender": "fox_seth",
+        "tag": "dhamki",
+        "text": "Badhai ho, darling. Par ab gulliyon se bahar nikloge toh asli khiladi milenge. — {fox_seth}"
+      },
+      {
+        "id": "m16_kala_1",
+        "sender": "kala_don",
+        "tag": "dhamki",
+        "text": "Sher bahut dekhe. Dekhte hain kab tak tikta hai. — {kala_don}"
+      }
+    ]
+  }
+}

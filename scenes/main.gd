@@ -252,13 +252,30 @@ func _quit_to_menu() -> void:
 	get_tree().reload_current_scene()   # the new Main removes the card when ready
 
 func _unhandled_input(event: InputEvent) -> void:
+	var phone_key := event.is_action_pressed("phone")
+	if not phone_key and event is InputEventKey:
+		var k := event as InputEventKey
+		if k.pressed and not k.echo and k.physical_keycode == KEY_P:
+			phone_key = true
+	if phone_key and in_game and not paused and world and world.get("hud") and (world.cutscenes == null or not world.cutscenes.playing):
+		world.hud.toggle_phone()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("pause"):
+		if in_game and not paused and world and world.get("hud") and world.hud.is_phone_open():
+			if not world.hud.phone.handle_back():
+				world.hud.phone.close_phone()
+			get_viewport().set_input_as_handled()
+			return
 		toggle_pause()
 		get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if in_game:
+		if in_game and not paused and world and world.get("hud") and world.hud.is_phone_open():
+			if not world.hud.phone.handle_back():
+				world.hud.phone.close_phone()
+		elif in_game:
 			toggle_pause()
 		else:
 			get_tree().quit()

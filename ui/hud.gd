@@ -53,6 +53,8 @@ const SUB_SIZES := {"small": 24, "medium": 30, "large": 37, "xl": 46}
 var tadban_on := false   # mission-passed card on screen: the next mission waits for it
 var _letterbox_on := false
 var _cash_shown := 0.0
+var phone: PhoneUI
+var phone_btn: Button
 
 func setup(w: Node) -> void:
 	world = w
@@ -63,6 +65,13 @@ func setup(w: Node) -> void:
 	root.theme = UIKit.theme()
 	add_child(root)
 	_build()
+	var phone_layer := CanvasLayer.new()
+	phone_layer.name = "PhoneLayer"
+	phone_layer.layer = 25
+	add_child(phone_layer)
+	phone = PhoneUI.new()
+	phone_layer.add_child(phone)
+	phone.setup(w)
 	Events.cash_changed.connect(func(_w, _d, _r): pass)
 	Events.wanted_changed.connect(_on_wanted)
 	Events.toast.connect(toast)
@@ -260,6 +269,12 @@ func _build() -> void:
 	pause_btn.custom_minimum_size = Vector2(64, 56)
 	UIKit.place(pause_btn, Control.PRESET_TOP_LEFT, Vector2(20, 90), Vector2(-1, -1))
 	hud_items.add_child(pause_btn)
+	# phone button (v0.8)
+	phone_btn = UIKit.button("📱", toggle_phone)
+	phone_btn.custom_minimum_size = Vector2(72, 56)
+	phone_btn.focus_mode = Control.FOCUS_NONE
+	UIKit.place(phone_btn, Control.PRESET_TOP_LEFT, Vector2(94, 90), Vector2(-1, -1))
+	hud_items.add_child(phone_btn)
 	# fade on top of everything
 	fade_rect = ColorRect.new()
 	fade_rect.color = Color(0, 0, 0, 0)
@@ -325,6 +340,10 @@ func set_hud_visible(v: bool) -> void:
 	hud_items.visible = v
 	objective_l.visible = v and bool(Settings.get_value("hints", true))
 	toast_box.visible = v
+	if not v and phone and phone.is_open:
+		var in_cam: bool = phone.current_app != null and bool(phone.current_app.get("viewfinder_active"))
+		if not in_cam:
+			phone.close_phone()
 
 ## Display, subtitle and accessibility options from the Settings menu, live.
 func _apply_settings(_k: String = "", _v: Variant = null) -> void:
@@ -886,6 +905,21 @@ func toggle_full_map() -> void:
 		world_map.close()
 	else:
 		world_map.open()
+
+## v0.8 in-game smartphone toggle & unread badge.
+func toggle_phone() -> void:
+	if phone == null:
+		return
+	if world and world.get("cutscenes") and world.cutscenes.playing and not phone.is_open:
+		return
+	phone.toggle()
+
+func is_phone_open() -> bool:
+	return phone != null and phone.is_open
+
+func set_phone_unread(n: int) -> void:
+	if phone_btn:
+		phone_btn.text = ("📱 %d" % n) if n > 0 else "📱"
 
 func tap() -> void:
 	_tap = true

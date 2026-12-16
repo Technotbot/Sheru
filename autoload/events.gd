@@ -44,3 +44,10 @@ signal ad_finished(placement: String, rewarded: bool)
 
 # Interaction: an NPC or prop tells the player it can be used
 signal interact_pressed()
+
+# Phone (v0.8)
+signal phone_toggled(is_open: bool)
+signal phone_app_opened(app_id: String)
+signal chat_received(sender_id: String, message_id: String)
+signal photo_taken(path: String, clue_flag: String)
+signal reel_posted(kind: String, views: int)

@@ -1,0 +1,54 @@
+{
+  "_note": "Phone app registry (v0.8). Each entry follows the shared phone contract.",
+  "apps": [
+    {
+      "id": "contacts",
+      "title": "Contacts",
+      "icon_color": "#3c7a89",
+      "script": "res://ui/phone/apps/contacts_app.gd",
+      "order": 1
+    },
+    {
+      "id": "chats",
+      "title": "Chats",
+      "icon_color": "#2d9d5c",
+      "script": "res://ui/phone/apps/chats_app.gd",
+      "order": 2
+    },
+    {
+      "id": "camera",
+      "title": "Camera",
+      "icon_color": "#d9534f",
+      "script": "res://ui/phone/apps/camera_app.gd",
+      "order": 3
+    },
+    {
+      "id": "maps",
+      "title": "Maps",
+      "icon_color": "#4a90d9",
+      "script": "res://ui/phone/apps/maps_app.gd",
+      "order": 4
+    },
+    {
+      "id": "music",
+      "title": "Music",
+      "icon_color": "#9b59b6",
+      "script": "res://ui/phone/apps/music_app.gd",
+      "order": 5
+    },
+    {
+      "id": "notes",
+      "title": "Notes",
+      "icon_color": "#c99a3b",
+      "script": "res://ui/phone/apps/notes_app.gd",
+      "order": 6
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "icon_color": "#5d6d7e",
+      "script": "res://ui/phone/apps/settings_app.gd",
+      "order": 7
+    }
+  ]
+}
