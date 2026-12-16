@@ -26,6 +26,12 @@
       "type": "act",
       "do": [
         {
+          "hour": 16.0
+        },
+        {
+          "weather": "clear"
+        },
+        {
           "spawn": "sandu",
           "anchor": "MAHIM_GARAGE",
           "offset": [
@@ -47,13 +53,31 @@
       "beats": [
         {
           "shot": {
+            "type": "wide",
+            "anchor": "MAHIM_GARAGE",
+            "dist": 9,
+            "height": 2.6,
+            "yaw": 0.8
+          },
+          "do": [
+            {
+              "face": "sandu",
+              "target": "player"
+            }
+          ],
+          "time": 1.4
+        },
+        {
+          "shot": {
             "type": "two_shot",
             "a": "sandu",
             "b": "player"
           },
           "line": {
             "speaker": "sandu",
-            "text": "Khushkhabri! Dharavi mein ek kamra khaali hai. Asli kamra. Chhat wala."
+            "text": "Khushkhabri! Dharavi mein ek kamra khaali hai. Asli kamra. Chhat wala.",
+            "mood": "happy",
+            "gesture": "open_arms"
           }
         },
         {
@@ -63,7 +87,9 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Deposit ₹1,500. Sion ke paas ek gaadi kharab padi hai. Theek kar, le aa. ₹800 milenge."
+            "text": "Deposit ₹1,500. Sion ke paas ek gaadi kharab padi hai. Theek kar, le aa. ₹800 milenge.",
+            "mood": "neutral",
+            "gesture": "count"
           }
         },
         {
@@ -73,7 +99,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Baaki main jod lunga."
+            "text": "Baaki main jod lunga.",
+            "mood": "happy",
+            "gesture": "nod"
           }
         }
       ]
@@ -129,15 +157,18 @@
       "lines": [
         {
           "speaker": "sandu",
-          "text": "Kam pad gaye? Baaki maine daal diye. Udhaar nahi, dosti hai."
+          "text": "Kam pad gaye? Baaki maine daal diye. Udhaar nahi, dosti hai.",
+          "mood": "happy"
         },
         {
           "speaker": "sheru",
-          "text": "Yaad rakhunga."
+          "text": "Yaad rakhunga.",
+          "mood": "happy"
         },
         {
           "speaker": "sandu",
-          "text": "Yaad mat rakh, chai pila dena. Ab ja, apne ghar!"
+          "text": "Yaad mat rakh, chai pila dena. Ab ja, apne ghar!",
+          "mood": "happy"
         }
       ]
     },
@@ -160,6 +191,10 @@
           "do": [
             {
               "hour": 21.0
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -8.0
             }
           ],
           "time": 3.0
@@ -204,7 +239,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Chaar deewar. Ek chhat. Ek pankha."
+            "text": "Chaar deewar. Ek chhat. Ek pankha.",
+            "mood": "happy",
+            "gesture": "open_arms"
           }
         },
         {
@@ -231,7 +268,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "...Mera."
+            "text": "...Mera.",
+            "mood": "sad",
+            "gesture": "hand_heart"
           }
         },
         {
@@ -257,6 +296,9 @@
           "do": [
             {
               "reveal": "RoomEnvelope"
+            },
+            {
+              "score_stop": 1.2
             }
           ],
           "shot": {
@@ -326,6 +368,9 @@
             },
             {
               "slowmo": 0.6
+            },
+            {
+              "music_sting": "sheru_slowmo"
             }
           ],
           "shot": {
@@ -360,7 +405,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Abba...?"
+            "text": "Abba...?",
+            "mood": "surprised",
+            "gesture": "tilt"
           }
         },
         {
@@ -394,6 +441,9 @@
             {
               "pose": "stand",
               "actor": "player"
+            },
+            {
+              "music_sting": "sheru_entrance"
             }
           ],
           "shot": {
@@ -402,7 +452,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Kaun hai tu... 'S'?"
+            "text": "Kaun hai tu... 'S'?",
+            "mood": "angry",
+            "gesture": "lean_in"
           }
         },
         {

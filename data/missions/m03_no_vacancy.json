@@ -11,6 +11,11 @@
   "episode": 3,
   "question": "Ammi ab bhi kiska intezaar karti hain?",
   "recap": "Pehli savari. Pehli kamaai. Aur taxi ke peeche ek kaali gaadi, bina number plate ke.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    }
+  ],
   "rewards": {
     "cash": 60,
     "flags": [
@@ -64,6 +69,16 @@
           },
           "do": [
             {
+              "hour": 23.0
+            },
+            {
+              "weather": "rain"
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -8.0
+            },
+            {
               "title": "Dadar",
               "sub": "Raat 11 baje"
             }
@@ -82,17 +97,26 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Taxi wapas jayegi. Aur Ammi ko aaj raat chhat chahiye."
+            "text": "Taxi wapas jayegi. Aur Ammi ko aaj raat chhat chahiye.",
+            "mood": "sad",
+            "gesture": "head_down"
           }
         },
         {
+          "do": [
+            {
+              "score_stop": 1.5
+            }
+          ],
           "shot": {
             "type": "medium",
             "a": "player"
           },
           "line": {
             "speaker": "sheru",
-            "text": "Teen kamre khaali hain. Teeno try karte hain."
+            "text": "Teen kamre khaali hain. Teeno try karte hain.",
+            "mood": "neutral",
+            "gesture": "count"
           }
         }
       ]
@@ -126,12 +150,24 @@
       "beats": [
         {
           "shot": {
+            "type": "wide",
+            "a": "player",
+            "dist": 9,
+            "height": 2.6,
+            "yaw": 1.0
+          },
+          "time": 1.6
+        },
+        {
+          "shot": {
             "type": "closeup",
             "a": "player"
           },
           "line": {
             "speaker": "sheru",
-            "text": "Mumbai mein chhat sabse mehenga sapna hai."
+            "text": "Mumbai mein chhat sabse mehenga sapna hai.",
+            "mood": "sad",
+            "gesture": "shake_head"
           }
         },
         {
@@ -189,13 +225,31 @@
       "beats": [
         {
           "shot": {
+            "type": "wide",
+            "anchor": "DADAR_MARKET_TRUCK",
+            "dist": 10,
+            "height": 3.0,
+            "yaw": 1.2
+          },
+          "do": [
+            {
+              "face": "seth_mandi",
+              "target": "player"
+            }
+          ],
+          "time": 1.4
+        },
+        {
+          "shot": {
             "type": "two_shot",
             "a": "player",
             "b": "seth_mandi"
           },
           "line": {
             "speaker": "shopkeeper",
-            "text": "Haath khaali hai? Truck khaali kar. Har peti ₹15."
+            "text": "Haath khaali hai? Truck khaali kar. Har peti ₹15.",
+            "mood": "neutral",
+            "gesture": "beckon"
           }
         },
         {
@@ -205,7 +259,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Chaar peti. Gin lena."
+            "text": "Chaar peti. Gin lena.",
+            "mood": "neutral",
+            "gesture": "nod"
           }
         }
       ]
@@ -248,13 +304,35 @@
       "beats": [
         {
           "shot": {
+            "type": "wide",
+            "anchor": "DADAR_TEA_STALL",
+            "dist": 9,
+            "height": 2.6,
+            "yaw": 1.4
+          },
+          "do": [
+            {
+              "face": "asha_tai",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -8.0
+            }
+          ],
+          "time": 1.6
+        },
+        {
+          "shot": {
             "type": "two_shot",
             "a": "player",
             "b": "asha_tai"
           },
           "line": {
             "speaker": "asha_tai",
-            "text": "Itni raat ko? Chehra dekh ke lagta hai do din se kuch nahi khaya."
+            "text": "Itni raat ko? Chehra dekh ke lagta hai do din se kuch nahi khaya.",
+            "mood": "sad",
+            "gesture": "tilt"
           }
         },
         {
@@ -264,7 +342,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Ek cutting, Tai. Paise..."
+            "text": "Ek cutting, Tai. Paise...",
+            "mood": "sad",
+            "gesture": "palm_up"
           }
         },
         {
@@ -275,6 +355,7 @@
           "line": {
             "speaker": "asha_tai",
             "text": "Chup. Pehle kha le. Mumbai kal bhi yahin rahegi.",
+            "mood": "happy",
             "gesture": "point"
           }
         },
@@ -285,7 +366,9 @@
           },
           "line": {
             "speaker": "asha_tai",
-            "text": "Woh bus stop ka shed dekh. Wahan so ja. Koi bhagaye toh Asha Tai ka naam lena."
+            "text": "Woh bus stop ka shed dekh. Wahan so ja. Koi bhagaye toh Asha Tai ka naam lena.",
+            "mood": "happy",
+            "gesture": "point"
           }
         },
         {
@@ -296,7 +379,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Udhaar yaad rakhunga, Tai."
+            "text": "Udhaar yaad rakhunga, Tai.",
+            "mood": "sad",
+            "gesture": "nod"
           }
         },
         {
@@ -308,13 +393,15 @@
           "line": {
             "speaker": "asha_tai",
             "text": "Udhaar nahi. Yeh chai hai, beta. Iska hisaab nahi hota.",
+            "mood": "happy",
             "gesture": "hand_heart"
           }
         },
         {
           "shot": {
-            "type": "closeup",
-            "a": "player"
+            "type": "over_shoulder",
+            "a": "asha_tai",
+            "b": "player"
           },
           "line": {
             "speaker": "sheru",
@@ -324,6 +411,11 @@
           }
         },
         {
+          "do": [
+            {
+              "score_stop": 2.0
+            }
+          ],
           "shot": {
             "type": "medium",
             "a": "asha_tai",
@@ -332,6 +424,7 @@
           "line": {
             "speaker": "asha_tai",
             "text": "Toh usse mere ghar le aa. Ghar chhota hai, dil nahi.",
+            "mood": "happy",
             "gesture": "hand_heart"
           }
         }
@@ -348,6 +441,9 @@
       "do": [
         {
           "hour": 2.0
+        },
+        {
+          "weather": "clear"
         },
         {
           "spawn": "ammi",
@@ -378,6 +474,10 @@
           },
           "do": [
             {
+              "score": "sheru_theme",
+              "score_vol": -9.0
+            },
+            {
               "title": "Dadar",
               "sub": "Raat 2 baje"
             }
@@ -404,6 +504,7 @@
           "line": {
             "speaker": "ammi",
             "text": "Do cup rakhe hain. Ek tera... ek tere Abba ka.",
+            "mood": "sad",
             "gesture": "palm_up"
           }
         },
@@ -429,15 +530,21 @@
           "line": {
             "speaker": "ammi",
             "text": "Tere Abba aate hi honge. Unki chai thandi ho jayegi.",
+            "mood": "sad",
             "gesture": "tilt"
           }
         },
         {
           "shot": {
-            "type": "medium",
+            "type": "two_shot",
             "a": "player",
-            "side": -1
+            "b": "ammi"
           },
+          "do": [
+            {
+              "score_stop": 2.0
+            }
+          ],
           "line": {
             "speaker": "narrator",
             "text": "(Sheru kuch nahi kehta. Chai thandi hoti rehti hai.)"

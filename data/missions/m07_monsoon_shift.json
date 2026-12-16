@@ -72,6 +72,17 @@
             },
             {
               "flash": 0.6
+            },
+            {
+              "sfx": "thunder"
+            },
+            {
+              "face": "sandu",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -8.0
             }
           ],
           "time": 3.2
@@ -89,7 +100,9 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Baarish dekh ke saare delivery boy gayab! Teen tiffin, teen ghar."
+            "text": "Baarish dekh ke saare delivery boy gayab! Teen tiffin, teen ghar.",
+            "mood": "surprised",
+            "gesture": "open_arms"
           }
         },
         {
@@ -99,17 +112,26 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Lal scooter le. Dhyan se, road pe paani hai. Brake pe bharosa kam, bhagwan pe zyada."
+            "text": "Lal scooter le. Dhyan se, road pe paani hai. Brake pe bharosa kam, bhagwan pe zyada.",
+            "mood": "neutral",
+            "gesture": "point"
           }
         },
         {
+          "do": [
+            {
+              "score_stop": 1.5
+            }
+          ],
           "shot": {
             "type": "closeup",
             "a": "player"
           },
           "line": {
             "speaker": "sheru",
-            "text": "Khaana garam pahuchega."
+            "text": "Khaana garam pahuchega.",
+            "mood": "smug",
+            "gesture": "nod"
           }
         }
       ]
@@ -207,7 +229,8 @@
       "lines": [
         {
           "speaker": "town_5",
-          "text": "Dal garam hai! Kaise kiya? Jaadu hai kya?"
+          "text": "Dal garam hai! Kaise kiya? Jaadu hai kya?",
+          "mood": "happy"
         }
       ]
     },
@@ -250,11 +273,13 @@
       "lines": [
         {
           "speaker": "town_9",
-          "text": "Shukriya bhai. Aur haan, Sion road pe ek auto paani mein phasa hai, koi madad nahi kar raha."
+          "text": "Shukriya bhai. Aur haan, Sion road pe ek auto paani mein phasa hai, koi madad nahi kar raha.",
+          "mood": "happy"
         },
         {
           "speaker": "sheru",
-          "text": "Ab kar raha hai."
+          "text": "Ab kar raha hai.",
+          "mood": "neutral"
         }
       ]
     },
@@ -315,8 +340,25 @@
           "do": [
             {
               "flash": 0.5
+            },
+            {
+              "face": "stranded",
+              "target": "player"
+            },
+            {
+              "music_sting": "sheru_entrance"
             }
           ],
+          "shot": {
+            "type": "wide",
+            "anchor": "STRANDED_NPC",
+            "dist": 10,
+            "height": 2.8,
+            "yaw": 1.1
+          },
+          "time": 1.4
+        },
+        {
           "shot": {
             "type": "two_shot",
             "a": "stranded",
@@ -324,7 +366,9 @@
           },
           "line": {
             "speaker": "stranded",
-            "text": "Nikal gaya! Bhagwan bhala kare, bhai! Naam kya hai aapka?"
+            "text": "Nikal gaya! Bhagwan bhala kare, bhai! Naam kya hai aapka?",
+            "mood": "happy",
+            "gesture": "open_arms"
           }
         },
         {
@@ -334,7 +378,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "{sheru}."
+            "text": "{sheru}.",
+            "mood": "neutral",
+            "gesture": "nod"
           }
         },
         {
@@ -344,7 +390,9 @@
           },
           "line": {
             "speaker": "stranded",
-            "text": "{sheru} bhai... yaad rakhunga. Poora auto stand yaad rakhega."
+            "text": "{sheru} bhai... yaad rakhunga. Poora auto stand yaad rakhega.",
+            "mood": "happy",
+            "gesture": "hand_heart"
           }
         }
       ]
@@ -355,11 +403,13 @@
         {
           "speaker": "chintu",
           "text": "BHAI! Kisi ne tera auto wala video daala. 5,000 views! Bhai, tu trend kar raha hai!",
-          "via": "phone"
+          "via": "phone",
+          "mood": "happy"
         },
         {
           "speaker": "sheru",
-          "text": "Trend nahi. Kaam kar raha hoon."
+          "text": "Trend nahi. Kaam kar raha hoon.",
+          "mood": "neutral"
         }
       ]
     },
@@ -384,7 +434,8 @@
         {
           "speaker": "ammi",
           "text": "Suniye ji... kab aaoge? Khaana thanda ho raha hai.",
-          "via": "phone"
+          "via": "phone",
+          "mood": "sad"
         },
         {
           "speaker": "sheru",
@@ -395,7 +446,8 @@
         {
           "speaker": "ammi",
           "text": "Haan haan... Sheru ko bolna, Abba aate hi honge. Baarish mein bheege nahi.",
-          "via": "phone"
+          "via": "phone",
+          "mood": "sad"
         }
       ]
     },

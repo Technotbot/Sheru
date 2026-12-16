@@ -26,6 +26,12 @@
       "type": "act",
       "do": [
         {
+          "hour": 10.5
+        },
+        {
+          "weather": "clear"
+        },
+        {
           "spawn": "sandu",
           "anchor": "MAHIM_GARAGE",
           "offset": [
@@ -41,13 +47,31 @@
       "beats": [
         {
           "shot": {
+            "type": "wide",
+            "anchor": "MAHIM_GARAGE",
+            "dist": 9,
+            "height": 2.8,
+            "yaw": 0.7
+          },
+          "do": [
+            {
+              "face": "sandu",
+              "target": "player"
+            }
+          ],
+          "time": 1.5
+        },
+        {
+          "shot": {
             "type": "two_shot",
             "a": "player",
             "b": "sandu"
           },
           "line": {
             "speaker": "sandu",
-            "text": "Bhai, Dharavi mein Kareem chacha ki kirana dukaan hai."
+            "text": "Bhai, Dharavi mein Kareem chacha ki kirana dukaan hai.",
+            "mood": "neutral",
+            "gesture": "point"
           }
         },
         {
@@ -57,7 +81,9 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Har hafte {dholu} aata hai. Hafta leta hai. Na do toh dukaan tod deta hai."
+            "text": "Har hafte {dholu} aata hai. Hafta leta hai. Na do toh dukaan tod deta hai.",
+            "mood": "angry",
+            "gesture": "shake_head"
           }
         },
         {
@@ -67,17 +93,26 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Aaj chacha ke paas paise nahi hain. Bas unhe safe jagah chhod de. Ladai mat karna."
+            "text": "Aaj chacha ke paas paise nahi hain. Bas unhe safe jagah chhod de. Ladai mat karna.",
+            "mood": "sad",
+            "gesture": "hand_heart"
           }
         },
         {
+          "do": [
+            {
+              "music_sting": "sheru_entrance"
+            }
+          ],
           "shot": {
             "type": "closeup",
             "a": "player"
           },
           "line": {
             "speaker": "sheru",
-            "text": "Ladaai main shuru nahi karta... khatam karta hoon."
+            "text": "Ladaai main shuru nahi karta... khatam karta hoon.",
+            "mood": "angry",
+            "gesture": "lean_in"
           }
         }
       ]
@@ -126,8 +161,34 @@
           "do": [
             {
               "unseat": "player"
+            },
+            {
+              "teleport": "player",
+              "anchor": "DHARAVI_SHOP_FRONT",
+              "offset": [
+                -2.5,
+                0.5
+              ]
+            },
+            {
+              "face": "kareem",
+              "target": "player"
+            },
+            {
+              "face": "player",
+              "target": "kareem"
             }
           ],
+          "shot": {
+            "type": "wide",
+            "anchor": "DHARAVI_SHOP_FRONT",
+            "dist": 12,
+            "height": 3.5,
+            "yaw": 1.0
+          },
+          "time": 1.5
+        },
+        {
           "shot": {
             "type": "two_shot",
             "a": "player",
@@ -135,33 +196,39 @@
           },
           "line": {
             "speaker": "shopkeeper",
-            "text": "Beta, tum {sandu} ke dost ho? Jaldi chalo, {dholu} aata hi hoga..."
+            "text": "Beta, tum {sandu} ke dost ho? Jaldi chalo, {dholu} aata hi hoga...",
+            "mood": "sad",
+            "gesture": "shake_head"
           }
         },
         {
           "do": [
             {
               "spawn": "dholu",
-              "anchor": "DHOLU_ENTRY",
+              "anchor": "DHARAVI_SHOP_FRONT",
+              "offset": [
+                5.5,
+                0
+              ],
               "face": "player"
             },
             {
               "spawn": "goon_c",
               "cast": "goon",
-              "anchor": "DHOLU_ENTRY",
+              "anchor": "DHARAVI_SHOP_FRONT",
               "offset": [
-                2,
-                2
+                7.5,
+                1.5
               ],
               "face": "player"
             },
             {
               "spawn": "goon_d",
               "cast": "goon",
-              "anchor": "DHOLU_ENTRY",
+              "anchor": "DHARAVI_SHOP_FRONT",
               "offset": [
-                2,
-                -2
+                7.5,
+                -1.5
               ],
               "face": "player"
             },
@@ -170,12 +237,17 @@
             }
           ],
           "shot": {
-            "type": "low_hero",
-            "a": "dholu"
+            "type": "wide",
+            "anchor": "DHARAVI_SHOP_FRONT",
+            "dist": 11,
+            "height": 3.2,
+            "yaw": 1.2
           },
           "line": {
             "speaker": "dholu",
-            "text": "Aaya hi hoon, chacha. Hafta."
+            "text": "Aaya hi hoon, chacha. Hafta.",
+            "mood": "smug",
+            "gesture": "palm_up"
           }
         },
         {
@@ -187,10 +259,29 @@
           "line": {
             "speaker": "dholu",
             "text": "Aur yeh kaun? Naam kya hai tera? Hafta kab dega?",
+            "mood": "smug",
             "gesture": "beckon"
           }
         },
         {
+          "do": [
+            {
+              "pose": "phone_video",
+              "actor": "onlooker1"
+            },
+            {
+              "hold": "phone",
+              "actor": "onlooker1"
+            },
+            {
+              "face": "onlooker1",
+              "target": "player"
+            },
+            {
+              "face": "onlooker2",
+              "target": "player"
+            }
+          ],
           "shot": {
             "type": "wide",
             "anchor": "DHARAVI_SHOP_FRONT",
@@ -200,7 +291,8 @@
           },
           "line": {
             "speaker": "crowd",
-            "text": "(Poori gali ruk gayi hai. Sab dekh rahe hain.)"
+            "text": "(Poori gali ruk gayi hai. Sab dekh rahe hain.)",
+            "mood": "surprised"
           }
         },
         {
@@ -211,11 +303,16 @@
           "do": [
             {
               "slowmo": 0.7
+            },
+            {
+              "music_sting": "sheru_entrance"
             }
           ],
           "line": {
             "speaker": "sheru",
-            "text": "Hafta? Aaj se is gali ka hafta band."
+            "text": "Hafta? Aaj se is gali ka hafta band.",
+            "mood": "angry",
+            "gesture": "point"
           }
         },
         {
@@ -225,12 +322,14 @@
             }
           ],
           "shot": {
-            "type": "closeup",
+            "type": "medium",
             "a": "dholu"
           },
           "line": {
             "speaker": "dholu",
-            "text": "Bahut bolta hai. Maaro isko!"
+            "text": "Bahut bolta hai. Maaro isko!",
+            "mood": "angry",
+            "gesture": "point"
           }
         },
         {
@@ -294,12 +393,32 @@
       "beats": [
         {
           "shot": {
+            "type": "wide",
+            "anchor": "DHOLU_ENTRY",
+            "dist": 10,
+            "height": 3.0,
+            "yaw": 1.4
+          },
+          "do": [
+            {
+              "face": "dholu_down",
+              "target": "player"
+            },
+            {
+              "music_sting": "boss_win"
+            }
+          ],
+          "time": 1.4
+        },
+        {
+          "shot": {
             "type": "medium",
             "a": "dholu_down"
           },
           "line": {
             "speaker": "dholu",
-            "text": "{dog_don} ko pata chalega... tu gaya, sher."
+            "text": "{dog_don} ko pata chalega... tu gaya, sher.",
+            "mood": "angry"
           }
         },
         {
@@ -309,7 +428,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Usse bolna. Naam {sheru} hai."
+            "text": "Usse bolna. Naam {sheru} hai.",
+            "mood": "smug",
+            "gesture": "nod"
           }
         },
         {
@@ -322,23 +443,47 @@
           },
           "do": [
             {
+              "hold": "",
+              "actor": "onlooker1"
+            },
+            {
               "pose": "cheer",
               "actor": "onlooker1"
             },
             {
               "pose": "cheer",
               "actor": "onlooker2"
+            },
+            {
+              "sfx": "crowd_cheer"
             }
           ],
           "line": {
             "speaker": "crowd",
-            "text": "Pehli baar kisi ne {dholu} ko mana kiya!"
+            "text": "Pehli baar kisi ne {dholu} ko mana kiya!",
+            "mood": "happy"
           }
         },
         {
           "do": [
             {
               "despawn": "dholu_down"
+            },
+            {
+              "teleport": "kareem",
+              "at_actor": "player",
+              "offset": [
+                2.0,
+                0.8
+              ]
+            },
+            {
+              "face": "kareem",
+              "target": "player"
+            },
+            {
+              "face": "player",
+              "target": "kareem"
             }
           ],
           "shot": {
@@ -348,7 +493,9 @@
           },
           "line": {
             "speaker": "shopkeeper",
-            "text": "Beta... ab woh wapas aayenge. Mujhe Sion wale rishtedaar ke yahan chhod do."
+            "text": "Beta... ab woh wapas aayenge. Mujhe Sion wale rishtedaar ke yahan chhod do.",
+            "mood": "sad",
+            "gesture": "hand_heart"
           }
         }
       ]
@@ -366,11 +513,13 @@
       "lines": [
         {
           "speaker": "shopkeeper",
-          "text": "Allah tumhe salamat rakhe, beta. Yeh lo, ₹300. Mana mat karna."
+          "text": "Allah tumhe salamat rakhe, beta. Yeh lo, ₹300. Mana mat karna.",
+          "mood": "happy"
         },
         {
           "speaker": "sandu",
-          "text": "(phone) Bhai! Poori Dharavi mein teri baat ho rahi hai. Aur {dog_don} ke kutte bhi bhaunk rahe hain..."
+          "text": "(phone) Bhai! Poori Dharavi mein teri baat ho rahi hai. Aur {dog_don} ke kutte bhi bhaunk rahe hain...",
+          "mood": "surprised"
         }
       ]
     }
@@ -379,6 +528,9 @@
     {
       "type": "act",
       "do": [
+        {
+          "hour": 21.0
+        },
         {
           "spawn": "dog_don",
           "anchor": "DHARAVI_BRAWL",
@@ -422,6 +574,16 @@
             "height": 2.2,
             "yaw": 0.4
           },
+          "do": [
+            {
+              "face": "dog_don",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -8.0
+            }
+          ],
           "line": {
             "speaker": "narrator",
             "text": "(Usi raat. Kutta Gang ka adda. Phone pe Dholu ki pitai ka video.)"
@@ -448,6 +610,9 @@
           "do": [
             {
               "slowmo": 0.8
+            },
+            {
+              "music_sting": "sheru_slowmo"
             }
           ],
           "line": {
@@ -467,12 +632,16 @@
               "slowmo": 1.0
             },
             {
+              "score_stop": 2.0
+            },
+            {
               "flag": "clue_dog_don"
             }
           ],
           "line": {
             "speaker": "dog_don",
             "text": "Yeh chehra... maine pehle dekha hai. Isko dhoondo.",
+            "mood": "angry",
             "gesture": "lean_in"
           }
         }

@@ -157,6 +157,10 @@
             {
               "title": "Mumbai. Aaj raat.",
               "sub": "Sone Ki Boli Hall"
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -6.0
             }
           ],
           "shot": {
@@ -173,6 +177,18 @@
             },
             {
               "slowmo": 0.5
+            },
+            {
+              "pose": "phone_video",
+              "actor": "guest2"
+            },
+            {
+              "hold": "phone",
+              "actor": "guest2"
+            },
+            {
+              "pose": "cheer",
+              "actor": "guest3"
             }
           ],
           "shot": {
@@ -183,7 +199,7 @@
         },
         {
           "shot": {
-            "type": "closeup",
+            "type": "medium",
             "a": "player"
           },
           "do": [
@@ -207,6 +223,9 @@
             },
             {
               "shake": 0.25
+            },
+            {
+              "music_sting": "sheru_slowmo"
             }
           ],
           "time": 1.6
@@ -215,6 +234,14 @@
           "do": [
             {
               "slowmo": 1.0
+            },
+            {
+              "face": "sandu",
+              "target": "player"
+            },
+            {
+              "face": "panther",
+              "target": "player"
             }
           ],
           "shot": {
@@ -224,18 +251,21 @@
           },
           "line": {
             "speaker": "crowd",
-            "text": "{sheru} Bhai aa gaye..."
+            "text": "{sheru} Bhai aa gaye...",
+            "mood": "surprised"
           }
         },
         {
           "shot": {
             "type": "two_shot",
             "a": "player",
-            "b": "panther"
+            "b": "sandu"
           },
           "line": {
             "speaker": "sandu",
-            "text": "Bhai, aaj kya khareedna hai? Chand? Taj? Pura Colaba?"
+            "text": "Bhai, aaj kya khareedna hai? Chand? Taj? Pura Colaba?",
+            "mood": "happy",
+            "gesture": "open_arms"
           }
         },
         {
@@ -245,7 +275,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Ek purani cheez... jo kabhi humari thi."
+            "text": "Ek purani cheez... jo kabhi humari thi.",
+            "mood": "smug",
+            "gesture": "lean_in"
           }
         }
       ]
@@ -410,6 +442,10 @@
             {
               "face": "panther",
               "target": "AUCTION_STAGE_VIEW"
+            },
+            {
+              "face": "boli_master",
+              "target": "player"
             }
           ],
           "shot": {
@@ -433,7 +469,9 @@
           },
           "line": {
             "speaker": "boli_master",
-            "text": "Deviyon aur sajjano! Aaj ka aakhri lot... LOT 47!"
+            "text": "Deviyon aur sajjano! Aaj ka aakhri lot... LOT 47!",
+            "mood": "happy",
+            "gesture": "open_arms"
           }
         },
         {
@@ -458,7 +496,9 @@
           },
           "line": {
             "speaker": "boli_master",
-            "text": "Ek... purani kaali-peeli taxi. Number 47. Zang lagi hui."
+            "text": "Ek... purani kaali-peeli taxi. Number 47. Zang lagi hui.",
+            "mood": "neutral",
+            "gesture": "point"
           }
         },
         {
@@ -471,7 +511,8 @@
           },
           "line": {
             "speaker": "crowd",
-            "text": "Hahaha! Kabaad! Kabaadi bulao!"
+            "text": "Hahaha! Kabaad! Kabaadi bulao!",
+            "mood": "happy"
           }
         },
         {
@@ -481,7 +522,9 @@
           },
           "line": {
             "speaker": "kala_don",
-            "text": "Ek crore."
+            "text": "Ek crore.",
+            "mood": "smug",
+            "gesture": "nod"
           }
         },
         {
@@ -491,17 +534,22 @@
           },
           "line": {
             "speaker": "fox_seth",
-            "text": "Das crore. Darling, boli mein dil nahi, balance chahiye."
+            "text": "Das crore. Darling, boli mein dil nahi, balance chahiye.",
+            "mood": "smug",
+            "gesture": "palm_up"
           }
         },
         {
           "shot": {
-            "type": "low_hero",
-            "a": "player"
+            "type": "two_shot",
+            "a": "player",
+            "b": "panther"
           },
           "line": {
             "speaker": "panther",
-            "text": "...Bhai?"
+            "text": "...Bhai?",
+            "mood": "surprised",
+            "gesture": "lean_in"
           }
         },
         {
@@ -511,7 +559,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Shuru karte hain."
+            "text": "Shuru karte hain.",
+            "mood": "smug",
+            "gesture": "nod"
           }
         }
       ]
@@ -595,12 +645,30 @@
       "beats": [
         {
           "shot": {
+            "type": "wide",
+            "anchor": "AUCTION_STAGE_VIEW",
+            "dist": 14,
+            "height": 4.0,
+            "yaw": 0.35
+          },
+          "do": [
+            {
+              "face": "boli_master",
+              "target": "player"
+            }
+          ],
+          "time": 1.2
+        },
+        {
+          "shot": {
             "type": "closeup",
             "a": "boli_master"
           },
           "line": {
             "speaker": "boli_master",
-            "text": "Billion trillion ghop ghop... going once... going twice..."
+            "text": "Billion trillion ghop ghop... going once... going twice...",
+            "mood": "surprised",
+            "gesture": "open_arms"
           },
           "do": [
             {
@@ -610,8 +678,10 @@
         },
         {
           "shot": {
-            "type": "low_hero",
-            "a": "player"
+            "type": "medium",
+            "a": "player",
+            "side": -1,
+            "push": 0.25
           },
           "do": [
             {
@@ -621,12 +691,17 @@
               "sting": "tadban"
             },
             {
+              "music_sting": "sheru_entrance"
+            },
+            {
               "shake": 0.5
             }
           ],
           "line": {
             "speaker": "boli_master",
-            "text": "SOLD! Lot 47, {sheru} Bhai ko!"
+            "text": "SOLD! Lot 47, {sheru} Bhai ko!",
+            "mood": "happy",
+            "gesture": "point"
           },
           "time": 3.0
         },
@@ -638,7 +713,9 @@
           },
           "line": {
             "speaker": "fox_seth",
-            "text": "Kabaad ke liye itna?"
+            "text": "Kabaad ke liye itna?",
+            "mood": "surprised",
+            "gesture": "palm_up"
           }
         },
         {
@@ -648,18 +725,22 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Kuch cheezein bikti nahi. Wapas li jaati hain."
+            "text": "Kuch cheezein bikti nahi. Wapas li jaati hain.",
+            "mood": "smug",
+            "gesture": "nod"
           }
         },
         {
           "shot": {
-            "type": "closeup",
-            "a": "kala_don",
-            "side": -1
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "kala_don"
           },
           "line": {
             "speaker": "kala_don",
-            "text": "Boli tum jeet gaye, {sheru}."
+            "text": "Boli tum jeet gaye, {sheru}.",
+            "mood": "smug",
+            "gesture": "point"
           }
         },
         {
@@ -669,7 +750,9 @@
           },
           "line": {
             "speaker": "kala_don",
-            "text": "Par asli maal... hum le gaye."
+            "text": "Par asli maal... hum le gaye.",
+            "mood": "angry",
+            "gesture": "lean_in"
           }
         },
         {
@@ -683,6 +766,9 @@
             "text": "(Phone bajta hai. Video call. Unknown number.)"
           },
           "do": [
+            {
+              "score_stop": 0.6
+            },
             {
               "pose": "phone_video",
               "actor": "player"
@@ -704,7 +790,8 @@
           "line": {
             "speaker": "bagha",
             "text": "Hello hello! Chal chhote, papa ko 'hi' bol.",
-            "via": "phone"
+            "via": "phone",
+            "mood": "smug"
           }
         },
         {
@@ -715,7 +802,8 @@
           "line": {
             "speaker": "chota_sheru",
             "text": "Papa...!",
-            "via": "phone"
+            "via": "phone",
+            "mood": "sad"
           },
           "do": [
             {
@@ -736,11 +824,20 @@
             {
               "hold": "",
               "actor": "player"
+            },
+            {
+              "face": "panther",
+              "target": "player"
+            },
+            {
+              "music_sting": "sheru_entrance"
             }
           ],
           "line": {
             "speaker": "sheru",
-            "text": "Panther. Gaadi."
+            "text": "Panther. Gaadi.",
+            "mood": "angry",
+            "gesture": "point"
           }
         },
         {
@@ -750,7 +847,9 @@
           },
           "line": {
             "speaker": "panther",
-            "text": "Chalo."
+            "text": "Chalo.",
+            "mood": "angry",
+            "gesture": "nod"
           }
         }
       ]
@@ -890,7 +989,8 @@
           "offset": [
             3,
             3
-          ]
+          ],
+          "face_anchor": "SULTAN_SPOT"
         },
         {
           "spawn": "sultan",
@@ -930,6 +1030,17 @@
             },
             {
               "shake": 0.3
+            },
+            {
+              "sfx": "thunder"
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -6.0
+            },
+            {
+              "face": "sultan",
+              "target": "player"
             }
           ],
           "time": 2.5
@@ -942,17 +1053,21 @@
           },
           "line": {
             "speaker": "sultan",
-            "text": "Tu {sheru} Bhai hai?"
+            "text": "Tu {sheru} Bhai hai?",
+            "mood": "smug",
+            "gesture": "tilt"
           }
         },
         {
           "shot": {
-            "type": "closeup",
+            "type": "medium",
             "a": "sultan"
           },
           "line": {
             "speaker": "sultan",
-            "text": "Main tujhe tab se jaanta hoon... jab tere paas sirf ₹47 the."
+            "text": "Main tujhe tab se jaanta hoon... jab tere paas sirf ₹47 the.",
+            "mood": "smug",
+            "gesture": "lean_in"
           },
           "do": [
             {
@@ -967,7 +1082,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Bachche ko chhod. Hisaab mujhse kar."
+            "text": "Bachche ko chhod. Hisaab mujhse kar.",
+            "mood": "angry",
+            "gesture": "point"
           }
         },
         {
@@ -993,6 +1110,9 @@
             {
               "hold": "ring",
               "actor": "sultan"
+            },
+            {
+              "music_sting": "sheru_slowmo"
             }
           ]
         },
@@ -1012,13 +1132,21 @@
               "shake": 0.6
             },
             {
+              "sfx": "thunder"
+            },
+            {
+              "score_stop": 0.6
+            },
+            {
               "pose": "stand",
               "actor": "sultan"
             }
           ],
           "line": {
             "speaker": "sultan",
-            "text": "Hisaab... abhi baaki hai."
+            "text": "Hisaab... abhi baaki hai.",
+            "mood": "angry",
+            "gesture": "point"
           }
         },
         {

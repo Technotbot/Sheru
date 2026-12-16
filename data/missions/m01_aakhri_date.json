@@ -60,6 +60,10 @@
             {
               "title": "Marine Drive",
               "sub": "Chapter 1: Sadak Ka Sher"
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -8.0
             }
           ],
           "time": 4.0
@@ -71,7 +75,7 @@
             }
           ],
           "shot": {
-            "type": "closeup",
+            "type": "medium",
             "a": "player"
           },
           "line": {
@@ -87,17 +91,26 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Abba ki aakhri chillar. Aaj iski zaroorat nahi padegi."
+            "text": "Abba ki aakhri chillar. Aaj iski zaroorat nahi padegi.",
+            "mood": "neutral",
+            "gesture": "palm_up"
           }
         },
         {
+          "do": [
+            {
+              "score_stop": 1.5
+            }
+          ],
           "shot": {
             "type": "medium",
             "a": "player"
           },
           "line": {
             "speaker": "sheru",
-            "text": "Aaj sab theek hoga."
+            "text": "Aaj sab theek hoga.",
+            "mood": "happy",
+            "gesture": "nod"
           }
         }
       ]
@@ -120,13 +133,25 @@
             }
           ],
           "shot": {
+            "type": "wide",
+            "anchor": "MARINE_DRIVE_BREAKUP",
+            "dist": 10,
+            "height": 2.8,
+            "yaw": 1.1
+          },
+          "time": 1.6
+        },
+        {
+          "shot": {
             "type": "two_shot",
             "a": "player",
             "b": "meera"
           },
           "line": {
             "speaker": "meera",
-            "text": "Aa gaye? Bhutta laaye ho?"
+            "text": "Aa gaye? Bhutta laaye ho?",
+            "mood": "neutral",
+            "gesture": "tilt"
           }
         },
         {
@@ -141,7 +166,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Bhutta bhi. Gajra bhi. Aaj tera din hai."
+            "text": "Bhutta bhi. Gajra bhi. Aaj tera din hai.",
+            "mood": "happy",
+            "gesture": "open_arms"
           }
         },
         {
@@ -156,7 +183,9 @@
           },
           "line": {
             "speaker": "meera",
-            "text": "{sheru}... tum acche ho. Par acche hone se ghar nahi chalta."
+            "text": "{sheru}... tum acche ho. Par acche hone se ghar nahi chalta.",
+            "mood": "sad",
+            "gesture": "shake_head"
           }
         },
         {
@@ -167,7 +196,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Ghar chalega. Thoda time de."
+            "text": "Ghar chalega. Thoda time de.",
+            "mood": "sad",
+            "gesture": "palm_up"
           }
         },
         {
@@ -178,7 +209,9 @@
           },
           "line": {
             "speaker": "meera",
-            "text": "Time hi toh nahi hai. Papa ne {fox_seth} ke yahan baat pakki kar di."
+            "text": "Time hi toh nahi hai. Papa ne {fox_seth} ke yahan baat pakki kar di.",
+            "mood": "sad",
+            "gesture": "head_down"
           }
         },
         {
@@ -188,7 +221,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "...{fox_seth}."
+            "text": "...{fox_seth}.",
+            "mood": "surprised",
+            "gesture": "tilt"
           }
         },
         {
@@ -199,7 +234,9 @@
           },
           "line": {
             "speaker": "meera",
-            "text": "Sorry, {sheru}. Gajra... tum rakh lo."
+            "text": "Sorry, {sheru}. Gajra... tum rakh lo.",
+            "mood": "sad",
+            "gesture": "hand_heart"
           }
         },
         {
@@ -230,7 +267,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Main Bhai nahi hoon. Abhi sirf {sheru} hoon."
+            "text": "Main Bhai nahi hoon. Abhi sirf {sheru} hoon.",
+            "mood": "sad",
+            "gesture": "head_down"
           }
         },
         {
@@ -262,7 +301,9 @@
           },
           "line": {
             "speaker": "goon",
-            "text": "Oye hero! Ladki gayi. Ab paisa bhi de de."
+            "text": "Oye hero! Ladki gayi. Ab paisa bhi de de.",
+            "mood": "smug",
+            "gesture": "beckon"
           }
         },
         {
@@ -273,7 +314,9 @@
           },
           "line": {
             "speaker": "goon",
-            "text": "Dholu bhai ka ilaaka hai. Yahan baithne ka bhi kiraya lagta hai."
+            "text": "Dholu bhai ka ilaaka hai. Yahan baithne ka bhi kiraya lagta hai.",
+            "mood": "angry",
+            "gesture": "point"
           }
         },
         {
@@ -281,6 +324,9 @@
             {
               "pose": "stand",
               "actor": "player"
+            },
+            {
+              "music_sting": "sheru_entrance"
             }
           ],
           "shot": {
@@ -289,7 +335,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Jeb mein sirf ₹47 hain. Chahiye? ...Toh aake le lo."
+            "text": "Jeb mein sirf ₹47 hain. Chahiye? ...Toh aake le lo.",
+            "mood": "angry",
+            "gesture": "lean_in"
           }
         },
         {
@@ -326,15 +374,28 @@
       "beats": [
         {
           "shot": {
-            "type": "low_hero",
-            "a": "player"
+            "type": "wide",
+            "a": "player",
+            "dist": 9,
+            "height": 2.6,
+            "yaw": 0.9
           },
           "do": [
             {
               "slowmo": 0.5
+            },
+            {
+              "music_sting": "sheru_slowmo"
             }
           ],
-          "time": 1.6
+          "time": 1.2
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "time": 1.4
         },
         {
           "do": [
@@ -348,7 +409,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Pehla din. Pehli ladaai. Aur ₹47... ab bhi jeb mein hain."
+            "text": "Pehla din. Pehli ladaai. Aur ₹47... ab bhi jeb mein hain.",
+            "mood": "smug",
+            "gesture": "nod"
           }
         },
         {
@@ -375,6 +438,9 @@
     {
       "type": "act",
       "do": [
+        {
+          "hour": 21.0
+        },
         {
           "vehicle": "meera_car",
           "class": "sedan",
@@ -406,6 +472,14 @@
           "do": [
             {
               "flag": "clue_meera_car"
+            },
+            {
+              "face": "meera_s",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -8.0
             }
           ],
           "line": {
@@ -445,7 +519,8 @@
           "line": {
             "speaker": "back_seat",
             "text": "Good girl.",
-            "name": "Pichhli seat se"
+            "name": "Pichhli seat se",
+            "mood": "smug"
           }
         },
         {
@@ -454,6 +529,11 @@
             "a": "meera_s",
             "side": -1
           },
+          "do": [
+            {
+              "score_stop": 1.5
+            }
+          ],
           "line": {
             "speaker": "narrator",
             "text": "(Meera aansu ponchhti hai. Aur chupchaap gaadi mein baith jaati hai.)"

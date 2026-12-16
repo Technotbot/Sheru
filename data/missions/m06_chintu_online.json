@@ -24,6 +24,12 @@
       "type": "act",
       "do": [
         {
+          "hour": 20.5
+        },
+        {
+          "weather": "clear"
+        },
+        {
           "spawn": "chintu",
           "anchor": "CHINTU_SHOP",
           "offset": [
@@ -44,6 +50,10 @@
             "yaw": 1.6
           },
           "do": [
+            {
+              "face": "chintu",
+              "target": "player"
+            },
             {
               "title": "Chor Bazaar",
               "sub": "Jo khoya, yahan milta hai"
@@ -67,7 +77,8 @@
           },
           "line": {
             "speaker": "chintu",
-            "text": "BHAI! Tu wahi hai na? {dholu} wala video! 300 log dekh chuke!"
+            "text": "BHAI! Tu wahi hai na? {dholu} wala video! 300 log dekh chuke!",
+            "mood": "happy"
           }
         },
         {
@@ -83,7 +94,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Video?"
+            "text": "Video?",
+            "mood": "surprised",
+            "gesture": "tilt"
           }
         },
         {
@@ -94,7 +107,9 @@
           },
           "line": {
             "speaker": "chintu",
-            "text": "Bhai literally aura farming kar raha hai. Content hai content!"
+            "text": "Bhai literally aura farming kar raha hai. Content hai content!",
+            "mood": "happy",
+            "gesture": "open_arms"
           }
         },
         {
@@ -105,7 +120,9 @@
           },
           "line": {
             "speaker": "chintu",
-            "text": "Bas ek problem. Mera phone toot gaya. Parts la de, main tera channel bana dunga."
+            "text": "Bas ek problem. Mera phone toot gaya. Parts la de, main tera channel bana dunga.",
+            "mood": "sad",
+            "gesture": "palm_up"
           }
         },
         {
@@ -115,7 +132,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Channel nahi chahiye. Par tera phone theek karte hain."
+            "text": "Channel nahi chahiye. Par tera phone theek karte hain.",
+            "mood": "neutral",
+            "gesture": "nod"
           }
         }
       ]
@@ -176,6 +195,22 @@
       "type": "cutscene",
       "beats": [
         {
+          "shot": {
+            "type": "wide",
+            "anchor": "CHINTU_SHOP",
+            "dist": 9,
+            "height": 2.6,
+            "yaw": 1.0
+          },
+          "do": [
+            {
+              "face": "chintu",
+              "target": "player"
+            }
+          ],
+          "time": 1.4
+        },
+        {
           "do": [
             {
               "pose": "cheer",
@@ -189,6 +224,7 @@
           "line": {
             "speaker": "chintu",
             "text": "CHAL GAYA! Bhai tu engineer hai kya?!",
+            "mood": "happy",
             "gesture": "open_arms"
           }
         },
@@ -206,7 +242,9 @@
           },
           "line": {
             "speaker": "chintu",
-            "text": "Ab ek shot. Woh ₹50 wala chashma pehen. Dheere se. Slow motion mein."
+            "text": "Ab ek shot. Woh ₹50 wala chashma pehen. Dheere se. Slow motion mein.",
+            "mood": "happy",
+            "gesture": "beckon"
           }
         },
         {
@@ -216,7 +254,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "...Aise?"
+            "text": "...Aise?",
+            "mood": "neutral",
+            "gesture": "tilt"
           }
         },
         {
@@ -234,6 +274,9 @@
             },
             {
               "shake": 0.2
+            },
+            {
+              "music_sting": "sheru_slowmo"
             }
           ],
           "shot": {
@@ -272,8 +315,18 @@
           },
           "line": {
             "speaker": "chintu",
-            "text": "UFFF. Yeh toh viral jayega. Post kar raha hoon. Caption: 'Chashma on. Gully off.'"
+            "text": "UFFF. Yeh toh viral jayega. Post kar raha hoon. Caption: 'Chashma on. Gully off.'",
+            "mood": "happy"
           }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "pose": "stand",
+          "actor": "chintu"
         }
       ]
     },
@@ -290,7 +343,9 @@
       "lines": [
         {
           "speaker": "chintu",
-          "text": "Bhai, ab jab bhi mood bane, chashma laga. Gunde bhi slow ho jaate hain. Science hai."
+          "text": "Bhai, ab jab bhi mood bane, chashma laga. Gunde bhi slow ho jaate hain. Science hai.",
+          "mood": "happy",
+          "gesture": "point"
         }
       ]
     }
@@ -299,6 +354,9 @@
     {
       "type": "act",
       "do": [
+        {
+          "hour": 21.6
+        },
         {
           "vehicle": "black_car",
           "class": "sedan",
@@ -371,6 +429,9 @@
           "do": [
             {
               "polaroid": "Chashma wala · teesri photo"
+            },
+            {
+              "music_sting": "sheru_slowmo"
             }
           ],
           "time": 2.6
