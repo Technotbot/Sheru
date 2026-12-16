@@ -30,14 +30,15 @@ func _physics_process(delta: float) -> void:
 	vehicle.siren = true
 	var pos := vehicle.global_position
 	var ppos := player.global_position
-	var dist := pos.distance_to(ppos)
-	if dist < 60.0:
+	if Wanted.can_unit_see(vehicle, ppos):
 		Wanted.report_seen(ppos)
+	var nav_pos := Wanted.last_seen_pos if Wanted.searching and Wanted.last_seen_pos != Vector3.ZERO else ppos
+	var dist := pos.distance_to(nav_pos)
 	repath_t -= delta
 	if repath_t <= 0.0 and dist > 70.0:
 		repath_t = 2.0
-		path = graph.find_path(graph.nearest_node(pos), graph.nearest_node(ppos), 2500)
-	var target := ppos
+		path = graph.find_path(graph.nearest_node(pos), graph.nearest_node(nav_pos), 2500)
+	var target := nav_pos
 	if dist > 70.0 and path.size() > 1:
 		while path.size() > 1 and graph.nodes[path[0]].distance_to(pos) < 12.0:
 			path.pop_front()
@@ -51,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	var on_foot := player.vehicle == null
 	var pv := player.vehicle as Vehicle
 	var player_stopped := pv != null and pv.linear_velocity.length() < 3.0
-	if (on_foot or player_stopped) and dist < 14.0:
+	if not Wanted.searching and (on_foot or player_stopped) and pos.distance_to(ppos) < 14.0:
 		vehicle.throttle = 0.0
 		vehicle.brake = 1.0
 		if not deployed and vehicle.speed() < 3.0:

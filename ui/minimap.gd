@@ -129,6 +129,16 @@ func _draw() -> void:
 			for piece: PackedVector2Array in Geometry2D.intersect_polygons(poly, disc):
 				if piece.size() >= 3:
 					draw_colored_polygon(piece, fcol)
+	# T12: police search circle around last_seen_pos while Wanted is active
+	if Wanted.stars > 0 and Wanted.last_seen_pos != Vector3.ZERO:
+		var sp: Vector2 = to_px.call(Wanted.last_seen_pos)
+		var sr := Wanted.search_radius() * scale
+		var blink := int(Time.get_ticks_msec() / 350) % 2 == 0
+		var ring_col := Color(0.28, 0.55, 1.0, 0.72) if (Wanted.searching or blink) else Color(1.0, 0.28, 0.28, 0.72)
+		var fill_col := Color(ring_col.r, ring_col.g, ring_col.b, 0.14)
+		if full_map or sp.distance_to(c) <= r + sr:
+			draw_circle(sp, minf(sr, r) if not full_map and sp.distance_to(c) + sr > r else sr, fill_col)
+			draw_arc(sp, sr, 0.0, TAU, 48, ring_col, 2.5 if full_map else 2.0)
 	for e in g.edges:
 		var a: Vector3 = g.nodes[e[0]]
 		var b: Vector3 = g.nodes[e[1]]

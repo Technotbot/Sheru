@@ -10,6 +10,7 @@ var world: Node
 var root: Control
 var cash_l: Label
 var stars_l: Label
+var report_l: Label
 var health_bar: ProgressBar
 var clock_l: Label
 var zone_l: Label
@@ -83,9 +84,11 @@ func setup(w: Node) -> void:
 	tutorial.setup(w)
 	Events.cash_changed.connect(func(_w, _d, _r): pass)
 	Events.wanted_changed.connect(_on_wanted)
+	Events.witness_reporting.connect(_on_witness_reporting)
 	Events.toast.connect(toast)
 	Events.prompt.connect(func(t): prompt_l.text = t)
 	_on_wanted(Wanted.stars)
+	_on_witness_reporting(Wanted.is_witness_calling())
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Settings.changed.connect(_apply_settings)
 	_apply_settings()
@@ -106,6 +109,9 @@ func _build() -> void:
 	stars_l = UIKit.label("", 30, UIKit.GOLD, 6)
 	stars_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	tr.add_child(stars_l)
+	report_l = UIKit.label("", 17, Color(1.0, 0.72, 0.35), 4)
+	report_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	tr.add_child(report_l)
 	health_bar = ProgressBar.new()
 	health_bar.custom_minimum_size = Vector2(220, 14)
 	health_bar.show_percentage = false
@@ -319,6 +325,11 @@ func _process(delta: float) -> void:
 	var target := h * 0.11 if _letterbox_on else 0.0
 	bar_top.offset_bottom = lerpf(bar_top.offset_bottom, target, minf(1.0, 6.0 * delta))
 	bar_bot.offset_top = -bar_top.offset_bottom
+	if Wanted.stars > 0 and Wanted.searching:
+		var pulse := 0.35 + 0.65 * absf(sin(Time.get_ticks_msec() * 0.006))
+		stars_l.modulate.a = pulse
+	else:
+		stars_l.modulate.a = 1.0
 
 static func _fmt_inr(n: int) -> String:
 	## Indian digit grouping: 1,23,45,678
@@ -341,6 +352,10 @@ func _on_wanted(stars: int) -> void:
 	for i in Wanted.MAX_STARS:
 		s += "★" if i < stars else ("☆" if stars > 0 else "")
 	stars_l.text = s
+
+func _on_witness_reporting(active: bool) -> void:
+	if report_l:
+		report_l.text = "📞 Kisi ne police ko phone kiya..." if active else ""
 
 # ------------------------------------------------------------ public API
 
