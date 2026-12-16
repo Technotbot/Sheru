@@ -1,5 +1,7 @@
 {
-  "_note": "Placeholder procedural layout of the launch map (Fort to Sion), north = -Z, metres. Replace with tiles from tools/osm_pipeline once OSM data is processed. Positions are approximate, not surveyed.",
+  "_note": "Launch map layout (Fort to Sion), north = -Z, metres. When osm = true, RoadGraph loads data/world/osm_roads.json (1:1 scale OpenStreetMap highways); set osm = false to use the procedural grid fallback.",
+  "osm": true,
+  "osm_path": "res://data/world/osm_roads.json",
   "bounds": [-1200, -8700, 3000, 400],
   "boundary_z_north": -8400,
   "grid_spacing": 150,
