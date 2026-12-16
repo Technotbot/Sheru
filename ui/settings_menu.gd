@@ -208,16 +208,26 @@ func _row(e: Dictionary) -> Control:
 			_refreshers[key] = refresh2
 			tb.toggled.connect(func(on: bool):
 				Settings.set_value(key, on)
+				if key in ["analytics", "personalised_ads"]:
+					Settings.set_value("privacy_consented", true)
+					AdService.refresh_consent()
 				_desc.text = desc)
 			tb.focus_entered.connect(func(): _desc.text = desc)
 			row.add_child(tb)
 		"action":
 			var ab := Button.new()
-			ab.text = "Delete"
+			ab.text = str(e.get("btn_text", "Delete"))
 			ab.custom_minimum_size = Vector2(240, 56)
 			ab.pressed.connect(func():
 				_desc.text = desc
-				if key == "delete_save":
+				if key == "open_privacy_consent":
+					PrivacyScreen.open(self, func():
+						for rk: String in _refreshers.keys():
+							(_refreshers[rk] as Callable).call())
+				elif key == "privacy_policy":
+					DisplayServer.clipboard_set(PrivacyScreen.PRIVACY_POLICY_URL)
+					Events.toast.emit("Privacy policy placeholder URL copied.")
+				elif key == "delete_save":
 					if not _confirm_delete:
 						_confirm_delete = true
 						ab.text = "Pakka? Dobara dabao"

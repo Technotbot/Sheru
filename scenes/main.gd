@@ -30,6 +30,7 @@ func _ready() -> void:
 	menu_cam.current = true
 	_build_menu()
 	_build_pause()
+	PrivacyScreen.open_if_needed(menu_root)
 	var cover := get_tree().root.get_node_or_null("QuitCover")
 	if cover:
 		cover.queue_free()

@@ -121,11 +121,16 @@ const SCHEMA := [
 		"desc": "Softer lightning, camera flashes and screen flashes."},
 	{"tab": "accessibility", "key": "high_contrast", "label": "High-contrast HUD", "type": "toggle", "default": false, "desc": "Thicker outlines on all HUD text."},
 	# ---- privacy & data
+	{"tab": "", "key": "privacy_consented", "type": "toggle", "default": false},
 	{"tab": "privacy", "key": "personalised_ads", "label": "Personalised ads", "type": "toggle", "default": false,
 		"desc": "Off: ads are not based on your interests."},
-	{"tab": "privacy", "key": "analytics", "label": "Share anonymous play stats", "type": "toggle", "default": true,
-		"desc": "Helps us find hard missions and crashes. No personal data."},
-	{"tab": "privacy", "key": "delete_save", "label": "Delete saved game", "type": "action", "desc": "Starts the story from zero. Cannot be undone."},
+	{"tab": "privacy", "key": "analytics", "label": "Share anonymous play stats", "type": "toggle", "default": false,
+		"desc": "Helps us find hard missions and crashes. Off until you agree."},
+	{"tab": "privacy", "key": "open_privacy_consent", "label": "Privacy & Consent", "type": "action", "btn_text": "Review",
+		"desc": "Review and update analytics and ads consent choices."},
+	{"tab": "privacy", "key": "privacy_policy", "label": "Privacy Policy", "type": "action", "btn_text": "Policy URL",
+		"desc": "Placeholder before launch: https://sherubhai.example/privacy"},
+	{"tab": "privacy", "key": "delete_save", "label": "Delete saved game", "type": "action", "btn_text": "Delete", "desc": "Starts the story from zero. Cannot be undone."},
 ]
 
 const QUALITY_PRESETS := {
