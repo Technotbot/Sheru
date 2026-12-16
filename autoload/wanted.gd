@@ -136,8 +136,19 @@ func _has_los(unit: Node3D, target_pos: Vector3) -> bool:
 	if space == null:
 		return true
 	var from_p := unit.global_position + Vector3(0, 1.55, 0)
-	var to_p := target_pos + Vector3(0, 1.2, 0)
+	var to_p := target_pos + Vector3(0, 1.6, 0)   # head height: a kerb or divider never hides a whole person
 	var q := PhysicsRayQueryParameters3D.create(from_p, to_p, 1)
+	# a car's windows don't hide its driver: ignore the player's own vehicle
+	# the looker, the player and the player's car (windows) never block the view
+	var ex: Array[RID] = []
+	if unit is CollisionObject3D:
+		ex.append((unit as CollisionObject3D).get_rid())
+	var pl := get_tree().get_first_node_in_group("player") if get_tree() else null
+	if pl is CollisionObject3D:
+		ex.append((pl as CollisionObject3D).get_rid())
+	if pl and pl.get("vehicle") is CollisionObject3D:
+		ex.append((pl.get("vehicle") as CollisionObject3D).get_rid())
+	q.exclude = ex
 	return space.intersect_ray(q).is_empty()
 
 func report_seen(pos: Vector3) -> void:

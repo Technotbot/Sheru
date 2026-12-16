@@ -170,6 +170,8 @@ func _flee(delta: float) -> Vector3:
 	return away.normalized() * speed_run
 
 func _chase(_delta: float) -> Vector3:
+	if role == "gang" and target is Player and Missions.active_id != "":
+		target = null   # street gangs never jump Sheru in the middle of a story mission
 	if role == "gang" and (target == null or not is_instance_valid(target) or (target is NPC and (target as NPC).dead)):
 		target = null
 		state = "idle"
@@ -692,7 +694,9 @@ func _chat_partner_near() -> NPC:
 	return null
 
 func _activity(delta: float) -> Vector3:
-	if activity == "police_call" and _report_target != null and is_instance_valid(_report_target):
+	# a carjacked owner calls about the stolen car after you have driven off, so
+	# distance never cancels their call (only street witnesses lose interest)
+	if activity == "police_call" and carjack_reaction == "" and _report_target != null and is_instance_valid(_report_target):
 		if global_position.distance_to(_report_target.global_position) > Wanted.witness_leave_cancel_dist():
 			cancel_report()
 			state = "walk"

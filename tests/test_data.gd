@@ -100,7 +100,7 @@ func _check_action(a: Dictionary, sw: String, actors: Dictionary) -> void:
 	if a.has("spawn"):
 		var cast := str(a.get("cast", a["spawn"]))
 		_check(not Registry.character(cast).is_empty(), sw + ": unknown cast " + cast)
-		_check(a.has("anchor") or a.has("at_actor"), sw + ": spawn without anchor")
+		_check(a.has("anchor") or a.has("at_actor") or a.has("beside_vehicle"), sw + ": spawn without anchor")
 		actors[str(a["spawn"])] = true
 	if a.has("vehicle"):
 		_check(Registry.vehicles.has(str(a.get("class", "hatchback"))), sw + ": unknown vehicle class " + str(a.get("class")))

@@ -23,7 +23,8 @@ func _physics_process(delta: float) -> void:
 	t += delta
 	if phase == 0 and t > 1.0:
 		phase = 1
-		var p := world.player.global_position + Vector3(8, 0.6, 0)
+		# park on a road junction (v0.7 lots have compound walls a cop can't see through)
+		var p: Vector3 = world.graph.nodes[world.graph.nearest_node(world.player.global_position + Vector3(8, 0, 0))] + Vector3(0, 0.6, 0)
 		car = world.spawn_vehicle("car", p, Vector3(0, 0, -1))
 		car.persistent = true
 		world.player.enter_vehicle(car)
