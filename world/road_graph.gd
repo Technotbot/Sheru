@@ -79,11 +79,16 @@ func _build_osm(layout: Dictionary) -> bool:
 	var re: Array = raw_edges as Array
 	if rn.is_empty() or re.is_empty():
 		return false
+	var parsed_nodes: Array[Vector3] = []
 	for p_v: Variant in rn:
 		if typeof(p_v) != TYPE_ARRAY:
 			return false
 		var p: Array = p_v as Array
-		_add_node(Vector3(float(p[0]), 0.0, float(p[1])))
+		if p.size() < 2:
+			return false
+		parsed_nodes.append(Vector3(float(p[0]), 0.0, float(p[1])))
+	var parsed_edges: Array = []
+	var n_count: int = parsed_nodes.size()
 	for e_v: Variant in re:
 		if typeof(e_v) != TYPE_ARRAY:
 			continue
@@ -93,8 +98,15 @@ func _build_osm(layout: Dictionary) -> bool:
 		var a: int = int(e[0])
 		var b: int = int(e[1])
 		var w: float = float(e[2]) if e.size() >= 3 else local_w
-		if a >= 0 and b >= 0 and a < nodes.size() and b < nodes.size():
-			_add_edge(a, b, w)
+		if a >= 0 and b >= 0 and a < n_count and b < n_count and a != b:
+			parsed_edges.append([a, b, w])
+	if parsed_edges.is_empty():
+		return false
+	for pt: Vector3 in parsed_nodes:
+		_add_node(pt)
+	for pe: Variant in parsed_edges:
+		var earr: Array = pe as Array
+		_add_edge(int(earr[0]), int(earr[1]), float(earr[2]))
 	return not edges.is_empty()
 
 func coast_x(z: float) -> float:
@@ -211,36 +223,79 @@ func random_next(cur: int, prev: int, rng: RandomNumberGenerator) -> int:
 		return prev
 	return opts[rng.randi() % opts.size()]
 
-func find_path(start: int, goal: int, max_iter: int = 6000) -> Array:
-	## A* over the junction graph. Returns node indices start..goal, or [].
+func find_path(start: int, goal: int, max_iter: int = 0) -> Array:
+	## A* over the junction graph using a binary min-heap open set.
+	## Returns node indices start..goal, or [].
 	if start < 0 or goal < 0 or start >= nodes.size() or goal >= nodes.size():
 		return []
-	var iter_cap: int = maxi(max_iter, nodes.size() * 3) if max_iter >= 6000 else max_iter
-	var open := {start: true}
-	var came := {}
-	var g := {start: 0.0}
-	var f := {start: nodes[start].distance_to(nodes[goal])}
+	if start == goal:
+		return [start]
+	var heap_n: Array[int] = [start]
+	var heap_f: Array[float] = [nodes[start].distance_to(nodes[goal])]
+	var closed: Dictionary = {}
+	var came: Dictionary = {}
+	var g: Dictionary = {start: 0.0}
 	var it := 0
-	while not open.is_empty() and it < iter_cap:
+	while not heap_n.is_empty():
+		if max_iter > 0 and it >= max_iter:
+			break
 		it += 1
-		var cur := -1
-		var best := INF
-		for n in open.keys():
-			if f.get(n, INF) < best:
-				best = f[n]
-				cur = n
+		var cur: int = heap_n[0]
+		var last_n: int = heap_n.pop_back()
+		var last_f: float = heap_f.pop_back()
+		if not heap_n.is_empty():
+			heap_n[0] = last_n
+			heap_f[0] = last_f
+			var idx := 0
+			var sz: int = heap_n.size()
+			while true:
+				var left := idx * 2 + 1
+				if left >= sz:
+					break
+				var right := left + 1
+				var smallest := left
+				if right < sz and heap_f[right] < heap_f[left]:
+					smallest = right
+				if heap_f[smallest] >= heap_f[idx]:
+					break
+				var tn: int = heap_n[idx]
+				var tf: float = heap_f[idx]
+				heap_n[idx] = heap_n[smallest]
+				heap_f[idx] = heap_f[smallest]
+				heap_n[smallest] = tn
+				heap_f[smallest] = tf
+				idx = smallest
+		if closed.has(cur):
+			continue
 		if cur == goal:
 			var path := [cur]
 			while came.has(cur):
 				cur = came[cur]
 				path.push_front(cur)
 			return path
-		open.erase(cur)
-		for nb in adj[cur]:
-			var tg: float = g[cur] + nodes[cur].distance_to(nodes[nb])
-			if tg < g.get(nb, INF):
+		closed[cur] = true
+		var g_cur: float = float(g[cur])
+		for nb_v: Variant in adj[cur]:
+			var nb: int = int(nb_v)
+			if closed.has(nb):
+				continue
+			var tg: float = g_cur + nodes[cur].distance_to(nodes[nb])
+			if tg < float(g.get(nb, INF)):
 				came[nb] = cur
 				g[nb] = tg
-				f[nb] = tg + nodes[nb].distance_to(nodes[goal])
-				open[nb] = true
+				var nf: float = tg + nodes[nb].distance_to(nodes[goal])
+				heap_n.append(nb)
+				heap_f.append(nf)
+				var c := heap_n.size() - 1
+				while c > 0:
+					var par := (c - 1) >> 1
+					if heap_f[c] >= heap_f[par]:
+						break
+					var tn2: int = heap_n[c]
+					var tf2: float = heap_f[c]
+					heap_n[c] = heap_n[par]
+					heap_f[c] = heap_f[par]
+					heap_n[par] = tn2
+					heap_f[par] = tf2
+					c = par
 	return []

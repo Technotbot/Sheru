@@ -21,6 +21,7 @@ func _ready() -> void:
 	_test_save_roundtrip()
 	_test_cast_swap()
 	_test_jobs_and_safehouses()
+	_test_social_and_news()
 	print("checks=%d errors=%d" % [checks, errors.size()])
 	for e in errors:
 		printerr("FAIL: ", e)
@@ -176,3 +177,28 @@ func _test_jobs_and_safehouses() -> void:
 	_check(granted.has("job_taxi") and granted.has("job_courier"), "taxi + courier jobs unlocked by story")
 	for s in Registry.safehouses.keys():
 		_check(Registry.has_anchor(str(Registry.safehouses[s]["anchor"])), "safehouse anchor " + s)
+
+func _test_social_and_news() -> void:
+	var social: Dictionary = Registry._read_json("res://data/social.json")
+	_check(not social.is_empty(), "social.json loads")
+	var posts: Dictionary = social.get("posts", {})
+	for pid_v: Variant in posts.keys():
+		var pid: String = str(pid_v)
+		_check(Registry.missions.has(pid), "social post key is real mission: " + pid)
+		var post: Dictionary = posts[pid] as Dictionary
+		var cmts: Array = post.get("comments", [])
+		_check(cmts.size() >= 3, "social post %s has >= 3 comments" % pid)
+	var reels: Dictionary = social.get("reels", {})
+	_check(reels.has("default"), "social.json reels has default")
+	var news: Dictionary = Registry._read_json("res://data/news.json")
+	_check(not news.is_empty(), "news.json loads")
+	var nmissions: Dictionary = news.get("missions", {})
+	for nid_v: Variant in nmissions.keys():
+		var nid: String = str(nid_v)
+		_check(Registry.missions.has(nid), "news mission key is real mission: " + nid)
+	var wt: Dictionary = news.get("wanted_templates", {})
+	for star in range(7):
+		_check(wt.has(str(star)), "news wanted_templates has star " + str(star))
+	var tt: Dictionary = news.get("turf_templates", {})
+	for tk in ["peace", "one_won", "multi_won"]:
+		_check(tt.has(tk), "news turf_templates has " + tk)

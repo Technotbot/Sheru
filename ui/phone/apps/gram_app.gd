@@ -1,9 +1,14 @@
 class_name GramApp
 extends Control
-## GullyGram (fictional) social app (v0.8): Sheru's follower profile, live
-## trend tags reacting to Wanted stars / gang wars / Sitara Mall visit,
-## mission-driven feed with Roman Hindi comments, and data-driven Reels whose
-## views & followers climb over time (1L+ views unlock a side-job text).
+## GullyGram (fictional) social app (v0.8): Sheru's separate follower profile
+## (@sheru_official, independent of Chintu's channel), live trend tags reacting to
+## Wanted stars / gang wars / Sitara Mall visit, mission-driven feed with Roman
+## Hindi comments, and data-driven Reels with cooldown + daily cap.
+
+const REEL_DURATION_SEC := 45.0
+const REEL_COOLDOWN_SEC := 30.0
+const MAX_REELS_PER_DAY := 3
+const MAX_REEL_HISTORY := 10
 
 var _phone: Node
 var _follower_lbl: Label
@@ -23,16 +28,48 @@ static func post_reel(kind: String) -> Dictionary:
 	var k: String = kind if reels_cfg.has(kind) else "default"
 	var tmpl: Dictionary = reels_cfg.get(k, reels_cfg.get("default", {}))
 
+	var now: float = Time.get_unix_time_from_system()
+	var last_post: float = float(GameState.evidence_flags.get("gram_last_post_unix", 0.0))
+	if last_post > 0.0 and now - last_post < REEL_COOLDOWN_SEC:
+		var rem: int = maxi(1, int(ceil(REEL_COOLDOWN_SEC - (now - last_post))))
+		Events.toast.emit("⏳ %ds ruko naya reel daalne ke liye!" % rem)
+		return {}
+
+	var today: int = Clock.day if Clock != null else 1
+	var daily_v: Variant = GameState.evidence_flags.get("gram_daily", {})
+	var daily_day: int = today
+	var daily_count: int = 0
+	if typeof(daily_v) == TYPE_DICTIONARY:
+		var dd: Dictionary = daily_v as Dictionary
+		if int(dd.get("day", -1)) == today:
+			daily_day = today
+			daily_count = int(dd.get("count", 0))
+	if daily_count >= MAX_REELS_PER_DAY:
+		Events.toast.emit("📅 Aaj ke %d reels ho gaye! Kal phir daalna." % MAX_REELS_PER_DAY)
+		return {}
+
 	var existing_v: Variant = GameState.evidence_flags.get("gram_reels", [])
 	var list: Array = []
 	if typeof(existing_v) == TYPE_ARRAY:
 		list = (existing_v as Array).duplicate(true)
 
+	for r_v: Variant in list:
+		if typeof(r_v) != TYPE_DICTIONARY:
+			continue
+		var r: Dictionary = r_v as Dictionary
+		if str(r.get("kind", "")) == k and not bool(r.get("finished", false)):
+			var created_t: float = float(r.get("created_unix", now))
+			if now - created_t < REEL_DURATION_SEC:
+				Events.toast.emit("⏳ Yeh %s reel abhi live climb ho raha hai!" % str(r.get("label", k)))
+				return {}
+
+	var seq: int = int(GameState.evidence_flags.get("gram_reel_seq", list.size())) + 1
+	GameState.evidence_flags["gram_reel_seq"] = seq
 	var base_v: int = int(tmpl.get("base_views", 2000))
 	var target_v: int = int(tmpl.get("target_views", 120000))
 	var fgain: int = int(tmpl.get("follower_gain", 1500))
 	var entry := {
-		"id": "reel_%d_%s" % [list.size() + 1, k],
+		"id": "reel_%d_%s" % [seq, k],
 		"kind": k,
 		"label": str(tmpl.get("label", "Street Reel")),
 		"caption": str(tmpl.get("caption", "Sheru Bhai live!")),
@@ -41,34 +78,31 @@ static func post_reel(kind: String) -> Dictionary:
 		"views": base_v,
 		"follower_gain": fgain,
 		"applied_gain": 0,
-		"created_unix": Time.get_unix_time_from_system(),
-		"viral_text": str(tmpl.get("viral_text", "1 Lakh+ views! Naya side-job unlock ho gaya!")),
+		"finished": false,
+		"created_unix": now,
+		"viral_text": str(tmpl.get("viral_text", "1 Lakh+ views! Sheru ka clip poori galli mein viral!")),
 		"viral_sent": false,
 	}
 	list.append(entry)
+	while list.size() > MAX_REEL_HISTORY:
+		list.pop_front()
 	GameState.evidence_flags["gram_reels"] = list
+	GameState.evidence_flags["gram_last_post_unix"] = now
+	GameState.evidence_flags["gram_daily"] = {"day": daily_day, "count": daily_count + 1}
 	_sync_reels_progress()
 	Events.reel_posted.emit(k, base_v)
 	Events.toast.emit("🎬 Reel post hua: %s" % str(entry["label"]))
 	return entry
 
 static func _current_followers() -> int:
-	var best := 0
-	for f: Variant in GameState.flags.keys():
-		var fs: String = str(f)
-		if fs.begins_with("followers_") and fs.substr(10).is_valid_int():
-			best = maxi(best, int(fs.substr(10)))
-	return best
+	## Sheru's own @sheru_official reel followers — stored as one int, separate from Chintu's HUD channel.
+	return int(GameState.evidence_flags.get("gram_followers", 0))
 
 static func _add_followers(delta_n: int) -> int:
 	if delta_n <= 0:
 		return _current_followers()
 	var nb: int = _current_followers() + delta_n
-	GameState.flags["followers_%d" % nb] = true
-	if Missions.world and Missions.world.get("hud"):
-		var hud_node: Node = Missions.world.get("hud") as Node
-		if hud_node and hud_node.has_method("set_followers"):
-			hud_node.call("set_followers", nb)
+	GameState.evidence_flags["gram_followers"] = nb
 	return nb
 
 static func _sync_reels_progress() -> Array:
@@ -84,8 +118,8 @@ static func _sync_reels_progress() -> Array:
 		var r: Dictionary = list[i] as Dictionary
 		var created: float = float(r.get("created_unix", now))
 		var elapsed: float = maxf(0.0, now - created)
-		# Smooth rise over 45 seconds so players see views and followers climb live.
-		var t: float = clampf(elapsed / 45.0, 0.0, 1.0)
+		# Smooth rise over REEL_DURATION_SEC (45s); award follower gain once on finish.
+		var t: float = clampf(elapsed / REEL_DURATION_SEC, 0.0, 1.0)
 		var ease_t: float = 1.0 - pow(1.0 - t, 2.0)
 		var base_v: int = int(r.get("base_views", 2000))
 		var target_v: int = int(r.get("target_views", 120000))
@@ -93,20 +127,21 @@ static func _sync_reels_progress() -> Array:
 		if cur_v != int(r.get("views", 0)):
 			r["views"] = cur_v
 			changed = true
-		var want_gain: int = int(round(float(r.get("follower_gain", 1500)) * ease_t))
-		var app_gain: int = int(r.get("applied_gain", 0))
-		if want_gain > app_gain:
-			_add_followers(want_gain - app_gain)
-			r["applied_gain"] = want_gain
+		if t >= 1.0 and not bool(r.get("finished", false)):
+			r["finished"] = true
+			var full_gain: int = int(r.get("follower_gain", 1500))
+			var app_gain: int = int(r.get("applied_gain", 0))
+			if full_gain > app_gain:
+				_add_followers(full_gain - app_gain)
+				r["applied_gain"] = full_gain
 			changed = true
 		if cur_v >= 100000 and not bool(r.get("viral_sent", false)):
 			r["viral_sent"] = true
-			GameState.evidence_flags["viral_job_unlocked"] = true
-			var vtxt: String = str(r.get("viral_text", "1 Lakh+ views! Side-job unlock!"))
-			GameState.evidence_flags["viral_job_text"] = vtxt
+			GameState.evidence_flags["viral_reel_unlocked"] = true
+			var vtxt: String = str(r.get("viral_text", "1 Lakh+ views! Clip Mumbai mein trending!"))
+			GameState.evidence_flags["viral_reel_text"] = vtxt
 			changed = true
-			Events.chat_received.emit("chintu", str(r.get("id", "viral_reel")))
-			Events.toast.emit("🔥 1 LAKH+ VIEWS! Chintu ne side-job text bheja!")
+			Events.toast.emit("🔥 1 LAKH+ VIEWS! %s" % vtxt)
 	if changed:
 		GameState.evidence_flags["gram_reels"] = list
 	return list
@@ -264,15 +299,15 @@ func _refresh_feed() -> void:
 	for c in _feed_box.get_children():
 		c.queue_free()
 
-	# Viral side-job banner if unlocked
-	if bool(GameState.evidence_flags.get("viral_job_unlocked", false)):
+	# Viral milestone banner if unlocked
+	if bool(GameState.evidence_flags.get("viral_reel_unlocked", false)):
 		var vb := _card_panel(Color(0.24, 0.16, 0.08, 0.96))
 		_feed_box.add_child(vb)
 		var vcol := VBoxContainer.new()
 		vcol.add_theme_constant_override("separation", 4)
 		vb.add_child(vcol)
-		vcol.add_child(UIKit.label("🔥 VIRAL BONUS JOB UNLOCKED!", 15, UIKit.GOLD, 0))
-		var vmsg := UIKit.label(str(GameState.evidence_flags.get("viral_job_text", "")), 14, UIKit.CREAM, 0)
+		vcol.add_child(UIKit.label("🔥 VIRAL REEL (1L+ VIEWS)!", 15, UIKit.GOLD, 0))
+		var vmsg := UIKit.label(str(GameState.evidence_flags.get("viral_reel_text", "")), 14, UIKit.CREAM, 0)
 		vmsg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vcol.add_child(vmsg)
 
@@ -340,7 +375,7 @@ func _refresh_feed() -> void:
 
 		var likes_base: int = int(post.get("likes", 100))
 		var is_liked: bool = bool(liked_map.get(pid, false))
-		var like_b := UIKit.button(("❤️ %s" if is_liked else "🤍 %s") % _fmt_num(likes_base + (1 if is_liked else 0)), Callable())
+		var like_b := UIKit.button(("❤️ %s" if is_liked else "🤍 %s") % _fmt_num(likes_base + (1 if is_liked else 0)), func(): pass)
 		like_b.pressed.connect(func():
 			var lm: Dictionary = {}
 			var cur_v: Variant = GameState.evidence_flags.get("gram_liked", {})

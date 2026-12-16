@@ -111,7 +111,7 @@
     "4": {
       "beat": "HIGH ALERT",
       "headline": "4-STAR ALERT: SPECIAL SQUAD AUR TEZ GAADIYAN SADKON PAR",
-      "subhead": "Purani Taxi 47 aur street fighters par Mumbai Police ki sakt nazar, sirf baton se gherabandi."
+      "subhead": "Purani Taxi 47 aur street fighters par Mumbai Police ki sakt nigrani aur tez gherabandi."
     },
     "5": {
       "beat": "CITY EMERGENCY",
@@ -133,7 +133,7 @@
     "one_won": {
       "beat": "TURF WAR",
       "headline": "SAFED PANJA NE JEETA {turf_name} — RIVAL GANG KE HOSH UDE!",
-      "subhead": "Dabangg action ke baad {turf_name} ab Sheru ke Safed Panja ke kabze mein; hafta band."
+      "subhead": "Zabardast action ke baad {turf_name} ab Sheru ke Safed Panja ke kabze mein; hafta band."
     },
     "multi_won": {
       "beat": "SYNDICATE SHIFT",
