@@ -22,6 +22,13 @@ func _ready() -> void:
 	world.runner.set_process(false)
 	await get_tree().process_frame
 	await get_tree().process_frame
+	# a new game opens on the prologue cutscene; crimes never count during one
+	var guard := 0
+	while world.cutscenes.playing and guard < 600:
+		world.cutscenes.request_skip()
+		await get_tree().process_frame
+		guard += 1
+	Missions.active_id = ""
 
 	var pl := world.player
 	Wanted.clear()
