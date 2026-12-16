@@ -1,150 +1,150 @@
 mission,character,line_id,mood,text,file
 m01_aakhri_date,sheru,sheru_6afa9ad1,neutral,Abba ki aakhri chillar. Aaj iski zaroorat nahi padegi.,audio/voice/sheru/sheru_6afa9ad1.ogg
-m01_aakhri_date,sheru,sheru_8a98ad72,neutral,Aaj sab theek hoga.,audio/voice/sheru/sheru_8a98ad72.ogg
+m01_aakhri_date,sheru,sheru_8a98ad72,happy,Aaj sab theek hoga.,audio/voice/sheru/sheru_8a98ad72.ogg
 m01_aakhri_date,meera,meera_c86260dd,neutral,Aa gaye? Bhutta laaye ho?,audio/voice/meera/meera_c86260dd.ogg
-m01_aakhri_date,sheru,sheru_bad23ce3,neutral,Bhutta bhi. Gajra bhi. Aaj tera din hai.,audio/voice/sheru/sheru_bad23ce3.ogg
-m01_aakhri_date,meera,meera_f7847321,neutral,{sheru}... tum acche ho. Par acche hone se ghar nahi chalta.,audio/voice/meera/meera_f7847321.ogg
-m01_aakhri_date,sheru,sheru_c454ce95,neutral,Ghar chalega. Thoda time de.,audio/voice/sheru/sheru_c454ce95.ogg
-m01_aakhri_date,meera,meera_d4afefc3,neutral,Time hi toh nahi hai. Papa ne {fox_seth} ke yahan baat pakki kar di.,audio/voice/meera/meera_d4afefc3.ogg
-m01_aakhri_date,sheru,sheru_da711297,neutral,...{fox_seth}.,audio/voice/sheru/sheru_da711297.ogg
-m01_aakhri_date,meera,meera_0f202c38,neutral,"Sorry, {sheru}. Gajra... tum rakh lo.",audio/voice/meera/meera_0f202c38.ogg
-m01_aakhri_date,sheru,sheru_6bc57a2a,neutral,Main Bhai nahi hoon. Abhi sirf {sheru} hoon.,audio/voice/sheru/sheru_6bc57a2a.ogg
-m01_aakhri_date,goon,goon_89c9c222,neutral,Oye hero! Ladki gayi. Ab paisa bhi de de.,audio/voice/goon/goon_89c9c222.ogg
-m01_aakhri_date,goon,goon_500f364c,neutral,Dholu bhai ka ilaaka hai. Yahan baithne ka bhi kiraya lagta hai.,audio/voice/goon/goon_500f364c.ogg
-m01_aakhri_date,sheru,sheru_de5311d4,neutral,Jeb mein sirf ₹47 hain. Chahiye? ...Toh aake le lo.,audio/voice/sheru/sheru_de5311d4.ogg
-m01_aakhri_date,sheru,sheru_2ade8714,neutral,Pehla din. Pehli ladaai. Aur ₹47... ab bhi jeb mein hain.,audio/voice/sheru/sheru_2ade8714.ogg
+m01_aakhri_date,sheru,sheru_bad23ce3,happy,Bhutta bhi. Gajra bhi. Aaj tera din hai.,audio/voice/sheru/sheru_bad23ce3.ogg
+m01_aakhri_date,meera,meera_f7847321,sad,{sheru}... tum acche ho. Par acche hone se ghar nahi chalta.,audio/voice/meera/meera_f7847321.ogg
+m01_aakhri_date,sheru,sheru_c454ce95,sad,Ghar chalega. Thoda time de.,audio/voice/sheru/sheru_c454ce95.ogg
+m01_aakhri_date,meera,meera_d4afefc3,sad,Time hi toh nahi hai. Papa ne {fox_seth} ke yahan baat pakki kar di.,audio/voice/meera/meera_d4afefc3.ogg
+m01_aakhri_date,sheru,sheru_da711297,surprised,...{fox_seth}.,audio/voice/sheru/sheru_da711297.ogg
+m01_aakhri_date,meera,meera_0f202c38,sad,"Sorry, {sheru}. Gajra... tum rakh lo.",audio/voice/meera/meera_0f202c38.ogg
+m01_aakhri_date,sheru,sheru_6bc57a2a,sad,Main Bhai nahi hoon. Abhi sirf {sheru} hoon.,audio/voice/sheru/sheru_6bc57a2a.ogg
+m01_aakhri_date,goon,goon_89c9c222,smug,Oye hero! Ladki gayi. Ab paisa bhi de de.,audio/voice/goon/goon_89c9c222.ogg
+m01_aakhri_date,goon,goon_500f364c,angry,Dholu bhai ka ilaaka hai. Yahan baithne ka bhi kiraya lagta hai.,audio/voice/goon/goon_500f364c.ogg
+m01_aakhri_date,sheru,sheru_de5311d4,angry,Jeb mein sirf ₹47 hain. Chahiye? ...Toh aake le lo.,audio/voice/sheru/sheru_de5311d4.ogg
+m01_aakhri_date,sheru,sheru_2ade8714,smug,Pehla din. Pehli ladaai. Aur ₹47... ab bhi jeb mein hain.,audio/voice/sheru/sheru_2ade8714.ogg
 m01_aakhri_date,meera,meera_a18c33c7,sad,Maine wahi kiya jo aapne kaha. Ab usse kuch nahi hoga na?,audio/voice/meera/meera_a18c33c7.ogg
-m01_aakhri_date,back_seat,back_seat_d9c3cbae,neutral,Good girl.,audio/voice/back_seat/back_seat_d9c3cbae.ogg
-m02_meter_down,gajju,gajju_b95c1b53,neutral,"Do gunde, khaali haath. Kya hua beta, chehra utra hua kyun hai?",audio/voice/gajju/gajju_b95c1b53.ogg
-m02_meter_down,sheru,sheru_f033e974,neutral,"Ladki gayi. Ghar nahi hai. Kaam chahiye, chacha.",audio/voice/sheru/sheru_f033e974.ogg
+m01_aakhri_date,back_seat,back_seat_d9c3cbae,smug,Good girl.,audio/voice/back_seat/back_seat_d9c3cbae.ogg
+m02_meter_down,gajju,gajju_b95c1b53,sad,"Do gunde, khaali haath. Kya hua beta, chehra utra hua kyun hai?",audio/voice/gajju/gajju_b95c1b53.ogg
+m02_meter_down,sheru,sheru_f033e974,sad,"Ladki gayi. Ghar nahi hai. Kaam chahiye, chacha.",audio/voice/sheru/sheru_f033e974.ogg
 m02_meter_down,gajju,gajju_d5536d07,neutral,Kaam? Taxi chalayega? Meri kamar jawab de gayi hai aaj.,audio/voice/gajju/gajju_d5536d07.ogg
 m02_meter_down,gajju,gajju_6c9060f6,neutral,"Meter se chal, beta. Shortcut mein hi accident hota hai.",audio/voice/gajju/gajju_6c9060f6.ogg
-m02_meter_down,gajju,gajju_3e560759,neutral,Ruk... tera chehra kahin dekha hai.,audio/voice/gajju/gajju_3e560759.ogg
+m02_meter_down,gajju,gajju_3e560759,surprised,Ruk... tera chehra kahin dekha hai.,audio/voice/gajju/gajju_3e560759.ogg
 m02_meter_down,sheru,sheru_a72c8187,neutral,"Mumbai mein sab ka chehra kisi na kisi jaisa hai, chacha.",audio/voice/sheru/sheru_a72c8187.ogg
 m02_meter_down,gajju,gajju_5527c2eb,neutral,Ek cheez aur. Dashboard mein saalon se ek purana meter card pada hai. Peeche kisi cassette dukaan ki parchi hai.,audio/voice/gajju/gajju_5527c2eb.ogg
 m02_meter_down,sheru,sheru_3fffec07,sad,...Taxi 47.,audio/voice/sheru/sheru_3fffec07.ogg
-m02_meter_down,gajju,gajju_b729a581,neutral,"Jaanta hai usse? ...Chhod, beta. Raat ho rahi hai.",audio/voice/gajju/gajju_b729a581.ogg
-m02_meter_down,gajju,gajju_942ac9ce,neutral,Chaabi le. Aaj raat taxi teri. Kal subah wapas.,audio/voice/gajju/gajju_942ac9ce.ogg
-m02_meter_down,passenger,passenger_7bde265d,happy,"Bhaiya, Dadar station! Train chhooti toh naukri chhooti!",audio/voice/passenger/passenger_7bde265d.ogg
-m02_meter_down,passenger,passenger_a751f071,neutral,"Meter-weter chhodo, seedha chalo. Meter tere baap ka hai kya?",audio/voice/passenger/passenger_a751f071.ogg
+m02_meter_down,gajju,gajju_b729a581,sad,"Jaanta hai usse? ...Chhod, beta. Raat ho rahi hai.",audio/voice/gajju/gajju_b729a581.ogg
+m02_meter_down,gajju,gajju_942ac9ce,happy,Chaabi le. Aaj raat taxi teri. Kal subah wapas.,audio/voice/gajju/gajju_942ac9ce.ogg
+m02_meter_down,passenger,passenger_7bde265d,surprised,"Bhaiya, Dadar station! Train chhooti toh naukri chhooti!",audio/voice/passenger/passenger_7bde265d.ogg
+m02_meter_down,passenger,passenger_a751f071,angry,"Meter-weter chhodo, seedha chalo. Meter tere baap ka hai kya?",audio/voice/passenger/passenger_a751f071.ogg
 m02_meter_down,sheru,sheru_5881fb15,neutral,Haan. Tha.,audio/voice/sheru/sheru_5881fb15.ogg
 m02_meter_down,passenger,passenger_974d7601,sad,"...Sorry, bhaiya.",audio/voice/passenger/passenger_974d7601.ogg
 m02_meter_down,sheru,sheru_df268ffe,neutral,Pakad ke baitho.,audio/voice/sheru/sheru_df268ffe.ogg
 m02_meter_down,passenger,passenger_cfcfc574,sad,Aaj interview hai. Pehli baar suit pehna hai...,audio/voice/passenger/passenger_cfcfc574.ogg
 m02_meter_down,sheru,sheru_c2b0b15a,neutral,Suit achha hai. Bas andar wala aadmi mat badalna.,audio/voice/sheru/sheru_c2b0b15a.ogg
-m02_meter_down,passenger,passenger_bd1bde7c,neutral,"Time pe pahucha diya! Bhaiya, aap toh hero ho. Rakh lo, ₹220.",audio/voice/passenger/passenger_bd1bde7c.ogg
-m02_meter_down,gajju,gajju_e90b2a8a,neutral,"(phone) Pehli savari? Shabaash, beta. Ab taxi teri hai, jab chahe utha. T daba, savari mil jayegi.",audio/voice/gajju/gajju_e90b2a8a.ogg
-m02_meter_down,sheru,sheru_2c7decf1,neutral,Kaun hai yeh...?,audio/voice/sheru/sheru_2c7decf1.ogg
+m02_meter_down,passenger,passenger_bd1bde7c,happy,"Time pe pahucha diya! Bhaiya, aap toh hero ho. Rakh lo, ₹220.",audio/voice/passenger/passenger_bd1bde7c.ogg
+m02_meter_down,gajju,gajju_e90b2a8a,happy,"(phone) Pehli savari? Shabaash, beta. Ab taxi teri hai, jab chahe utha. T daba, savari mil jayegi.",audio/voice/gajju/gajju_e90b2a8a.ogg
+m02_meter_down,sheru,sheru_2c7decf1,surprised,Kaun hai yeh...?,audio/voice/sheru/sheru_2c7decf1.ogg
 m03_no_vacancy,ammi,ammi_5d6e2e18,sad,Beta... kamre mein paani bhar gaya. Mera tin ka baksa tair raha hai.,audio/voice/ammi/ammi_5d6e2e18.ogg
 m03_no_vacancy,sheru,sheru_f29f0319,neutral,"Ammi, chhat pe chali jao. Main aa raha hoon.",audio/voice/sheru/sheru_f29f0319.ogg
 m03_no_vacancy,ammi,ammi_81c2dbdd,neutral,Tere Abba ko mat batana. Woh pareshaan ho jayenge.,audio/voice/ammi/ammi_81c2dbdd.ogg
 m03_no_vacancy,sheru,sheru_0f9e6eeb,sad,"...Nahi bataunga, Ammi.",audio/voice/sheru/sheru_0f9e6eeb.ogg
-m03_no_vacancy,sheru,sheru_2b5aff95,neutral,Taxi wapas jayegi. Aur Ammi ko aaj raat chhat chahiye.,audio/voice/sheru/sheru_2b5aff95.ogg
+m03_no_vacancy,sheru,sheru_2b5aff95,sad,Taxi wapas jayegi. Aur Ammi ko aaj raat chhat chahiye.,audio/voice/sheru/sheru_2b5aff95.ogg
 m03_no_vacancy,sheru,sheru_22ed8b54,neutral,Teen kamre khaali hain. Teeno try karte hain.,audio/voice/sheru/sheru_22ed8b54.ogg
 m03_no_vacancy,landlord,landlord_740edbbb,neutral,"Kiraya ₹4,000. Advance ₹10,000. Hai? Nahi? Toh chal.",audio/voice/landlord/landlord_740edbbb.ogg
 m03_no_vacancy,landlord,landlord_f404af68,neutral,"₹47?! ₹47 mein toh chai bhi aadhi milti hai, beta.",audio/voice/landlord/landlord_f404af68.ogg
 m03_no_vacancy,landlord,landlord_a20b89fa,neutral,Bachelor? Na. Upar se sher? Bilkul na.,audio/voice/landlord/landlord_a20b89fa.ogg
-m03_no_vacancy,sheru,sheru_37c4fc4b,neutral,Mumbai mein chhat sabse mehenga sapna hai.,audio/voice/sheru/sheru_37c4fc4b.ogg
+m03_no_vacancy,sheru,sheru_37c4fc4b,sad,Mumbai mein chhat sabse mehenga sapna hai.,audio/voice/sheru/sheru_37c4fc4b.ogg
 m03_no_vacancy,shopkeeper,shopkeeper_0aa4eb5f,neutral,Haath khaali hai? Truck khaali kar. Har peti ₹15.,audio/voice/shopkeeper/shopkeeper_0aa4eb5f.ogg
 m03_no_vacancy,sheru,sheru_7346520d,neutral,Chaar peti. Gin lena.,audio/voice/sheru/sheru_7346520d.ogg
-m03_no_vacancy,asha_tai,asha_tai_f3d9f9f6,neutral,Itni raat ko? Chehra dekh ke lagta hai do din se kuch nahi khaya.,audio/voice/asha_tai/asha_tai_f3d9f9f6.ogg
+m03_no_vacancy,asha_tai,asha_tai_f3d9f9f6,sad,Itni raat ko? Chehra dekh ke lagta hai do din se kuch nahi khaya.,audio/voice/asha_tai/asha_tai_f3d9f9f6.ogg
 m03_no_vacancy,sheru,sheru_baffe624,sad,"Ek cutting, Tai. Paise...",audio/voice/sheru/sheru_baffe624.ogg
-m03_no_vacancy,asha_tai,asha_tai_7d2c7b6c,angry,Chup. Pehle kha le. Mumbai kal bhi yahin rahegi.,audio/voice/asha_tai/asha_tai_7d2c7b6c.ogg
+m03_no_vacancy,asha_tai,asha_tai_7d2c7b6c,happy,Chup. Pehle kha le. Mumbai kal bhi yahin rahegi.,audio/voice/asha_tai/asha_tai_7d2c7b6c.ogg
 m03_no_vacancy,asha_tai,asha_tai_1e180b86,happy,Woh bus stop ka shed dekh. Wahan so ja. Koi bhagaye toh Asha Tai ka naam lena.,audio/voice/asha_tai/asha_tai_1e180b86.ogg
-m03_no_vacancy,sheru,sheru_c939491f,neutral,"Udhaar yaad rakhunga, Tai.",audio/voice/sheru/sheru_c939491f.ogg
-m03_no_vacancy,asha_tai,asha_tai_2309aa1c,neutral,"Udhaar nahi. Yeh chai hai, beta. Iska hisaab nahi hota.",audio/voice/asha_tai/asha_tai_2309aa1c.ogg
+m03_no_vacancy,sheru,sheru_c939491f,sad,"Udhaar yaad rakhunga, Tai.",audio/voice/sheru/sheru_c939491f.ogg
+m03_no_vacancy,asha_tai,asha_tai_2309aa1c,happy,"Udhaar nahi. Yeh chai hai, beta. Iska hisaab nahi hota.",audio/voice/asha_tai/asha_tai_2309aa1c.ogg
 m03_no_vacancy,sheru,sheru_b8a19cc9,sad,"Ek baat aur, Tai. Meri Ammi ka kamra paani mein doob gaya.",audio/voice/sheru/sheru_b8a19cc9.ogg
-m03_no_vacancy,asha_tai,asha_tai_85ee043e,neutral,"Toh usse mere ghar le aa. Ghar chhota hai, dil nahi.",audio/voice/asha_tai/asha_tai_85ee043e.ogg
-m03_no_vacancy,ammi,ammi_d7546599,neutral,Do cup rakhe hain. Ek tera... ek tere Abba ka.,audio/voice/ammi/ammi_d7546599.ogg
+m03_no_vacancy,asha_tai,asha_tai_85ee043e,happy,"Toh usse mere ghar le aa. Ghar chhota hai, dil nahi.",audio/voice/asha_tai/asha_tai_85ee043e.ogg
+m03_no_vacancy,ammi,ammi_d7546599,sad,Do cup rakhe hain. Ek tera... ek tere Abba ka.,audio/voice/ammi/ammi_d7546599.ogg
 m03_no_vacancy,sheru,sheru_10803256,sad,Ammi...,audio/voice/sheru/sheru_10803256.ogg
-m03_no_vacancy,ammi,ammi_1480f705,neutral,Tere Abba aate hi honge. Unki chai thandi ho jayegi.,audio/voice/ammi/ammi_1480f705.ogg
+m03_no_vacancy,ammi,ammi_1480f705,sad,Tere Abba aate hi honge. Unki chai thandi ho jayegi.,audio/voice/ammi/ammi_1480f705.ogg
 m04_sandu_ka_dhaba,sandu,sandu_b3853bac,neutral,"Hello, {sheru}? Main {sandu}! Gajju chacha ne number diya.",audio/voice/sandu/sandu_b3853bac.ogg
 m04_sandu_ka_dhaba,sandu,sandu_3574c682,neutral,"Mahim mein mera dhaba hai. Mandi se saamaan laana hai, van hai, driver nahi.",audio/voice/sandu/sandu_3574c682.ogg
 m04_sandu_ka_dhaba,sheru,sheru_84ce4a35,neutral,Driver hai. Van kahan hai?,audio/voice/sheru/sheru_84ce4a35.ogg
 m04_sandu_ka_dhaba,sandu,sandu_7dff0dfd,neutral,"Dadar mandi ke paas. Nili van. Dhakka mat dena, bechari emotional hai.",audio/voice/sandu/sandu_7dff0dfd.ogg
 m04_sandu_ka_dhaba,sandu,sandu_ec3054ff,happy,"Aa gaya mera sher! Van bhi zinda, saamaan bhi zinda!",audio/voice/sandu/sandu_ec3054ff.ogg
-m04_sandu_ka_dhaba,sandu,sandu_6cda433d,neutral,"Bhai, dil ka engine theek hai, bas wallet ka battery down hai.",audio/voice/sandu/sandu_6cda433d.ogg
-m04_sandu_ka_dhaba,sheru,sheru_6b8a3ba7,neutral,Dono ka ilaaj karte hain.,audio/voice/sheru/sheru_6b8a3ba7.ogg
+m04_sandu_ka_dhaba,sandu,sandu_6cda433d,sad,"Bhai, dil ka engine theek hai, bas wallet ka battery down hai.",audio/voice/sandu/sandu_6cda433d.ogg
+m04_sandu_ka_dhaba,sheru,sheru_6b8a3ba7,happy,Dono ka ilaaj karte hain.,audio/voice/sheru/sheru_6b8a3ba7.ogg
 m04_sandu_ka_dhaba,sandu,sandu_f5274183,angry,"Upar se supplier bolta hai, gareeb ka dhaba, gareeb ka rate. Daam dugna!",audio/voice/sandu/sandu_f5274183.ogg
-m04_sandu_ka_dhaba,sheru,sheru_3d40ebea,neutral,Rate ab hum tay karenge.,audio/voice/sheru/sheru_3d40ebea.ogg
+m04_sandu_ka_dhaba,sheru,sheru_3d40ebea,angry,Rate ab hum tay karenge.,audio/voice/sheru/sheru_3d40ebea.ogg
 m04_sandu_ka_dhaba,sandu,sandu_33901416,neutral,"Kal ki baarish ne pichhe malba phaila diya. Saaf kar, phir khana.",audio/voice/sandu/sandu_33901416.ogg
 m04_sandu_ka_dhaba,sandu,sandu_9810b5be,happy,"Wah! Ab asli test. Panja ladao! Jo jeeta, khaana free.",audio/voice/sandu/sandu_9810b5be.ogg
-m04_sandu_ka_dhaba,sheru,sheru_fd8b86fa,neutral,Aur jo haara?,audio/voice/sheru/sheru_fd8b86fa.ogg
-m04_sandu_ka_dhaba,sandu,sandu_d411e806,neutral,Woh bartan dhoyega. Dhaba ka rule hai.,audio/voice/sandu/sandu_d411e806.ogg
-m04_sandu_ka_dhaba,sandu,sandu_c63c9218,happy,Aaah! Haar gaya! Kya taakat hai bhai!,audio/voice/sandu/sandu_c63c9218.ogg
-m04_sandu_ka_dhaba,sheru,sheru_2e858d13,neutral,"Tu haara nahi, {sandu}. Tune mujhe jitaaya. Jaan-boojh ke.",audio/voice/sheru/sheru_2e858d13.ogg
-m04_sandu_ka_dhaba,sandu,sandu_cb31f0ec,neutral,Bhai logon ka hisaab aisa hi hota hai.,audio/voice/sandu/sandu_cb31f0ec.ogg
-m04_sandu_ka_dhaba,sandu,sandu_2a50ac5b,neutral,Garage ka kona tera. Aaj se tu yahin soyega. Aur haan... bartan main dhoonga.,audio/voice/sandu/sandu_2a50ac5b.ogg
+m04_sandu_ka_dhaba,sheru,sheru_fd8b86fa,smug,Aur jo haara?,audio/voice/sheru/sheru_fd8b86fa.ogg
+m04_sandu_ka_dhaba,sandu,sandu_d411e806,happy,Woh bartan dhoyega. Dhaba ka rule hai.,audio/voice/sandu/sandu_d411e806.ogg
+m04_sandu_ka_dhaba,sandu,sandu_c63c9218,surprised,Aaah! Haar gaya! Kya taakat hai bhai!,audio/voice/sandu/sandu_c63c9218.ogg
+m04_sandu_ka_dhaba,sheru,sheru_2e858d13,happy,"Tu haara nahi, {sandu}. Tune mujhe jitaaya. Jaan-boojh ke.",audio/voice/sheru/sheru_2e858d13.ogg
+m04_sandu_ka_dhaba,sandu,sandu_cb31f0ec,happy,Bhai logon ka hisaab aisa hi hota hai.,audio/voice/sandu/sandu_cb31f0ec.ogg
+m04_sandu_ka_dhaba,sandu,sandu_2a50ac5b,happy,Garage ka kona tera. Aaj se tu yahin soyega. Aur haan... bartan main dhoonga.,audio/voice/sandu/sandu_2a50ac5b.ogg
 m04_sandu_ka_dhaba,sandu,sandu_4ef88785,sad,Haan bhai... paisa aa jayega. Bas ek hafta aur do.,audio/voice/sandu/sandu_4ef88785.ogg
 m04_sandu_ka_dhaba,sandu,sandu_6f23e5fd,sad,Sheru ko kuch mat bolna. Please.,audio/voice/sandu/sandu_6f23e5fd.ogg
 m05_kutta_gang,sandu,sandu_8d7cbf49,neutral,"Bhai, Dharavi mein Kareem chacha ki kirana dukaan hai.",audio/voice/sandu/sandu_8d7cbf49.ogg
-m05_kutta_gang,sandu,sandu_e3c6fa12,neutral,Har hafte {dholu} aata hai. Hafta leta hai. Na do toh dukaan tod deta hai.,audio/voice/sandu/sandu_e3c6fa12.ogg
-m05_kutta_gang,sandu,sandu_90d33f18,neutral,Aaj chacha ke paas paise nahi hain. Bas unhe safe jagah chhod de. Ladai mat karna.,audio/voice/sandu/sandu_90d33f18.ogg
-m05_kutta_gang,sheru,sheru_02f0cb9d,neutral,Ladaai main shuru nahi karta... khatam karta hoon.,audio/voice/sheru/sheru_02f0cb9d.ogg
+m05_kutta_gang,sandu,sandu_e3c6fa12,angry,Har hafte {dholu} aata hai. Hafta leta hai. Na do toh dukaan tod deta hai.,audio/voice/sandu/sandu_e3c6fa12.ogg
+m05_kutta_gang,sandu,sandu_90d33f18,sad,Aaj chacha ke paas paise nahi hain. Bas unhe safe jagah chhod de. Ladai mat karna.,audio/voice/sandu/sandu_90d33f18.ogg
+m05_kutta_gang,sheru,sheru_02f0cb9d,angry,Ladaai main shuru nahi karta... khatam karta hoon.,audio/voice/sheru/sheru_02f0cb9d.ogg
 m05_kutta_gang,shopkeeper,shopkeeper_6b913ab5,sad,"Beta, tum {sandu} ke dost ho? Jaldi chalo, {dholu} aata hi hoga...",audio/voice/shopkeeper/shopkeeper_6b913ab5.ogg
-m05_kutta_gang,dholu,dholu_6f27a706,neutral,"Aaya hi hoon, chacha. Hafta.",audio/voice/dholu/dholu_6f27a706.ogg
-m05_kutta_gang,dholu,dholu_bdb02896,neutral,Aur yeh kaun? Naam kya hai tera? Hafta kab dega?,audio/voice/dholu/dholu_bdb02896.ogg
-m05_kutta_gang,sheru,sheru_28ffe6ca,neutral,Hafta? Aaj se is gali ka hafta band.,audio/voice/sheru/sheru_28ffe6ca.ogg
+m05_kutta_gang,dholu,dholu_6f27a706,smug,"Aaya hi hoon, chacha. Hafta.",audio/voice/dholu/dholu_6f27a706.ogg
+m05_kutta_gang,dholu,dholu_bdb02896,smug,Aur yeh kaun? Naam kya hai tera? Hafta kab dega?,audio/voice/dholu/dholu_bdb02896.ogg
+m05_kutta_gang,sheru,sheru_28ffe6ca,angry,Hafta? Aaj se is gali ka hafta band.,audio/voice/sheru/sheru_28ffe6ca.ogg
 m05_kutta_gang,dholu,dholu_3dce6173,angry,Bahut bolta hai. Maaro isko!,audio/voice/dholu/dholu_3dce6173.ogg
-m05_kutta_gang,dholu,dholu_cf972cbf,neutral,"{dog_don} ko pata chalega... tu gaya, sher.",audio/voice/dholu/dholu_cf972cbf.ogg
-m05_kutta_gang,sheru,sheru_e5f76df3,neutral,Usse bolna. Naam {sheru} hai.,audio/voice/sheru/sheru_e5f76df3.ogg
-m05_kutta_gang,shopkeeper,shopkeeper_19027925,neutral,Beta... ab woh wapas aayenge. Mujhe Sion wale rishtedaar ke yahan chhod do.,audio/voice/shopkeeper/shopkeeper_19027925.ogg
-m05_kutta_gang,shopkeeper,shopkeeper_125c6d80,neutral,"Allah tumhe salamat rakhe, beta. Yeh lo, ₹300. Mana mat karna.",audio/voice/shopkeeper/shopkeeper_125c6d80.ogg
-m05_kutta_gang,sandu,sandu_a6f7249a,angry,(phone) Bhai! Poori Dharavi mein teri baat ho rahi hai. Aur {dog_don} ke kutte bhi bhaunk rahe hain...,audio/voice/sandu/sandu_a6f7249a.ogg
+m05_kutta_gang,dholu,dholu_cf972cbf,angry,"{dog_don} ko pata chalega... tu gaya, sher.",audio/voice/dholu/dholu_cf972cbf.ogg
+m05_kutta_gang,sheru,sheru_e5f76df3,smug,Usse bolna. Naam {sheru} hai.,audio/voice/sheru/sheru_e5f76df3.ogg
+m05_kutta_gang,shopkeeper,shopkeeper_19027925,sad,Beta... ab woh wapas aayenge. Mujhe Sion wale rishtedaar ke yahan chhod do.,audio/voice/shopkeeper/shopkeeper_19027925.ogg
+m05_kutta_gang,shopkeeper,shopkeeper_125c6d80,happy,"Allah tumhe salamat rakhe, beta. Yeh lo, ₹300. Mana mat karna.",audio/voice/shopkeeper/shopkeeper_125c6d80.ogg
+m05_kutta_gang,sandu,sandu_a6f7249a,surprised,(phone) Bhai! Poori Dharavi mein teri baat ho rahi hai. Aur {dog_don} ke kutte bhi bhaunk rahe hain...,audio/voice/sandu/sandu_a6f7249a.ogg
 m05_kutta_gang,dog_don,dog_don_90fe00b2,happy,Hahaha! Dholu ko ek akele sher ne lita diya? Dobara chala!,audio/voice/dog_don/dog_don_90fe00b2.ogg
-m05_kutta_gang,dog_don,dog_don_70f6d2cd,neutral,Yeh chehra... maine pehle dekha hai. Isko dhoondo.,audio/voice/dog_don/dog_don_70f6d2cd.ogg
+m05_kutta_gang,dog_don,dog_don_70f6d2cd,angry,Yeh chehra... maine pehle dekha hai. Isko dhoondo.,audio/voice/dog_don/dog_don_70f6d2cd.ogg
 m06_chintu_online,chintu,chintu_7aff45ce,happy,BHAI! Tu wahi hai na? {dholu} wala video! 300 log dekh chuke!,audio/voice/chintu/chintu_7aff45ce.ogg
-m06_chintu_online,sheru,sheru_2e1a326c,neutral,Video?,audio/voice/sheru/sheru_2e1a326c.ogg
+m06_chintu_online,sheru,sheru_2e1a326c,surprised,Video?,audio/voice/sheru/sheru_2e1a326c.ogg
 m06_chintu_online,chintu,chintu_e7b06dec,happy,Bhai literally aura farming kar raha hai. Content hai content!,audio/voice/chintu/chintu_e7b06dec.ogg
-m06_chintu_online,chintu,chintu_0ed2a94e,neutral,"Bas ek problem. Mera phone toot gaya. Parts la de, main tera channel bana dunga.",audio/voice/chintu/chintu_0ed2a94e.ogg
+m06_chintu_online,chintu,chintu_0ed2a94e,sad,"Bas ek problem. Mera phone toot gaya. Parts la de, main tera channel bana dunga.",audio/voice/chintu/chintu_0ed2a94e.ogg
 m06_chintu_online,sheru,sheru_6caf8028,neutral,Channel nahi chahiye. Par tera phone theek karte hain.,audio/voice/sheru/sheru_6caf8028.ogg
 m06_chintu_online,shopkeeper,shopkeeper_a08bbfa6,neutral,"Screen? Ekdum original duplicate. ₹10, aur kisi ko mat batana.",audio/voice/shopkeeper/shopkeeper_a08bbfa6.ogg
 m06_chintu_online,shopkeeper,shopkeeper_ce02f776,neutral,Battery thodi phuli hui hai. Par dil se chalegi. ₹10.,audio/voice/shopkeeper/shopkeeper_ce02f776.ogg
 m06_chintu_online,shopkeeper,shopkeeper_9bc6b788,neutral,"Camera le ja. Aur yeh chashma bhi, ₹50. Hero lagega, hero.",audio/voice/shopkeeper/shopkeeper_9bc6b788.ogg
 m06_chintu_online,chintu,chintu_5451eefe,neutral,Bhai tu hi jod. Mere haath kaanp rahe hain. Excitement hai.,audio/voice/chintu/chintu_5451eefe.ogg
-m06_chintu_online,chintu,chintu_eb9769dc,surprised,CHAL GAYA! Bhai tu engineer hai kya?!,audio/voice/chintu/chintu_eb9769dc.ogg
-m06_chintu_online,chintu,chintu_bdb902b1,neutral,Ab ek shot. Woh ₹50 wala chashma pehen. Dheere se. Slow motion mein.,audio/voice/chintu/chintu_bdb902b1.ogg
+m06_chintu_online,chintu,chintu_eb9769dc,happy,CHAL GAYA! Bhai tu engineer hai kya?!,audio/voice/chintu/chintu_eb9769dc.ogg
+m06_chintu_online,chintu,chintu_bdb902b1,happy,Ab ek shot. Woh ₹50 wala chashma pehen. Dheere se. Slow motion mein.,audio/voice/chintu/chintu_bdb902b1.ogg
 m06_chintu_online,sheru,sheru_dda54879,neutral,...Aise?,audio/voice/sheru/sheru_dda54879.ogg
-m06_chintu_online,chintu,chintu_485c7989,neutral,UFFF. Yeh toh viral jayega. Post kar raha hoon. Caption: 'Chashma on. Gully off.',audio/voice/chintu/chintu_485c7989.ogg
-m06_chintu_online,chintu,chintu_8e091d2a,neutral,"Bhai, ab jab bhi mood bane, chashma laga. Gunde bhi slow ho jaate hain. Science hai.",audio/voice/chintu/chintu_8e091d2a.ogg
-m07_monsoon_shift,sandu,sandu_091647ea,neutral,"Baarish dekh ke saare delivery boy gayab! Teen tiffin, teen ghar.",audio/voice/sandu/sandu_091647ea.ogg
+m06_chintu_online,chintu,chintu_485c7989,happy,UFFF. Yeh toh viral jayega. Post kar raha hoon. Caption: 'Chashma on. Gully off.',audio/voice/chintu/chintu_485c7989.ogg
+m06_chintu_online,chintu,chintu_8e091d2a,happy,"Bhai, ab jab bhi mood bane, chashma laga. Gunde bhi slow ho jaate hain. Science hai.",audio/voice/chintu/chintu_8e091d2a.ogg
+m07_monsoon_shift,sandu,sandu_091647ea,surprised,"Baarish dekh ke saare delivery boy gayab! Teen tiffin, teen ghar.",audio/voice/sandu/sandu_091647ea.ogg
 m07_monsoon_shift,sandu,sandu_86ea6b41,neutral,"Lal scooter le. Dhyan se, road pe paani hai. Brake pe bharosa kam, bhagwan pe zyada.",audio/voice/sandu/sandu_86ea6b41.ogg
-m07_monsoon_shift,sheru,sheru_7accaf8d,neutral,Khaana garam pahuchega.,audio/voice/sheru/sheru_7accaf8d.ogg
+m07_monsoon_shift,sheru,sheru_7accaf8d,smug,Khaana garam pahuchega.,audio/voice/sheru/sheru_7accaf8d.ogg
 m07_monsoon_shift,customer,customer_baa023c2,angry,Late hai. Khaana bheeg gaya hoga. Paisa nahi milega.,audio/voice/customer/customer_baa023c2.ogg
 m07_monsoon_shift,sheru,sheru_a91a2863,neutral,Dabba khol ke dekho.,audio/voice/sheru/sheru_a91a2863.ogg
 m07_monsoon_shift,customer,customer_bac6df53,happy,"...Garam hai. Itni baarish mein? Bhaiya, five star!",audio/voice/customer/customer_bac6df53.ogg
-m07_monsoon_shift,town_5,town_5_f992f4b5,neutral,Dal garam hai! Kaise kiya? Jaadu hai kya?,audio/voice/town_5/town_5_f992f4b5.ogg
-m07_monsoon_shift,town_9,town_9_ad6c3abe,neutral,"Shukriya bhai. Aur haan, Sion road pe ek auto paani mein phasa hai, koi madad nahi kar raha.",audio/voice/town_9/town_9_ad6c3abe.ogg
+m07_monsoon_shift,town_5,town_5_f992f4b5,happy,Dal garam hai! Kaise kiya? Jaadu hai kya?,audio/voice/town_5/town_5_f992f4b5.ogg
+m07_monsoon_shift,town_9,town_9_ad6c3abe,happy,"Shukriya bhai. Aur haan, Sion road pe ek auto paani mein phasa hai, koi madad nahi kar raha.",audio/voice/town_9/town_9_ad6c3abe.ogg
 m07_monsoon_shift,sheru,sheru_4dabcbd2,neutral,Ab kar raha hai.,audio/voice/sheru/sheru_4dabcbd2.ogg
-m07_monsoon_shift,stranded,stranded_6e1a42f5,neutral,"Nikal gaya! Bhagwan bhala kare, bhai! Naam kya hai aapka?",audio/voice/stranded/stranded_6e1a42f5.ogg
+m07_monsoon_shift,stranded,stranded_6e1a42f5,happy,"Nikal gaya! Bhagwan bhala kare, bhai! Naam kya hai aapka?",audio/voice/stranded/stranded_6e1a42f5.ogg
 m07_monsoon_shift,sheru,sheru_a863dd4a,neutral,{sheru}.,audio/voice/sheru/sheru_a863dd4a.ogg
-m07_monsoon_shift,stranded,stranded_48dddd0e,neutral,{sheru} bhai... yaad rakhunga. Poora auto stand yaad rakhega.,audio/voice/stranded/stranded_48dddd0e.ogg
+m07_monsoon_shift,stranded,stranded_48dddd0e,happy,{sheru} bhai... yaad rakhunga. Poora auto stand yaad rakhega.,audio/voice/stranded/stranded_48dddd0e.ogg
 m07_monsoon_shift,chintu,chintu_9beab0d9,happy,"BHAI! Kisi ne tera auto wala video daala. 5,000 views! Bhai, tu trend kar raha hai!",audio/voice/chintu/chintu_9beab0d9.ogg
 m07_monsoon_shift,sheru,sheru_7d0caee9,neutral,Trend nahi. Kaam kar raha hoon.,audio/voice/sheru/sheru_7d0caee9.ogg
-m07_monsoon_shift,ammi,ammi_c7ef5f5a,neutral,Suniye ji... kab aaoge? Khaana thanda ho raha hai.,audio/voice/ammi/ammi_c7ef5f5a.ogg
+m07_monsoon_shift,ammi,ammi_c7ef5f5a,sad,Suniye ji... kab aaoge? Khaana thanda ho raha hai.,audio/voice/ammi/ammi_c7ef5f5a.ogg
 m07_monsoon_shift,sheru,sheru_b9f35df5,sad,Ammi... main hoon. Sheru.,audio/voice/sheru/sheru_b9f35df5.ogg
-m07_monsoon_shift,ammi,ammi_013c21c0,neutral,"Haan haan... Sheru ko bolna, Abba aate hi honge. Baarish mein bheege nahi.",audio/voice/ammi/ammi_013c21c0.ogg
-m08_chhat_mil_gayi,sandu,sandu_b2fb6f8e,neutral,Khushkhabri! Dharavi mein ek kamra khaali hai. Asli kamra. Chhat wala.,audio/voice/sandu/sandu_b2fb6f8e.ogg
+m07_monsoon_shift,ammi,ammi_013c21c0,sad,"Haan haan... Sheru ko bolna, Abba aate hi honge. Baarish mein bheege nahi.",audio/voice/ammi/ammi_013c21c0.ogg
+m08_chhat_mil_gayi,sandu,sandu_b2fb6f8e,happy,Khushkhabri! Dharavi mein ek kamra khaali hai. Asli kamra. Chhat wala.,audio/voice/sandu/sandu_b2fb6f8e.ogg
 m08_chhat_mil_gayi,sandu,sandu_91df06ab,neutral,"Deposit ₹1,500. Sion ke paas ek gaadi kharab padi hai. Theek kar, le aa. ₹800 milenge.",audio/voice/sandu/sandu_91df06ab.ogg
-m08_chhat_mil_gayi,sheru,sheru_0ac884a3,neutral,Baaki main jod lunga.,audio/voice/sheru/sheru_0ac884a3.ogg
-m08_chhat_mil_gayi,sandu,sandu_845e7596,neutral,"Kam pad gaye? Baaki maine daal diye. Udhaar nahi, dosti hai.",audio/voice/sandu/sandu_845e7596.ogg
-m08_chhat_mil_gayi,sheru,sheru_216f9109,neutral,Yaad rakhunga.,audio/voice/sheru/sheru_216f9109.ogg
+m08_chhat_mil_gayi,sheru,sheru_0ac884a3,happy,Baaki main jod lunga.,audio/voice/sheru/sheru_0ac884a3.ogg
+m08_chhat_mil_gayi,sandu,sandu_845e7596,happy,"Kam pad gaye? Baaki maine daal diye. Udhaar nahi, dosti hai.",audio/voice/sandu/sandu_845e7596.ogg
+m08_chhat_mil_gayi,sheru,sheru_216f9109,happy,Yaad rakhunga.,audio/voice/sheru/sheru_216f9109.ogg
 m08_chhat_mil_gayi,sandu,sandu_c3f266c9,happy,"Yaad mat rakh, chai pila dena. Ab ja, apne ghar!",audio/voice/sandu/sandu_c3f266c9.ogg
-m08_chhat_mil_gayi,sheru,sheru_54279b59,neutral,Chaar deewar. Ek chhat. Ek pankha.,audio/voice/sheru/sheru_54279b59.ogg
-m08_chhat_mil_gayi,sheru,sheru_13e1a72f,neutral,...Mera.,audio/voice/sheru/sheru_13e1a72f.ogg
-m08_chhat_mil_gayi,sheru,sheru_1cb05445,neutral,Abba...?,audio/voice/sheru/sheru_1cb05445.ogg
-m08_chhat_mil_gayi,sheru,sheru_bc4ef033,neutral,Kaun hai tu... 'S'?,audio/voice/sheru/sheru_bc4ef033.ogg
+m08_chhat_mil_gayi,sheru,sheru_54279b59,happy,Chaar deewar. Ek chhat. Ek pankha.,audio/voice/sheru/sheru_54279b59.ogg
+m08_chhat_mil_gayi,sheru,sheru_13e1a72f,sad,...Mera.,audio/voice/sheru/sheru_13e1a72f.ogg
+m08_chhat_mil_gayi,sheru,sheru_1cb05445,surprised,Abba...?,audio/voice/sheru/sheru_1cb05445.ogg
+m08_chhat_mil_gayi,sheru,sheru_bc4ef033,angry,Kaun hai tu... 'S'?,audio/voice/sheru/sheru_bc4ef033.ogg
 m09_do_dost_ek_scooter,sandu,sandu_ed91a682,surprised,"Aag! Aag! Bhai, mera scooter jal raha hai!",audio/voice/sandu/sandu_ed91a682.ogg
 m09_do_dost_ek_scooter,sheru,sheru_76115ba3,neutral,"Pani la. Aur ghabra mat. Engine jala hai, kismat nahi.",audio/voice/sheru/sheru_76115ba3.ogg
 m09_do_dost_ek_scooter,sandu,sandu_4c5bf9f3,sad,Aaj Sion mein courier ka interview hai. Scooter ke bina koi rakhega bhi nahi.,audio/voice/sandu/sandu_4c5bf9f3.ogg
-m09_do_dost_ek_scooter,sheru,sheru_a258fbbb,neutral,"Toh scooter theek karte hain. Do dost, ek scooter.",audio/voice/sheru/sheru_a258fbbb.ogg
+m09_do_dost_ek_scooter,sheru,sheru_a258fbbb,happy,"Toh scooter theek karte hain. Do dost, ek scooter.",audio/voice/sheru/sheru_a258fbbb.ogg
 m09_do_dost_ek_scooter,town_7,town_7_dcb1bcc5,smug,Naya ladka? Tere jaise bahut aaye. Do din mein bhaag gaye.,audio/voice/town_7/town_7_dcb1bcc5.ogg
-m09_do_dost_ek_scooter,sheru,sheru_0eb4b492,angry,Main bhaagne nahi aaya. Parcel do.,audio/voice/sheru/sheru_0eb4b492.ogg
-m09_do_dost_ek_scooter,town_7,town_7_b485f94e,neutral,"Dharavi tak. Bees minute. Ek minute late, ek din ki pagaar kat.",audio/voice/town_7/town_7_b485f94e.ogg
+m09_do_dost_ek_scooter,sheru,sheru_0eb4b492,neutral,Main bhaagne nahi aaya. Parcel do.,audio/voice/sheru/sheru_0eb4b492.ogg
+m09_do_dost_ek_scooter,town_7,town_7_b485f94e,angry,"Dharavi tak. Bees minute. Ek minute late, ek din ki pagaar kat.",audio/voice/town_7/town_7_b485f94e.ogg
 m09_do_dost_ek_scooter,sandu,sandu_1f084e44,happy,"Bhai! Courier wale ne phone kiya. Kaam pakka! Aur haan, scooter ki EMI maine bhar di.",audio/voice/sandu/sandu_1f084e44.ogg
 m09_do_dost_ek_scooter,sheru,sheru_572f3e7a,sad,"Teri saari bachat thi woh, Sandu.",audio/voice/sheru/sheru_572f3e7a.ogg
 m09_do_dost_ek_scooter,sandu,sandu_1ec86248,happy,"Pehli baar bola tha na? Udhaar nahi, dosti hai. Aaj bhi wahi.",audio/voice/sandu/sandu_1ec86248.ogg
-m09_do_dost_ek_scooter,asha_tai,asha_tai_aa52401e,neutral,"Sheru, ek lifafa aaya hai, Ammi ke naam. Paanch hazaar rupaye aur ek chitthi.",audio/voice/asha_tai/asha_tai_aa52401e.ogg
+m09_do_dost_ek_scooter,asha_tai,asha_tai_aa52401e,surprised,"Sheru, ek lifafa aaya hai, Ammi ke naam. Paanch hazaar rupaye aur ek chitthi.",audio/voice/asha_tai/asha_tai_aa52401e.ogg
 m09_do_dost_ek_scooter,asha_tai,asha_tai_2738bef7,neutral,"Likha hai, ""Ammi ki dawai ke liye. Mera naam mat poochhna."" Likhawat kisi ladki ki hai.",audio/voice/asha_tai/asha_tai_2738bef7.ogg
 m09_do_dost_ek_scooter,sheru,sheru_1f0a0f3f,sad,...Meera.,audio/voice/sheru/sheru_1f0a0f3f.ogg
 m10_gully_league,rich_guest,rich_guest_0d9c5952,angry,"Kiska shot tha? Pachaas hazaar ka sheesha hai. Paise do, ya bat do.",audio/voice/rich_guest/rich_guest_0d9c5952.ogg
@@ -152,53 +152,53 @@ m10_gully_league,town_1,town_1_4914ea86,sad,"Bhaiya, bat hi toh sab kuch hai hum
 m10_gully_league,sheru,sheru_8189e28f,neutral,"Ek over. Agar humne match jeeta, sheesha tera, bat humara.",audio/voice/sheru/sheru_8189e28f.ogg
 m10_gully_league,rich_guest,rich_guest_3aed14b9,smug,"Aur haare toh? ...Chal. Chhe ball, chhattees run.",audio/voice/rich_guest/rich_guest_3aed14b9.ogg
 m10_gully_league,rich_guest,rich_guest_26363711,surprised,Yeh... yeh fluke tha.,audio/voice/rich_guest/rich_guest_26363711.ogg
-m10_gully_league,raja,raja_97a17bd5,neutral,"Fluke ek baar hota hai, bhai. Yeh chhe baar hua.",audio/voice/raja/raja_97a17bd5.ogg
-m10_gully_league,raja,raja_f961ec7a,angry,"Raja. Matunga mera hai. Tune akele maara, par jeeti poori gully. Ladai se pehle team banana seekh.",audio/voice/raja/raja_f961ec7a.ogg
+m10_gully_league,raja,raja_97a17bd5,smug,"Fluke ek baar hota hai, bhai. Yeh chhe baar hua.",audio/voice/raja/raja_97a17bd5.ogg
+m10_gully_league,raja,raja_f961ec7a,happy,"Raja. Matunga mera hai. Tune akele maara, par jeeti poori gully. Ladai se pehle team banana seekh.",audio/voice/raja/raja_f961ec7a.ogg
 m10_gully_league,sheru,sheru_56bba528,neutral,Team banane ka shauk hai. Par pehle bharosa.,audio/voice/sheru/sheru_56bba528.ogg
-m10_gully_league,raja,raja_deb45f46,neutral,Toh race kar. Matunga ke us chhor tak. Jeeta toh baat karenge.,audio/voice/raja/raja_deb45f46.ogg
-m10_gully_league,raja,raja_ccb48224,neutral,"Saans phooli nahi? Theek hai, sher. Mera number rakh.",audio/voice/raja/raja_ccb48224.ogg
+m10_gully_league,raja,raja_deb45f46,smug,Toh race kar. Matunga ke us chhor tak. Jeeta toh baat karenge.,audio/voice/raja/raja_deb45f46.ogg
+m10_gully_league,raja,raja_ccb48224,happy,"Saans phooli nahi? Theek hai, sher. Mera number rakh.",audio/voice/raja/raja_ccb48224.ogg
 m10_gully_league,raja,raja_f5cad5c6,sad,Bhainsa ka paisa? Mere bhai ne liya? ...Kitna?,audio/voice/raja/raja_f5cad5c6.ogg
-m11_dog_don_ka_challenge,dholu,dholu_7d0450b6,neutral,"Phone pe Dog Don hai. Sun le, sher.",audio/voice/dholu/dholu_7d0450b6.ogg
+m11_dog_don_ka_challenge,dholu,dholu_7d0450b6,smug,"Phone pe Dog Don hai. Sun le, sher.",audio/voice/dholu/dholu_7d0450b6.ogg
 m11_dog_don_ka_challenge,dog_don,dog_don_b0ad0784,smug,"Yahan mere bina koi Bhai nahi. Race jeet, toh sadak teri. Haara, toh Dharavi chhod.",audio/voice/dog_don/dog_don_b0ad0784.ogg
-m11_dog_don_ka_challenge,sheru,sheru_4a6accc8,neutral,"Sadak kisi ki nahi hoti, Don. Bas raftaar hoti hai.",audio/voice/sheru/sheru_4a6accc8.ogg
+m11_dog_don_ka_challenge,sheru,sheru_4a6accc8,angry,"Sadak kisi ki nahi hoti, Don. Bas raftaar hoti hai.",audio/voice/sheru/sheru_4a6accc8.ogg
 m11_dog_don_ka_challenge,chintu,chintu_79d1ec09,happy,Bhai! Race ka video live gaya! Dholu ka chehra dekha? Lal tamatar!,audio/voice/chintu/chintu_79d1ec09.ogg
 m12_asha_tai_ki_dukaan,asha_tai,asha_tai_dcd8acbf,sad,"Sheru! Ammi ghar pe nahi hai. Chai rakh ke gayi thi, aur laut ke nahi aayi.",audio/voice/asha_tai/asha_tai_dcd8acbf.ogg
 m12_asha_tai_ki_dukaan,sheru,sheru_539ea45a,surprised,Kab se?,audio/voice/sheru/sheru_539ea45a.ogg
 m12_asha_tai_ki_dukaan,asha_tai,asha_tai_19dc9da6,sad,Do ghante. Baarish mein. Woh station ki taraf jaati hai... Abba ko lene.,audio/voice/asha_tai/asha_tai_19dc9da6.ogg
 m12_asha_tai_ki_dukaan,ammi,ammi_f3ab6211,sad,"Taxi 47 abhi tak nahi aayi. Tere Abba ne kaha tha, saat baje.",audio/voice/ammi/ammi_f3ab6211.ogg
 m12_asha_tai_ki_dukaan,sheru,sheru_fd88f02e,sad,Ammi... chalo ghar. Main hoon na.,audio/voice/sheru/sheru_fd88f02e.ogg
-m12_asha_tai_ki_dukaan,ammi,ammi_a086183d,neutral,Tu bilkul unke jaisa bolta hai.,audio/voice/ammi/ammi_a086183d.ogg
+m12_asha_tai_ki_dukaan,ammi,ammi_a086183d,sad,Tu bilkul unke jaisa bolta hai.,audio/voice/ammi/ammi_a086183d.ogg
 m12_asha_tai_ki_dukaan,goon,goon_ad593fc5,angry,Dog Don ka order hai. Yeh dukaan aaj se band.,audio/voice/goon/goon_ad593fc5.ogg
 m12_asha_tai_ki_dukaan,sheru,sheru_e9f1d778,neutral,"Ammi andar chalo. Tai, chai garam rakhna.",audio/voice/sheru/sheru_e9f1d778.ogg
 m12_asha_tai_ki_dukaan,asha_tai,asha_tai_1c7db03e,happy,Aaj chai sabke liye muft. Sheru ke naam pe.,audio/voice/asha_tai/asha_tai_1c7db03e.ogg
-m12_asha_tai_ki_dukaan,asha_tai,asha_tai_8d7056d7,neutral,"Tujhe pata hai, yeh chai ki dukaan kisne lagwayi thi?",audio/voice/asha_tai/asha_tai_8d7056d7.ogg
+m12_asha_tai_ki_dukaan,asha_tai,asha_tai_8d7056d7,sad,"Tujhe pata hai, yeh chai ki dukaan kisne lagwayi thi?",audio/voice/asha_tai/asha_tai_8d7056d7.ogg
 m12_asha_tai_ki_dukaan,asha_tai,asha_tai_0acb42d3,sad,"Tere Abba ne. Woh mera bhai jaisa tha, Sheru.",audio/voice/asha_tai/asha_tai_0acb42d3.ogg
 m12_asha_tai_ki_dukaan,sheru,sheru_e474f755,surprised,Aapne kabhi bataya kyun nahi?,audio/voice/sheru/sheru_e474f755.ogg
 m12_asha_tai_ki_dukaan,asha_tai,asha_tai_620f35b6,sad,"Kyunki jis raat woh gaya, kisi ne mujhe bhi kaha tha... chup rehna.",audio/voice/asha_tai/asha_tai_620f35b6.ogg
 m13_raja_ka_test,raja,raja_276a9da3,surprised,"Sheru! Mera aadmi, Pappu. Bhainsa ke logon ne chaku maara. Khoon ruk nahi raha.",audio/voice/raja/raja_276a9da3.ogg
-m13_raja_ka_test,sheru,sheru_162d9886,neutral,Gaadi mein daalo. Clinic paanch minute.,audio/voice/sheru/sheru_162d9886.ogg
-m13_raja_ka_test,raja,raja_0eee3957,neutral,"Ek baat. Raste mein jo bhi ho, beqasoor log safe. Yeh mera rule hai.",audio/voice/raja/raja_0eee3957.ogg
+m13_raja_ka_test,sheru,sheru_162d9886,angry,Gaadi mein daalo. Clinic paanch minute.,audio/voice/sheru/sheru_162d9886.ogg
+m13_raja_ka_test,raja,raja_0eee3957,angry,"Ek baat. Raste mein jo bhi ho, beqasoor log safe. Yeh mera rule hai.",audio/voice/raja/raja_0eee3957.ogg
 m13_raja_ka_test,raja,raja_d6dda0d1,sad,"Aankhein khuli rakh, Pappu. Bas thodi der.",audio/voice/raja/raja_d6dda0d1.ogg
 m13_raja_ka_test,raja,raja_52b52bd6,angry,"Kaali gaadi! Raasta rok ke khadi hai. Ghoom ke chal, footpath pe log hain!",audio/voice/raja/raja_52b52bd6.ogg
 m13_raja_ka_test,sheru,sheru_865eb207,neutral,Pata hai. Koi beqasoor nahi girega.,audio/voice/sheru/sheru_865eb207.ogg
 m13_raja_ka_test,raja,raja_1a317a0c,happy,Doctor bol raha hai bach jayega. Aur tune ek bhi aadmi ko nahi thoka.,audio/voice/raja/raja_1a317a0c.ogg
-m13_raja_ka_test,raja,raja_31e16cdf,neutral,"Aaj se Matunga tera bhi hai, Sheru.",audio/voice/raja/raja_31e16cdf.ogg
-m13_raja_ka_test,panther,panther_0cc9e42b,neutral,"Kala Don ne bheja hai. Kal raat, Lower Parel ka godown. Akela aana.",audio/voice/panther/panther_0cc9e42b.ogg
-m13_raja_ka_test,sheru,sheru_4203b0ae,neutral,Itne din se peeche tum the?,audio/voice/sheru/sheru_4203b0ae.ogg
+m13_raja_ka_test,raja,raja_31e16cdf,happy,"Aaj se Matunga tera bhi hai, Sheru.",audio/voice/raja/raja_31e16cdf.ogg
+m13_raja_ka_test,panther,panther_0cc9e42b,smug,"Kala Don ne bheja hai. Kal raat, Lower Parel ka godown. Akela aana.",audio/voice/panther/panther_0cc9e42b.ogg
+m13_raja_ka_test,sheru,sheru_4203b0ae,angry,Itne din se peeche tum the?,audio/voice/sheru/sheru_4203b0ae.ogg
 m13_raja_ka_test,panther,panther_27b447ea,neutral,Main sirf dekhta hoon. Faisla Kala Don karta hai.,audio/voice/panther/panther_27b447ea.ogg
 m14_black_panther,town_2,town_2_8d522c2e,happy,"Aaj ki fight! Kala Don ka Panther, ek taraf. Aur doosri taraf... ek taxi-wale ka beta!",audio/voice/town_2/town_2_8d522c2e.ogg
 m14_black_panther,town_8,town_8_bdf17327,happy,Dus pe ek! Panther pe!,audio/voice/town_8/town_8_bdf17327.ogg
-m14_black_panther,panther,panther_06a9301c,neutral,"Haar maan le, sher. Kisi ko pata nahi chalega.",audio/voice/panther/panther_06a9301c.ogg
-m14_black_panther,sheru,sheru_aa128fec,neutral,Mujhe pata chalega.,audio/voice/sheru/sheru_aa128fec.ogg
+m14_black_panther,panther,panther_06a9301c,smug,"Haar maan le, sher. Kisi ko pata nahi chalega.",audio/voice/panther/panther_06a9301c.ogg
+m14_black_panther,sheru,sheru_aa128fec,angry,Mujhe pata chalega.,audio/voice/sheru/sheru_aa128fec.ogg
 m14_black_panther,panther,panther_ca862085,surprised,Yeh... yeh gaadi. Yeh number...,audio/voice/panther/panther_ca862085.ogg
-m14_black_panther,sheru,sheru_fa47ba24,neutral,Mere Abba ki taxi. Jaante ho?,audio/voice/sheru/sheru_fa47ba24.ogg
+m14_black_panther,sheru,sheru_fa47ba24,angry,Mere Abba ki taxi. Jaante ho?,audio/voice/sheru/sheru_fa47ba24.ogg
 m14_black_panther,panther,panther_101a9db4,sad,...Nahi. Bas... ek purani raat yaad aa gayi.,audio/voice/panther/panther_101a9db4.ogg
 m14_black_panther,panther,panther_0e0b8cf3,neutral,"Kala Don ko bol dunga, main haara. Aaj se main tere saath hoon, Sheru.",audio/voice/panther/panther_0e0b8cf3.ogg
 m14_black_panther,panther,panther_826f821e,sad,"Us raat ki baat mat chhed, Sheru... kuch sach abhi tujhe tod denge.",audio/voice/panther/panther_826f821e.ogg
 m15_gully_ka_faisla,dog_don,dog_don_b519940e,smug,Sher ki maand mein kutte! Bura laga? Tera Abba bhi aise hi bhaga tha. Raat ke andhere mein.,audio/voice/dog_don/dog_don_b519940e.ogg
 m15_gully_ka_faisla,sheru,sheru_69963b00,angry,Mere Abba bhaage nahi the. Aur main bhi nahi bhaagunga.,audio/voice/sheru/sheru_69963b00.ogg
-m15_gully_ka_faisla,panther,panther_0b6d04e5,neutral,Pehle logon ko nikaal. Ladai baad mein.,audio/voice/panther/panther_0b6d04e5.ogg
-m15_gully_ka_faisla,panther,panther_af1bd044,angry,Darwaze pe chitthi. Neeche kutte ka panja.,audio/voice/panther/panther_af1bd044.ogg
+m15_gully_ka_faisla,panther,panther_0b6d04e5,angry,Pehle logon ko nikaal. Ladai baad mein.,audio/voice/panther/panther_0b6d04e5.ogg
+m15_gully_ka_faisla,panther,panther_af1bd044,sad,Darwaze pe chitthi. Neeche kutte ka panja.,audio/voice/panther/panther_af1bd044.ogg
 m15_gully_ka_faisla,sheru,sheru_6fa711d8,angry,Akela nahi jaunga. Poori gully ke saath jaunga.,audio/voice/sheru/sheru_6fa711d8.ogg
 m16_gully_ka_asli_don,chintu,chintu_11972bbd,happy,Live! Live! Bhai aa gaya! Comments mein likho: Sheru Bhai!,audio/voice/chintu/chintu_11972bbd.ogg
 m16_gully_ka_asli_don,dog_don,dog_don_cce2913b,smug,Aa gaya taxi wale ka beta? Tere Abba ki taxi ka meter aaj bhi chal raha hoga... kisi kabaad mein.,audio/voice/dog_don/dog_don_cce2913b.ogg
@@ -206,16 +206,111 @@ m16_gully_ka_asli_don,sheru,sheru_c3ad46b4,angry,Sandu ko chhod. Phir hisaab tuj
 m16_gully_ka_asli_don,dog_don,dog_don_10e29815,angry,Hisaab? Gully mein hisaab haath se hota hai. Aa.,audio/voice/dog_don/dog_don_10e29815.ogg
 m16_gully_ka_asli_don,chintu,chintu_da2cb6cc,happy,"Das lakh! Bhai, das lakh log! Poora Mumbai dekh raha hai!",audio/voice/chintu/chintu_da2cb6cc.ogg
 m16_gully_ka_asli_don,sandu,sandu_e8910737,happy,Bhai... tu aaya. Main jaanta tha.,audio/voice/sandu/sandu_e8910737.ogg
-m16_gully_ka_asli_don,sheru,sheru_a36f9c12,neutral,"Gully ka hisaab barabar. Ab chal, chai pilani hai.",audio/voice/sheru/sheru_a36f9c12.ogg
+m16_gully_ka_asli_don,sheru,sheru_a36f9c12,happy,"Gully ka hisaab barabar. Ab chal, chai pilani hai.",audio/voice/sheru/sheru_a36f9c12.ogg
 m16_gully_ka_asli_don,dog_don,dog_don_505646d7,sad,Haan... main haar gaya. Par sun. Woh 47 wala... zinda hai.,audio/voice/dog_don/dog_don_505646d7.ogg
-p0_billion_trillion,sandu,sandu_fd5fd93f,neutral,"Bhai, aaj kya khareedna hai? Chand? Taj? Pura Colaba?",audio/voice/sandu/sandu_fd5fd93f.ogg
-p0_billion_trillion,sheru,sheru_dcf917cc,neutral,Ek purani cheez... jo kabhi humari thi.,audio/voice/sheru/sheru_dcf917cc.ogg
+m17_bkc_ki_nayi_hawa,chintu,chintu_28fad6ed,happy,10 lakh followers bhai! Comment section mein log pooch rahe — 'Agla kaun?',audio/voice/chintu/chintu_28fad6ed.ogg
+m17_bkc_ki_nayi_hawa,sandu,sandu_871a9b71,surprised,Agla kaun? Pehle garage ka kiraya do! Par bhai... yeh kaala lifafa kaun chhod gaya?,audio/voice/sandu/sandu_871a9b71.ogg
+m17_bkc_ki_nayi_hawa,sheru,sheru_0bb42ddd,calm,Gold Circle ki mohar hai. {fox_seth}. BKC bula raha hai.,audio/voice/sheru/sheru_0bb42ddd.ogg
+m17_bkc_ki_nayi_hawa,panther,panther_5162f197,angry,Sone ka jaal. Dhyan rakhna.,audio/voice/panther/panther_5162f197.ogg
+m17_bkc_ki_nayi_hawa,sheru,sheru_6504963c,neutral,Gully mein sab haath jodte hain. BKC mein dekhte hain kaun aankh milata hai.,audio/voice/sheru/sheru_6504963c.ogg
+m17_bkc_ki_nayi_hawa,panther,panther_d0762488,neutral,Seth haath nahi milata. Woh sirf hisaab lagata hai.,audio/voice/panther/panther_d0762488.ogg
+m17_bkc_ki_nayi_hawa,fox_seth,fox_seth_51e99530,smug,"Welcome to the top floor, darling! Gully se seedha kaanch ke cabin mein. Not bad.",audio/voice/fox_seth/fox_seth_51e99530.ogg
+m17_bkc_ki_nayi_hawa,sheru,sheru_1e6a2e2c,calm,"Seedhi baat bolo, Seth. Mujhe mehanga paani peene ka shauk nahi.",audio/voice/sheru/sheru_1e6a2e2c.ogg
+m17_bkc_ki_nayi_hawa,fox_seth,fox_seth_a001ea33,smug,"Dharavi aur Mahim ke saare routes Gold Circle ke naam kar do. Chalis percent hamara, suraksha tumhari.",audio/voice/fox_seth/fox_seth_a001ea33.ogg
+m17_bkc_ki_nayi_hawa,sheru,sheru_8f5136dd,calm,Hafta lene walon ko gali mein chhod ke aaya hoon. AC kamre mein wahi dhandha nahi karunga.,audio/voice/sheru/sheru_8f5136dd.ogg
+m17_bkc_ki_nayi_hawa,fox_seth,fox_seth_7327418f,angry,"Pity. Lift kharab hai neeche tak... boys, isko raasta dikhaao.",audio/voice/fox_seth/fox_seth_7327418f.ogg
+m17_bkc_ki_nayi_hawa,panther,panther_1494abd7,calm,Ab Seth chup nahi baithega. Supply line kaatega.,audio/voice/panther/panther_1494abd7.ogg
+m17_bkc_ki_nayi_hawa,sheru,sheru_753cd3fe,calm,"Kaatne do. Jo gali tod ke aaya hai, woh kaanch bhi tod dega.",audio/voice/sheru/sheru_753cd3fe.ogg
+m17_bkc_ki_nayi_hawa,fox_seth,fox_seth_ca0d41b0,smug,{bhainsa} darling... Dharavi ka doodh aur daana aaj raat se band. Sab kuch Mazgaon yard mein rok do.,audio/voice/fox_seth/fox_seth_ca0d41b0.ogg
+m18_mazgaon_ka_tax,asha_tai,asha_tai_49d91bcf,angry,"Subah se ek balti doodh nahi aaya, {sheru}! Mazgaon dairy ke paas hara jhanda gaad diya kisi ne.",audio/voice/asha_tai/asha_tai_49d91bcf.ogg
+m18_mazgaon_ka_tax,sandu,sandu_cc25c438,sad,Iron Horns ka ilaaqa hai bhai — {bhainsa} khud hafta vasool raha hai! Hamara tempo bhi rokh rakha hai.,audio/voice/sandu/sandu_cc25c438.ogg
+m18_mazgaon_ka_tax,sheru,sheru_50585088,calm,Tai ki chai nahi rukegi. Tempo lekar aate hain.,audio/voice/sheru/sheru_50585088.ogg
+m18_mazgaon_ka_tax,bhainsa,bhainsa_b557a286,smug,"BKC mein hawa bhar ke aaya hai? Yeh Mazgaon hai — yahan seengh chalta hai, sher nahi!",audio/voice/bhainsa/bhainsa_b557a286.ogg
+m18_mazgaon_ka_tax,sheru,sheru_77f4aeb8,calm,Doodh aur tempo chhod de. Aaj sirf darwaza todne aaya hoon.,audio/voice/sheru/sheru_77f4aeb8.ogg
+m18_mazgaon_ka_tax,asha_tai,asha_tai_11c14736,happy,"Shabash beta! Garma-garam chai charha di hai, peele!",audio/voice/asha_tai/asha_tai_11c14736.ogg
+m18_mazgaon_ka_tax,sandu,sandu_7d3e1f27,happy,Tai ke haath ki chai ke liye main dus baar Mazgaon chala jaaun!,audio/voice/sandu/sandu_7d3e1f27.ogg
+m18_mazgaon_ka_tax,bhainsa,bhainsa_44dcc814,angry,"Aaj sirf tempo le gaya hai, {sheru}. Kal poora yard tere ghar ke bahar launga.",audio/voice/bhainsa/bhainsa_44dcc814.ogg
+m19_gold_circle_ka_jaal,raja,raja_091cc5c5,calm,"Akela sher shikaar karta hai, {sheru}. Par sheher ke khiladi kaagaz pe khelte hain.",audio/voice/raja/raja_091cc5c5.ogg
+m19_gold_circle_ka_jaal,raja,raja_2f5a1d35,calm,BKC se har shaam ek bina logo ki safed van Mazgaon docks jaati hai. Usmein {fox_seth} ka asli ledger hota hai.,audio/voice/raja/raja_2f5a1d35.ogg
+m19_gold_circle_ka_jaal,sheru,sheru_2a5cad1e,smug,Toh aaj uss van ka meter check karte hain.,audio/voice/sheru/sheru_2a5cad1e.ogg
+m19_gold_circle_ka_jaal,raja,raja_71719f71,happy,"Wahi safed van nikli hai! Doori mat badhne dena, Mazgaon dock tak peecha kar.",audio/voice/raja/raja_71719f71.ogg
+m19_gold_circle_ka_jaal,sheru,sheru_d7d24c1e,angry,Hamari gully ki zameen... Boli Hall mein bechne ki taiyaari hai. Aur naam sirf VIP list mein.,audio/voice/sheru/sheru_d7d24c1e.ogg
+m19_gold_circle_ka_jaal,raja,raja_245b15b2,sad,"Paper mein sirf seth ka naam hai, par asli taaqat kisi aur ki hai... {bhainsa} chup nahi baithega.",audio/voice/raja/raja_245b15b2.ogg
+m20_bhainsa_ki_toli,sandu,sandu_2f6274ab,angry,Bhai! {bhainsa} ke aadmiyon ne hamare saare courier tempo Mazgaon yard mein gher liye hain!,audio/voice/sandu/sandu_2f6274ab.ogg
+m20_bhainsa_ki_toli,sheru,sheru_a5afa8a8,calm,Kal Sone Ki Boli hai. Aaj raat yeh loha pighlaana padega.,audio/voice/sheru/sheru_a5afa8a8.ogg
+m20_bhainsa_ki_toli,bhainsa,bhainsa_247cea66,smug,Aa gaya akela? Dekh meri toli. Yahan har loha mere naam se chalta hai!,audio/voice/bhainsa/bhainsa_247cea66.ogg
+m20_bhainsa_ki_toli,sheru,sheru_4a780927,calm,"Main toli gin-ne nahi, hisaab chukta karne aaya hoon.",audio/voice/sheru/sheru_4a780927.ogg
+m20_bhainsa_ki_toli,bhainsa,bhainsa_383f9aae,sad,"Seengh toot gaya... par sun, {fox_seth} ke saamne sirf taqat nahi, jeb bhi bhari chahiye.",audio/voice/bhainsa/bhainsa_383f9aae.ogg
+m20_bhainsa_ki_toli,sandu,sandu_dd9390cd,happy,Paisa jama kar liya bhai! Kal Sone Ki Boli mein hum bhi baith rahe hain!,audio/voice/sandu/sandu_dd9390cd.ogg
+m21_pehli_boli,sandu,sandu_4962bc47,surprised,"Bhai, andar sab crorepati baithe hain... mera toh haath kaanp raha hai!",audio/voice/sandu/sandu_4962bc47.ogg
+m21_pehli_boli,sheru,sheru_cb24d89a,calm,"Paanch lakh hain. Izzat se kam nahi, aur kisi ki bheekh nahi.",audio/voice/sheru/sheru_cb24d89a.ogg
+m21_pehli_boli,boli_master,boli_master_be6c810d,smug,Agla lot — Lot Athrah! Dharavi aur Mahim ke saat godown leases!,audio/voice/boli_master/boli_master_be6c810d.ogg
+m21_pehli_boli,fox_seth,fox_seth_6c364471,smug,"Look who walked in, {meera} darling... sadak ka sher aaj cheque leke aaya hai.",audio/voice/fox_seth/fox_seth_6c364471.ogg
+m21_pehli_boli,meera,meera_a238b32b,calm,"Boli sab ke liye khuli hai, {fox_seth}. Dekhte hain.",audio/voice/meera/meera_a238b32b.ogg
+m21_pehli_boli,sheru,sheru_dc6086f0,calm,"Chupchaap baitho. Boli mein awaaz nahi, dum bolta hai.",audio/voice/sheru/sheru_dc6086f0.ogg
+m21_pehli_boli,fox_seth,fox_seth_26693bb2,smug,Chalo shuruwat karte hain — Das lakh.,audio/voice/fox_seth/fox_seth_26693bb2.ogg
+m21_pehli_boli,sheru,sheru_d532f5d7,smug,Pandra lakh.,audio/voice/sheru/sheru_d532f5d7.ogg
+m21_pehli_boli,sheru,sheru_74899b87,smug,Bees lakh. Cash tayyar hai.,audio/voice/sheru/sheru_74899b87.ogg
+m21_pehli_boli,sheru,sheru_41552acb,smug,(seedhi nazar se Fox ko dekho) Pandra lakh.,audio/voice/sheru/sheru_41552acb.ogg
+m21_pehli_boli,boli_master,boli_master_c9d999a5,happy,Pandra lakh! Naya naam aaya hai — {sheru}!,audio/voice/boli_master/boli_master_c9d999a5.ogg
+m21_pehli_boli,sandu,sandu_e49fb3f5,happy,(Dheere se) Bhai poori jama-poonji daal rahe ho!,audio/voice/sandu/sandu_e49fb3f5.ogg
+m21_pehli_boli,kala_don,kala_don_930ed236,smug,Bachchon ka khel band karo. Teess lakh.,audio/voice/kala_don/kala_don_930ed236.ogg
+m21_pehli_boli,sheru,sheru_c72bcb9a,smug,Paintis lakh. Seedhi boli.,audio/voice/sheru/sheru_c72bcb9a.ogg
+m21_pehli_boli,sheru,sheru_099d7a96,smug,Chaalis lakh. Haath peeche nahi hatega.,audio/voice/sheru/sheru_099d7a96.ogg
+m21_pehli_boli,sheru,sheru_52f7fefc,smug,[BLUFF] Pachaas lakh — poori gully saath khadi hai.,audio/voice/sheru/sheru_52f7fefc.ogg
+m21_pehli_boli,kala_don,kala_don_47da5e7b,angry,Himmat achi hai. Jeb kamzor lagti hai.,audio/voice/kala_don/kala_don_47da5e7b.ogg
+m21_pehli_boli,fox_seth,fox_seth_37d32407,neutral,"Hmm... bluffing with empty pockets? Charming, darling.",audio/voice/fox_seth/fox_seth_37d32407.ogg
+m21_pehli_boli,fox_seth,fox_seth_4c41f43f,smug,Bahut shor ho raha hai — Sawaattar lakh. Baki sab peeche hato.,audio/voice/fox_seth/fox_seth_4c41f43f.ogg
+m21_pehli_boli,sheru,sheru_bbf39cdb,smug,Assi lakh. Aakhri paisa.,audio/voice/sheru/sheru_bbf39cdb.ogg
+m21_pehli_boli,sheru,sheru_27aaca44,smug,[BLUFF] Nabbe lakh — aaj godown hamare naam hoga.,audio/voice/sheru/sheru_27aaca44.ogg
+m21_pehli_boli,sheru,sheru_72c83ab5,smug,[BLUFF] Ek crore! Likh lo!,audio/voice/sheru/sheru_72c83ab5.ogg
+m21_pehli_boli,sandu,sandu_da96e2e2,sad,(Dheere se) Bhai... itna paisa toh hamare paas...,audio/voice/sandu/sandu_da96e2e2.ogg
+m21_pehli_boli,kala_don,kala_don_940bbc86,neutral,"Crore bolna aasaan hai, ladke. Chukana mushkil.",audio/voice/kala_don/kala_don_940bbc86.ogg
+m21_pehli_boli,fox_seth,fox_seth_c9c576f8,smug,Cute effort! Ek crore. Ab pocket check kar lo.,audio/voice/fox_seth/fox_seth_c9c576f8.ogg
+m21_pehli_boli,sheru,sheru_cecc56dc,smug,[BLUFF] Ek crore paanch lakh. Baki kal subah.,audio/voice/sheru/sheru_cecc56dc.ogg
+m21_pehli_boli,sheru,sheru_a4b32817,smug,[BLUFF] Do crore. Likh lo.,audio/voice/sheru/sheru_a4b32817.ogg
+m21_pehli_boli,sheru,sheru_f1b33ceb,smug,Mere paas sirf itna hi tha. Par boli abhi khatam nahi.,audio/voice/sheru/sheru_f1b33ceb.ogg
+m21_pehli_boli,fox_seth,fox_seth_c3cf8e58,happy,Kal subah? Yahan udhaar nahi chalta! Paanch crore!,audio/voice/fox_seth/fox_seth_c3cf8e58.ogg
+m21_pehli_boli,fox_seth,fox_seth_2b007c5d,angry,"Do crore? Proof dikhao! ...Paanch crore! Hammer maar, Boli Baba!",audio/voice/fox_seth/fox_seth_2b007c5d.ogg
+m21_pehli_boli,fox_seth,fox_seth_53726dac,happy,Exactly. Paanch crore! Sold to Gold Circle!,audio/voice/fox_seth/fox_seth_53726dac.ogg
+m21_pehli_boli,boli_master,boli_master_d823072a,smug,"Paanch crore! Sold to {fox_seth}! ...Maaf karna, {sheru} bhai.",audio/voice/boli_master/boli_master_d823072a.ogg
+m21_pehli_boli,sheru,sheru_42b1b5f0,smug,"Aaj ka din tera tha, {fox_seth}. Agli baar seat meri hogi.",audio/voice/sheru/sheru_42b1b5f0.ogg
+m21_pehli_boli,sheru,sheru_cfc34c60,smug,Chashma utar ke baat karne ka waqt jaldi aayega.,audio/voice/sheru/sheru_cfc34c60.ogg
+m21_pehli_boli,fox_seth,fox_seth_d0426d7b,neutral,"Jab paise kama lo, tab aana, darling.",audio/voice/fox_seth/fox_seth_d0426d7b.ogg
+m21_pehli_boli,kala_don,kala_don_a7bd6128,neutral,Interesting ladka hai.,audio/voice/kala_don/kala_don_a7bd6128.ogg
+m21_pehli_boli,sandu,sandu_c99fd5b0,angry,Bhai... woh {meera} bhabhi... {fox_seth} ke saath baithi thi?! Aur sab humein dekh ke hass rahe the!,audio/voice/sandu/sandu_c99fd5b0.ogg
+m21_pehli_boli,sheru,sheru_dc136378,calm,Hansne de. Aaj haar likhi thi. Kal ki tarikh hum likhenge.,audio/voice/sheru/sheru_dc136378.ogg
+m22_kaanch_ke_peechhe,panther,panther_d0634fec,calm,Raat ka ek baja hai. Office mein sirf guards hain.,audio/voice/panther/panther_d0634fec.ogg
+m22_kaanch_ke_peechhe,sheru,sheru_eb5bf0d0,calm,"Paanch crore kahan se aaye, aaj uski file padhni hai. Neeche ruk, main upar jaata hoon.",audio/voice/sheru/sheru_eb5bf0d0.ogg
+m22_kaanch_ke_peechhe,meera,meera_b23200a4,calm,"Alarm bajne mein dus second hain, {sheru}. Sone Ki Boli mein jo dikha, woh poora sach nahi tha.",audio/voice/meera/meera_b23200a4.ogg
+m22_kaanch_ke_peechhe,sheru,sheru_f54c0a92,surprised,{meera}... tu yahan?,audio/voice/sheru/sheru_f54c0a92.ogg
+m22_kaanch_ke_peechhe,meera,meera_244f8fdd,sad,Kagaz lekar bhaag. Galat aadmi pe bharosa mat karna.,audio/voice/meera/meera_244f8fdd.ogg
+m22_kaanch_ke_peechhe,sheru,sheru_9926a85a,calm,{fox_seth} ka paisa {kala_don} ka hai. Ab sach seedha BKC mein aayega.,audio/voice/sheru/sheru_9926a85a.ogg
+m22_kaanch_ke_peechhe,kala_don,kala_don_0bbf8f3c,angry,Mere hisaab pe haath daala? Bulayo uss gully wale ko.,audio/voice/kala_don/kala_don_0bbf8f3c.ogg
+m23_safed_suit_ka_daawa,kala_don,kala_don_0838dfd4,calm,"Jee... {sultan} bhai. Haan, ladka saamne hai. Aapke bina kuch nahi hoga.",audio/voice/kala_don/kala_don_0838dfd4.ogg
+m23_safed_suit_ka_daawa,kala_don,kala_don_f90adfe5,smug,Safed suit pehenne se sher nahi banta.,audio/voice/kala_don/kala_don_f90adfe5.ogg
+m23_safed_suit_ka_daawa,sheru,sheru_03c5afaa,calm,Aur kaale coat mein chhupne se sach nahi chhupta.,audio/voice/sheru/sheru_03c5afaa.ogg
+m23_safed_suit_ka_daawa,kala_don,kala_don_aef59baf,angry,"Zabaan tez hai. Par apne guard se pooch... aur tu, {panther}... tu us raat wahan tha na?",audio/voice/kala_don/kala_don_aef59baf.ogg
+m23_safed_suit_ka_daawa,panther,panther_2f43b42f,sad,...,audio/voice/panther/panther_2f43b42f.ogg
+m23_safed_suit_ka_daawa,bagha,bagha_ea3a96c0,angry,"Ladkon, dekho toh sahi iski garmi kitni der tikti hai!",audio/voice/bagha/bagha_ea3a96c0.ogg
+m23_safed_suit_ka_daawa,sheru,sheru_a5056fef,calm,"{kala_don} kis raat ki baat kar raha tha, {panther}?",audio/voice/sheru/sheru_a5056fef.ogg
+m23_safed_suit_ka_daawa,panther,panther_c99e2f8c,sad,Waqt aane par. Abhi bhaag — {fox_seth} ne tera garage ghera hoga.,audio/voice/panther/panther_c99e2f8c.ogg
+m23_safed_suit_ka_daawa,gajju,gajju_80335f64,sad,Ab bachche ko sach batana hi padega... uss raat Taxi 47 ke saath kya hua tha.,audio/voice/gajju/gajju_80335f64.ogg
+m24_sheher_ka_naya_hisaab,raja,raja_7d69442a,angry,{fox_seth} aur {bhainsa} ne saath mein hamla bola hai — aaj safed panja ko jad se ukhaadne aaye hain!,audio/voice/raja/raja_7d69442a.ogg
+m24_sheher_ka_naya_hisaab,sheru,sheru_a8aeba5c,calm,"Chalo. Pehle apna ghar bachao, phir BKC mein jhanda gaadenge.",audio/voice/sheru/sheru_a8aeba5c.ogg
+m24_sheher_ka_naya_hisaab,fox_seth,fox_seth_5d44c616,sad,"Alright, alright... Dharavi routes tumhare. BKC ke bahar apna khel khelo, darling.",audio/voice/fox_seth/fox_seth_5d44c616.ogg
+m24_sheher_ka_naya_hisaab,sheru,sheru_06366258,calm,"Gully jeet li, Boli dekh li — ab poora sheher hisaab dega.",audio/voice/sheru/sheru_06366258.ogg
+m24_sheher_ka_naya_hisaab,chintu,chintu_936ea0f7,happy,BKC plaza pe LIVE! Safed Panja ab street crew nahi — poori Mumbai ka naya player hai!,audio/voice/chintu/chintu_936ea0f7.ogg
+m24_sheher_ka_naya_hisaab,raja,raja_fbff723b,calm,"Khel bada ho gaya hai, {sheru}. Ab har dost aur har dushman pe nazar rakhni padegi.",audio/voice/raja/raja_fbff723b.ogg
+m24_sheher_ka_naya_hisaab,gajju,gajju_1e40aede,sad,Taxi 47 ka maalik laut aaya hai sheher mein... ab mere chhupane se kuch nahi rukega.,audio/voice/gajju/gajju_1e40aede.ogg
+p0_billion_trillion,sandu,sandu_fd5fd93f,happy,"Bhai, aaj kya khareedna hai? Chand? Taj? Pura Colaba?",audio/voice/sandu/sandu_fd5fd93f.ogg
+p0_billion_trillion,sheru,sheru_dcf917cc,smug,Ek purani cheez... jo kabhi humari thi.,audio/voice/sheru/sheru_dcf917cc.ogg
 p0_billion_trillion,boli_master,boli_master_99a7cd55,happy,Deviyon aur sajjano! Aaj ka aakhri lot... LOT 47!,audio/voice/boli_master/boli_master_99a7cd55.ogg
 p0_billion_trillion,boli_master,boli_master_7cbe1e30,neutral,Ek... purani kaali-peeli taxi. Number 47. Zang lagi hui.,audio/voice/boli_master/boli_master_7cbe1e30.ogg
-p0_billion_trillion,kala_don,kala_don_14e533af,neutral,Ek crore.,audio/voice/kala_don/kala_don_14e533af.ogg
-p0_billion_trillion,fox_seth,fox_seth_5a6fa74d,neutral,"Das crore. Darling, boli mein dil nahi, balance chahiye.",audio/voice/fox_seth/fox_seth_5a6fa74d.ogg
-p0_billion_trillion,panther,panther_45030377,neutral,...Bhai?,audio/voice/panther/panther_45030377.ogg
-p0_billion_trillion,sheru,sheru_79b42929,neutral,Shuru karte hain.,audio/voice/sheru/sheru_79b42929.ogg
+p0_billion_trillion,kala_don,kala_don_14e533af,smug,Ek crore.,audio/voice/kala_don/kala_don_14e533af.ogg
+p0_billion_trillion,fox_seth,fox_seth_5a6fa74d,smug,"Das crore. Darling, boli mein dil nahi, balance chahiye.",audio/voice/fox_seth/fox_seth_5a6fa74d.ogg
+p0_billion_trillion,panther,panther_45030377,surprised,...Bhai?,audio/voice/panther/panther_45030377.ogg
+p0_billion_trillion,sheru,sheru_79b42929,smug,Shuru karte hain.,audio/voice/sheru/sheru_79b42929.ogg
 p0_billion_trillion,kala_don,kala_don_611c4acf,smug,Pachaas crore.,audio/voice/kala_don/kala_don_611c4acf.ogg
 p0_billion_trillion,sheru,sheru_964fb400,smug,Ek arab.,audio/voice/sheru/sheru_964fb400.ogg
 p0_billion_trillion,sheru,sheru_b94c3243,smug,Sau crore. Aur ek cutting chai.,audio/voice/sheru/sheru_b94c3243.ogg
@@ -230,22 +325,22 @@ p0_billion_trillion,boli_master,boli_master_51a92731,happy,NEEL! Kisi ne neel bo
 p0_billion_trillion,kala_don,kala_don_2004b805,smug,Shankh. Aur upar se meri muskaan.,audio/voice/kala_don/kala_don_2004b805.ogg
 p0_billion_trillion,sheru,sheru_6c5d6841,smug,Billion trillion ghop ghop dollar.,audio/voice/sheru/sheru_6c5d6841.ogg
 p0_billion_trillion,sheru,sheru_9b6380d5,smug,Billion trillion ghop ghop dollar. Cash.,audio/voice/sheru/sheru_9b6380d5.ogg
-p0_billion_trillion,boli_master,boli_master_cb9aa55a,sad,Billion trillion ghop ghop... going once... going twice...,audio/voice/boli_master/boli_master_cb9aa55a.ogg
+p0_billion_trillion,boli_master,boli_master_cb9aa55a,surprised,Billion trillion ghop ghop... going once... going twice...,audio/voice/boli_master/boli_master_cb9aa55a.ogg
 p0_billion_trillion,boli_master,boli_master_4736c71c,happy,"SOLD! Lot 47, {sheru} Bhai ko!",audio/voice/boli_master/boli_master_4736c71c.ogg
-p0_billion_trillion,fox_seth,fox_seth_d39d0a5d,neutral,Kabaad ke liye itna?,audio/voice/fox_seth/fox_seth_d39d0a5d.ogg
-p0_billion_trillion,sheru,sheru_fe5bcc92,neutral,Kuch cheezein bikti nahi. Wapas li jaati hain.,audio/voice/sheru/sheru_fe5bcc92.ogg
-p0_billion_trillion,kala_don,kala_don_d5c21d30,neutral,"Boli tum jeet gaye, {sheru}.",audio/voice/kala_don/kala_don_d5c21d30.ogg
-p0_billion_trillion,kala_don,kala_don_45c109ec,neutral,Par asli maal... hum le gaye.,audio/voice/kala_don/kala_don_45c109ec.ogg
-p0_billion_trillion,bagha,bagha_2eda89e5,neutral,"Hello hello! Chal chhote, papa ko 'hi' bol.",audio/voice/bagha/bagha_2eda89e5.ogg
-p0_billion_trillion,chota_sheru,chota_sheru_c8a65a3c,happy,Papa...!,audio/voice/chota_sheru/chota_sheru_c8a65a3c.ogg
-p0_billion_trillion,sheru,sheru_b8374c64,neutral,Panther. Gaadi.,audio/voice/sheru/sheru_b8374c64.ogg
-p0_billion_trillion,panther,panther_40796bb7,neutral,Chalo.,audio/voice/panther/panther_40796bb7.ogg
+p0_billion_trillion,fox_seth,fox_seth_d39d0a5d,surprised,Kabaad ke liye itna?,audio/voice/fox_seth/fox_seth_d39d0a5d.ogg
+p0_billion_trillion,sheru,sheru_fe5bcc92,smug,Kuch cheezein bikti nahi. Wapas li jaati hain.,audio/voice/sheru/sheru_fe5bcc92.ogg
+p0_billion_trillion,kala_don,kala_don_d5c21d30,smug,"Boli tum jeet gaye, {sheru}.",audio/voice/kala_don/kala_don_d5c21d30.ogg
+p0_billion_trillion,kala_don,kala_don_45c109ec,angry,Par asli maal... hum le gaye.,audio/voice/kala_don/kala_don_45c109ec.ogg
+p0_billion_trillion,bagha,bagha_2eda89e5,smug,"Hello hello! Chal chhote, papa ko 'hi' bol.",audio/voice/bagha/bagha_2eda89e5.ogg
+p0_billion_trillion,chota_sheru,chota_sheru_c8a65a3c,sad,Papa...!,audio/voice/chota_sheru/chota_sheru_c8a65a3c.ogg
+p0_billion_trillion,sheru,sheru_b8374c64,angry,Panther. Gaadi.,audio/voice/sheru/sheru_b8374c64.ogg
+p0_billion_trillion,panther,panther_40796bb7,angry,Chalo.,audio/voice/panther/panther_40796bb7.ogg
 p0_billion_trillion,panther,panther_b5db8126,neutral,Kaali van. Seedha Marine Drive ki taraf.,audio/voice/panther/panther_b5db8126.ogg
 p0_billion_trillion,sheru,sheru_2b6bb1e9,neutral,Nazar mat hatana.,audio/voice/sheru/sheru_2b6bb1e9.ogg
-p0_billion_trillion,sultan,sultan_35412fd5,neutral,Tu {sheru} Bhai hai?,audio/voice/sultan/sultan_35412fd5.ogg
-p0_billion_trillion,sultan,sultan_4932d5f2,neutral,Main tujhe tab se jaanta hoon... jab tere paas sirf ₹47 the.,audio/voice/sultan/sultan_4932d5f2.ogg
-p0_billion_trillion,sheru,sheru_24571f52,neutral,Bachche ko chhod. Hisaab mujhse kar.,audio/voice/sheru/sheru_24571f52.ogg
-p0_billion_trillion,sultan,sultan_347f31d4,neutral,Hisaab... abhi baaki hai.,audio/voice/sultan/sultan_347f31d4.ogg
+p0_billion_trillion,sultan,sultan_35412fd5,smug,Tu {sheru} Bhai hai?,audio/voice/sultan/sultan_35412fd5.ogg
+p0_billion_trillion,sultan,sultan_4932d5f2,smug,Main tujhe tab se jaanta hoon... jab tere paas sirf ₹47 the.,audio/voice/sultan/sultan_4932d5f2.ogg
+p0_billion_trillion,sheru,sheru_24571f52,angry,Bachche ko chhod. Hisaab mujhse kar.,audio/voice/sheru/sheru_24571f52.ogg
+p0_billion_trillion,sultan,sultan_347f31d4,angry,Hisaab... abhi baaki hai.,audio/voice/sultan/sultan_347f31d4.ogg
 tapes,abba_tape,abba_tape_4c045d5b,neutral,"Ek, do... chal raha hai? Haan. Taxi 47, subah ke chhe baje.",audio/voice/abba_tape/abba_tape_4c045d5b.ogg
 tapes,abba_tape,abba_tape_194a05fd,neutral,Aaj se main apni baatein is tape mein rakhunga.,audio/voice/abba_tape/abba_tape_194a05fd.ogg
 tapes,abba_tape,abba_tape_a0b17eef,neutral,Kisi din mera beta sunega. Toh beta... salaam.,audio/voice/abba_tape/abba_tape_a0b17eef.ogg

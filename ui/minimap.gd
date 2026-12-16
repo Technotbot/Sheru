@@ -63,8 +63,8 @@ func _process(delta: float) -> void:
 	# the radar zooms out with speed so you can see the turns coming (v0.7)
 	if world and world.player:
 		var want := radius_m
-		var v: Node = world.player.vehicle
-		if v and v is RigidBody3D:
+		var v = world.player.vehicle
+		if is_instance_valid(v) and v is RigidBody3D:
 			want = radius_m + clampf((v as RigidBody3D).linear_velocity.length() - 8.0, 0.0, 30.0) * 8.0
 		_zoom_r = lerpf(_zoom_r, want, clampf(delta * 1.5, 0.0, 1.0))
 	_t += delta

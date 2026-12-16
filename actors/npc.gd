@@ -308,6 +308,7 @@ func take_hit(dmg: float, from: Vector3, heavy: bool, attacker: Node = null) -> 
 	if dead:
 		return
 	health -= dmg
+	Events.combat_hit.emit(self, dmg, attacker)
 	Audio.play_varied("punch_heavy" if heavy or dmg > 20.0 else "punch_light", global_position)
 	var push := global_position - from
 	push.y = 0

@@ -47,6 +47,7 @@ signal interact_pressed()
 
 # Phone (v0.8)
 signal phone_toggled(is_open: bool)
+signal combat_hit(target: Node, dmg: float, attacker: Node)   # v0.9 tutorial: someone landed a hit
 signal phone_app_opened(app_id: String)
 signal chat_received(sender_id: String, message_id: String)
 signal photo_taken(path: String, clue_flag: String)

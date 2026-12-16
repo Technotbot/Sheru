@@ -423,7 +423,8 @@ func _step_collect(st: Dictionary) -> void:
 			world.hud.show_action_hint("")
 			var lines: Dictionary = st.get("lines", {})
 			if lines.has(got):
-				var l: Dictionary = lines[got]
+				var lv = lines[got]
+				var l: Dictionary = lv if lv is Dictionary else {"speaker": "", "text": str(lv)}
 				world.hud.show_subtitle(str(l.get("speaker", "")), Registry.format_text(str(l.get("text", ""))))
 				get_tree().create_timer(3.0).timeout.connect(func(): world.hud.hide_subtitle())
 			var prop: Node = world.city.get_node_or_null("Prop_" + got)
