@@ -15,6 +15,7 @@ func _ready() -> void:
 	add_child(holder)
 	Interiors.build_auction_hall(holder)
 	Interiors.build_shared_room(holder)
+	Interiors.build_fox_office(holder)
 	_test_missions()
 	_test_weapon_policy()
 	_test_economy()

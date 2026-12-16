@@ -1086,6 +1086,39 @@ func _build_landmarks() -> void:
 					var p := Vector3((i - 1) * rect.size.x * 0.3, h * 0.5, (i % 2) * 20.0 - 10.0)
 					_facade_box(n, Vector3(36, h, 36), p - Vector3(0, h * 0.5, 0), Color(col), 0)
 					_static(n, Vector3(36, h, 36), p)
+			"glass_towers":
+				# Chapter 3 BKC Corporate Park: 3 sleek curtain-wall towers + plaza + batched glass/light bands (phone-light)
+				var plaza := MeshKit.box(n, Vector3(rect.size.x * 0.86, 0.25, rect.size.y * 0.86), Vector3(0, 0.125, 0), "#c6c0b2")
+				plaza.material_override = MeshKit.mat("#c6c0b2", false, 0.45)
+				var pool := MeshKit.box(n, Vector3(26, 0.32, 10), Vector3(0, 0.18, 42), "#2f7898")
+				pool.material_override = MeshKit.mat("#2f7898", false, 0.1)
+				var band_xf: Array[Transform3D] = []
+				var bollard_xf: Array[Transform3D] = []
+				var tower_specs := [
+					{"pos": Vector3(-56, 0, -28), "sz": Vector3(34, 86, 34), "tint": "#2c5672", "brand": "SETIYA FINCORP"},
+					{"pos": Vector3(0, 0, -48),   "sz": Vector3(40, 114, 40), "tint": "#336888", "brand": "FOX HOLDINGS · GOLD CIRCLE"},
+					{"pos": Vector3(58, 0, -24),  "sz": Vector3(34, 78, 34), "tint": "#264c64", "brand": "BKC TRADE CENTRE"},
+				]
+				for spec: Dictionary in tower_specs:
+					var tp: Vector3 = spec["pos"]
+					var tsz: Vector3 = spec["sz"]
+					# marble lobby podium + dark glass tower body
+					MeshKit.box(n, Vector3(tsz.x + 8.0, 7.0, tsz.z + 8.0), tp + Vector3(0, 3.5, 0), "#dcd5c4")
+					var glass := MeshKit.box(n, tsz, tp + Vector3(0, tsz.y * 0.5, 0), str(spec["tint"]))
+					glass.material_override = MeshKit.mat(str(spec["tint"]), false, 0.15)
+					_static(n, Vector3(tsz.x + 6.0, tsz.y, tsz.z + 6.0), tp + Vector3(0, tsz.y * 0.5, 0))
+					# batched horizontal glowing office glass floors (1 MultiMesh for all 3 towers)
+					var floors := int(tsz.y / 6.0)
+					for fl in range(2, floors):
+						band_xf.append(Transform3D(Basis.IDENTITY.scaled(Vector3(tsz.x + 0.4, 1.4, tsz.z + 0.4)), tp + Vector3(0, fl * 6.0, 0)))
+					var sign_b := MeshKit.label(n, str(spec["brand"]), tp + Vector3(0, 8.8, tsz.z * 0.5 + 4.3), 110, Color(0.95, 0.85, 0.45))
+					sign_b.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+					sign_b.double_sided = false
+				MeshKit.multi_box(n, Vector3.ONE, "#8fd6f4", band_xf, true, 0.2)
+				# plaza promenade bollards batched in one MultiMesh
+				for bi in range(-4, 5):
+					bollard_xf.append(Transform3D(Basis.IDENTITY, Vector3(bi * 14.0, 0.55, 58.0)))
+				MeshKit.multi_cyl(n, 0.22, 1.1, "#444c54", bollard_xf, 0.35, 8)
 			"market":
 				var cols := ["#c0392b", "#e67e22", "#2980b9", "#27ae60", "#8e44ad"]
 				for i in 6:
@@ -1363,6 +1396,38 @@ func _build_anchor_props() -> void:
 				for i in 3:
 					var m := MeshKit.box(n, Vector3(1.4, 0.4, 0.5), Vector3(i * 0.3, 0.2 + i * 0.25, 0), "#5a4a30", i * 0.7)
 					m.name = "Debris%d" % i
+			"dairy_yard":
+				# Chapter 3 Mazgaon: Bhainsa Don's Iron Horns dairy compound (batched MultiMesh props)
+				MeshKit.box(n, Vector3(34, 0.08, 30), Vector3(0, 0.04, 0), "#6b6860")
+				# galvanized corrugated tin shed at the back
+				MeshKit.box(n, Vector3(18, 0.25, 9), Vector3(0, 4.4, -10), "#7b848c")
+				MeshKit.box(n, Vector3(18, 4.4, 0.35), Vector3(0, 2.2, -14.4), "#5b625a")
+				MeshKit.static_box(n, Vector3(18, 4.4, 0.4), Vector3(0, 2.2, -14.4))
+				var post_xf: Array[Transform3D] = []
+				for px: float in [-8.6, 0.0, 8.6]:
+					for pz: float in [-14.0, -5.8]:
+						post_xf.append(Transform3D(Basis.IDENTITY, Vector3(px, 2.2, pz)))
+				# perimeter fence posts
+				for fx: float in [-16.0, -10.0, -4.0, 4.0, 10.0, 16.0]:
+					post_xf.append(Transform3D(Basis.IDENTITY, Vector3(fx, 1.0, 14.5)))
+				MeshKit.multi_box(n, Vector3(0.24, 2.0, 0.24), "#464d52", post_xf, false, 0.55)
+				# stainless steel milk vats + cans batched into 1 MultiMesh draw call
+				var vat_xf: Array[Transform3D] = []
+				for vi in 4:
+					vat_xf.append(Transform3D(Basis.IDENTITY.scaled(Vector3(1.6, 2.2, 1.6)), Vector3(-6.0 + vi * 4.0, 1.1, -10.0)))
+				for ci in 6:
+					vat_xf.append(Transform3D(Basis.IDENTITY.scaled(Vector3(0.45, 0.75, 0.45)), Vector3(-11.0 + (ci % 3) * 1.1, 0.38, -2.0 + int(ci / 3) * 1.2)))
+				MeshKit.multi_cyl(n, 0.5, 1.0, "#cad2d8", vat_xf, 0.22, 10)
+				# stacked dairy crates batched
+				var crate_xf: Array[Transform3D] = []
+				for bx: float in [-13.0, 11.5]:
+					for k in 4:
+						crate_xf.append(Transform3D(Basis.IDENTITY, Vector3(bx + (k % 2) * 1.0, 0.45 + int(k / 2) * 0.85, 4.0)))
+				MeshKit.multi_box(n, Vector3(0.9, 0.8, 0.9), "#2f6b3e", crate_xf, false, 0.65)
+				var sign_d := MeshKit.label(n, "BHAINSA DAIRY · IRON HORNS", Vector3(0, 5.2, -5.4), 105, Color(0.55, 0.95, 0.55))
+				sign_d.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+				sign_d.double_sided = false
+				label = ""
 			"hospital":
 				var hb := back * 10.0
 				MeshKit.box(n, Vector3(18, 12, 12), hb + Vector3(0, 6, 0), "#eeeeee")

@@ -676,6 +676,96 @@
       ],
       "zone": "Z06",
       "kind": "npc"
+    },
+    "BKC_TOWER_PLAZA": {
+      "pos": [
+        1806,
+        -7944
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "label": "BKC Glass Towers",
+      "clear_radius": 14
+    },
+    "BKC_FOX_GATE": {
+      "pos": [
+        1956,
+        -7944
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "label": "Fox Holdings Tower"
+    },
+    "BKC_CONVOY_START": {
+      "pos": [
+        1806,
+        -7962
+      ],
+      "zone": "Z06",
+      "kind": "vehicle"
+    },
+    "BKC_ESCAPE_ALLEY": {
+      "pos": [
+        2106,
+        -8106
+      ],
+      "zone": "Z06",
+      "kind": "npc"
+    },
+    "BKC_HELIPAD_LANE": {
+      "pos": [
+        1956,
+        -8244
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "label": "North BKC Courtyard",
+      "clear_radius": 14
+    },
+    "BHAINSA_DAIRY_YARD": {
+      "pos": [
+        2025,
+        -3075
+      ],
+      "zone": "Z04",
+      "kind": "story",
+      "label": "Bhainsa Dairy Yard",
+      "prop": "dairy_yard",
+      "clear_radius": 24
+    },
+    "BHAINSA_DAIRY_GATE": {
+      "pos": [
+        1956,
+        -3075
+      ],
+      "zone": "Z04",
+      "kind": "story",
+      "label": "Dairy Yard Gate"
+    },
+    "BHAINSA_MILK_CRATES_1": {
+      "pos": [
+        2012,
+        -3066
+      ],
+      "zone": "Z04",
+      "kind": "npc"
+    },
+    "BHAINSA_MILK_CRATES_2": {
+      "pos": [
+        2038,
+        -3084
+      ],
+      "zone": "Z04",
+      "kind": "npc"
+    },
+    "MAZG_CARGO_GATE": {
+      "pos": [
+        1806,
+        -3006
+      ],
+      "zone": "Z04",
+      "kind": "story",
+      "label": "Mazgaon Cargo Gate"
     }
   }
 }

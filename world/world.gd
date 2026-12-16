@@ -40,6 +40,7 @@ func _ready() -> void:
 	add_child(interiors)
 	Interiors.build_auction_hall(interiors)
 	Interiors.build_shared_room(interiors)
+	Interiors.build_fox_office(interiors)
 	player = Player.new()
 	player.name = "Player"
 	add_child(player)

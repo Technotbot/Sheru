@@ -95,3 +95,42 @@ static func static_box(parent: Node3D, size: Vector3, pos: Vector3, rot_y: float
 	sb.rotation.y = rot_y
 	parent.add_child(sb)
 	return sb
+
+static func multi_box(parent: Node3D, size: Vector3, color: String, xforms: Array[Transform3D], emissive: bool = false, rough: float = 0.85, cast_shadow: bool = false) -> MultiMeshInstance3D:
+	## Batch many identical boxes into one draw call (phone-friendly).
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	var bm := BoxMesh.new()
+	bm.size = size
+	mm.mesh = bm
+	mm.instance_count = xforms.size()
+	for i in xforms.size():
+		mm.set_instance_transform(i, xforms[i])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	mmi.material_override = mat(color, emissive, rough)
+	if not cast_shadow:
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mmi)
+	return mmi
+
+static func multi_cyl(parent: Node3D, radius: float, height: float, color: String, xforms: Array[Transform3D], rough: float = 0.4, segments: int = 10) -> MultiMeshInstance3D:
+	## Batch many identical cylinders into one draw call (milk cans, bollards, etc.).
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	var cm := CylinderMesh.new()
+	cm.bottom_radius = radius
+	cm.top_radius = radius
+	cm.height = height
+	cm.radial_segments = segments
+	cm.rings = 1
+	mm.mesh = cm
+	mm.instance_count = xforms.size()
+	for i in xforms.size():
+		mm.set_instance_transform(i, xforms[i])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	mmi.material_override = mat(color, false, rough)
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mmi)
+	return mmi

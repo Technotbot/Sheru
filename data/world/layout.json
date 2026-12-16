@@ -20,7 +20,8 @@
     {"id": "dadar_station", "type": "station", "rect": [912, -4638, 1038, -4512], "label": "Dadar Station", "color": "#b98f5c"},
     {"id": "lower_parel_towers", "type": "towers", "rect": [1212, -5538, 1488, -5262], "label": "Lower Parel offices", "color": "#7f97ad"},
     {"id": "mahim_dhaba_plot", "type": "plot", "rect": [462, -6938, 588, -6912], "label": "Sandu Ka Dhaba", "color": "#a07850"},
-    {"id": "chor_bazaar_lane", "type": "market", "rect": [1062, -2288, 1138, -2112], "label": "Chor Bazaar", "color": "#a56a3c"}
+    {"id": "chor_bazaar_lane", "type": "market", "rect": [1062, -2288, 1138, -2112], "label": "Chor Bazaar", "color": "#a56a3c"},
+    {"id": "bkc_glass_towers", "type": "glass_towers", "rect": [1812, -8238, 2088, -7962], "label": "BKC Corporate Towers", "color": "#3a6b8c"}
   ],
   "sea_link": {"from": [190, -6000], "to": [-420, -7700], "label": "Sea Link to Bandra (opens in a future update)"}
 }
