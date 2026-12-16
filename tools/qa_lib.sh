@@ -50,7 +50,7 @@ qa_wait_slot() {
     for entry in $QA_ACTIVE; do
       pid=${entry%%:*}
       sid=${entry#*:}
-      if [ -f "$QA_LOG_DIR/$sid.meta" ]; then
+      if [ -f "$QA_LOG_DIR/$sid.meta" ] || ! kill -0 "$pid" 2>/dev/null; then
         wait "$pid" 2>/dev/null || true
       else
         alive="$alive $entry"
@@ -70,6 +70,33 @@ qa_wait_slot() {
 qa_register() {
   QA_STEPS[${#QA_STEPS[@]}]="$1"
   QA_FILTERS[${#QA_FILTERS[@]}]=""
+}
+
+# Usage: qa_warmup
+# Runs serial Godot asset import before parallel jobs to prevent .godot/ races.
+qa_warmup() {
+  local sid="00_import"
+  local log="$QA_LOG_DIR/$sid.log"
+  local meta="$QA_LOG_DIR/$sid.meta"
+  local t0 t1 dt rc st
+
+  qa_register "$sid"
+  echo "=== [start] $sid"
+  t0=$(date +%s)
+  timeout 600 "$G" --headless --path . --import > "$log" 2>&1
+  rc=$?
+  t1=$(date +%s)
+  dt=$((t1 - t0))
+  if [ "$rc" -eq 0 ]; then
+    st="PASS"
+  else
+    st="FAIL"
+  fi
+  printf "%s\t%s\t%s\n" "$st" "$dt" "$rc" > "$meta"
+  if [ "$rc" -ne 0 ]; then
+    qa_report
+    exit 1
+  fi
 }
 
 _qa_set_filter() {

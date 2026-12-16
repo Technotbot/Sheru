@@ -11,6 +11,7 @@ cd "$(dirname "$0")/.." || exit 1
 # shellcheck source=tools/qa_lib.sh
 source "tools/qa_lib.sh"
 qa_init
+qa_warmup
 
 # Pre-register deterministic report display order.
 for s in \

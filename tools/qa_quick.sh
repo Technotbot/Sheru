@@ -10,6 +10,7 @@ cd "$(dirname "$0")/.." || exit 1
 # shellcheck source=tools/qa_lib.sh
 source "tools/qa_lib.sh"
 qa_init
+qa_warmup
 
 qa_enqueue "01_parse" \
   'bash tools/check_all.sh "$G"'
