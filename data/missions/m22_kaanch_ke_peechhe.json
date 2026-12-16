@@ -1,0 +1,347 @@
+{
+  "id": "M22",
+  "order": 22,
+  "chapter": 3,
+  "episode": 22,
+  "title": "Kaanch Ke Peechhe",
+  "requires": [
+    "M21"
+  ],
+  "start_anchor": "BKC_TOWER_PLAZA",
+  "question": "{meera} {fox_seth} ke saath kya kar rahi hai?",
+  "recap": "Sone Ki Boli mein {fox_seth} ne {sheru} ko hara diya — aur uske bagal mein {meera} baithi thi.",
+  "oneliner": "Har chamakti building ke neeche ek kachra dabba hota hai.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "BKC_TOWER_PLAZA"
+    }
+  ],
+  "rewards": {
+    "cash": 1800,
+    "contacts": [
+      "meera"
+    ],
+    "flags": [
+      "fox_launders_black_claw",
+      "bkc_heist_done"
+    ],
+    "standing": {
+      "gold_circle": -15,
+      "black_claw": -10
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 1.0
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "BKC_TOWER_PLAZA",
+          "face_anchor": "BKC_FOX_GATE"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "BKC_TOWER_PLAZA",
+          "offset": [
+            -2.0,
+            1.5
+          ],
+          "face": "BKC_FOX_GATE"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Raat ka ek baja hai. Office mein sirf guards hain.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Paanch crore kahan se aaye, aaj uski file padhni hai. Neeche ruk, main upar jaata hoon.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "BKC_TOWER_PLAZA"
+    },
+    {
+      "type": "objective",
+      "text": "BKC Tower ke service gate par jaakar security lock todo"
+    },
+    {
+      "type": "goto",
+      "anchor": "BKC_FOX_GATE",
+      "radius": 4.0,
+      "on_foot": true,
+      "alone": true
+    },
+    {
+      "type": "timing",
+      "rounds": 3,
+      "zone": 0.24,
+      "speed": 1.15,
+      "text": "Security Keycard Bypass!"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "fade": "out",
+          "fade_time": 0.4
+        },
+        {
+          "teleport": "player",
+          "anchor": "FOX_OFFICE_IN",
+          "face_anchor": "FOX_OFFICE_DESK"
+        },
+        {
+          "fade": "in",
+          "fade_time": 0.4
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "{fox_seth} ke desk par rakhi shell-company file check karo"
+    },
+    {
+      "type": "collect",
+      "anchors": [
+        "FOX_OFFICE_DESK",
+        "FOX_OFFICE_SOFA"
+      ],
+      "prompt": "E: File check karo",
+      "lines": {
+        "FOX_OFFICE_DESK": "Gold Circle accounts... saara paisa 'Black Claw Holdings' se aa raha hai!",
+        "FOX_OFFICE_SOFA": "Ek aur note... kisi ne pehle hi kuch pages nikaal liye hain!"
+      }
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "meera",
+          "anchor": "FOX_OFFICE_MEERA",
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "meera"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ],
+          "line": {
+            "speaker": "meera",
+            "text": "Alarm bajne mein dus second hain, {sheru}. Sone Ki Boli mein jo dikha, woh poora sach nahi tha.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "{meera}... tu yahan?",
+            "mood": "surprised"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "meera",
+            "side": -1
+          },
+          "line": {
+            "speaker": "meera",
+            "text": "Kagaz lekar bhaag. Galat aadmi pe bharosa mat karna.",
+            "mood": "sad",
+            "gesture": "point"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "meera"
+        },
+        {
+          "fade": "out",
+          "fade_time": 0.35
+        },
+        {
+          "teleport": "player",
+          "anchor": "BKC_FOX_GATE",
+          "face_anchor": "BKC_ESCAPE_ALLEY"
+        },
+        {
+          "teleport": "panther",
+          "anchor": "BKC_FOX_GATE",
+          "offset": [
+            2.2,
+            1.0
+          ],
+          "face": "player"
+        },
+        {
+          "fade": "in",
+          "fade_time": 0.4
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "BKC_FOX_GATE"
+    },
+    {
+      "type": "objective",
+      "text": "Gold Circle guards ko harao aur BKC alley se niklo"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_gold_circle_0",
+          "anchor": "BKC_TOWER_PLAZA",
+          "count": 2,
+          "health": 85,
+          "damage": 12
+        },
+        {
+          "cast": "gang_gold_circle_1",
+          "anchor": "BKC_ESCAPE_ALLEY",
+          "count": 2,
+          "health": 90,
+          "damage": 13
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "BKC_ESCAPE_ALLEY",
+      "radius": 6.0,
+      "on_foot": true,
+      "escort": [
+        "panther"
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "panther"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "{fox_seth} ka paisa {kala_don} ka hai. Ab sach seedha BKC mein aayega.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "panther"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "kala_st",
+          "cast": "kala_don",
+          "anchor": "BKC_HELIPAD_LANE"
+        },
+        {
+          "spawn": "bagha_st",
+          "cast": "bagha",
+          "anchor": "BKC_HELIPAD_LANE",
+          "offset": [
+            2.2,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "kala_st"
+          },
+          "line": {
+            "speaker": "kala_don",
+            "text": "Mere hisaab pe haath daala? Bulayo uss gully wale ko.",
+            "mood": "angry"
+          },
+          "do": [
+            {
+              "despawn": "kala_st"
+            },
+            {
+              "despawn": "bagha_st"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Agla Episode: Safed Suit Ka Daawa",
+    "{kala_don} aur {sheru} aamne-saamne",
+    "\"Tu us raat wahan tha na?\""
+  ]
+}

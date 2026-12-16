@@ -8,6 +8,9 @@
   ],
   "start_anchor": "DADAR_SHELTER",
   "oneliner": "Dosti mein haarna bhi jeetna hai.",
+  "episode": 4,
+  "question": "Sandu kisse darta hai?",
+  "recap": "Ammi ka kamra doob gaya. Asha Tai ne unhe ghar diya. Aur Ammi ab bhi Abba ka intezaar karti hain.",
   "rewards": {
     "cash": 150,
     "flags": [
@@ -23,6 +26,17 @@
     }
   },
   "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 8.5
+        },
+        {
+          "weather": "clear"
+        }
+      ]
+    },
     {
       "type": "say",
       "lines": [
@@ -105,6 +119,26 @@
           "do": [
             {
               "unseat": "player"
+            },
+            {
+              "teleport": "sandu",
+              "at_actor": "player",
+              "offset": [
+                2.2,
+                1.0
+              ]
+            },
+            {
+              "face": "sandu",
+              "target": "player"
+            },
+            {
+              "face": "player",
+              "target": "sandu"
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -7.0
             }
           ],
           "shot": {
@@ -122,7 +156,9 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Aa gaya mera sher! Van bhi zinda, saamaan bhi zinda!"
+            "text": "Aa gaya mera sher! Van bhi zinda, saamaan bhi zinda!",
+            "mood": "happy",
+            "gesture": "open_arms"
           }
         },
         {
@@ -132,7 +168,9 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Bhai, dil ka engine theek hai, bas wallet ka battery down hai."
+            "text": "Bhai, dil ka engine theek hai, bas wallet ka battery down hai.",
+            "mood": "sad",
+            "gesture": "palm_up"
           }
         },
         {
@@ -142,10 +180,42 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Dono ka ilaaj karte hain."
+            "text": "Dono ka ilaaj karte hain.",
+            "mood": "happy",
+            "gesture": "nod"
           }
         },
         {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Upar se supplier bolta hai, gareeb ka dhaba, gareeb ka rate. Daam dugna!",
+            "mood": "angry",
+            "gesture": "shake_head"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Rate ab hum tay karenge.",
+            "mood": "angry",
+            "gesture": "nod"
+          }
+        },
+        {
+          "do": [
+            {
+              "score_stop": 1.5
+            }
+          ],
           "shot": {
             "type": "medium",
             "a": "sandu",
@@ -153,7 +223,9 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Kal ki baarish ne pichhe malba phaila diya. Saaf kar, phir khana."
+            "text": "Kal ki baarish ne pichhe malba phaila diya. Saaf kar, phir khana.",
+            "mood": "neutral",
+            "gesture": "point"
           }
         }
       ]
@@ -174,10 +246,33 @@
       "beats": [
         {
           "do": [
-            {"teleport": "sandu", "at_actor": "player", "offset": [1.6, 0.4]},
-            {"face": "sandu", "target": "player"},
-            {"face": "player", "target": "sandu"}
+            {
+              "teleport": "sandu",
+              "at_actor": "player",
+              "offset": [
+                1.6,
+                0.4
+              ]
+            },
+            {
+              "face": "sandu",
+              "target": "player"
+            },
+            {
+              "face": "player",
+              "target": "sandu"
+            }
           ],
+          "shot": {
+            "type": "wide",
+            "a": "player",
+            "dist": 8,
+            "height": 2.4,
+            "yaw": 0.9
+          },
+          "time": 1.4
+        },
+        {
           "shot": {
             "type": "two_shot",
             "a": "player",
@@ -185,7 +280,9 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Wah! Ab asli test. Panja ladao! Jo jeeta, khaana free."
+            "text": "Wah! Ab asli test. Panja ladao! Jo jeeta, khaana free.",
+            "mood": "happy",
+            "gesture": "open_arms"
           }
         },
         {
@@ -195,7 +292,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Aur jo haara?"
+            "text": "Aur jo haara?",
+            "mood": "smug",
+            "gesture": "tilt"
           }
         },
         {
@@ -205,7 +304,9 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Woh bartan dhoyega. Dhaba ka rule hai."
+            "text": "Woh bartan dhoyega. Dhaba ka rule hai.",
+            "mood": "happy",
+            "gesture": "point"
           }
         }
       ]
@@ -229,15 +330,22 @@
             },
             {
               "shake": 0.3
+            },
+            {
+              "music_sting": "boss_win"
             }
           ],
           "shot": {
-            "type": "medium",
-            "a": "sandu"
+            "type": "wide",
+            "a": "sandu",
+            "dist": 7.5,
+            "height": 2.2,
+            "yaw": 1.0
           },
           "line": {
             "speaker": "sandu",
-            "text": "Aaah! Haar gaya! Kya taakat hai bhai!"
+            "text": "Aaah! Haar gaya! Kya taakat hai bhai!",
+            "mood": "surprised"
           }
         },
         {
@@ -245,6 +353,10 @@
             {
               "pose": "stand",
               "actor": "sandu"
+            },
+            {
+              "face": "sandu",
+              "target": "player"
             }
           ],
           "shot": {
@@ -253,7 +365,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Tu haara nahi. Tu haar gaya. Jaan-boojh ke."
+            "text": "Tu haara nahi, {sandu}. Tune mujhe jitaaya. Jaan-boojh ke.",
+            "mood": "happy",
+            "gesture": "nod"
           }
         },
         {
@@ -264,7 +378,9 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Bhai logon ka hisaab aisa hi hota hai."
+            "text": "Bhai logon ka hisaab aisa hi hota hai.",
+            "mood": "happy",
+            "gesture": "hand_heart"
           }
         },
         {
@@ -275,10 +391,104 @@
           },
           "line": {
             "speaker": "sandu",
-            "text": "Garage ka kona tera. Aaj se tu yahin sota hai. Aur haan, bartan main dhoonga."
+            "text": "Garage ka kona tera. Aaj se tu yahin soyega. Aur haan... bartan main dhoonga.",
+            "mood": "happy",
+            "gesture": "open_arms"
           }
         }
       ]
     }
-  ]
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 23.0
+        },
+        {
+          "spawn": "sandu_s",
+          "cast": "sandu",
+          "anchor": "MAHIM_DHABA",
+          "offset": [
+            -4,
+            3
+          ],
+          "pose": "phone_ear"
+        },
+        {
+          "hold": "phone",
+          "actor": "sandu_s"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "a": "sandu_s",
+            "dist": 10,
+            "height": 2.4,
+            "yaw": 3.0
+          },
+          "do": [
+            {
+              "face": "sandu_s",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -8.0
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Raat. Dhabe ke peeche. Sandu phone pe, awaaz dabaa ke.)"
+          },
+          "time": 3.0
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "sandu_s"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Haan bhai... paisa aa jayega. Bas ek hafta aur do.",
+            "via": "phone",
+            "mood": "sad"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "sandu_s",
+            "side": -1
+          },
+          "do": [
+            {
+              "flag": "clue_sandu_call"
+            },
+            {
+              "score_stop": 2.0
+            }
+          ],
+          "line": {
+            "speaker": "sandu",
+            "text": "Sheru ko kuch mat bolna. Please.",
+            "via": "phone",
+            "mood": "sad"
+          }
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Toota hua sheesha",
+    "\"Hafta ya haath?\"",
+    "Ek punch. Poori gali chup."
+  ],
+  "start_in_vehicle": true
 }

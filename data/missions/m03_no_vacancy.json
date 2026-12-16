@@ -3,44 +3,561 @@
   "order": 3,
   "chapter": 1,
   "title": "No Vacancy",
-  "requires": ["M02"],
+  "requires": [
+    "M02"
+  ],
   "start_anchor": "DADAR_STATION",
   "oneliner": "Chhat nahi mili. Chai mil gayi. Shuruaat hai.",
-  "rewards": {"cash": 60, "flags": ["met_asha", "shelter_dadar"], "safehouse": "dadar_shelter", "contacts": ["asha_tai"], "standing": {"neighbourhood": 10}},
+  "episode": 3,
+  "question": "Ammi ab bhi kiska intezaar karti hain?",
+  "recap": "Pehli savari. Pehli kamaai. Aur taxi ke peeche ek kaali gaadi, bina number plate ke.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    }
+  ],
+  "rewards": {
+    "cash": 60,
+    "flags": [
+      "met_asha",
+      "shelter_dadar"
+    ],
+    "safehouse": "dadar_shelter",
+    "contacts": [
+      "asha_tai"
+    ],
+    "standing": {
+      "neighbourhood": 10
+    }
+  },
   "steps": [
-    {"type": "cutscene", "beats": [
-      {"shot": {"type": "establishing", "anchor": "DADAR_STATION", "yaw": 0.8}, "do": [{"title": "Dadar", "sub": "Raat 11 baje"}], "time": 3.5},
-      {"do": [{"hide_title": true}], "shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Taxi wapas jayegi. Mujhe kahin toh sona hai."}},
-      {"shot": {"type": "medium", "a": "player"}, "line": {"speaker": "sheru", "text": "Teen kamre khaali hain. Teeno try karte hain."}}
-    ]},
-    {"type": "collect", "text": "Kiraye ka kamra dhoondo", "prompt": "E: Darwaza khatkhatao", "anchors": ["DADAR_ROOM_A", "DADAR_ROOM_B", "DADAR_ROOM_C"],
-     "lines": {
-      "DADAR_ROOM_A": {"speaker": "landlord", "text": "Kiraya ₹4,000. Advance ₹10,000. Hai? Nahi? Toh chal."},
-      "DADAR_ROOM_B": {"speaker": "landlord", "text": "₹47?! ₹47 mein toh chai bhi aadhi milti hai, beta."},
-      "DADAR_ROOM_C": {"speaker": "landlord", "text": "Bachelor? Bilkul nahi. Aur sher? Double nahi."}
-    }},
-    {"type": "cutscene", "beats": [
-      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Mumbai mein chhat sabse mehenga sapna hai."}},
-      {"shot": {"type": "wide", "anchor": "DADAR_MARKET_TRUCK", "dist": 16, "height": 5, "yaw": 2.0}, "do": [{"vehicle": "mandi_truck", "class": "truck", "anchor": "DADAR_MARKET_TRUCK", "offset": [0, 6.5], "yaw": 180, "color": "#2f6b3a"}], "line": {"speaker": "narrator", "text": "(Sabzi mandi mein ek truck abhi bhi khaali ho raha tha.)"}}
-    ]},
-    {"type": "goto", "anchor": "DADAR_MARKET_TRUCK", "radius": 5, "on_foot": true, "text": "Mandi mein kaam dhoondo"},
-    {"type": "act", "do": [{"spawn": "seth_mandi", "cast": "shopkeeper", "anchor": "DADAR_MARKET_TRUCK", "offset": [2, 2], "face": "player"}]},
-    {"type": "cutscene", "beats": [
-      {"shot": {"type": "two_shot", "a": "player", "b": "seth_mandi"}, "line": {"speaker": "shopkeeper", "text": "Haath khaali hai? Truck khaali kar. Har peti ₹15."}},
-      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Chaar peti. Gin lena."}}
-    ]},
-    {"type": "checkpoint", "retry_at": "DADAR_MARKET_TRUCK"},
-    {"type": "carry", "text": "Petiyan stall tak pahuchao (E se uthao/rakho)", "from": "DADAR_MARKET_TRUCK", "to": "DADAR_MARKET_STALL", "count": 4, "pay_each": 15},
-    {"type": "goto", "anchor": "DADAR_TEA_STALL", "radius": 4, "on_foot": true, "text": "Thak gaye. Asha Tai ki chai ki taparee pe jao"},
-    {"type": "act", "do": [{"spawn": "asha_tai", "anchor": "DADAR_TEA_STALL", "offset": [1.5, 0], "face": "player"}]},
-    {"type": "cutscene", "beats": [
-      {"shot": {"type": "two_shot", "a": "player", "b": "asha_tai"}, "line": {"speaker": "asha_tai", "text": "Itni raat ko? Chehra dekh ke lagta hai do din se kuch nahi khaya."}},
-      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Ek cutting, Tai. Paise..."}},
-      {"shot": {"type": "closeup", "a": "asha_tai"}, "line": {"speaker": "asha_tai", "text": "Chup. Pehle kha le. Mumbai kal bhi yahin rahegi."}},
-      {"shot": {"type": "medium", "a": "asha_tai"}, "line": {"speaker": "asha_tai", "text": "Woh bus stop ka shed dekh. Wahan so ja. Koi bhagaye toh Asha Tai ka naam lena."}},
-      {"shot": {"type": "closeup", "a": "player", "side": -1}, "line": {"speaker": "sheru", "text": "Udhaar yaad rakhunga, Tai."}},
-      {"shot": {"type": "closeup", "a": "asha_tai", "side": -1}, "line": {"speaker": "asha_tai", "text": "Udhaar nahi. Yeh chai hai, beta. Iska hisaab nahi hota."}}
-    ]},
-    {"type": "objective", "text": "Bus shelter ab tera save point hai (E se save)"}
-  ]
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "ammi",
+          "text": "Beta... kamre mein paani bhar gaya. Mera tin ka baksa tair raha hai.",
+          "via": "phone",
+          "mood": "sad"
+        },
+        {
+          "speaker": "sheru",
+          "text": "Ammi, chhat pe chali jao. Main aa raha hoon.",
+          "via": "phone"
+        },
+        {
+          "speaker": "ammi",
+          "text": "Tere Abba ko mat batana. Woh pareshaan ho jayenge.",
+          "via": "phone"
+        },
+        {
+          "speaker": "sheru",
+          "text": "...Nahi bataunga, Ammi.",
+          "via": "phone",
+          "mood": "sad"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "establishing",
+            "anchor": "DADAR_STATION",
+            "yaw": 0.8
+          },
+          "do": [
+            {
+              "hour": 23.0
+            },
+            {
+              "weather": "rain"
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -8.0
+            },
+            {
+              "title": "Dadar",
+              "sub": "Raat 11 baje"
+            }
+          ],
+          "time": 3.5
+        },
+        {
+          "do": [
+            {
+              "hide_title": true
+            }
+          ],
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Taxi wapas jayegi. Aur Ammi ko aaj raat chhat chahiye.",
+            "mood": "sad",
+            "gesture": "head_down"
+          }
+        },
+        {
+          "do": [
+            {
+              "score_stop": 1.5
+            }
+          ],
+          "shot": {
+            "type": "medium",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Teen kamre khaali hain. Teeno try karte hain.",
+            "mood": "neutral",
+            "gesture": "count"
+          }
+        }
+      ]
+    },
+    {
+      "type": "collect",
+      "text": "Kiraye ka kamra dhoondo",
+      "prompt": "E: Darwaza khatkhatao",
+      "anchors": [
+        "DADAR_ROOM_A",
+        "DADAR_ROOM_B",
+        "DADAR_ROOM_C"
+      ],
+      "lines": {
+        "DADAR_ROOM_A": {
+          "speaker": "landlord",
+          "text": "Kiraya ₹4,000. Advance ₹10,000. Hai? Nahi? Toh chal."
+        },
+        "DADAR_ROOM_B": {
+          "speaker": "landlord",
+          "text": "₹47?! ₹47 mein toh chai bhi aadhi milti hai, beta."
+        },
+        "DADAR_ROOM_C": {
+          "speaker": "landlord",
+          "text": "Bachelor? Na. Upar se sher? Bilkul na."
+        }
+      }
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "a": "player",
+            "dist": 9,
+            "height": 2.6,
+            "yaw": 1.0
+          },
+          "time": 1.6
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Mumbai mein chhat sabse mehenga sapna hai.",
+            "mood": "sad",
+            "gesture": "shake_head"
+          }
+        },
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "DADAR_MARKET_TRUCK",
+            "dist": 16,
+            "height": 5,
+            "yaw": 2.0
+          },
+          "do": [
+            {
+              "vehicle": "mandi_truck",
+              "class": "truck",
+              "anchor": "DADAR_MARKET_TRUCK",
+              "offset": [
+                0,
+                6.5
+              ],
+              "yaw": 180,
+              "color": "#2f6b3a"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Sabzi mandi mein ek truck abhi bhi khaali ho raha tha.)"
+          }
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "DADAR_MARKET_TRUCK",
+      "radius": 5,
+      "on_foot": true,
+      "text": "Mandi mein kaam dhoondo"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "seth_mandi",
+          "cast": "shopkeeper",
+          "anchor": "DADAR_MARKET_TRUCK",
+          "offset": [
+            2,
+            2
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "DADAR_MARKET_TRUCK",
+            "dist": 10,
+            "height": 3.0,
+            "yaw": 1.2
+          },
+          "do": [
+            {
+              "face": "seth_mandi",
+              "target": "player"
+            }
+          ],
+          "time": 1.4
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "seth_mandi"
+          },
+          "line": {
+            "speaker": "shopkeeper",
+            "text": "Haath khaali hai? Truck khaali kar. Har peti ₹15.",
+            "mood": "neutral",
+            "gesture": "beckon"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Chaar peti. Gin lena.",
+            "mood": "neutral",
+            "gesture": "nod"
+          }
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "DADAR_MARKET_TRUCK"
+    },
+    {
+      "type": "carry",
+      "text": "Petiyan stall tak pahuchao (E se uthao/rakho)",
+      "from": "DADAR_MARKET_TRUCK",
+      "to": "DADAR_MARKET_STALL",
+      "count": 4,
+      "pay_each": 15
+    },
+    {
+      "type": "goto",
+      "anchor": "DADAR_TEA_STALL",
+      "radius": 4,
+      "on_foot": true,
+      "text": "Thak gaye. Asha Tai ki chai ki taparee pe jao"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "asha_tai",
+          "anchor": "DADAR_TEA_STALL",
+          "offset": [
+            1.5,
+            0
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "DADAR_TEA_STALL",
+            "dist": 9,
+            "height": 2.6,
+            "yaw": 1.4
+          },
+          "do": [
+            {
+              "face": "asha_tai",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme",
+              "score_vol": -8.0
+            }
+          ],
+          "time": 1.6
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "asha_tai"
+          },
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Itni raat ko? Chehra dekh ke lagta hai do din se kuch nahi khaya.",
+            "mood": "sad",
+            "gesture": "tilt"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Ek cutting, Tai. Paise...",
+            "mood": "sad",
+            "gesture": "palm_up"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "asha_tai"
+          },
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Chup. Pehle kha le. Mumbai kal bhi yahin rahegi.",
+            "mood": "happy",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "asha_tai"
+          },
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Woh bus stop ka shed dekh. Wahan so ja. Koi bhagaye toh Asha Tai ka naam lena.",
+            "mood": "happy",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player",
+            "side": -1
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Udhaar yaad rakhunga, Tai.",
+            "mood": "sad",
+            "gesture": "nod"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "asha_tai",
+            "side": -1
+          },
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Udhaar nahi. Yeh chai hai, beta. Iska hisaab nahi hota.",
+            "mood": "happy",
+            "gesture": "hand_heart"
+          }
+        },
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "asha_tai",
+            "b": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Ek baat aur, Tai. Meri Ammi ka kamra paani mein doob gaya.",
+            "mood": "sad",
+            "gesture": "head_down"
+          }
+        },
+        {
+          "do": [
+            {
+              "score_stop": 2.0
+            }
+          ],
+          "shot": {
+            "type": "medium",
+            "a": "asha_tai",
+            "side": -1
+          },
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Toh usse mere ghar le aa. Ghar chhota hai, dil nahi.",
+            "mood": "happy",
+            "gesture": "hand_heart"
+          }
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Bus shelter ab tera save point hai (E se save)"
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 2.0
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "spawn": "ammi",
+          "anchor": "DADAR_TEA_STALL",
+          "offset": [
+            -2.5,
+            1.2
+          ],
+          "face": "player",
+          "pose": "sit"
+        },
+        {
+          "face": "player",
+          "target": "ammi"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "DADAR_TEA_STALL",
+            "dist": 9,
+            "height": 2.5,
+            "yaw": 2.2
+          },
+          "do": [
+            {
+              "score": "sheru_theme",
+              "score_vol": -9.0
+            },
+            {
+              "title": "Dadar",
+              "sub": "Raat 2 baje"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Asha Tai ki taparee ke peeche unka ghar. Raat ke do baje. Ammi abhi tak jaag rahi hain.)"
+          },
+          "time": 3.2
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "ammi"
+          },
+          "do": [
+            {
+              "hide_title": true
+            },
+            {
+              "flag": "clue_two_cups"
+            }
+          ],
+          "line": {
+            "speaker": "ammi",
+            "text": "Do cup rakhe hain. Ek tera... ek tere Abba ka.",
+            "mood": "sad",
+            "gesture": "palm_up"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Ammi...",
+            "mood": "sad",
+            "gesture": "hand_heart"
+          },
+          "time": 1.8
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "ammi",
+            "side": -1
+          },
+          "line": {
+            "speaker": "ammi",
+            "text": "Tere Abba aate hi honge. Unki chai thandi ho jayegi.",
+            "mood": "sad",
+            "gesture": "tilt"
+          }
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "ammi"
+          },
+          "do": [
+            {
+              "score_stop": 2.0
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Sheru kuch nahi kehta. Chai thandi hoti rehti hai.)"
+          },
+          "time": 3.0
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Ek gira hua ped. Ek toota dhaba.",
+    "\"Gareeb ka dhaba, gareeb ka rate.\"",
+    "Panja!"
+  ],
+  "start_in_vehicle": true
 }

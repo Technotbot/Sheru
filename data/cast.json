@@ -814,6 +814,19 @@
      "female": true,
      "height": 1.65,
      "model": "res://art/town_4/town_4.glb"
+    },
+    "ammi": {
+     "name": "Ammi",
+     "species": "lioness",
+     "body": "#e6dccb",
+     "eyes": "#b08a4a",
+     "clothes": "#7a3a46",
+     "pants": "#7a3a46",
+     "height": 1.6,
+     "build": 0.92,
+     "style": "saree",
+     "female": true,
+     "model": "res://art/ammi/ammi.glb"
     }
    }
   },

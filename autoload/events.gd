@@ -13,6 +13,7 @@ signal player_respawned(anchor_id: String)
 signal crime_committed(kind: String, position: Vector3, victim: Node)
 signal street_incident(kind: String, position: Vector3, source: Node)   # v0.6 street life: "crash", "fight"
 signal wanted_changed(stars: int)
+signal witness_reporting(active: bool)
 
 # Money and progression
 signal cash_changed(wallet: int, delta: int, reason: String)
@@ -44,3 +45,11 @@ signal ad_finished(placement: String, rewarded: bool)
 
 # Interaction: an NPC or prop tells the player it can be used
 signal interact_pressed()
+
+# Phone (v0.8)
+signal phone_toggled(is_open: bool)
+signal combat_hit(target: Node, dmg: float, attacker: Node)   # v0.9 tutorial: someone landed a hit
+signal phone_app_opened(app_id: String)
+signal chat_received(sender_id: String, message_id: String)
+signal photo_taken(path: String, clue_flag: String)
+signal reel_posted(kind: String, views: int)

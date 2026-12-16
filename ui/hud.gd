@@ -10,6 +10,7 @@ var world: Node
 var root: Control
 var cash_l: Label
 var stars_l: Label
+var report_l: Label
 var health_bar: ProgressBar
 var clock_l: Label
 var zone_l: Label
@@ -31,6 +32,7 @@ var big_l: Label
 var big_sub: Label
 var toast_box: VBoxContainer
 var minimap: Minimap
+var world_map: WorldMap
 var hud_items: Control
 var skip_btn: Button
 var banner: VBoxContainer
@@ -52,6 +54,14 @@ const SUB_SIZES := {"small": 24, "medium": 30, "large": 37, "xl": 46}
 var tadban_on := false   # mission-passed card on screen: the next mission waits for it
 var _letterbox_on := false
 var _cash_shown := 0.0
+var phone: PhoneUI
+var phone_btn: Button
+var tutorial: TutorialOverlay
+var boli_panel: PanelContainer
+var _boli_lot_l: Label
+var _boli_rival_l: Label
+var _boli_scale_l: Label
+var _boli_status_l: Label
 
 func setup(w: Node) -> void:
 	world = w
@@ -62,11 +72,23 @@ func setup(w: Node) -> void:
 	root.theme = UIKit.theme()
 	add_child(root)
 	_build()
+	var phone_layer := CanvasLayer.new()
+	phone_layer.name = "PhoneLayer"
+	phone_layer.layer = 25
+	add_child(phone_layer)
+	phone = PhoneUI.new()
+	phone_layer.add_child(phone)
+	phone.setup(w)
+	tutorial = TutorialOverlay.new()
+	hud_items.add_child(tutorial)
+	tutorial.setup(w)
 	Events.cash_changed.connect(func(_w, _d, _r): pass)
 	Events.wanted_changed.connect(_on_wanted)
+	Events.witness_reporting.connect(_on_witness_reporting)
 	Events.toast.connect(toast)
 	Events.prompt.connect(func(t): prompt_l.text = t)
 	_on_wanted(Wanted.stars)
+	_on_witness_reporting(Wanted.is_witness_calling())
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Settings.changed.connect(_apply_settings)
 	_apply_settings()
@@ -87,6 +109,9 @@ func _build() -> void:
 	stars_l = UIKit.label("", 30, UIKit.GOLD, 6)
 	stars_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	tr.add_child(stars_l)
+	report_l = UIKit.label("", 17, Color(1.0, 0.72, 0.35), 4)
+	report_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	tr.add_child(report_l)
 	health_bar = ProgressBar.new()
 	health_bar.custom_minimum_size = Vector2(220, 14)
 	health_bar.show_percentage = false
@@ -249,7 +274,7 @@ func _build() -> void:
 		touch.set_anchors_preset(Control.PRESET_FULL_RECT)
 		hud_items.add_child(touch)
 	# skip button (cutscenes)
-	skip_btn = UIKit.button("Skip ⏭", func(): world.cutscenes.request_skip())
+	skip_btn = UIKit.button(UIKit.t("hud.skip"), func(): world.cutscenes.request_skip())
 	UIKit.place(skip_btn, Control.PRESET_TOP_RIGHT, Vector2(-210, 20), Vector2(190, 56))
 	skip_btn.custom_minimum_size = Vector2(170, 56)
 	skip_btn.visible = false
@@ -259,6 +284,12 @@ func _build() -> void:
 	pause_btn.custom_minimum_size = Vector2(64, 56)
 	UIKit.place(pause_btn, Control.PRESET_TOP_LEFT, Vector2(20, 90), Vector2(-1, -1))
 	hud_items.add_child(pause_btn)
+	# phone button (v0.8)
+	phone_btn = UIKit.button("📱", toggle_phone)
+	phone_btn.custom_minimum_size = Vector2(72, 56)
+	phone_btn.focus_mode = Control.FOCUS_NONE
+	UIKit.place(phone_btn, Control.PRESET_TOP_LEFT, Vector2(94, 90), Vector2(-1, -1))
+	hud_items.add_child(phone_btn)
 	# fade on top of everything
 	fade_rect = ColorRect.new()
 	fade_rect.color = Color(0, 0, 0, 0)
@@ -294,6 +325,11 @@ func _process(delta: float) -> void:
 	var target := h * 0.11 if _letterbox_on else 0.0
 	bar_top.offset_bottom = lerpf(bar_top.offset_bottom, target, minf(1.0, 6.0 * delta))
 	bar_bot.offset_top = -bar_top.offset_bottom
+	if Wanted.stars > 0 and Wanted.searching:
+		var pulse := 0.35 + 0.65 * absf(sin(Time.get_ticks_msec() * 0.006))
+		stars_l.modulate.a = pulse
+	else:
+		stars_l.modulate.a = 1.0
 
 static func _fmt_inr(n: int) -> String:
 	## Indian digit grouping: 1,23,45,678
@@ -317,6 +353,10 @@ func _on_wanted(stars: int) -> void:
 		s += "★" if i < stars else ("☆" if stars > 0 else "")
 	stars_l.text = s
 
+func _on_witness_reporting(active: bool) -> void:
+	if report_l:
+		report_l.text = "📞 Kisi ne police ko phone kiya..." if active else ""
+
 # ------------------------------------------------------------ public API
 
 func set_hud_visible(v: bool) -> void:
@@ -324,6 +364,10 @@ func set_hud_visible(v: bool) -> void:
 	hud_items.visible = v
 	objective_l.visible = v and bool(Settings.get_value("hints", true))
 	toast_box.visible = v
+	if not v and phone and phone.is_open:
+		var in_cam: bool = phone.current_app != null and bool(phone.current_app.get("viewfinder_active"))
+		if not in_cam:
+			phone.close_phone()
 
 ## Display, subtitle and accessibility options from the Settings menu, live.
 func _apply_settings(_k: String = "", _v: Variant = null) -> void:
@@ -336,6 +380,7 @@ func _apply_settings(_k: String = "", _v: Variant = null) -> void:
 		sub_sb.bg_color.a = clampf(float(Settings.get_value("subtitle_bg", 0.55)), 0.0, 1.0)
 	_apply_contrast(root, bool(Settings.get_value("high_contrast", false)))
 	skip_line_btn.visible = bool(Settings.get_value("subtitle_skip", false))
+	skip_btn.text = UIKit.t("hud.skip")
 	_apply_colorblind(str(Settings.get_value("colorblind", "off")))
 
 ## High-contrast HUD: every label gets a thick solid outline (originals kept
@@ -379,7 +424,7 @@ func set_letterbox(on: bool) -> void:
 func show_skip(on: bool) -> void:
 	skip_btn.visible = on
 
-func show_subtitle(speaker_id: String, text: String, via: String = "", text_en: String = "") -> void:
+func show_subtitle(speaker_id: String, text: String, via: String = "", text_en: String = "", name_override: String = "") -> void:
 	match str(Settings.get_value("subtitles", "hinglish")):
 		"off":
 			text = ""
@@ -395,6 +440,8 @@ func show_subtitle(speaker_id: String, text: String, via: String = "", text_en: 
 		nm = Registry.char_name(speaker_id)
 		if speaker_id == "sheru" and GameState.has_flag("named_sheru_bhai"):
 			nm = str(Registry.character("sheru").get("title", nm))
+	if name_override != "":
+		nm = name_override
 	if via == "phone" and nm != "":
 		nm += "  ☎ phone pe"
 	sub_name.text = nm
@@ -494,7 +541,7 @@ func toast(t: String) -> void:
 		toast_box.get_child(0).queue_free()
 		break
 
-func mission_banner(t: String, chapter: String) -> void:
+func mission_banner(t: String, chapter: String, question: String = "") -> void:
 	# don't fight the opening cutscene's title card: show the banner after it
 	await get_tree().process_frame
 	while world.cutscenes.playing:
@@ -507,6 +554,11 @@ func mission_banner(t: String, chapter: String) -> void:
 	var b := UIKit.label(t, 52, UIKit.GOLD, 10)
 	b.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	banner.add_child(b)
+	if question != "":
+		# story v3 episode card: the question this episode plants
+		var q := UIKit.label(question, 26, Color(1, 0.92, 0.78), 6)
+		q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		banner.add_child(q)
 	banner.visible = true
 	banner.modulate.a = 0.0
 	var tw := create_tween()
@@ -517,7 +569,7 @@ func mission_banner(t: String, chapter: String) -> void:
 
 func sting(kind: String) -> void:
 	if kind == "chashma":
-		var c := UIKit.label("😎  CHASHMA ON", 64, UIKit.GOLD, 10)
+		var c := UIKit.label(UIKit.t("hud.chashma_on"), 64, UIKit.GOLD, 10)
 		UIKit.place(c, Control.PRESET_CENTER_TOP, Vector2(-400, 150), Vector2(800, 90))
 		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		root.add_child(c)
@@ -528,7 +580,7 @@ func sting(kind: String) -> void:
 		tc.tween_callback(c.queue_free)
 		return
 	if kind == "tadban":
-		var l := UIKit.label("TADBAN!", 120, UIKit.GOLD, 16)
+		var l := UIKit.label(UIKit.t("hud.tadban"), 120, UIKit.GOLD, 16)
 		UIKit.place(l, Control.PRESET_CENTER, Vector2(-500, -90), Vector2(1000, 160))
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.pivot_offset = Vector2(500, 80)
@@ -540,6 +592,189 @@ func sting(kind: String) -> void:
 		tw.tween_property(l, "modulate:a", 0.0, 0.5)
 		tw.tween_callback(l.queue_free)
 
+# ---------------------------------------------------------------- story v3 episode engine
+
+func _episode_layer() -> CanvasLayer:
+	var cl := CanvasLayer.new()
+	cl.layer = 55
+	add_child(cl)
+	var bg := ColorRect.new()
+	bg.color = Color(0, 0, 0, 0.0)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_STOP
+	bg.name = "Bg"
+	cl.add_child(bg)
+	return cl
+
+func recap(text: String) -> void:
+	## "Pichhle episode mein..." : one card before the cold open; tap skips.
+	var cl := _episode_layer()
+	var bg := cl.get_node("Bg") as ColorRect
+	var v := VBoxContainer.new()
+	UIKit.place(v, Control.PRESET_CENTER, Vector2(-580, -140), Vector2(1160, 280))
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 16)
+	cl.add_child(v)
+	var h := UIKit.label(UIKit.t("hud.recap_head"), 30, UIKit.GOLD, 6)
+	h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(h)
+	var t := UIKit.label(text, 32, UIKit.CREAM, 6)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(t)
+	v.modulate.a = 0.0
+	var skip := [false]
+	bg.gui_input.connect(func(e: InputEvent):
+		if (e is InputEventMouseButton and e.pressed) or (e is InputEventScreenTouch and e.pressed):
+			skip[0] = true)
+	var tw := create_tween()
+	tw.tween_property(bg, "color:a", 0.82, 0.4)
+	tw.parallel().tween_property(v, "modulate:a", 1.0, 0.6)
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 4200 and not skip[0]:
+		await get_tree().process_frame
+	var tw2 := create_tween()
+	tw2.tween_property(cl.get_node("Bg"), "color:a", 0.0, 0.4)
+	tw2.parallel().tween_property(v, "modulate:a", 0.0, 0.4)
+	await tw2.finished
+	cl.queue_free()
+
+func next_episode(flashes: Array, next_id: String, auto: bool = false) -> void:
+	## "Agle episode mein..." : three 1-second flashes of the next episode,
+	## then its card with "Agla episode" (sets the GPS to it) and "Baad mein".
+	## After 8 seconds the GPS is set anyway, so the story keeps pulling.
+	var cl := _episode_layer()
+	var bg := cl.get_node("Bg") as ColorRect
+	var tw := create_tween()
+	tw.tween_property(bg, "color:a", 0.9, 0.35)
+	await tw.finished
+	var head := UIKit.label(UIKit.t("hud.next_ep_head"), 40, UIKit.GOLD, 8)
+	UIKit.place(head, Control.PRESET_CENTER_TOP, Vector2(-600, 90), Vector2(1200, 60))
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cl.add_child(head)
+	var fl := UIKit.label("", 46, Color.WHITE, 10)
+	UIKit.place(fl, Control.PRESET_CENTER, Vector2(-600, -80), Vector2(1200, 160))
+	fl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	fl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cl.add_child(fl)
+	for f in flashes:
+		fl.text = Registry.format_text(str(f))
+		fl.modulate.a = 1.0
+		flash(0.35)
+		Audio.play("slowmo", null, -8.0, 1.6)
+		var tf := create_tween()
+		tf.tween_interval(0.85)
+		tf.tween_property(fl, "modulate:a", 0.0, 0.2)
+		await tf.finished
+	fl.queue_free()
+	var m: Dictionary = Registry.mission(next_id) if next_id != "" else {}
+	if m.is_empty():
+		head.text = "KAHANI JAARI HAI..."
+		await get_tree().create_timer(1.6).timeout
+		cl.queue_free()
+		return
+	var v := VBoxContainer.new()
+	UIKit.place(v, Control.PRESET_CENTER, Vector2(-520, -150), Vector2(1040, 340))
+	v.theme = UIKit.theme()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 14)
+	cl.add_child(v)
+	var ep := UIKit.label((UIKit.t("hud.ep_num") % int(m.get("episode", 0))) if m.has("episode") else UIKit.t("hud.next_ep_fallback"), 26, UIKit.CREAM, 6)
+	ep.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(ep)
+	var ti := UIKit.label(Registry.format_text(str(m.get("title", ""))), 60, UIKit.GOLD, 10)
+	ti.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(ti)
+	if str(m.get("question", "")) != "":
+		var q := UIKit.label(Registry.format_text(str(m["question"])), 28, Color(1, 0.92, 0.78), 6)
+		q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(q)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 24)
+	v.add_child(row)
+	var done := [false, false]   # [closed, set gps]
+	var b1 := UIKit.button(UIKit.t("hud.next_ep_play"), func(): done[0] = true; done[1] = true)
+	var b2 := UIKit.button(UIKit.t("hud.next_ep_later"), func(): done[0] = true)
+	b1.custom_minimum_size = Vector2(320, 84)
+	b2.custom_minimum_size = Vector2(240, 84)
+	row.add_child(b1)
+	row.add_child(b2)
+	var cnt := UIKit.label("", 22, Color(0.8, 0.8, 0.75), 4)
+	cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(cnt)
+	var t0 := Time.get_ticks_msec()
+	var limit := 1500 if auto else 8000
+	while not done[0]:
+		var left := limit - (Time.get_ticks_msec() - t0)
+		if left <= 0:
+			done[0] = true
+			done[1] = true
+			break
+		cnt.text = "GPS %d second mein lag jayega" % int(ceil(left / 1000.0))
+		await get_tree().process_frame
+	if done[1]:
+		var an := str(m.get("start_anchor", ""))
+		if an != "" and Registry.has_anchor(an) and minimap:
+			var ap := Registry.anchor_pos(an)
+			if world.player.global_position.distance_to(ap) < 40.0:
+				toast("Agla episode yahin se: " + Registry.format_text(str(m.get("title", ""))))
+			else:
+				minimap.set_waypoint(ap)
+				toast("GPS laga: " + Registry.format_text(str(m.get("title", ""))))
+	var tw2 := create_tween()
+	tw2.tween_property(bg, "color:a", 0.0, 0.35)
+	tw2.parallel().tween_property(v, "modulate:a", 0.0, 0.3)
+	tw2.parallel().tween_property(head, "modulate:a", 0.0, 0.3)
+	await tw2.finished
+	cl.queue_free()
+
+func polaroid(caption: String, tint: Color = Color(1, 1, 1)) -> void:
+	## A freeze-frame of what the camera sees right now, pinned like a photo
+	## (black-car stingers: someone is photographing Sheru).
+	for old in get_tree().get_nodes_in_group("polaroid"):
+		old.queue_free()
+	var was := visible
+	visible = false
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	visible = was
+	var cl := CanvasLayer.new()
+	cl.layer = 54
+	cl.add_to_group("polaroid")
+	get_parent().add_child(cl)
+	var frame := ColorRect.new()
+	frame.color = Color(0.95, 0.94, 0.9)
+	var w := 520.0
+	var h := w * img.get_height() / maxf(img.get_width(), 1.0)
+	UIKit.place(frame, Control.PRESET_CENTER, Vector2(-w * 0.5 - 18, -h * 0.5 - 40), Vector2(w + 36, h + 110))
+	frame.pivot_offset = Vector2(w * 0.5 + 18, h * 0.5 + 55)
+	frame.rotation = deg_to_rad(randf_range(-6.0, 6.0))
+	cl.add_child(frame)
+	var tr := TextureRect.new()
+	tr.texture = ImageTexture.create_from_image(img)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	tr.position = Vector2(18, 18)
+	tr.size = Vector2(w, h)
+	tr.modulate = tint
+	frame.add_child(tr)
+	var cap := UIKit.label(caption, 26, Color(0.12, 0.1, 0.1), 0)
+	cap.position = Vector2(18, h + 30)
+	cap.size = Vector2(w, 50)
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	frame.add_child(cap)
+	frame.scale = Vector2(1.4, 1.4)
+	flash(0.8)
+	Audio.play("camera_click", null, -2.0)
+	var tw := create_tween()
+	tw.tween_property(frame, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(2.6)
+	tw.tween_property(frame, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(cl.queue_free)
+
 func tadban(mission_title: String, reward: int, oneliner: String) -> void:
 	## The mission-passed screen: chant sting, comic money counter, one-liner card.
 	tadban_on = true
@@ -548,10 +783,10 @@ func tadban(mission_title: String, reward: int, oneliner: String) -> void:
 	panel.alignment = BoxContainer.ALIGNMENT_CENTER
 	panel.add_theme_constant_override("separation", 10)
 	root.add_child(panel)
-	var head := UIKit.label("TADBAN!", 128, UIKit.GOLD, 16)
+	var head := UIKit.label(UIKit.t("hud.tadban"), 128, UIKit.GOLD, 16)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	panel.add_child(head)
-	var mt := UIKit.label(mission_title + " — PASSED", 34, UIKit.CREAM, 8)
+	var mt := UIKit.label(mission_title + UIKit.t("hud.passed_suffix"), 34, UIKit.CREAM, 8)
 	mt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	panel.add_child(mt)
 	var money := UIKit.label("", 44, Color(0.55, 1, 0.55), 10)
@@ -566,7 +801,7 @@ func tadban(mission_title: String, reward: int, oneliner: String) -> void:
 	tw.tween_property(panel, "modulate:a", 1.0, 0.3)
 	var seq := ["₹1 lakh...", "₹1 crore...", "₹1 arab...", "Billion trillion ghop ghop...", "...nahi yaar. ₹%s" % _fmt_inr(reward)]
 	if reward <= 0:
-		seq = ["Izzat +1"]
+		seq = [UIKit.t("hud.respect_plus")]
 	for s in seq:
 		tw.tween_callback(func(): money.text = s)
 		tw.tween_interval(0.45)
@@ -586,7 +821,7 @@ func show_fail(reason: String, on_retry: Callable, on_quit: Callable) -> void:
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_theme_constant_override("separation", 14)
 	panel.add_child(v)
-	var t := UIKit.label("MISSION FAIL", 54, Color(1, 0.35, 0.3), 10)
+	var t := UIKit.label(UIKit.t("hud.mission_fail"), 54, Color(1, 0.35, 0.3), 10)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
 	var r := UIKit.label(reason, 26)
@@ -597,10 +832,10 @@ func show_fail(reason: String, on_retry: Callable, on_quit: Callable) -> void:
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_theme_constant_override("separation", 20)
 	v.add_child(h)
-	h.add_child(UIKit.button("Phir se (Retry)", func():
+	h.add_child(UIKit.button(UIKit.t("hud.retry"), func():
 		panel.queue_free()
 		on_retry.call()))
-	h.add_child(UIKit.button("Chhodo (Leave)", func():
+	h.add_child(UIKit.button(UIKit.t("hud.leave"), func():
 		panel.queue_free()
 		on_quit.call()))
 
@@ -635,6 +870,58 @@ func choose(prompt: String, options: Array) -> int:
 		choice_made.disconnect(cb)
 	choice_box.visible = false
 	return result
+
+func _ensure_boli_panel() -> void:
+	if boli_panel != null and is_instance_valid(boli_panel):
+		return
+	boli_panel = PanelContainer.new()
+	UIKit.place(boli_panel, Control.PRESET_CENTER_TOP, Vector2(-460, 14), Vector2(920, 128))
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.08, 0.06, 0.05, 0.9)
+	sb.border_color = UIKit.GOLD
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(12)
+	sb.content_margin_left = 18
+	sb.content_margin_right = 18
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	boli_panel.add_theme_stylebox_override("panel", sb)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 4)
+	boli_panel.add_child(col)
+	var top := HBoxContainer.new()
+	col.add_child(top)
+	_boli_lot_l = UIKit.label("🔨 SONE KI BOLI", 20, UIKit.GOLD, 4)
+	_boli_lot_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_boli_lot_l)
+	_boli_rival_l = UIKit.label("", 17, Color(0.95, 0.78, 0.58), 3)
+	top.add_child(_boli_rival_l)
+	_boli_scale_l = UIKit.label("", 15, UIKit.CREAM, 3)
+	_boli_scale_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(_boli_scale_l)
+	_boli_status_l = UIKit.label("", 17, Color(0.62, 1.0, 0.72), 3)
+	col.add_child(_boli_status_l)
+	root.add_child(boli_panel)
+
+func show_boli_panel(lot_title: String, rival_id: String, scale_idx: int, hype: int, status_note: String) -> void:
+	_ensure_boli_panel()
+	boli_panel.visible = true
+	_boli_lot_l.text = "🔨 " + lot_title
+	var rname: String = Registry.char_name(rival_id)
+	var rstyle: String = BoliEngine.bidder_label(rival_id)
+	_boli_rival_l.text = "%s (%s) · Room Hype %d%%" % [rname, rstyle, hype]
+	var rungs: Array[String] = []
+	for i in BoliEngine.SCALES.size():
+		var s: String = BoliEngine.SCALES[i]
+		if i == BoliEngine.SCALES.size() - 1:
+			s = "GHOP GHOP"
+		rungs.append(("[%s]" % s.to_upper()) if i == scale_idx else s)
+	_boli_scale_l.text = "Scale: " + "  ›  ".join(rungs)
+	_boli_status_l.text = status_note if status_note != "" else BoliEngine.scale_text(scale_idx)
+
+func hide_boli_panel() -> void:
+	if boli_panel != null and is_instance_valid(boli_panel):
+		boli_panel.visible = false
 
 func show_meter(t: String, v: float) -> void:
 	meter_l.visible = true
@@ -678,16 +965,38 @@ func hide_timing() -> void:
 	if touch:
 		touch.show_tap(false)
 
+## Full-screen GTA-style city map (ui/world_map.gd, v0.7).
 func toggle_full_map() -> void:
-	minimap.full_map = not minimap.full_map
-	minimap.visible = minimap.full_map or bool(Settings.get_value("minimap", true))
-	if minimap.full_map:
-		var vs := get_viewport().get_visible_rect().size
-		var side := minf(vs.x, vs.y) * 0.86
-		UIKit.place(minimap, Control.PRESET_CENTER, Vector2(-side * 0.5, -side * 0.5), Vector2(side, side))
+	if world_map == null:
+		world_map = WorldMap.new()
+		world_map.world = world
+		world_map.minimap = minimap
+		# its own layer, above cutscene bars and touch controls
+		var ml := CanvasLayer.new()
+		ml.name = "MapLayer"
+		ml.layer = 60
+		ml.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(ml)
+		ml.add_child(world_map)
+	if world_map.visible:
+		world_map.close()
 	else:
-		UIKit.place(minimap, Control.PRESET_BOTTOM_LEFT, Vector2(20, -250), Vector2(230, 230))
-	minimap.queue_redraw()
+		world_map.open()
+
+## v0.8 in-game smartphone toggle & unread badge.
+func toggle_phone() -> void:
+	if phone == null:
+		return
+	if world and world.get("cutscenes") and world.cutscenes.playing and not phone.is_open:
+		return
+	phone.toggle()
+
+func is_phone_open() -> bool:
+	return phone != null and phone.is_open
+
+func set_phone_unread(n: int) -> void:
+	if phone_btn:
+		phone_btn.text = ("📱 %d" % n) if n > 0 else "📱"
 
 func tap() -> void:
 	_tap = true
@@ -703,9 +1012,9 @@ func job_done(pay: int, on_double: Callable) -> void:
 	root.add_child(box)
 	var v := VBoxContainer.new()
 	box.add_child(v)
-	v.add_child(UIKit.label("Kaam poora! +₹%s" % _fmt_inr(pay), 28, Color(0.55, 1, 0.55)))
+	v.add_child(UIKit.label(UIKit.t("hud.job_done") % _fmt_inr(pay), 28, Color(0.55, 1, 0.55)))
 	if AdService.can_show_rewarded():
-		v.add_child(UIKit.button("Ad dekho, double karo", func():
+		v.add_child(UIKit.button(UIKit.t("hud.double_ad"), func():
 			box.queue_free()
 			on_double.call()))
 	var bid := box.get_instance_id()

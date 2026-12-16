@@ -54,15 +54,31 @@ PROFILES = {
     "chota_sheru": {"mix": {"hf_alpha": 1.0}, "speed": 1.04, "pitch": 1.25, "fx": []},
     "goon":        {"mix": {"hm_psi": 0.8, "am_eric": 0.2}, "speed": 1.05, "pitch": 0.93, "fx": []},
     "stranded":    {"mix": {"hm_omega": 0.5, "hm_psi": 0.5}, "speed": 1.02, "pitch": 1.0, "fx": []},
+    # minor speakers (v0.7): the passer-by voices from street_barks_gen.py
+    "passenger":   {"mix": {"hm_psi": 0.6, "am_michael": 0.4}, "speed": 1.05, "pitch": 1.0, "fx": []},
+    "customer":    {"mix": {"hm_omega": 0.7, "am_adam": 0.3}, "speed": 1.0, "pitch": 0.94, "fx": ["warm"]},
+    "town_5":      {"mix": {"hf_alpha": 0.7, "af_bella": 0.3}, "speed": 1.05, "pitch": 1.03, "fx": []},
+    "town_9":      {"mix": {"hf_beta": 0.8, "af_nicole": 0.2}, "speed": 1.0, "pitch": 0.98, "fx": []},
+    # story v3 (v0.7): Ammi, the man in the back seat, Abba on cassette
+    "ammi":        {"mix": {"hf_beta": 0.7, "hf_alpha": 0.3}, "speed": 0.86, "pitch": 0.87, "fx": ["room", "warm"]},
+    "back_seat":   {"mix": {"hm_omega": 0.6, "bm_lewis": 0.4}, "speed": 0.84, "pitch": 0.84, "fx": ["velvet"]},
+    "abba_tape":   {"mix": {"hm_omega": 0.75, "bm_george": 0.25}, "speed": 0.9, "pitch": 0.93, "fx": ["warm", "tape"]},
+    # Chapter 2 (v0.7): minor speakers
+    "town_1":      {"mix": {"hm_psi": 1.0}, "speed": 1.1, "pitch": 1.2, "fx": ["bright"]},
+    "town_2":      {"mix": {"hm_psi": 0.7, "am_puck": 0.3}, "speed": 1.12, "pitch": 1.02, "fx": ["bright", "hall"]},
+    "town_7":      {"mix": {"hm_psi": 0.7, "bm_fable": 0.3}, "speed": 0.98, "pitch": 1.04, "fx": ["nasal"]},
+    "town_8":      {"mix": {"hm_omega": 0.7, "am_eric": 0.3}, "speed": 1.08, "pitch": 0.92, "fx": []},
+    "rich_guest":  {"mix": {"hm_omega": 0.6, "bm_daniel": 0.4}, "speed": 0.98, "pitch": 0.9, "fx": []},
     "_default":    {"mix": {"hm_omega": 0.5, "hm_psi": 0.5}, "speed": 1.0, "pitch": 1.0, "fx": []},
 }
 
-MOOD = {  # small acting nudges on top of the locked voice
-    "angry": {"speed": 1.07, "pitch": 1.0},
-    "sad": {"speed": 0.9, "pitch": 0.98},
-    "happy": {"speed": 1.04, "pitch": 1.01},
-    "surprised": {"speed": 1.05, "pitch": 1.03},
-    "smug": {"speed": 0.97, "pitch": 1.0},
+MOOD = {  # acting on top of the locked voice (v0.9: stronger, Hiri found Ch1 flat)
+    "angry": {"speed": 1.1, "pitch": 0.99, "gain": 1.2, "af": "equalizer=f=2500:t=q:w=1:g=3"},
+    "sad": {"speed": 0.86, "pitch": 0.97, "gain": 0.85, "af": "equalizer=f=3500:t=q:w=1.5:g=-3"},
+    "happy": {"speed": 1.07, "pitch": 1.03, "af": "equalizer=f=3000:t=q:w=1.2:g=1.5"},
+    "surprised": {"speed": 1.08, "pitch": 1.05, "gain": 1.1},
+    "smug": {"speed": 0.94, "pitch": 0.99},
+    "calm": {"speed": 0.95, "pitch": 1.0, "gain": 0.92},
 }
 
 FX = {
@@ -75,6 +91,7 @@ FX = {
     "mask": "lowpass=f=2800,highpass=f=120,chorus=0.6:0.8:40:0.3:0.25:2",
     "room": "aecho=0.8:0.6:28|47:0.14|0.09",
     "hall": "aecho=0.8:0.7:60|110|170:0.22|0.14|0.08",
+    "tape": "highpass=f=260,lowpass=f=4200,acrusher=bits=13:mix=0.06",
     "memory": "aecho=0.8:0.7:80|160:0.25|0.15,lowpass=f=6000",
 }
 
@@ -122,19 +139,41 @@ def prep(text):
     return chunks or [t]
 
 
+EXCLAIM_SPEED = 1.05   # an exclamation is said a touch quicker...
+EXCLAIM_GAIN = 1.35    # ...and louder, so "!" lines sound shouted, not read out
+BEAT_S = {"!": 0.2, "?": 0.2, "\u0964": 0.14}  # breath between sentences inside a chunk
+
+
+def sentences(chunk):
+    """Split a chunk into sentences at ! ? or danda followed by more words, so each one
+    gets its own intonation and a breath before the next (v0.9 naturalness pass)."""
+    chunk = re.sub(r"\?!|!\?", "?!", re.sub(r"!{2,}", "!", chunk))
+    parts = re.findall(r"[^!?\u0964]+(?:\?!|[!?\u0964]*)", chunk)
+    return [p.strip() for p in parts if re.search(r"\w", p)] or [chunk]
+
+
 def render(k, text, prof, mood):
     m = MOOD.get(mood, {"speed": 1.0, "pitch": 1.0})
     style = voice_vector(k, prof["mix"])
     parts, sr = [], 24000
+    base = float(prof["speed"]) * m["speed"]
     for i, chunk in enumerate(prep(text)):
-        w, sr = k.create(chunk, voice=style, speed=float(prof["speed"]) * m["speed"], lang="hi")
         if i:
             parts.append(np.zeros(int(sr * PAUSE_S), np.float32))
-        parts.append(np.asarray(w, np.float32))
+        for j, sent in enumerate(sentences(chunk)):
+            loud = sent.endswith("!")
+            if sent.endswith("?!"):
+                sent = sent[:-1]   # say it as a question, but shouted
+            w, sr = k.create(sent, voice=style, speed=base * (EXCLAIM_SPEED if loud else 1.0), lang="hi")
+            w = np.asarray(w, np.float32) * (EXCLAIM_GAIN if loud else 1.0) * m.get("gain", 1.0)
+            if j:
+                parts.append(np.zeros(int(sr * BEAT_S.get(prev[-1:], 0.12)), np.float32))
+            parts.append(w)
+            prev = sent
     wav = np.concatenate(parts)
     pitch = float(prof["pitch"]) * m["pitch"]
     chain = [f"rubberband=pitch={pitch:.3f}"] if abs(pitch - 1.0) > 0.005 else []
-    chain += ["highpass=f=70"] + [FX[f] for f in prof.get("fx", [])]
+    chain += ["highpass=f=70"] + [FX[f] for f in prof.get("fx", [])] + ([m["af"]] if m.get("af") else [])
     chain += ["acompressor=threshold=-20dB:ratio=3:attack=5:release=90", "loudnorm=I=-18:TP=-2:LRA=9"]
     with tempfile.TemporaryDirectory() as td:
         a, b = os.path.join(td, "a.wav"), os.path.join(td, "b.wav")

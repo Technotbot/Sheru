@@ -1,0 +1,388 @@
+{
+  "id": "M14",
+  "order": 14,
+  "chapter": 2,
+  "title": "Black Panther",
+  "requires": [
+    "M13"
+  ],
+  "start_anchor": "RING_LOWER_PAREL",
+  "oneliner": "Kuch ladaiyan haath se nahi, aankh se jeeti jaati hain.",
+  "episode": 14,
+  "question": "Panther us raat kahan tha?",
+  "recap": "Sheru ne Raja ke aadmi ki jaan bachayi. Aur kaali gaadi se Kaala Panther utra: \"Kala Don ne bheja hai.\"",
+  "rewards": {
+    "cash": 1000,
+    "contacts": [
+      "panther"
+    ],
+    "flags": [
+      "panther_joined"
+    ],
+    "standing": {
+      "black_claw": -5
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 23.5
+        },
+        {
+          "spawn": "panther",
+          "anchor": "RING_LOWER_PAREL",
+          "offset": [
+            0,
+            -5
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "ring_host",
+          "cast": "town_2",
+          "anchor": "RING_LOWER_PAREL",
+          "offset": [
+            5,
+            0
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "bettor_a",
+          "cast": "town_8",
+          "anchor": "RING_LOWER_PAREL",
+          "offset": [
+            -6,
+            3
+          ],
+          "face": "player",
+          "pose": "cheer"
+        },
+        {
+          "spawn": "bettor_b",
+          "cast": "town_10",
+          "anchor": "RING_LOWER_PAREL",
+          "offset": [
+            6,
+            4
+          ],
+          "face": "player",
+          "pose": "cheer"
+        },
+        {
+          "pose": "phone_video",
+          "actor": "bettor_b"
+        },
+        {
+          "hold": "phone",
+          "actor": "bettor_b"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "RING_LOWER_PAREL",
+            "dist": 12,
+            "height": 4,
+            "yaw": 0.5
+          },
+          "do": [
+            {
+              "sfx": "crowd_cheer"
+            },
+            {
+              "score": "fight"
+            },
+            {
+              "face": "ring_host",
+              "target": "player"
+            },
+            {
+              "face": "bettor_a",
+              "target": "player"
+            },
+            {
+              "face": "panther",
+              "target": "player"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Lower Parel. Band godown ke peeche. Ek ring, aur sau log.)"
+          },
+          "time": 2.8
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "ring_host"
+          },
+          "line": {
+            "speaker": "town_2",
+            "text": "Aaj ki fight! Kala Don ka Panther, ek taraf. Aur doosri taraf... ek taxi-wale ka beta!",
+            "name": "Ring wala",
+            "mood": "happy",
+            "gesture": "open_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "bettor_a"
+          },
+          "line": {
+            "speaker": "town_8",
+            "text": "Dus pe ek! Panther pe!",
+            "name": "Shartbaaz",
+            "mood": "happy",
+            "gesture": "open_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Haar maan le, sher. Kisi ko pata nahi chalega.",
+            "mood": "smug",
+            "gesture": "cross_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Mujhe pata chalega.",
+            "gesture": "lean_in",
+            "mood": "angry"
+          },
+          "do": [
+            {
+              "score_stop": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "panther"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "RING_LOWER_PAREL"
+    },
+    {
+      "type": "brawl",
+      "text": "Panther ko haraao (bacho, sahi waqt pe maaro)",
+      "music": "fight",
+      "enemies": [
+        {
+          "cast": "panther",
+          "anchor": "RING_LOWER_PAREL",
+          "count": 1,
+          "health": 220,
+          "damage": 9
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "panther",
+          "anchor": "RING_LOWER_PAREL",
+          "offset": [
+            0,
+            -2
+          ],
+          "pose": "knocked"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "slowmo": 0.5
+            },
+            {
+              "sfx": "crowd_gasp"
+            },
+            {
+              "music_sting": "boss_win"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Ek punch. Bas ek. Godown chup.)"
+          },
+          "time": 2.2
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "player"
+          },
+          "do": [
+            {
+              "slowmo": 1.0
+            },
+            {
+              "pose": "stand",
+              "actor": "panther"
+            },
+            {
+              "face": "panther",
+              "target": "player"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Sheru ki jeb se ek purani photo girti hai. Taxi 47.)"
+          },
+          "time": 2.6
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Yeh... yeh gaadi. Yeh number...",
+            "mood": "surprised",
+            "gesture": "shake_head"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Mere Abba ki taxi. Jaante ho?",
+            "gesture": "lean_in",
+            "mood": "angry"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther",
+            "side": -1
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "...Nahi. Bas... ek purani raat yaad aa gayi.",
+            "mood": "sad",
+            "gesture": "head_down"
+          }
+        }
+      ]
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "panther",
+          "text": "Kala Don ko bol dunga, main haara. Aaj se main tere saath hoon, Sheru.",
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "panther_s",
+          "cast": "panther",
+          "anchor": "RING_LOWER_PAREL",
+          "on_footpath": true,
+          "along": 40
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "a": "panther_s",
+            "dist": 8,
+            "height": 2.0,
+            "yaw": 2.8
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Akela Panther. Godown ke bahar. Haath kaanp rahe hain.)"
+          },
+          "time": 2.6,
+          "do": [
+            {
+              "face": "panther_s",
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther_s"
+          },
+          "do": [
+            {
+              "flag": "clue_panther_photo"
+            },
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ],
+          "line": {
+            "speaker": "panther",
+            "text": "Us raat ki baat mat chhed, Sheru... kuch sach abhi tujhe tod denge.",
+            "mood": "sad",
+            "gesture": "head_down"
+          }
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Subah. Garage ghera hua.",
+    "\"Tera Abba bhi aise hi bhaga tha.\"",
+    "Pehli baar: \"Sheru Bhai!\""
+  ]
+}

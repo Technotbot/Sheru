@@ -12,6 +12,7 @@ var world: Node
 var sets := {}         # sid -> {root, entry, exit_pos, keeper, door_pos}
 var inside := ""
 var _greet_t := 0.0
+var _paying := false
 const BASE := Vector3(1500, 400, -5650)
 
 func setup(w: Node) -> void:
@@ -274,6 +275,7 @@ func enter(sid: String) -> void:
 	_greet_t = 5.0
 
 func leave() -> void:
+	_paying = false
 	if inside == "":
 		return
 	var info: Dictionary = sets[inside]
@@ -332,11 +334,45 @@ func _story_line(sid: String) -> void:
 			return
 
 func _buy(sid: String, item_id: String, p: Node) -> void:
+	if _paying:
+		return
 	var item: Dictionary = Registry.items.get(item_id, {})
 	var price := int(item.get("price", 20))
-	if not Economy.spend(price, "shop:" + item_id):
+	var item_name := str(item.get("name", item_id))
+	var store_name := str(Registry.shops_data.get("stores", {}).get(sid, {}).get("name", sid))
+	if not Economy.can_afford(price):
+		Economy.spend(price, "shop:" + item_id)
 		_say(sid, "broke")
 		return
+	var mode := 0
+	if world and world.hud and world.hud.has_method("choose"):
+		_paying = true
+		mode = await world.hud.choose("%s — ₹%d\nCash ya Scan?" % [item_name, price], ["💵 Cash do", "📱 PaisaPay Scan"])
+		_paying = false
+		if inside != sid or not is_instance_valid(p):
+			return
+	if mode == 1 and has_node("/root/Pay"):
+		_paying = true
+		var pay_node := get_node("/root/Pay")
+		pay_node.call("open_qr_modal", store_name, item_name, price, func():
+			_paying = false
+			if not is_instance_valid(p):
+				return
+			if not bool(pay_node.call("pay_scan", price, store_name, "shop:" + item_id)):
+				_say(sid, "broke")
+				return
+			_complete_buy(sid, item_id, item, p), func():
+			_paying = false)
+		return
+	var paid: bool = bool(get_node("/root/Pay").call("pay_cash", price, store_name, "shop:" + item_id)) if has_node("/root/Pay") else Economy.spend(price, "shop:" + item_id)
+	if not paid:
+		_say(sid, "broke")
+		return
+	if not has_node("/root/Pay"):
+		Audio.play("cash", null, -4.0)
+	_complete_buy(sid, item_id, item, p)
+
+func _complete_buy(sid: String, item_id: String, item: Dictionary, p: Node) -> void:
 	if item.has("heal"):
 		p.heal(float(item["heal"]))
 		Events.toast.emit("%s  +%d health" % [str(item.get("name", item_id)), int(item["heal"])])
@@ -351,7 +387,6 @@ func _buy(sid: String, item_id: String, p: Node) -> void:
 		world.hud.set_followers(nb)
 		Events.toast.emit("%s — naya look! +%d followers" % [str(item.get("name", item_id)), int(item["followers"])])
 		Music.sting("sheru_slowmo", -4.0)     # aura moment: the new look
-	Audio.play("cash", null, -4.0)
 	_say(sid, "buy")
 
 # ------------------------------------------------------------ the mall

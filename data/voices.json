@@ -542,6 +542,74 @@
    "pitch": 1.0,
    "rate": 0.0,
    "brief": "Stage directions only; not voiced."
+  },
+  "ammi": {
+   "timbre": "female",
+   "pitch": 0.86,
+   "rate": 7.5,
+   "brief": "Sheru's mother, late 50s, Dadar chawl. Soft, slow, loving; drifts mid-sentence because her memory is going. Still sets a cup of chai for Abba every evening.",
+   "signature": [
+    "Calls him 'beta', sometimes by Abba's name without noticing"
+   ],
+   "never": [
+    "Shrill",
+    "Comic"
+   ],
+   "sample": "Tere Abba aate hi honge. Unki chai thandi ho jayegi.",
+   "tts": {
+    "model": "Kokoro-82M v1.0 (Apache-2.0)",
+    "mix": {
+     "hf_beta": 0.7,
+     "hf_alpha": 0.3
+    },
+    "speed": 0.86,
+    "pitch": 0.87,
+    "fx": [
+     "room",
+     "warm"
+    ]
+   }
+  },
+  "back_seat": {
+   "timbre": "deep",
+   "pitch": 0.84,
+   "rate": 7.0,
+   "brief": "The unseen man in the back seat of Meera's car (M01 stinger). Never shown. Slow, velvet, cold; praises like he owns you.",
+   "never": [
+    "Loud"
+   ],
+   "sample": "Good girl.",
+   "tts": {
+    "model": "Kokoro-82M v1.0 (Apache-2.0)",
+    "mix": {
+     "hm_omega": 0.6,
+     "bm_lewis": 0.4
+    },
+    "speed": 0.84,
+    "pitch": 0.84,
+    "fx": [
+     "velvet"
+    ]
+   }
+  },
+  "abba_tape": {
+   "timbre": "deep",
+   "pitch": 0.93,
+   "rate": 7.0,
+   "brief": "Abba as heard on his own cassettes from taxi 47: same voice as Abba, through a cheap tape recorder (thin, a little wobble).",
+   "tts": {
+    "model": "Kokoro-82M v1.0 (Apache-2.0)",
+    "mix": {
+     "hm_omega": 0.75,
+     "bm_george": 0.25
+    },
+    "speed": 0.9,
+    "pitch": 0.93,
+    "fx": [
+     "warm",
+     "tape"
+    ]
+   }
   }
  }
 }

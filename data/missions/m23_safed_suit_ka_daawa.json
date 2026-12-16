@@ -1,0 +1,345 @@
+{
+  "id": "M23",
+  "order": 23,
+  "chapter": 3,
+  "episode": 23,
+  "title": "Safed Suit Ka Daawa",
+  "requires": [
+    "M22"
+  ],
+  "start_anchor": "BKC_TOWER_PLAZA",
+  "question": "{kala_don} aur {panther} ke beech kaunsa raaz hai?",
+  "recap": "BKC mein pata chala {fox_seth} {kala_don} ka paisa saaf karta hai. Ab Black Claw khud chal kar aaya hai.",
+  "oneliner": "Suit kapde ka hota hai, Don. Sher aankh se pehchana jaata hai.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "BKC_TOWER_PLAZA"
+    }
+  ],
+  "rewards": {
+    "cash": 2500,
+    "contacts": [
+      "kala_don"
+    ],
+    "flags": [
+      "met_kala_don",
+      "clue_panther_that_night",
+      "clue_sultan_call"
+    ],
+    "standing": {
+      "black_claw": -20
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 23.8
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "BKC_TOWER_PLAZA",
+          "face_anchor": "BKC_HELIPAD_LANE"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "BKC_TOWER_PLAZA",
+          "offset": [
+            2.2,
+            1.2
+          ],
+          "face": "BKC_HELIPAD_LANE"
+        },
+        {
+          "follow": "panther"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "BKC_TOWER_PLAZA"
+    },
+    {
+      "type": "objective",
+      "text": "{panther} ke saath North BKC courtyard mein {kala_don} se milne chalo"
+    },
+    {
+      "type": "goto",
+      "anchor": "BKC_HELIPAD_LANE",
+      "radius": 6.0,
+      "on_foot": true,
+      "escort": [
+        "panther"
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "idle": "panther"
+        },
+        {
+          "spawn": "kala_don",
+          "anchor": "BKC_HELIPAD_LANE",
+          "offset": [
+            0.0,
+            -9.0
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "bagha",
+          "anchor": "BKC_HELIPAD_LANE",
+          "offset": [
+            3.2,
+            -8.2
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "BKC_HELIPAD_LANE",
+            "dist": 13,
+            "height": 2.6,
+            "yaw": 0.4
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Aadhi raat. BKC ka khula maidan. {kala_don} apni gaadi se utarta hai — aur uska phone bajta hai.)"
+          },
+          "time": 2.8
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "kala_don"
+          },
+          "do": [
+            {
+              "pose": "phone_ear",
+              "actor": "kala_don"
+            },
+            {
+              "hold": "phone",
+              "actor": "kala_don"
+            }
+          ],
+          "line": {
+            "speaker": "kala_don",
+            "text": "Jee... {sultan} bhai. Haan, ladka saamne hai. Aapke bina kuch nahi hoga.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "kala_don",
+            "side": -1
+          },
+          "do": [
+            {
+              "pose": "stand",
+              "actor": "kala_don"
+            }
+          ],
+          "line": {
+            "speaker": "kala_don",
+            "text": "Safed suit pehenne se sher nahi banta.",
+            "mood": "smug",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Aur kaale coat mein chhupne se sach nahi chhupta.",
+            "mood": "calm",
+            "gesture": "lean_in"
+          }
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "kala_don",
+            "b": "panther"
+          },
+          "do": [
+            {
+              "slowmo": 0.6
+            },
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ],
+          "line": {
+            "speaker": "kala_don",
+            "text": "Zabaan tez hai. Par apne guard se pooch... aur tu, {panther}... tu us raat wahan tha na?",
+            "mood": "angry"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther"
+          },
+          "do": [
+            {
+              "slowmo": 1.0
+            }
+          ],
+          "line": {
+            "speaker": "panther",
+            "text": "...",
+            "mood": "sad",
+            "gesture": "head_down"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "bagha"
+          },
+          "line": {
+            "speaker": "bagha",
+            "text": "Ladkon, dekho toh sahi iski garmi kitni der tikti hai!",
+            "mood": "angry",
+            "gesture": "beckon"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "kala_don"
+        },
+        {
+          "despawn": "bagha"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "BKC_HELIPAD_LANE"
+    },
+    {
+      "type": "objective",
+      "text": "Black Claw ke guards ko harao!"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_black_claw_0",
+          "anchor": "BKC_HELIPAD_LANE",
+          "count": 2,
+          "health": 95,
+          "damage": 14
+        },
+        {
+          "cast": "gang_black_claw_1",
+          "anchor": "BKC_HELIPAD_LANE",
+          "count": 2,
+          "health": 100,
+          "damage": 15
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "panther"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "{kala_don} kis raat ki baat kar raha tha, {panther}?",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Waqt aane par. Abhi bhaag — {fox_seth} ne tera garage ghera hoga.",
+            "mood": "sad"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "panther"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "gajju_s",
+          "cast": "gajju",
+          "anchor": "MARINE_DRIVE_TAXI_STAND"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "gajju_s"
+          },
+          "line": {
+            "speaker": "gajju",
+            "text": "Ab bachche ko sach batana hi padega... uss raat Taxi 47 ke saath kya hua tha.",
+            "mood": "sad"
+          },
+          "do": [
+            {
+              "despawn": "gajju_s"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Chapter 3 Finale: Sheher Ka Naya Hisaab",
+    "Dharavi se BKC tak aar-paar ki jung",
+    "\"Ab poora sheher hisaab dega\""
+  ]
+}

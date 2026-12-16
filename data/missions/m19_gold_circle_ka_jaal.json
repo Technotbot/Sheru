@@ -1,0 +1,317 @@
+{
+  "id": "M19",
+  "order": 19,
+  "chapter": 3,
+  "episode": 19,
+  "title": "Gold Circle Ka Jaal",
+  "requires": [
+    "M18"
+  ],
+  "start_anchor": "RAJA_SPOT",
+  "question": "{fox_seth} ka asli paisa kahan se aata hai?",
+  "recap": "{bhainsa} ne Mazgaon rasta roka, {sheru} ne tod diya. Ab {fox_seth} ke kaale hisaab ki baari.",
+  "oneliner": "Suit sasta ho ya mehnga, hisaab ek hi tarazu pe tulta hai.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "RAJA_SPOT"
+    }
+  ],
+  "rewards": {
+    "cash": 1600,
+    "flags": [
+      "fox_manifest_clue",
+      "skb_invite"
+    ],
+    "standing": {
+      "gold_circle": -10
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 16.0
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "RAJA_SPOT",
+          "face_anchor": "MATUNGA_GULLY"
+        },
+        {
+          "spawn": "raja",
+          "anchor": "RAJA_SPOT",
+          "offset": [
+            2.2,
+            0.5
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "pursuit_bike",
+          "class": "bike",
+          "color": "#222428",
+          "anchor": "RAJA_SPOT",
+          "offset": [
+            -4.5,
+            2.0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "raja"
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Akela sher shikaar karta hai, {sheru}. Par sheher ke khiladi kaagaz pe khelte hain.",
+            "mood": "calm",
+            "gesture": "lean_in"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "raja"
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "BKC se har shaam ek bina logo ki safed van Mazgaon docks jaati hai. Usmein {fox_seth} ka asli ledger hota hai.",
+            "mood": "calm",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Toh aaj uss van ka meter check karte hain.",
+            "mood": "smug"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "raja"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "RAJA_SPOT"
+    },
+    {
+      "type": "objective",
+      "text": "Bike uthao aur BKC boulevard par nazar rakho"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "pursuit_bike"
+    },
+    {
+      "type": "goto",
+      "anchor": "BKC_CONVOY_START",
+      "radius": 18.0,
+      "in_vehicle": "pursuit_bike"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "vehicle": "fox_van",
+          "class": "van",
+          "color": "#d8d4c8",
+          "anchor": "BKC_CONVOY_START",
+          "offset": [
+            12.0,
+            6.0
+          ]
+        },
+        {
+          "spawn": "fox_driver",
+          "cast": "gang_gold_circle_0",
+          "anchor": "BKC_CONVOY_START",
+          "offset": [
+            12.0,
+            6.0
+          ]
+        },
+        {
+          "seat": "fox_driver",
+          "in": "fox_van"
+        },
+        {
+          "drive": "fox_driver",
+          "to": "MAZG_CARGO_GATE",
+          "speed": 22.0
+        }
+      ]
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "raja",
+          "via": "phone",
+          "text": "Wahi safed van nikli hai! Doori mat badhne dena, Mazgaon dock tak peecha kar."
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Gold Circle ki safed van ka peecha karo"
+    },
+    {
+      "type": "chase",
+      "target": "fox_van",
+      "anchor": "MAZG_CARGO_GATE",
+      "lose_distance": 180.0
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "fox_driver",
+          "from": "fox_van"
+        },
+        {
+          "despawn": "fox_driver"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "MAZG_CARGO_GATE"
+    },
+    {
+      "type": "objective",
+      "text": "Mazgaon dock gate par van ke guards ko harao"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_gold_circle_0",
+          "anchor": "MAZG_CARGO_GATE",
+          "count": 2,
+          "health": 80,
+          "damage": 12
+        },
+        {
+          "cast": "bodyguard_b",
+          "anchor": "MAZG_CARGO_GATE",
+          "count": 1,
+          "health": 100,
+          "damage": 14
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Dock yard crate se {fox_seth} ka consignment manifest uthao"
+    },
+    {
+      "type": "collect",
+      "anchors": [
+        "MAZG_CARGO_GATE"
+      ],
+      "prompt": "E: Manifest file padho",
+      "lines": {
+        "MAZG_CARGO_GATE": "Sone Ki Boli — VIP Lot 18: Dharavi aur Mahim ke godown ki neelami!"
+      }
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "Hamari gully ki zameen... Boli Hall mein bechne ki taiyaari hai. Aur naam sirf VIP list mein.",
+            "mood": "angry",
+            "gesture": "lean_in"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "fox_van"
+        },
+        {
+          "despawn": "pursuit_bike"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "raja_s",
+          "cast": "raja",
+          "anchor": "RAJA_SPOT"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "medium",
+            "a": "raja_s"
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Paper mein sirf seth ka naam hai, par asli taaqat kisi aur ki hai... {bhainsa} chup nahi baithega.",
+            "mood": "sad"
+          },
+          "do": [
+            {
+              "despawn": "raja_s"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Agla Episode: {bhainsa} Ki Toli",
+    "Iron Horns ka sabse bada hamla",
+    "\"Awaaz se bhaainsa darta hoga\""
+  ]
+}

@@ -324,16 +324,16 @@ for sx, lst in ((-1, parts_l), (1, parts_r)):
     # bulges, a thumb, and short dark claws at the tips
     els = [
         ("ELLIPSOID", (x, 0.025, 0.865), 0.11, (0.6, 0.42, 0.75), 1.6),      # palm
-        ("ELLIPSOID", (x, 0.022, 0.93), 0.095, (0.62, 0.56, 0.7), 1.6),      # wrist
+        ("ELLIPSOID", (x, 0.022, 0.93), 0.095, (0.66, 0.6, 0.7), 1.6),       # wrist
         ("ELLIPSOID", (x, 0.02, 0.99), 0.085, (0.7, 0.66, 0.9), 1.6),        # forearm stub (inside the cuff)
     ]
     tips = []
-    for k, (dx, ln) in enumerate(((-0.03, 0.95), (-0.01, 1.0), (0.01, 0.98), (0.029, 0.88))):
+    for k, (dx, ln) in enumerate(((-0.037, 0.92), (-0.0125, 1.0), (0.0125, 0.97), (0.036, 0.84))):
         fx = x + dx * sx
         fy = 0.03 + (0.006 if k in (1, 2) else 0.0)
-        els.append(("ELLIPSOID", (fx, fy, 0.8), 0.04, (0.62, 0.7, 1.05), 2.0))              # knuckle
-        els.append(("ELLIPSOID", (fx, fy + 0.004, 0.8 - 0.05 * ln), 0.034, (0.6, 0.66, 1.2), 2.0))   # middle
-        els.append(("ELLIPSOID", (fx, fy + 0.008, 0.8 - 0.093 * ln), 0.028, (0.62, 0.66, 1.0), 2.0))  # tip pad
+        els.append(("ELLIPSOID", (fx, fy, 0.8), 0.034, (0.6, 0.7, 1.05), 2.6))              # knuckle
+        els.append(("ELLIPSOID", (fx, fy + 0.004, 0.8 - 0.05 * ln), 0.027, (0.6, 0.66, 1.25), 3.0))  # middle
+        els.append(("ELLIPSOID", (fx, fy + 0.008, 0.8 - 0.093 * ln), 0.023, (0.64, 0.7, 1.0), 3.0))  # tip pad
         tips.append(Vector((fx, fy + 0.012, 0.8 - 0.116 * ln)))
     els.append(("ELLIPSOID", (x - 0.045 * sx, 0.06, 0.85), 0.04, (0.75, 0.8, 1.0), 2.0))    # thumb base
     els.append(("ELLIPSOID", (x - 0.052 * sx, 0.078, 0.81), 0.032, (0.7, 0.75, 1.0), 2.0))  # thumb tip
@@ -358,10 +358,13 @@ for sx, lst in ((-1, parts_l), (1, parts_r)):
         if sx > 0:
             lst.append(torus("Kada", (x, 0.02, 0.925), 0.068, 0.009, M["steel"], (0, 0, 0), 18, 5))
         continue
-    bpy.ops.mesh.primitive_cylinder_add(vertices=18, radius=0.07, depth=0.05, location=(x, 0.02, 0.985))
+    # tapered cuff with a rolled edge (a flat-cut cylinder read as a tin can)
+    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.058, radius2=0.064, depth=0.05, location=(x, 0.02, 0.985))
     cuff = bpy.context.active_object
     cuff.name = "Cuff"
     cuff.scale = (0.95, 0.88, 1.0)
+    lst.append(torus("CuffEdge", (x, 0.02, 0.961), 0.0555, 0.0045, M["shirt"], (0, 0, 0), 24, 6))
+    lst[-1].scale = (0.95, 0.88, 1.0)
     for p in cuff.data.polygons:
         p.use_smooth = len(p.vertices) == 4
     set_mat(cuff, M["shirt"])
@@ -401,10 +404,11 @@ shoes_r = shoe(1)
 import os
 TEX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(OUT))), "..", "art", "tex")
 TEX = os.path.normpath(TEX) if os.path.isdir(os.path.normpath(TEX)) else os.path.join(os.getcwd(), "art", "tex")
-M["fur"] = mat("Fur", "#e2d7c5", 0.0, 0.88)
+M["fur"] = mat("Fur", "#ddd0bb", 0.0, 0.9)
 M["furlight"] = mat("FurLight", "#ebe4d8", 0.0, 0.9)
-M["furshade"] = mat("FurShade", "#d8ccb8", 0.0, 0.9)
-M["nose"] = mat("Nose", "#5a4240", 0.0, 0.38)
+M["furshade"] = mat("FurShade", "#c7b79e", 0.0, 0.92)
+M["nose"] = mat("Nose", "#7a5250", 0.0, 0.34)
+M["noserim"] = mat("NoseRim", "#4a3434", 0.0, 0.4)
 M["lip"] = mat("Lip", "#2a2220", 0.0, 0.45)
 M["mouth"] = mat("Mouth", "#2a1012", 0.0, 0.4)
 M["tongue"] = mat("Tongue", "#7a3a3c", 0.0, 0.35)
@@ -435,11 +439,11 @@ head = metaball("Head", [
     ("ELLIPSOID", (0, -0.04, 2.06), 0.175, (1.0, 1.1, 0.85), 1.6),     # cranium, flat-topped
     ("ELLIPSOID", (0, 0.07, 2.085), 0.12, (1.25, 0.7, 0.45), 1.4),     # brow shelf
     ("ELLIPSOID", (0, 0.04, 1.99), 0.15, (1.0, 0.75, 0.72), 1.5),      # broad cheekbones
-    ("ELLIPSOID", (0, 0.15, 1.965), 0.1, (0.92, 1.35, 0.85), 1.6),     # long muzzle
+    ("ELLIPSOID", (0, 0.15, 1.965), 0.105, (1.05, 1.35, 0.85), 1.6),    # long, broad muzzle
     ("ELLIPSOID", (0, 0.14, 2.035), 0.06, (0.9, 2.1, 0.6), 1.5),       # nose bridge (Roman profile)
-    ("ELLIPSOID", (0, 0.228, 1.982), 0.042, (1.3, 0.7, 0.7), 1.6),     # nose base
-    ("ELLIPSOID", (0, 0.205, 1.935), 0.06, (1.35, 0.85, 0.7), 1.6),    # whisker pads (split by the philtrum)
-    ("ELLIPSOID", (0, 0.135, 1.885), 0.05, (1.1, 1.3, 0.65), 1.3),     # chin
+    ("ELLIPSOID", (0, 0.224, 1.984), 0.045, (1.45, 0.6, 0.62), 1.6),    # nose base (broad, flat lion nose)
+    ("ELLIPSOID", (0, 0.2, 1.935), 0.068, (1.55, 0.9, 0.72), 1.6),     # whisker pads (broad, square lion muzzle)
+    ("ELLIPSOID", (0, 0.14, 1.88), 0.056, (1.25, 1.3, 0.7), 1.3),      # chin (heavier)
     ("ELLIPSOID", (0, 0.06, 1.9), 0.11, (1.0, 1.0, 0.6), 1.4),         # jaw
     ("ELLIPSOID", (0, -0.03, 1.8), 0.11, (1.05, 1.0, 1.5), 1.5),       # neck
     ("BALL", (-0.068, 0.155, 2.062), 0.026, None, 2.0, True),          # eye sockets
@@ -522,9 +526,9 @@ dec = head.modifiers.new("dec", "DECIMATE")
 dec.ratio = 0.3
 apply_mods(head)
 head.data.materials.clear()
-for k in ("fur", "furlight", "furshade", "nose", "lip"):
+for k in ("fur", "furlight", "furshade", "nose", "lip", "noserim"):
     head.data.materials.append(M[k])
-FI = {"fur": 0, "furlight": 1, "furshade": 2, "nose": 3, "lip": 4}
+FI = {"fur": 0, "furlight": 1, "furshade": 2, "nose": 3, "lip": 4, "noserim": 5}
 bm = bmesh.new()
 bm.from_mesh(head.data)
 edge_pts = [v.co.copy() for v in bm.verts if v.is_boundary]
@@ -532,17 +536,22 @@ for f in bm.faces:
     f.smooth = True
     c = f.calc_center_median()
     # T-shaped nose leather: wide pad at the tip narrowing up the bridge
-    nose = c.y > 0.215 and c.z > 1.958 and c.z < 2.003 and abs(c.x) < 0.04 - max(0.0, c.z - 1.985) * 1.1
+    nose = c.y > 0.21 and c.z > 1.955 and c.z < 2.008 and abs(c.x) < 0.05 - max(0.0, c.z - 1.986) * 1.5
+    noserim = c.y > 0.2 and 1.95 < c.z < 2.012 and abs(c.x) < 0.056 - max(0.0, c.z - 1.986) * 1.5 and not nose
     lipd = min([(c - p).length for p in edge_pts] or [1]) < 0.009
     lipline = abs(c.z - (1.93 - abs(c.x) * 0.3)) < 0.004 and c.y > 0.17
     if nose:
         f.material_index = FI["nose"]
+    elif noserim:
+        f.material_index = FI["noserim"]
     elif lipd or lipline:
         f.material_index = FI["lip"]
     elif c.y > 0.15 and c.z < 1.97:
         f.material_index = FI["furlight"]          # whiter muzzle and chin
     elif c.y > 0.12 and 2.035 < c.z < 2.1 and 0.035 < abs(c.x) < 0.11:
         f.material_index = FI["furshade"]          # soft shading round the eyes
+    elif c.y > 0.16 and 1.985 < c.z < 2.04 and 0.03 < abs(c.x) < 0.06:
+        f.material_index = FI["furshade"]          # lion "tear lines" down the sides of the nose
     else:
         f.material_index = FI["fur"]
 bm.to_mesh(head.data)
@@ -686,10 +695,10 @@ for i in range(260):
 for i in range(140):
     a = random.uniform(-2.3, 2.3)
     p = Vector((math.sin(a) * 0.135, 0.07, 2.0 + math.cos(a) * 0.105))
-    root = hsurf(p.x, p.z, -0.02) if abs(p.x) < 0.12 else p
-    out = Vector((math.sin(a), -0.3, math.cos(a))).normalized()
-    flow = (out + Vector((0, -0.6, -0.2))).normalized()
-    card(root, flow, random.uniform(0.06, 0.11), random.uniform(0.035, 0.05), 0, Vector((math.sin(a), 0.6, math.cos(a))).normalized(), random.uniform(-0.3, 0.3), 0.3)
+    root = hsurf(p.x, p.z, -0.022) if abs(p.x) < 0.12 else p + Vector((0, -0.03, 0))
+    out = Vector((math.sin(a), -0.5, math.cos(a))).normalized()
+    flow = (out + Vector((0, -0.8, -0.2))).normalized()
+    card(root, flow, random.uniform(0.045, 0.075), random.uniform(0.028, 0.04), 0, Vector((math.sin(a), 0.6, math.cos(a))).normalized(), random.uniform(-0.2, 0.2), 0.25)
 cme = bpy.data.meshes.new("ManeCards")
 cbm.to_mesh(cme)
 cbm.free()

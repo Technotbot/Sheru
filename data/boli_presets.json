@@ -1,0 +1,116 @@
+{
+  "_note": "Boli v2 auction presets (Sone Ki Boli). M21 lives in m21_pehli_boli.json; m43_fox_transport prepares the Chapter 6 climax auction escalating all the way through Indian number words to 'Billion Trillion Ghop Ghop Dollar'.",
+  "presets": {
+    "m43_fox_transport": {
+      "mode": "v2",
+      "lot_title": "Lot 47 — Fox Seth Transport & BKC Port Share",
+      "starting_bid": "₹50 Lakh",
+      "outcome": "win",
+      "bidders": ["fox_seth", "kala_don"],
+      "rounds": [
+        {
+          "rival": "fox_seth",
+          "rival_line": "Welcome back, darling! Is baar opening hai Pachas lakh. Can you keep up?",
+          "rival_personality": "posh_shark",
+          "prompt": "Pehli boli lagao:",
+          "options": [
+            "Ek crore.",
+            "Do crore. Cash saamne hai.",
+            "[BLUFF] Paanch crore — abhi start bhi nahi kiya."
+          ],
+          "bluff_indices": [2],
+          "reactions": [
+            {"speaker": "boli_master", "text": "Ek crore! {sheru} maidan mein!"},
+            {"speaker": "fox_seth", "text": "Do crore? Cute warmup."},
+            {"speaker": "fox_seth", "text": "Paanch crore?! Balance dikhana padega is baar, darling."}
+          ]
+        },
+        {
+          "rival": "kala_don",
+          "rival_line": "Samay kharab mat karo. Pachaas crore.",
+          "rival_personality": "ice_cold",
+          "prompt": "{kala_don} ka counter:",
+          "options": [
+            "Ek arab.",
+            "Ek arab aur poori Black Claw ki parchi.",
+            "[BLUFF] Das arab. Calculator nikaal lo."
+          ],
+          "bluff_indices": [2],
+          "reactions": [
+            {"speaker": "crowd", "text": "EK ARAB! Hall mein sannata!"},
+            {"speaker": "kala_don", "text": "Zabaan sambhaal ke, ladke."},
+            {"speaker": "boli_master", "text": "DAS ARAB! Yeh ladka rukne wala nahi!"}
+          ]
+        },
+        {
+          "rival": "fox_seth",
+          "rival_line": "Impressive... Chalo, Ek kharab! Ab dekhte hain kaun saath hai.",
+          "rival_personality": "posh_shark",
+          "prompt": "Kharab se aage badho:",
+          "options": [
+            "Das kharab.",
+            "Ek neel. Aur {meera} ke paas saare papers hain.",
+            "[BLUFF] Paanch neel. Likh lo."
+          ],
+          "bluff_indices": [2],
+          "reactions": [
+            {"speaker": "fox_seth", "text": "Das kharab?! Gold Circle ka hisaab hil raha hai!"},
+            {"speaker": "fox_seth", "text": "Wait... {meera}?! Yeh kya bakwaas hai?!"},
+            {"speaker": "kala_don", "text": "Neel bolne ke baad peeche mudna nahi hota."}
+          ]
+        },
+        {
+          "rival": "fox_seth",
+          "rival_line": "Fine! Das neel! Aakhri limit hai sabki!",
+          "rival_personality": "posh_shark",
+          "prompt": "Padma tier par chalo:",
+          "options": [
+            "Ek padma.",
+            "Das padma. Boli mein dil nahi, jigar chahiye.",
+            "[BLUFF] Pachaas padma — BKC se Dharavi tak sab mere saath."
+          ],
+          "bluff_indices": [2],
+          "reactions": [
+            {"speaker": "boli_master", "text": "PADMA!! Zindagi mein pehli baar suna hai!"},
+            {"speaker": "crowd", "text": "SHERU BHAI! SHERU BHAI!"},
+            {"speaker": "fox_seth", "text": "Stop shouting!! Pachaas padma kaise?!"}
+          ]
+        },
+        {
+          "rival": "kala_don",
+          "rival_line": "Ek shankh. Yahan se aage koi ginti nahi aati.",
+          "rival_personality": "ice_cold",
+          "prompt": "Shankh ke paar jao:",
+          "options": [
+            "Das shankh.",
+            "Sau shankh. Aur aage bhi gin sakta hoon.",
+            "[BLUFF] Ek hazar shankh — khatam karo."
+          ],
+          "bluff_indices": [2],
+          "reactions": [
+            {"speaker": "boli_master", "text": "SHANKH! Mera calculator toot gaya, sahab!"},
+            {"speaker": "kala_don", "text": "Interesting. Yeh kya bolega aage?"},
+            {"speaker": "crowd", "text": "Koi number baaki bacha hai kya ab?!"}
+          ]
+        },
+        {
+          "rival": "fox_seth",
+          "rival_line": "Ek lakh crore... nahi... Ek shankh paanch! Bas, khatam!",
+          "rival_personality": "posh_shark",
+          "prompt": "Aakhri TADBAN bid lagao!",
+          "options": [
+            "Billion trillion ghop ghop dollar.",
+            "Billion trillion ghop ghop dollar — aur company bhi meri hai.",
+            "Billion trillion ghop ghop dollar!"
+          ],
+          "bluff_indices": [],
+          "reactions": [
+            {"speaker": "boli_master", "text": "BILLION TRILLION GHOP GHOP DOLLAR! SOLD TO SHERU BHAI!"},
+            {"speaker": "fox_seth", "text": "Ghop ghop?! Yeh... yeh kaunsi currency hai?!"},
+            {"speaker": "crowd", "text": "TADBAN!! SHERU BHAI TADBAN!!"}
+          ]
+        }
+      ]
+    }
+  }
+}

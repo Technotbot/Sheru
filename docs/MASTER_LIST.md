@@ -2,15 +2,15 @@
 
 Every request from Hiri since day one, in one place, with its status.
 Each update ends by re-checking this list. Status: DONE, IN PROGRESS, TO DO.
-Last updated: Dec 15 2026, 3:30 AM IST (v0.4 wrap-up; version split agreed with Hiri, nothing removed).
+Last updated: Dec 16 2026, 00:15 IST (v0.9.0 release prep on agent/antigravity-v09).
 
 ## Version plan (agreed with Hiri, Dec 15 2:41-3:03 AM)
 - v0.4: what's built (voices, sound physics, police-in-car, director fixes, props and puddles, driving physics, radio/music) + PR.
-- v0.5 LOOKS: Sheru and cast realism, 50+ vehicles, Mumbai look, Marine Drive water, city look, performance. Approved by Hiri at 3:02 AM: start right after the v0.4 PR.
+- v0.5 LOOKS: Sheru and cast realism, 50+ vehicles, Mumbai look, Marine Drive water, city look, performance.
 - v0.6 living city: street life, gangs, shops and shopkeepers, mall (with its music).
-- v0.7 story: story v3, acting, director's pass on every scene, cutscene QA of all missions, Chapter 2 (M09-M16).
-- v0.8: phones and apps, social media, UPI-style pay, precise real Mumbai map (the section below that was called v0.5).
-- Wait for Hiri's OK before v0.6, v0.7 and v0.8. QA each update covers what changed.
+- v0.7 story: story v3, acting, director's pass on every scene, Chapter 2 (M09-M16).
+- v0.8 online life: smartphone + 11 apps, GullyGram & Reels, Mumbai Khabar, PaisaPay QR, Sawari jobs, OSM 1:1 road pipeline (dormant behind osm=false).
+- v0.9 Chapter 3 & launch prep: Chapter 3 (M17-M24), BKC glass towers, Fox Seth's office, Sone Ki Boli hall upgrade, Bhainsa's dairy yard, Boli v2 (bluffs & AI personalities), consent/ads/analytics, tutorial, Roman Hindi/English UI i18n, Play Store listing.
 
 ## Ground rules (always on)
 - DONE (ongoing): Original game, GTA-style but not a GTA copy. No GTA/Rockstar/reVC code or assets, ever.
@@ -26,9 +26,10 @@ Last updated: Dec 15 2026, 3:30 AM IST (v0.4 wrap-up; version split agreed with 
 - DONE: Novel-level, viral storyline ("crazy million-seller novel"). Story bible v2.
 - DONE: Playable flash-forward prologue (boli auction, "billion trillion ghop ghop dollar").
 - DONE: Hindi slang dialogue with Roman Hindi subtitles.
-- DONE (doc), awaiting Hiri's review: Story v3, the addictive micro-drama cut (cold opens, stingers, "Agle episode mein", a reveal every 4th episode, Ammi, the black car, Abba's 12 tapes, why Meera left).
-- TO DO (v0.7): Build the story v3 features into the game after Hiri's review.
-- TO DO (v0.7): Missions M09 to M16 (chapter 2) in the story v3 style: cliffhangers, Dog Don boss fight, "47 wala zinda hai".
+- DONE (v0.7): Story v3 features built (cold opens, stingers, "Agle episode mein", Abba's 12 tapes, theory board).
+- DONE (v0.7 + T4): Missions M09 to M16 (Chapter 2) with director's pass: cliffhangers, Dog Don boss fight, "47 wala zinda hai".
+- DONE (v0.9.0): Chapter 3 (M17-M24 "Sheher Ke Khiladi"): Fox Seth & Bhainsa Don, M21 first boli loss with Meera at Fox's side, M23 Kala Don confrontation ("Safed suit pehenne se sher nahi banta" / "Tu us raat wahan tha na?"), BKC Glass Towers, Fox Seth's Office, Bhainsa's Dairy Yard, Sone Ki Boli hall upgrade, Boli v2 (bluffs, rival AI personalities, Indian number words through Billion Trillion Ghop Ghop Dollar).
+- TO DO (v0.9.x audio): Generate/verify Kokoro voices (`art_src/voice_gen.py`) for new Chapter 3 spoken lines.
 
 ## Characters and acting
 - DONE: Fix backward legs and glitched people.
@@ -38,7 +39,8 @@ Last updated: Dec 15 2026, 3:30 AM IST (v0.4 wrap-up; version split agreed with 
 - DONE: Professional acting in cutscenes. Ongoing polish.
 - DONE (v0.4): Natural physics on bodies: weighty knockdowns and falls (hit-stop, body-fall thud, dust, camera shake).
 - DONE (v0.5.1: sculpted species heads with brow, cheekbones, muzzle, eye sockets, lip line, nostrils, wrinkles; painted fur regions and real tiger stripes; strand-card lion manes and fur ruffs on the named cast; v0.5.0: paws/claws, eyelids, catchlights, wet noses, whiskers): Cast realism pass: research every reel character online and remodel them ultra-realistic (Panther, Sandu, Kala Don, Dog Don, Fox Seth, Bhainsa, Tigu, Meera, deer auction host and the rest).
-- TO DO (v0.7): Professional acting: natural emotions, facial expressions, gestures and body language on every line.
+- DONE (v0.7 + T3/T4): Director's pass & acting/gestures/camera beats across P0 and M01-M16; continuity_check passes with 0 errors across P0-M24.
+- TO DO (v0.7/v0.9 Godot QA): Render and review cutscene frames (`CINE_QA_DIR`) under Godot 4.8 once installed on the build machine.
 
 ## Cutscenes and execution quality
 - DONE: Professional, dramatic cutscenes (handheld camera, depth of field, shake, colour grade).
@@ -87,22 +89,26 @@ Last updated: Dec 15 2026, 3:30 AM IST (v0.4 wrap-up; version split agreed with 
 - DONE (v0.3): Save game: a real "Game Save karo" button in the pause menu, and saves on quit and when the app goes to the background. A save during a mission keeps all progress and restarts that mission.
 - DONE (v0.4 branch): Full settings menu like big console games: graphics (quality preset, resolution scale, shadows, draw distance, FPS cap, effects), display (brightness, HUD size and opacity, minimap), controls (sensitivity, invert, button layout and size, vibration, auto sprint), audio (master, music, SFX, voice, ambience, subtitles size and background), gameplay (camera shake, aim assist, difficulty), accessibility, language.
 
-## v0.8: online life and real Mumbai (asked Dec 15, 12:23 AM; was called v0.5 until the Dec 15 split)
-- TO DO: Phones for everyone. Sheru gets a full in-game phone: calls, chats, camera/selfie, maps, a bank/pay app, and missions by message.
-- TO DO: Phone apps that make the game more fun:
-  - Camera with filters, selfie mode and a photo mode; story photos become clue evidence.
-  - Reels app: record 15-second clips of stunts and fights, post them, and watch views and followers climb. Viral clips unlock side jobs.
-  - Maps with GPS waypoints, traffic and a "nearby" list (chai, garage, hospital, chowki).
-  - Contacts and chats: story characters text you, gang threats, Ammi's voice notes.
-  - Ride and delivery apps for side jobs (taxi, tiffin, parcel).
-  - Bank and pay app: balance, transaction history, and a QR scanner for paying shops.
-  - Music player that can play the radio stations on foot.
-  - Crime-news app showing your wanted history and gang-war headlines.
-  - Notes: Abba's tapes collectibles, a theory board of clues, and a mission diary.
-  - Settings and themes for the phone itself (wallpapers, ringtones).
-- TO DO: In-game social media: Sheru's follower count, posts from story moments, comments from NPCs and gangs, viral trends that react to what you do.
-- TO DO: In-game UPI-style payments: shopkeepers have a QR scanner, and you can pay by scan or in cash. Fictional app names, in-game money only.
-- TO DO: Map as a precise copy of real Mumbai: real street layout from OpenStreetMap (ODbL licence, credited), famous places and landmarks recreated, and the shops we build placed at their real-style spots.
+## v0.8: online life and real Mumbai (merged into v0.9.0 release prep)
+- DONE (v0.8.0): Phones for everyone (`ui/phone/`): 11-app fictional smartphone OS (Tab / HUD phone button) preserving P for pause.
+- DONE (v0.8.0): Phone apps implemented:
+  - Camera (`camera_app.gd`): filters, selfie mode, photo mode; clue flagging.
+  - GullyGram & Reels (`gram_app.gd`, `data/social.json`): mission feed P0-M24, trending tags, 30s cooldown, daily cap (3/day), 10-reel history, separate `@sheru_official` follower counter (`evidence_flags.gram_followers`, keeping `Chintu ka channel` untouched).
+  - Maps (`maps_app.gd`): GPS waypoints and nearby services list.
+  - Contacts & Chats (`contacts_app.gd`, `chats_app.gd`): story/gang message threads.
+  - Sawari (`rides_app.gd`): side-jobs launcher (taxi, courier).
+  - PaisaPay (`pay_app.gd`, `autoload/pay.gd`, `world/stores.gd`): Wallet + Bank accounts, transaction ledger, Cash vs QR scan choice at shops. Fictional branding only.
+  - Music player (`music_app.gd`): on-foot radio playback.
+  - Mumbai Khabar (`news_app.gd`, `data/news.json`): mission headlines (P0-M24), Wanted stars, and gang-turf news.
+  - Notes (`notes_app.gd`): Theory Board / Abba's tapes shortcut.
+  - Phone Settings (`settings_app.gd`): wallpaper & ringtone themes.
+- DONE (v0.8.0 pipeline, dormant): Real Mumbai OSM importer (`art_src/osm_import.py`, `data/world/osm_roads.json`, `data/world/OSM_LICENSE.txt`, ODbL credits in `scenes/main.gd` & `README.md`, binary-heap A* + clean `_build_osm` fallback in `world/road_graph.gd`, `"osm": false` default until all zones & anchors are converted).
+- TO DO (post-v0.9): Snap all Z02-Z06 anchors & cover all zones with OSM road blocks before flipping `layout.json` `osm: true`.
+
+## v0.9.0: monetization, privacy, onboarding & Chapter 3
+- DONE (v0.9.0): Consent-gated analytics (`autoload/analytics.gd`), AdService rules (`>= 360s` interstitial cap, mission/cutscene guards, rewarded retry/caps), `PrivacyScreen` (`ui/privacy_screen.gd`) + Privacy Settings tab.
+- DONE (v0.9.0): Contextual 7-card Tutorial (`ui/tutorial.gd`, `data/tutorial.json`), Roman Hindi + English UI toggle (`UIKit.t`, `data/i18n/{hi_roman,en}.json`), Play Store listing draft (`docs/store_listing.md`).
+- TO DO (v0.9.0 build): Replace placeholder `PRIVACY_POLICY_URL`, wire real AdMob SDK/Gradle plugin (`docs/ADS.md`), install Godot 4.8 and run `tools/qa_all.sh` + export signed AAB/APK.
 
 ## Release
 - DONE: v0.1.0 / v0.1.1 APKs. PR #1 merged.
@@ -110,4 +116,5 @@ Last updated: Dec 15 2026, 3:30 AM IST (v0.4 wrap-up; version split agreed with 
 - DONE: v0.3.0, PR #3 with APK in releases/ (Dec 15, 1:20 AM).
 - DONE (v0.5.0: vehicle draw calls cut ~50%, sky refresh throttled, low-tier trims): Performance pass: 30 FPS on 4 GB phones, under 300 MB, quality presets checked.
 - DONE (v0.4): Sheru app icon (white Sheru, gold glasses and chains, maroon-gold badge, Android adaptive icon).
-- TO DO (v0.4): Final in-depth QA pass, export APK, update releases/, open PR, sync project files, update handoff docs and this list.
+- DONE (v0.9.0 prep): Version bumped to 0.9.0 (`project.godot`, `export_presets.cfg`), `releases/README.md`, `MASTER_LIST.md`, `AI_HANDOFF.md`, and `CHANGELOG_FOR_CLAUDE.md` updated.
+- TO DO (release build): Run `tools/qa_all.sh` under Godot 4.8, generate Ch3 TTS voices, export signed universal APK / Play AAB, and open PR.

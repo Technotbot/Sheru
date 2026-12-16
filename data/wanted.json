@@ -1,0 +1,41 @@
+{
+  "_note": "Wanted system v2 configuration: heat thresholds, per-incident caps, witness detection, call interruption, police vision cones, and search clearing.",
+  "max_stars": 6,
+  "heat_per_star": [0, 25, 50, 75, 100, 130, 165],
+  "incident_window_sec": 20.0,
+  "minor_heat_decay_per_sec": 1.2,
+  "witness": {
+    "range_m": 35.0,
+    "fov_deg": 120.0,
+    "call_time_min": 3.0,
+    "call_time_max": 5.5,
+    "leave_cancel_dist_m": 55.0,
+    "max_callers": 2
+  },
+  "police_vision": {
+    "day_range_m": 40.0,
+    "night_range_m": 26.0,
+    "rain_mult": 0.72,
+    "fov_deg": 60.0,
+    "close_sense_m": 6.0
+  },
+  "search": {
+    "base_radius_m": 55.0,
+    "per_star_radius_m": 35.0,
+    "time_per_star": [0.0, 10.0, 14.0, 19.0, 24.0, 30.0, 38.0],
+    "outside_radius_speed_mult": 1.75
+  },
+  "crimes": {
+    "assault_slap":       {"heat": 8,  "instant_star_if_police": 1, "gang_mult": 0.25},
+    "assault_heavy":      {"heat": 14, "instant_star_if_police": 1, "gang_mult": 0.25},
+    "assault":            {"heat": 14, "instant_star_if_police": 1, "gang_mult": 0.25},
+    "assault_ko":         {"heat": 28, "instant_star_if_police": 1, "gang_mult": 0.25},
+    "assault_police":     {"heat": 52, "instant_star_if_police": 2, "police_instant": true},
+    "hit_pedestrian":     {"heat": 30, "instant_star_if_police": 1},
+    "hit_police_vehicle": {"heat": 55, "instant_star_if_police": 2, "police_instant": true},
+    "vehicle_theft":      {"heat": 26, "instant_star_if_police": 1},
+    "kill":               {"heat": 52, "instant_star_if_police": 2},
+    "weapon_crime":       {"heat": 52, "instant_star_if_police": 2},
+    "property_damage":    {"heat": 6,  "instant_star_if_police": 0}
+  }
+}

@@ -7,6 +7,39 @@ const INK := Color(0.08, 0.08, 0.1, 0.82)
 const CREAM := Color(1.0, 0.97, 0.9)
 
 static var _theme: Theme
+static var _i18n: Dictionary = {}
+
+static func _load_i18n() -> void:
+	if not _i18n.is_empty():
+		return
+	for lang: String in ["hi_roman", "en"]:
+		var p: String = "res://data/i18n/%s.json" % lang
+		if not FileAccess.file_exists(p):
+			continue
+		var f := FileAccess.open(p, FileAccess.READ)
+		if f == null:
+			continue
+		var parsed: Variant = JSON.parse_string(f.get_as_text())
+		if typeof(parsed) == TYPE_DICTIONARY:
+			_i18n[lang] = parsed as Dictionary
+
+## tr-style UI lookup driven by Settings["ui_language"] ("hi_roman" or "en").
+## Dialogue lines stay unchanged in their authored Roman Hindi.
+static func t(key: String, fallback: String = "") -> String:
+	_load_i18n()
+	var lang := "hi_roman"
+	var ml: MainLoop = Engine.get_main_loop()
+	if ml is SceneTree:
+		var st: Node = (ml as SceneTree).root.get_node_or_null("Settings")
+		if st and st.has_method("get_value"):
+			lang = str(st.call("get_value", "ui_language", "hi_roman"))
+	var tbl: Variant = _i18n.get(lang, null)
+	if typeof(tbl) == TYPE_DICTIONARY and (tbl as Dictionary).has(key):
+		return str((tbl as Dictionary)[key])
+	var hi: Variant = _i18n.get("hi_roman", null)
+	if typeof(hi) == TYPE_DICTIONARY and (hi as Dictionary).has(key):
+		return str((hi as Dictionary)[key])
+	return fallback if fallback != "" else key
 
 static func theme() -> Theme:
 	if _theme:

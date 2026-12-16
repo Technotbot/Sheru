@@ -1,0 +1,495 @@
+{
+  "id": "M17",
+  "order": 17,
+  "chapter": 3,
+  "episode": 17,
+  "title": "BKC Ki Nayi Hawa",
+  "requires": [
+    "M16"
+  ],
+  "start_anchor": "MAHIM_GARAGE",
+  "question": "{fox_seth} ne BKC kyun bulaya?",
+  "recap": "{dog_don} haar gaya. {chintu} ka reel 10 lakh paar. Par aakhri call pe aawaz aayi: \"47 wala zinda hai.\"",
+  "oneliner": "Kaanch ke mehal mein baithne wale pathar ki aawaz se darte hain.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "MAHIM_GARAGE"
+    }
+  ],
+  "rewards": {
+    "cash": 1200,
+    "contacts": [
+      "fox_seth"
+    ],
+    "flags": [
+      "met_fox_seth",
+      "refused_fox_deal"
+    ],
+    "standing": {
+      "gold_circle": -10,
+      "neighbourhood": 10
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 10.5
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "MAHIM_GARAGE",
+          "face_anchor": "MAHIM_DHABA"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            2.0,
+            1.4
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "chintu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            -2.0,
+            1.6
+          ],
+          "face": "player",
+          "pose": "phone_video"
+        },
+        {
+          "hold": "phone",
+          "actor": "chintu"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            -3.0,
+            -1.4
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "crew_sedan",
+          "class": "sedan",
+          "color": "#26282e",
+          "anchor": "GARAGE_JOB_CAR"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "MAHIM_GARAGE",
+            "dist": 8,
+            "height": 2.2,
+            "yaw": 0.4
+          },
+          "line": {
+            "speaker": "chintu",
+            "text": "10 lakh followers bhai! Comment section mein log pooch rahe — 'Agla kaun?'",
+            "mood": "happy",
+            "gesture": "open_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Agla kaun? Pehle garage ka kiraya do! Par bhai... yeh kaala lifafa kaun chhod gaya?",
+            "mood": "surprised",
+            "gesture": "palm_up"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Gold Circle ki mohar hai. {fox_seth}. BKC bula raha hai.",
+            "mood": "calm",
+            "gesture": "lean_in"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther",
+            "side": -1
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Sone ka jaal. Dhyan rakhna.",
+            "mood": "angry"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "chintu"
+        },
+        {
+          "despawn": "sandu"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "MAHIM_GARAGE"
+    },
+    {
+      "type": "objective",
+      "text": "{panther} ke saath gaadi mein baitho aur BKC Glass Towers chalo"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "crew_sedan"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "panther",
+          "in": "crew_sedan"
+        }
+      ]
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "sheru",
+          "text": "Gully mein sab haath jodte hain. BKC mein dekhte hain kaun aankh milata hai."
+        },
+        {
+          "speaker": "panther",
+          "text": "Seth haath nahi milata. Woh sirf hisaab lagata hai."
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "BKC_TOWER_PLAZA",
+      "radius": 12.0,
+      "in_vehicle": "crew_sedan",
+      "stop": true
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "panther",
+          "from": "crew_sedan"
+        },
+        {
+          "follow": "panther"
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "{fox_seth} ke tower gate tak chalo"
+    },
+    {
+      "type": "goto",
+      "anchor": "BKC_FOX_GATE",
+      "radius": 4.0,
+      "on_foot": true,
+      "escort": [
+        "panther"
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "idle": "panther"
+        },
+        {
+          "fade": "out",
+          "fade_time": 0.4
+        },
+        {
+          "teleport": "player",
+          "anchor": "FOX_OFFICE_SHERU",
+          "face_anchor": "FOX_OFFICE_DESK"
+        },
+        {
+          "teleport": "panther",
+          "anchor": "FOX_OFFICE_IN",
+          "face_anchor": "FOX_OFFICE_DESK"
+        },
+        {
+          "spawn": "fox_seth",
+          "anchor": "FOX_OFFICE_DESK",
+          "face": "player",
+          "pose": "sit"
+        },
+        {
+          "spawn": "guard_a",
+          "cast": "bodyguard_a",
+          "anchor": "FOX_OFFICE_SOFA",
+          "offset": [
+            2.2,
+            0.0
+          ],
+          "face": "player"
+        },
+        {
+          "fade": "in",
+          "fade_time": 0.5
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "FOX_OFFICE_VIEW",
+            "dist": 7,
+            "height": 2.1,
+            "yaw": 0.6
+          },
+          "line": {
+            "speaker": "fox_seth",
+            "text": "Welcome to the top floor, darling! Gully se seedha kaanch ke cabin mein. Not bad.",
+            "mood": "smug",
+            "gesture": "open_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Seedhi baat bolo, Seth. Mujhe mehanga paani peene ka shauk nahi.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "fox_seth",
+            "b": "player"
+          },
+          "line": {
+            "speaker": "fox_seth",
+            "text": "Dharavi aur Mahim ke saare routes Gold Circle ke naam kar do. Chalis percent hamara, suraksha tumhari.",
+            "mood": "smug",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "slowmo": 0.65
+            },
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "Hafta lene walon ko gali mein chhod ke aaya hoon. AC kamre mein wahi dhandha nahi karunga.",
+            "mood": "calm",
+            "gesture": "lean_in"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "fox_seth"
+          },
+          "do": [
+            {
+              "slowmo": 1.0
+            }
+          ],
+          "line": {
+            "speaker": "fox_seth",
+            "text": "Pity. Lift kharab hai neeche tak... boys, isko raasta dikhaao.",
+            "mood": "angry",
+            "gesture": "beckon"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "fade": "out",
+          "fade_time": 0.35
+        },
+        {
+          "despawn": "fox_seth"
+        },
+        {
+          "despawn": "guard_a"
+        },
+        {
+          "teleport": "player",
+          "anchor": "BKC_TOWER_PLAZA",
+          "face_anchor": "BKC_FOX_GATE"
+        },
+        {
+          "teleport": "panther",
+          "anchor": "BKC_TOWER_PLAZA",
+          "offset": [
+            -2.4,
+            1.0
+          ],
+          "face": "player"
+        },
+        {
+          "fade": "in",
+          "fade_time": 0.4
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "BKC_TOWER_PLAZA"
+    },
+    {
+      "type": "objective",
+      "text": "Gold Circle ke bouncers ko plaza se saaf karo"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_gold_circle_0",
+          "anchor": "BKC_FOX_GATE",
+          "count": 2,
+          "health": 75,
+          "damage": 11
+        },
+        {
+          "cast": "bodyguard_a",
+          "anchor": "BKC_TOWER_PLAZA",
+          "count": 2,
+          "health": 90,
+          "damage": 13
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Ab Seth chup nahi baithega. Supply line kaatega.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Kaatne do. Jo gali tod ke aaya hai, woh kaanch bhi tod dega.",
+            "mood": "calm",
+            "gesture": "point"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "panther"
+        },
+        {
+          "despawn": "crew_sedan"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "fox_s",
+          "cast": "fox_seth",
+          "anchor": "FOX_OFFICE_DESK",
+          "pose": "phone_ear"
+        },
+        {
+          "hold": "phone",
+          "actor": "fox_s"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "fox_s"
+          },
+          "line": {
+            "speaker": "fox_seth",
+            "text": "{bhainsa} darling... Dharavi ka doodh aur daana aaj raat se band. Sab kuch Mazgaon yard mein rok do.",
+            "mood": "smug"
+          },
+          "do": [
+            {
+              "despawn": "fox_s"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Agla Episode: Mazgaon Ka Doodh, Loha Ka Tax",
+    "Iron Horns ki naakabandi",
+    "\"{bhainsa} se pehli takkar\""
+  ]
+}

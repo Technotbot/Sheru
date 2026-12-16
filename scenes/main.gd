@@ -30,6 +30,7 @@ func _ready() -> void:
 	menu_cam.current = true
 	_build_menu()
 	_build_pause()
+	PrivacyScreen.open_if_needed(menu_root)
 	var cover := get_tree().root.get_node_or_null("QuitCover")
 	if cover:
 		cover.queue_free()
@@ -145,7 +146,7 @@ func _show_credits() -> void:
 	menu_root.add_child(box)
 	var v := VBoxContainer.new()
 	box.add_child(v)
-	var l := UIKit.label("SHERU BHAI: MUMBAI ORIGINS\n\nOriginal game built with Godot Engine (MIT licence).\nCharacters based on the Sheru Bhai reels (licence pending).\nCity, story missions, code: original work.\n\nGodot Engine: godotengine.org/license", 22)
+	var l := UIKit.label("SHERU BHAI: MUMBAI ORIGINS\n\nOriginal game built with Godot Engine (MIT licence).\nCharacters based on the Sheru Bhai reels (licence pending).\nCity, story missions, code: original work.\nMap data © OpenStreetMap contributors, ODbL.\n\nGodot Engine: godotengine.org/license", 22)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
 	v.add_child(l)
 	v.add_child(UIKit.button("Wapas", box.queue_free))
@@ -174,7 +175,7 @@ func _build_pause() -> void:
 	root.add_child(shade)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
-	UIKit.place(v, Control.PRESET_CENTER, Vector2(-200, -230), Vector2(400, 460))
+	UIKit.place(v, Control.PRESET_CENTER, Vector2(-220, -270), Vector2(440, 540))
 	root.add_child(v)
 	v.add_child(UIKit.label("RUKO ZARA", 48, UIKit.GOLD, 10))
 	var info := UIKit.label("", 20)
@@ -184,6 +185,15 @@ func _build_pause() -> void:
 	v.add_child(UIKit.button("Map", func():
 		toggle_pause()
 		world.hud.toggle_full_map()))
+	v.add_child(UIKit.button("Sheru ka board (suraag, tapes)", func():
+		var sbd := StoryBoard.new()
+		sbd.theme = UIKit.theme()
+		root.add_child(sbd)
+		sbd.open(world)
+		sbd.play_tape.connect(func(id: int):
+			sbd.queue_free()
+			toggle_pause()
+			world.tapes.play(id))))
 	v.add_child(UIKit.button("Game Save karo", _save_from_pause))
 	v.add_child(UIKit.button("Settings", func(): _show_settings(root)))
 	v.add_child(UIKit.button("Save karke Menu", _quit_to_menu))
@@ -243,13 +253,25 @@ func _quit_to_menu() -> void:
 	get_tree().reload_current_scene()   # the new Main removes the card when ready
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("phone") and in_game and not paused and world and world.get("hud") and (world.cutscenes == null or not world.cutscenes.playing):
+		world.hud.toggle_phone()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("pause"):
+		if in_game and not paused and world and world.get("hud") and world.hud.is_phone_open():
+			if not world.hud.phone.handle_back():
+				world.hud.phone.close_phone()
+			get_viewport().set_input_as_handled()
+			return
 		toggle_pause()
 		get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if in_game:
+		if in_game and not paused and world and world.get("hud") and world.hud.is_phone_open():
+			if not world.hud.phone.handle_back():
+				world.hud.phone.close_phone()
+		elif in_game:
 			toggle_pause()
 		else:
 			get_tree().quit()

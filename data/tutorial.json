@@ -1,0 +1,12 @@
+{
+  "_note": "Contextual first-play tutorial cards (T11). Keys resolve through UIKit.t() so both Roman Hindi and English work.",
+  "cards": [
+    {"id": "move", "trigger": "start", "title_key": "tut.move.title", "body_key": "tut.move.body"},
+    {"id": "run", "trigger": "moved", "title_key": "tut.run.title", "body_key": "tut.run.body"},
+    {"id": "fight", "trigger": "fight", "title_key": "tut.fight.title", "body_key": "tut.fight.body"},
+    {"id": "vehicle", "trigger": "vehicle", "title_key": "tut.vehicle.title", "body_key": "tut.vehicle.body"},
+    {"id": "phone", "trigger": "phone", "title_key": "tut.phone.title", "body_key": "tut.phone.body"},
+    {"id": "map", "trigger": "map", "title_key": "tut.map.title", "body_key": "tut.map.body"},
+    {"id": "missions", "trigger": "missions", "title_key": "tut.missions.title", "body_key": "tut.missions.body"}
+  ]
+}

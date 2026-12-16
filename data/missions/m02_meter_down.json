@@ -3,37 +3,409 @@
   "order": 2,
   "chapter": 1,
   "title": "Meter Down",
-  "requires": ["M01"],
+  "requires": [
+    "M01"
+  ],
   "start_anchor": "MARINE_DRIVE_TAXI_STAND",
   "oneliner": "Meter down. Sapne up.",
-  "rewards": {"cash": 220, "unlocks": ["job_taxi"], "flags": ["taxi_driver"], "contacts": ["gajju"], "standing": {"neighbourhood": 5}},
+  "episode": 2,
+  "question": "Kaun hai kaali gaadi mein?",
+  "recap": "Meera chali gayi. Jeb mein sirf ₹47. Aur Dholu ke gunde ab Sheru ka chehra pehchaante hain.",
+  "rewards": {
+    "cash": 220,
+    "unlocks": [
+      "job_taxi"
+    ],
+    "flags": [
+      "taxi_driver"
+    ],
+    "contacts": [
+      "gajju"
+    ],
+    "standing": {
+      "neighbourhood": 5
+    }
+  },
   "steps": [
-    {"type": "act", "do": [
-      {"spawn": "gajju", "anchor": "GAJJU_SPOT", "face": "player"},
-      {"vehicle": "taxi_m02", "class": "taxi", "anchor": "TAXI_SPAWN_M03", "face_anchor": "PASSENGER_M03"}
-    ]},
-    {"type": "cutscene", "beats": [
-      {"shot": {"type": "two_shot", "a": "player", "b": "gajju"}, "line": {"speaker": "gajju", "text": "Do gunde, khaali haath. Kya hua beta, chehra utra hua kyun hai?"}},
-      {"shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Ladki gayi. Ghar nahi hai. Kaam chahiye, chacha."}},
-      {"shot": {"type": "medium", "a": "gajju"}, "line": {"speaker": "gajju", "text": "Kaam? Taxi chalayega? Meri kamar jawab de gayi hai aaj."}},
-      {"shot": {"type": "closeup", "a": "gajju"}, "line": {"speaker": "gajju", "text": "Meter se chal, beta. Shortcut mein hi accident hota hai."}},
-      {"shot": {"type": "closeup", "a": "gajju", "side": -1}, "do": [{"slowmo": 0.7}], "line": {"speaker": "gajju", "text": "Ruk... tera chehra kahin dekha hai."}},
-      {"do": [{"slowmo": 1.0}], "shot": {"type": "closeup", "a": "player"}, "line": {"speaker": "sheru", "text": "Mumbai mein sab ka chehra kisi na kisi jaisa hai, chacha."}},
-      {"shot": {"type": "custom", "anchor": "TAXI_SPAWN_M03", "offset": [5, 2, 6], "look": [0, 0.8, 0]}, "line": {"speaker": "gajju", "text": "Chaabi le. Aaj raat taxi teri. Kal subah wapas."}}
-    ]},
-    {"type": "enter_vehicle", "vehicle": "taxi_m02", "text": "Gajju ki taxi mein baitho"},
-    {"type": "act", "do": [{"spawn": "passenger_m02", "cast": "passenger", "anchor": "PASSENGER_M03", "face": "player"}]},
-    {"type": "checkpoint", "retry_at": "TAXI_SPAWN_M03"},
-    {"type": "passenger", "actor": "passenger_m02", "pickup_text": "Savari ko utha (taxi roko uske paas)", "anchor": "DADAR_STATION", "radius": 14, "time": 330, "text": "Savari ko Dadar station pahuchao", "careful_bonus": 50, "careful_max_crashes": 2,
-     "lines": [
-      {"speaker": "passenger", "text": "Bhaiya, Dadar station! Train chhooti toh naukri chhooti!"},
-      {"speaker": "sheru", "text": "Pakad ke baitho."},
-      {"speaker": "passenger", "text": "Aaj interview hai. Pehli baar suit pehna hai..."},
-      {"speaker": "sheru", "text": "Suit acha hai. Dil bhi rakhna."}
-    ]},
-    {"type": "say", "lines": [
-      {"speaker": "passenger", "text": "Time pe pahucha diya! Bhaiya, aap toh hero ho. Rakh lo, ₹220."},
-      {"speaker": "gajju", "text": "(phone) Pehli savari? Shabaash. Ab tu jab chahe taxi utha, T dabake savari dhoond."}
-    ]}
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 20.5
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "spawn": "gajju",
+          "anchor": "GAJJU_SPOT",
+          "face": "player"
+        },
+        {
+          "vehicle": "taxi_m02",
+          "class": "taxi",
+          "anchor": "TAXI_SPAWN_M03",
+          "face_anchor": "PASSENGER_M03"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "MARINE_DRIVE_TAXI_STAND",
+            "dist": 11,
+            "height": 3.2,
+            "yaw": 0.8
+          },
+          "do": [
+            {
+              "face": "gajju",
+              "target": "player"
+            }
+          ],
+          "time": 1.8
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "gajju"
+          },
+          "line": {
+            "speaker": "gajju",
+            "text": "Do gunde, khaali haath. Kya hua beta, chehra utra hua kyun hai?",
+            "mood": "sad",
+            "gesture": "tilt"
+          }
+        },
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "gajju",
+            "b": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Ladki gayi. Ghar nahi hai. Kaam chahiye, chacha.",
+            "mood": "sad",
+            "gesture": "head_down"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "gajju"
+          },
+          "line": {
+            "speaker": "gajju",
+            "text": "Kaam? Taxi chalayega? Meri kamar jawab de gayi hai aaj.",
+            "mood": "neutral",
+            "gesture": "palm_up"
+          }
+        },
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "gajju"
+          },
+          "line": {
+            "speaker": "gajju",
+            "text": "Meter se chal, beta. Shortcut mein hi accident hota hai.",
+            "mood": "neutral",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "gajju",
+            "side": -1
+          },
+          "do": [
+            {
+              "slowmo": 0.7
+            }
+          ],
+          "line": {
+            "speaker": "gajju",
+            "text": "Ruk... tera chehra kahin dekha hai.",
+            "mood": "surprised",
+            "gesture": "lean_in"
+          }
+        },
+        {
+          "do": [
+            {
+              "slowmo": 1.0
+            }
+          ],
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Mumbai mein sab ka chehra kisi na kisi jaisa hai, chacha.",
+            "mood": "neutral",
+            "gesture": "shake_head"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "gajju"
+          },
+          "line": {
+            "speaker": "gajju",
+            "text": "Ek cheez aur. Dashboard mein saalon se ek purana meter card pada hai. Peeche kisi cassette dukaan ki parchi hai.",
+            "mood": "neutral",
+            "gesture": "palm_up"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "do": [
+            {
+              "slowmo": 0.75
+            },
+            {
+              "music_sting": "sheru_slowmo"
+            },
+            {
+              "flag": "clue_meter_card"
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "...Taxi 47.",
+            "mood": "sad",
+            "gesture": "head_down"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "gajju",
+            "side": -1
+          },
+          "do": [
+            {
+              "slowmo": 1.0
+            }
+          ],
+          "line": {
+            "speaker": "gajju",
+            "text": "Jaanta hai usse? ...Chhod, beta. Raat ho rahi hai.",
+            "mood": "sad",
+            "gesture": "shake_head"
+          }
+        },
+        {
+          "shot": {
+            "type": "custom",
+            "anchor": "TAXI_SPAWN_M03",
+            "offset": [
+              5,
+              2,
+              6
+            ],
+            "look": [
+              0,
+              0.8,
+              0
+            ]
+          },
+          "line": {
+            "speaker": "gajju",
+            "text": "Chaabi le. Aaj raat taxi teri. Kal subah wapas.",
+            "mood": "happy",
+            "gesture": "nod"
+          }
+        }
+      ]
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "taxi_m02",
+      "text": "Gajju ki taxi mein baitho"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "passenger_m02",
+          "cast": "passenger",
+          "anchor": "PASSENGER_M03",
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "TAXI_SPAWN_M03"
+    },
+    {
+      "type": "passenger",
+      "actor": "passenger_m02",
+      "pickup_text": "Savari ko utha (taxi roko uske paas)",
+      "anchor": "DADAR_STATION",
+      "radius": 14,
+      "time": 330,
+      "text": "Savari ko Dadar station pahuchao",
+      "careful_bonus": 50,
+      "careful_max_crashes": 2,
+      "lines": [
+        {
+          "speaker": "passenger",
+          "text": "Bhaiya, Dadar station! Train chhooti toh naukri chhooti!",
+          "mood": "surprised"
+        },
+        {
+          "speaker": "passenger",
+          "text": "Meter-weter chhodo, seedha chalo. Meter tere baap ka hai kya?",
+          "mood": "angry"
+        },
+        {
+          "speaker": "sheru",
+          "text": "Haan. Tha.",
+          "mood": "neutral"
+        },
+        {
+          "speaker": "passenger",
+          "text": "...Sorry, bhaiya.",
+          "mood": "sad"
+        },
+        {
+          "speaker": "sheru",
+          "text": "Pakad ke baitho.",
+          "mood": "neutral"
+        },
+        {
+          "speaker": "passenger",
+          "text": "Aaj interview hai. Pehli baar suit pehna hai...",
+          "mood": "sad"
+        },
+        {
+          "speaker": "sheru",
+          "text": "Suit achha hai. Bas andar wala aadmi mat badalna.",
+          "mood": "neutral"
+        }
+      ]
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "passenger",
+          "text": "Time pe pahucha diya! Bhaiya, aap toh hero ho. Rakh lo, ₹220.",
+          "mood": "happy"
+        },
+        {
+          "speaker": "gajju",
+          "text": "(phone) Pehli savari? Shabaash, beta. Ab taxi teri hai, jab chahe utha. T daba, savari mil jayegi.",
+          "mood": "happy"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 23.0
+        },
+        {
+          "vehicle": "black_car",
+          "class": "sedan",
+          "color": "#0b0b0d",
+          "anchor": "DADAR_STATION",
+          "on_road": true,
+          "along": 46,
+          "variant": "sedan_lux"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "a": "black_car",
+            "dist": 12,
+            "height": 3.2,
+            "yaw": 2.4
+          },
+          "do": [
+            {
+              "flag": "clue_black_car"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Station ke bahar. Ek kaali gaadi ka engine chalu hota hai.)"
+          },
+          "time": 2.8
+        },
+        {
+          "shot": {
+            "type": "custom",
+            "a": "black_car",
+            "local": true,
+            "offset": [
+              0.6,
+              0.9,
+              5.2
+            ],
+            "look": [
+              0,
+              0.6,
+              0
+            ]
+          },
+          "do": [
+            {
+              "drive": "black_car",
+              "to": "DADAR_TEA_STALL",
+              "speed": 9
+            },
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Number plate nahi hai.)"
+          },
+          "time": 2.6
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Kaun hai yeh...?",
+            "mood": "surprised",
+            "gesture": "tilt"
+          },
+          "time": 2.0
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Paani mein tairta ek tin ka baksa",
+    "\"₹47 mein toh chai bhi aadhi milti hai.\"",
+    "Do cup chai"
   ]
 }

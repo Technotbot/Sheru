@@ -1,0 +1,487 @@
+{
+  "id": "M16",
+  "order": 16,
+  "chapter": 2,
+  "title": "Gully Ka Asli Don",
+  "requires": [
+    "M15"
+  ],
+  "start_anchor": "DHARAVI_FINAL",
+  "oneliner": "Tadban. Gully ka asli Don.",
+  "episode": 16,
+  "question": "\"47 wala\" kaun hai?",
+  "recap": "Gully ne pehli baar \"Sheru Bhai\" bola. Aur usi shaam Dog Don ke log Sandu ko utha le gaye.",
+  "rewards": {
+    "cash": 2000,
+    "flags": [
+      "dog_don_beaten",
+      "chapter2_done"
+    ],
+    "chapter": 3,
+    "standing": {
+      "neighbourhood": 20,
+      "kutta_gang": -30
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 21.0
+        },
+        {
+          "spawn": "chintu",
+          "anchor": "DHARAVI_FINAL",
+          "offset": [
+            -5,
+            4
+          ],
+          "face": "player",
+          "pose": "phone_video"
+        },
+        {
+          "hold": "phone",
+          "actor": "chintu"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "DHARAVI_FINAL",
+          "offset": [
+            -3,
+            -2
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "dog_don",
+          "anchor": "DHARAVI_FINAL",
+          "offset": [
+            0,
+            -10
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "sandu_tied",
+          "cast": "sandu",
+          "anchor": "DHARAVI_FINAL",
+          "offset": [
+            4,
+            -12
+          ],
+          "pose": "sit"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "DHARAVI_FINAL",
+            "dist": 18,
+            "height": 7,
+            "yaw": 0.9
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Dharavi. Raat. Chintu live hai. 900 log dekh rahe hain.)"
+          },
+          "time": 2.8,
+          "do": [
+            {
+              "face": "dog_don",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme"
+            },
+            {
+              "face": "chintu",
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "chintu"
+          },
+          "line": {
+            "speaker": "chintu",
+            "text": "Live! Live! Bhai aa gaya! Comments mein likho: Sheru Bhai!",
+            "mood": "happy",
+            "gesture": "wave"
+          }
+        },
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "dog_don",
+            "side": -1
+          },
+          "line": {
+            "speaker": "dog_don",
+            "text": "Aa gaya taxi wale ka beta? Tere Abba ki taxi ka meter aaj bhi chal raha hoga... kisi kabaad mein.",
+            "mood": "smug",
+            "gesture": "beckon"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Sandu ko chhod. Phir hisaab tujhse.",
+            "mood": "angry",
+            "gesture": "point"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_entrance"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "dog_don"
+          },
+          "line": {
+            "speaker": "dog_don",
+            "text": "Hisaab? Gully mein hisaab haath se hota hai. Aa.",
+            "mood": "angry",
+            "gesture": "fist"
+          },
+          "do": [
+            {
+              "score_stop": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "dog_don"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "DHARAVI_FINAL"
+    },
+    {
+      "type": "brawl",
+      "text": "Dog Don ke gunde",
+      "music": "fight",
+      "enemies": [
+        {
+          "cast": "gang_kutta_gang_0",
+          "anchor": "DHARAVI_FINAL",
+          "count": 3,
+          "health": 55
+        }
+      ]
+    },
+    {
+      "type": "followers",
+      "count": 100000,
+      "toast": "Live: 1 lakh log dekh rahe hain!"
+    },
+    {
+      "type": "brawl",
+      "text": "BOSS: Dog Don, aamne saamne",
+      "music": "fight",
+      "enemies": [
+        {
+          "cast": "dog_don",
+          "anchor": "DHARAVI_FINAL",
+          "count": 1,
+          "health": 320,
+          "damage": 11
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "dog_don",
+          "anchor": "DHARAVI_FINAL",
+          "offset": [
+            0,
+            -3
+          ],
+          "pose": "knocked"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "slowmo": 0.45
+            },
+            {
+              "glasses": "player"
+            },
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Dog Don zameen pe. Sheru chashma lagata hai. Dheere se.)"
+          },
+          "time": 2.6
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "chintu"
+          },
+          "do": [
+            {
+              "slowmo": 1.0
+            }
+          ],
+          "line": {
+            "speaker": "chintu",
+            "text": "Das lakh! Bhai, das lakh log! Poora Mumbai dekh raha hai!",
+            "mood": "happy",
+            "gesture": "open_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "DHARAVI_FINAL",
+            "dist": 12,
+            "height": 3,
+            "yaw": 2.2
+          },
+          "do": [
+            {
+              "sfx": "crowd_cheer"
+            },
+            {
+              "sting": "tadban"
+            },
+            {
+              "music_sting": "boss_win"
+            },
+            {
+              "pose": "stand",
+              "actor": "sandu_tied"
+            },
+            {
+              "face": "sandu_tied",
+              "target": "player"
+            }
+          ],
+          "line": {
+            "speaker": "crowd",
+            "text": "Sheru Bhai! Tadban! Sheru Bhai! Tadban!",
+            "mood": "happy",
+            "gesture": "open_arms"
+          },
+          "time": 3.0
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sandu_tied",
+            "side": -1
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Bhai... tu aaya. Main jaanta tha.",
+            "mood": "happy",
+            "gesture": "nod"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Gully ka hisaab barabar. Ab chal, chai pilani hai.",
+            "gesture": "hand_heart",
+            "mood": "happy"
+          }
+        }
+      ]
+    },
+    {
+      "type": "followers",
+      "count": 1000000,
+      "toast": "Chintu ka channel: 10 LAKH! Sheru Bhai trending #1"
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "dog_don_s",
+          "cast": "dog_don",
+          "anchor": "DHARAVI_FINAL",
+          "on_footpath": true,
+          "along": 50,
+          "pose": "phone_ear"
+        },
+        {
+          "hold": "phone",
+          "actor": "dog_don_s"
+        },
+        {
+          "spawn": "sultan_s",
+          "cast": "sultan",
+          "anchor": "BOLI_HALL_EXT",
+          "offset": [
+            0,
+            0
+          ],
+          "pose": "show_ring",
+          "hold": "ring"
+        },
+        {
+          "spawn": "panther_s2",
+          "cast": "panther",
+          "anchor": "BOLI_HALL_EXT",
+          "offset": [
+            2,
+            2
+          ],
+          "pose": "knocked"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "a": "dog_don_s",
+            "dist": 7,
+            "height": 1.6,
+            "yaw": 2.6
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Andhere mein, akela, Dog Don. Phone pe.)"
+          },
+          "time": 2.4,
+          "do": [
+            {
+              "face": "dog_don_s",
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "dog_don_s"
+          },
+          "do": [
+            {
+              "flag": "clue_47_zinda"
+            }
+          ],
+          "line": {
+            "speaker": "dog_don",
+            "text": "Haan... main haar gaya. Par sun. Woh 47 wala... zinda hai.",
+            "via": "phone",
+            "mood": "sad",
+            "gesture": "head_down"
+          }
+        },
+        {
+          "shot": {
+            "type": "insert_hand",
+            "a": "sultan_s"
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Phone ke us paar, ek haath. Ungli mein sone ki angoothi. Us pe 'S'.)"
+          },
+          "time": 3.0,
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "BOLI_HALL_EXT",
+            "dist": 20,
+            "height": 6,
+            "yaw": 0.4
+          },
+          "do": [
+            {
+              "title": "Kuch saal baad",
+              "sub": "Nilaami ki raat"
+            },
+            {
+              "despawn": "sultan_s"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Kuch saal baad. Nilaami ki raat. Auction hall ke farsh pe... khoon.)"
+          },
+          "time": 3.0
+        },
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "BOLI_HALL_EXT",
+            "dist": 8,
+            "height": 1.2,
+            "yaw": 1.1
+          },
+          "do": [
+            {
+              "hide_title": true
+            },
+            {
+              "flag": "flash_forward_ch2"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Kaala Panther zameen pe. Saans tooti hui. Chapter 3 mein.)"
+          },
+          "time": 3.2
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Chapter 3: Sheher Ke Khiladi",
+    "Fox Seth ka ehsaan",
+    "\"Tu us raat wahan tha na?\""
+  ]
+}

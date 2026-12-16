@@ -1,0 +1,301 @@
+{
+  "id": "M11",
+  "order": 11,
+  "chapter": 2,
+  "title": "Dog Don Ka Challenge",
+  "requires": [
+    "M10"
+  ],
+  "start_anchor": "RACE_START_DHARAVI",
+  "oneliner": "Sadak sabki hai. Raftaar meri.",
+  "episode": 11,
+  "question": "Kaali gaadi ka driver kaun hai?",
+  "recap": "Sheru ne Matunga ki gully jeeti aur Raja se mila. Par Raja ke bhai pe Bhainsa ka karz hai.",
+  "rewards": {
+    "cash": 600,
+    "flags": [
+      "won_dharavi_race"
+    ],
+    "standing": {
+      "kutta_gang": -10
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 22.5
+        },
+        {
+          "vehicle": "sheru_car",
+          "class": "hatchback",
+          "color": "#d9d2c0",
+          "anchor": "RACE_START_DHARAVI",
+          "on_road": true,
+          "along": 20
+        },
+        {
+          "vehicle": "dholu_car",
+          "class": "hatchback",
+          "variant": "",
+          "color": "#8a3a1a",
+          "anchor": "RACE_START_DHARAVI",
+          "on_road": true,
+          "along": 34
+        },
+        {
+          "spawn": "dholu",
+          "anchor": "RACE_START_DHARAVI",
+          "on_footpath": true,
+          "along": 28,
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "RACE_START_DHARAVI",
+            "dist": 16,
+            "height": 4,
+            "yaw": 1.0
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Dharavi. Raat. Dholu ki crew ne sadak band kar di hai.)"
+          },
+          "time": 2.6,
+          "do": [
+            {
+              "face": "dholu",
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "dholu"
+          },
+          "line": {
+            "speaker": "dholu",
+            "text": "Phone pe Dog Don hai. Sun le, sher.",
+            "gesture": "beckon",
+            "mood": "smug"
+          },
+          "do": [
+            {
+              "hold": "phone",
+              "actor": "dholu"
+            },
+            {
+              "pose": "phone_ear",
+              "actor": "dholu"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "dholu",
+            "side": -1
+          },
+          "line": {
+            "speaker": "dog_don",
+            "text": "Yahan mere bina koi Bhai nahi. Race jeet, toh sadak teri. Haara, toh Dharavi chhod.",
+            "via": "phone",
+            "mood": "smug",
+            "gesture": "point"
+          },
+          "do": [
+            {
+              "score": "sheru_theme"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Sadak kisi ki nahi hoti, Don. Bas raftaar hoti hai.",
+            "gesture": "lean_in",
+            "mood": "angry"
+          },
+          "do": [
+            {
+              "pose": "stand",
+              "actor": "dholu"
+            },
+            {
+              "music_sting": "sheru_entrance"
+            },
+            {
+              "score_stop": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "sheru_car",
+      "text": "Apni gaadi mein baitho"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "dholu",
+          "in": "dholu_car"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "RACE_START_DHARAVI"
+    },
+    {
+      "type": "race",
+      "rivals": [
+        "dholu_car"
+      ],
+      "anchor": "RACE_END_DHARAVI",
+      "radius": 16,
+      "speed": 18,
+      "text": "Race! Dholu se pehle Sion pahuncho",
+      "fail": "Dholu pehle pahunch gaya. Phir se!",
+      "music": "chase"
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "chintu",
+          "text": "Bhai! Race ka video live gaya! Dholu ka chehra dekha? Lal tamatar!",
+          "via": "phone",
+          "mood": "happy",
+          "gesture": "open_arms"
+        }
+      ]
+    },
+    {
+      "type": "followers",
+      "count": 20000,
+      "toast": "Chintu ka channel: 20,000 followers!"
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "vehicle": "black_car",
+          "class": "sedan",
+          "variant": "sedan_lux",
+          "color": "#0b0b0d",
+          "anchor": "RACE_END_DHARAVI",
+          "on_road": true,
+          "along": 60
+        },
+        {
+          "spawn": "panther_s",
+          "cast": "panther",
+          "beside_vehicle": "black_car",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "custom",
+            "a": "black_car",
+            "local": true,
+            "offset": [
+              3.5,
+              1.0,
+              -7
+            ],
+            "look": [
+              0,
+              0.8,
+              0
+            ]
+          },
+          "do": [
+            {
+              "flag": "clue_black_paw"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Finish line ke paas, andhere mein. Wahi kaali gaadi. Headlight band.)"
+          },
+          "time": 2.8
+        },
+        {
+          "shot": {
+            "type": "insert_hand",
+            "a": "panther_s"
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Darwaze pe ek kaala panja. Sone ki koi angoothi nahi. Bas purane zakhm.)"
+          },
+          "time": 2.8,
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "custom",
+            "a": "black_car",
+            "local": true,
+            "offset": [
+              0.6,
+              0.9,
+              5.5
+            ],
+            "look": [
+              0,
+              0.6,
+              0
+            ]
+          },
+          "do": [
+            {
+              "despawn": "panther_s"
+            },
+            {
+              "drive": "black_car",
+              "to": "MAHIM_GARAGE",
+              "speed": 10
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Gaadi chali jaati hai.)"
+          },
+          "time": 2.4
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Baarish mein gumshuda Ammi",
+    "Asha Tai ki dukaan pe gunde",
+    "Poori gully ek saath"
+  ]
+}

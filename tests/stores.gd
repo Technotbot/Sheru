@@ -21,6 +21,7 @@ func _ready() -> void:
 	world.gang_turf.enabled = false
 	Missions.active_id = ""
 	world.runner.set_process(false)
+	world.runner.autoplay = true   # v0.8: the Cash/Scan prompt picks "Cash do" at once
 	Clock.time_of_day = 12.0
 	ids = world.stores.sets.keys()
 

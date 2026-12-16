@@ -1,0 +1,260 @@
+{
+ "_note": "Abba's 12 cassettes from taxi 47 (story v3). 11 hidden on footpaths, found after M02 (flag abba_tapes); tape 12 is a story item in M28. Speaker abba_tape = Abba's locked voice through a tape recorder.",
+ "unlock_flag": "abba_tapes",
+ "total": 12,
+ "tapes": [
+  {
+   "id": 1,
+   "title": "Pehli tape",
+   "anchor": "MARINE_DRIVE_TAXI_STAND",
+   "offset": [
+    0,
+    -90
+   ],
+   "lines": [
+    {
+     "speaker": "abba_tape",
+     "text": "Ek, do... chal raha hai? Haan. Taxi 47, subah ke chhe baje."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Aaj se main apni baatein is tape mein rakhunga."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Kisi din mera beta sunega. Toh beta... salaam."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Meter ka rule",
+   "anchor": "CHURCHGATE_FRONT",
+   "offset": [
+    40,
+    0
+   ],
+   "lines": [
+    {
+     "speaker": "abba_tape",
+     "text": "Aaj ek seth bola, meter band kar, double dunga. Maine mana kar diya."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Meter imaandari se chalta hai. Jo meter se nahi chalta, woh zindagi mein bhi shortcut dhoondhta hai."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Aur shortcut mein hi accident hota hai."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Chhota sher",
+   "anchor": "GATEWAY_PLAZA",
+   "offset": [
+    0,
+    60
+   ],
+   "lines": [
+    {
+     "speaker": "abba_tape",
+     "text": "Aaj tu pehli baar taxi mein baitha. Horn bajaya, aur khud hi darr gaya."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Teri Ammi hanste hanste ro padi."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Bada hoke kya banega? Tu bola, Abba jaisa. ...Mujhse achha banna, beta."
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Queen's Necklace",
+   "anchor": "MARINE_DRIVE_BREAKUP",
+   "offset": [
+    60,
+    -120
+   ],
+   "lines": [
+    {
+     "speaker": "abba_tape",
+     "text": "Raat ke do baje Marine Drive sabse sundar hoti hai. Jaise kisi ne shehar ko haar pehna diya ho."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Teri Ammi ko yahin pehli baar chai pilayi thi. Ek cutting. Aadhi aadhi."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Paise kam the. Pyaar poora."
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Aaj ki kamaai",
+   "anchor": "DADAR_STATION",
+   "offset": [
+    -60,
+    40
+   ],
+   "lines": [
+    {
+     "speaker": "abba_tape",
+     "text": "Aaj ki kamaai: saintalis rupaye. Kam hai... par imaandari ke hain."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Inhe sambhaal ke rakhunga. Kabhi kabhi chillar hi sabse bhaari hoti hai."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Ammi ko mat batana, aaj ghar der se aaunga."
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Purana gaana",
+   "anchor": "DADAR_MARKET_STALL",
+   "offset": [
+    30,
+    30
+   ],
+   "lines": [
+    {
+     "speaker": "abba_tape",
+     "text": "Teri Ammi har shaam ek hi purana gaana gungunati hai. Main kehta hoon, naya seekh le."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Woh kehti hai, purana gaana purane aadmi jaisa hota hai. Chhod ke nahi jaata."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "...Main bhi nahi jaaunga."
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Udhaar",
+   "anchor": "HOSPITAL_BYCULLA",
+   "offset": [
+    0,
+    50
+   ],
+   "lines": [
+    {
+     "speaker": "abba_tape",
+     "text": "Aaj ek aadmi aaya. Bola, tere naam pe ek purana hisaab hai. Chuka de."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Maine kaha, maine kabhi kisi se udhaar nahi liya."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Woh hansa. Bola, hisaab toh hoga. Uski aankhein... bilkul thandi thi."
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "Gajju",
+   "anchor": "WORLI_SEAFACE",
+   "offset": [
+    0,
+    0
+   ],
+   "lines": [
+    {
+     "speaker": "abba_tape",
+     "text": "Gajju aaj phir meter ke bina chala. Maine daanta, toh bola, tu toh mera bada bhai ban gaya."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Achha aadmi hai. Bas jaldi mein rehta hai."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Agar kabhi mujhe kuch ho jaaye... Gajju se milna, beta."
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Sion ki baarish",
+   "anchor": "SION_JUNCTION",
+   "offset": [
+    0,
+    40
+   ],
+   "lines": [
+    {
+     "speaker": "abba_tape",
+     "text": "Aaj Sion mein ghutno tak paani tha. Ek aurat apne bachche ke saath phasi thi."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Taxi ka engine doob raha tha, par unhe ghar pahuchaya."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Paisa nahi liya. Kuch safar ka meter nahi hota."
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "title": "Headlight",
+   "anchor": "MAHIM_GARAGE",
+   "offset": [
+    40,
+    -40
+   ],
+   "lines": [
+    {
+     "speaker": "abba_tape",
+     "text": "Aajkal koi mera peecha karta hai. Har signal pe wahi headlight."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Teri Ammi ko nahi bataya. Woh darr jayegi."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Agar yeh tape tu sun raha hai, beta... toh dhyaan rakhna. Mumbai sab yaad rakhti hai."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "title": "Kal ka kaam",
+   "anchor": "DHARAVI_SHOP",
+   "offset": [
+    -40,
+    0
+   ],
+   "lines": [
+    {
+     "speaker": "abba_tape",
+     "text": "Kal ek bada kaam hai. Ek purana hisaab barabar karna hai."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "Agar main laut ke na aaun..."
+    },
+    {
+     "speaker": "abba_tape",
+     "text": "...Nahi. Main aaunga. Meter abhi chal raha hai."
+    }
+   ]
+  }
+ ]
+}

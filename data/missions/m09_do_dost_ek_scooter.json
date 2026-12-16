@@ -1,0 +1,344 @@
+{
+  "id": "M09",
+  "order": 9,
+  "chapter": 2,
+  "title": "Do Dost, Ek Scooter",
+  "requires": [
+    "M08"
+  ],
+  "start_anchor": "MAHIM_GARAGE",
+  "oneliner": "Udhaar nahi. Dosti hai.",
+  "episode": 9,
+  "question": "Ammi ke paise kisne bheje?",
+  "recap": "Chhat mil gayi. Par darwaze ke neeche Abba ki photo thi: \"Hisaab baaki hai — S\".",
+  "rewards": {
+    "cash": 400,
+    "flags": [
+      "courier_job"
+    ],
+    "standing": {
+      "neighbourhood": 5
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 8.5
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            2,
+            1
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "old_scooter",
+          "class": "scooter",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            4,
+            -3
+          ],
+          "color": "#6a6a5a"
+        },
+        {
+          "smoke": "old_scooter",
+          "fire": true,
+          "at": [
+            0,
+            0.6,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "a": "old_scooter",
+            "dist": 6,
+            "height": 1.8,
+            "yaw": 0.9
+          },
+          "do": [
+            {
+              "sfx": "crash",
+              "sfx_db": -10
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Subah. Garage ke bahar Sandu ka purana scooter. Aur dhuaan.)"
+          },
+          "time": 2.6
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Aag! Aag! Bhai, mera scooter jal raha hai!",
+            "mood": "surprised",
+            "gesture": "open_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Pani la. Aur ghabra mat. Engine jala hai, kismat nahi.",
+            "gesture": "palm_up",
+            "mood": "neutral"
+          }
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Aaj Sion mein courier ka interview hai. Scooter ke bina koi rakhega bhi nahi.",
+            "mood": "sad",
+            "gesture": "head_down"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player",
+            "side": -1
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Toh scooter theek karte hain. Do dost, ek scooter.",
+            "mood": "happy",
+            "gesture": "nod"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_entrance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "timing",
+      "text": "Scooter ka engine jodo! Sui hare mein aaye tab dabao",
+      "rounds": 3,
+      "speed": 1.1,
+      "zone": 0.18
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "smoke_stop": "old_scooter"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "MAHIM_GARAGE"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "old_scooter",
+      "text": "Scooter pe baitho"
+    },
+    {
+      "type": "goto",
+      "anchor": "COURIER_OFFICE",
+      "radius": 8,
+      "text": "Sion ke courier office pahuncho",
+      "in_vehicle": "any",
+      "stop": true
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "courier_boss",
+          "cast": "town_7",
+          "anchor": "COURIER_OFFICE",
+          "on_footpath": true,
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "a": "courier_boss",
+            "dist": 9,
+            "height": 3,
+            "yaw": 2.4
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Sion. Courier office. Naukri ka pehla din.)"
+          },
+          "time": 2.2,
+          "do": [
+            {
+              "face": "courier_boss",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "courier_boss"
+          },
+          "line": {
+            "speaker": "town_7",
+            "text": "Naya ladka? Tere jaise bahut aaye. Do din mein bhaag gaye.",
+            "name": "Courier boss",
+            "mood": "smug",
+            "gesture": "cross_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "courier_boss"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Main bhaagne nahi aaya. Parcel do.",
+            "mood": "neutral",
+            "gesture": "cross_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "courier_boss",
+            "side": -1
+          },
+          "line": {
+            "speaker": "town_7",
+            "text": "Dharavi tak. Bees minute. Ek minute late, ek din ki pagaar kat.",
+            "name": "Courier boss",
+            "gesture": "point",
+            "mood": "angry"
+          },
+          "do": [
+            {
+              "score_stop": 1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "timer",
+      "time": 150,
+      "fail": "Parcel late ho gaya. Courier boss ne kaam se nikaal diya."
+    },
+    {
+      "type": "goto",
+      "anchor": "COURIER_DROP",
+      "radius": 8,
+      "text": "Parcel Dharavi pahunchao",
+      "in_vehicle": "any",
+      "stop": true
+    },
+    {
+      "type": "stop_timer"
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "sandu",
+          "text": "Bhai! Courier wale ne phone kiya. Kaam pakka! Aur haan, scooter ki EMI maine bhar di.",
+          "via": "phone",
+          "mood": "happy",
+          "gesture": "nod"
+        },
+        {
+          "speaker": "sheru",
+          "text": "Teri saari bachat thi woh, Sandu.",
+          "via": "phone",
+          "mood": "sad",
+          "gesture": "head_down"
+        },
+        {
+          "speaker": "sandu",
+          "text": "Pehli baar bola tha na? Udhaar nahi, dosti hai. Aaj bhi wahi.",
+          "via": "phone",
+          "mood": "happy",
+          "gesture": "hand_heart"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "asha_tai",
+          "text": "Sheru, ek lifafa aaya hai, Ammi ke naam. Paanch hazaar rupaye aur ek chitthi.",
+          "via": "phone",
+          "mood": "surprised",
+          "gesture": "palm_up"
+        },
+        {
+          "speaker": "asha_tai",
+          "text": "Likha hai, \"Ammi ki dawai ke liye. Mera naam mat poochhna.\" Likhawat kisi ladki ki hai.",
+          "via": "phone",
+          "mood": "neutral",
+          "gesture": "lean_in"
+        },
+        {
+          "speaker": "sheru",
+          "text": "...Meera.",
+          "via": "phone",
+          "mood": "sad",
+          "gesture": "head_down"
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "flag": "clue_meera_money"
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Gully cricket. Aakhri ball.",
+    "\"₹50,000 de, ya bat de.\"",
+    "Ek aadmi jo team banata hai"
+  ]
+}

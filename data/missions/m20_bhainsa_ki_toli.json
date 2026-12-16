@@ -1,0 +1,324 @@
+{
+  "id": "M20",
+  "order": 20,
+  "chapter": 3,
+  "episode": 20,
+  "title": "{bhainsa} Ki Toli",
+  "requires": [
+    "M19"
+  ],
+  "start_anchor": "MAHIM_GARAGE",
+  "question": "Iron Horns ke samne kaun tikega?",
+  "recap": "{fox_seth} ki hawala parchi mili — Sone Ki Boli mein Dharavi ke godown bik rahe hain.",
+  "oneliner": "Aawaaz se bhaainsa darta hoga, sher sirf nazar se.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "MAHIM_GARAGE"
+    }
+  ],
+  "rewards": {
+    "cash": 2200,
+    "flags": [
+      "bhainsa_beaten"
+    ],
+    "standing": {
+      "iron_horns": -20,
+      "neighbourhood": 10
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 21.0
+        },
+        {
+          "weather": "rain"
+        },
+        {
+          "teleport": "player",
+          "anchor": "MAHIM_GARAGE",
+          "face_anchor": "GARAGE_JOB_CAR"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            1.8,
+            1.0
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "race_car",
+          "class": "sedan",
+          "color": "#383842",
+          "anchor": "GARAGE_JOB_CAR"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Bhai! {bhainsa} ke aadmiyon ne hamare saare courier tempo Mazgaon yard mein gher liye hain!",
+            "mood": "angry",
+            "gesture": "open_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Kal Sone Ki Boli hai. Aaj raat yeh loha pighlaana padega.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "MAHIM_GARAGE"
+    },
+    {
+      "type": "timer",
+      "time": 120.0,
+      "fail": "Late ho gaye! Iron Horns ne drivers ko yard se bhaga diya."
+    },
+    {
+      "type": "objective",
+      "text": "{sandu} ke saath jaldi Mazgaon Dairy Yard pahuncho"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "race_car"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "sandu",
+          "in": "race_car"
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "BHAINSA_DAIRY_GATE",
+      "radius": 14.0,
+      "in_vehicle": "race_car",
+      "stop": true
+    },
+    {
+      "type": "stop_timer"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "sandu",
+          "from": "race_car"
+        },
+        {
+          "idle": "sandu"
+        },
+        {
+          "spawn": "bhainsa",
+          "anchor": "BHAINSA_DAIRY_YARD",
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "bhainsa"
+          },
+          "line": {
+            "speaker": "bhainsa",
+            "text": "Aa gaya akela? Dekh meri toli. Yahan har loha mere naam se chalta hai!",
+            "mood": "smug",
+            "gesture": "beckon"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Main toli gin-ne nahi, hisaab chukta karne aaya hoon.",
+            "mood": "calm",
+            "gesture": "point"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "bhainsa"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "BHAINSA_DAIRY_GATE"
+    },
+    {
+      "type": "objective",
+      "text": "Iron Horns ke gheron ko todkar {bhainsa} ko zameen par laao!"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_iron_horns_0",
+          "anchor": "BHAINSA_MILK_CRATES_1",
+          "count": 2,
+          "health": 90,
+          "damage": 12
+        },
+        {
+          "cast": "gang_iron_horns_1",
+          "anchor": "BHAINSA_MILK_CRATES_2",
+          "count": 2,
+          "health": 95,
+          "damage": 13
+        },
+        {
+          "cast": "bhainsa",
+          "anchor": "BHAINSA_DAIRY_YARD",
+          "count": 1,
+          "health": 200,
+          "damage": 17
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "bhainsa",
+          "anchor": "BHAINSA_DAIRY_YARD",
+          "face": "player",
+          "pose": "knocked"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "music_sting": "boss_win"
+            },
+            {
+              "weather": "clear"
+            }
+          ],
+          "line": {
+            "speaker": "bhainsa",
+            "text": "Seengh toot gaya... par sun, {fox_seth} ke saamne sirf taqat nahi, jeb bhi bhari chahiye.",
+            "mood": "sad",
+            "gesture": "head_down"
+          }
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Paisa jama kar liya bhai! Kal Sone Ki Boli mein hum bhi baith rahe hain!",
+            "mood": "happy",
+            "gesture": "open_arms"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "bhainsa"
+        },
+        {
+          "despawn": "sandu"
+        },
+        {
+          "despawn": "race_car"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "meera_s",
+          "cast": "meera",
+          "anchor": "FOX_OFFICE_WINDOW",
+          "face_anchor": "FOX_OFFICE_DESK"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "meera_s"
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(BKC office mein khidki ke paas {meera}. Haath mein kal ki Boli guest list — aur ek laal pen.)"
+          },
+          "time": 2.8,
+          "do": [
+            {
+              "despawn": "meera_s"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Agla Episode: Pehli Boli",
+    "Sone Ki Boli mein {sheru} ki pehli neelami",
+    "\"{fox_seth} ke bagal mein {meera}\""
+  ]
+}

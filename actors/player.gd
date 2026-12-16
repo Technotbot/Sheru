@@ -165,6 +165,8 @@ func take_hit(dmg: float, from: Vector3, heavy: bool, attacker: Node = null) -> 
 		return
 	if vehicle != null:
 		return
+	if not controls_enabled:
+		return   # never hurt while a cutscene holds the controls
 	dmg *= Settings.difficulty_mult("player_damage")
 	Audio.play_varied("punch_heavy" if heavy else "punch_light", global_position)
 	if block_on:
@@ -234,15 +236,57 @@ func try_enter_vehicle() -> void:
 			best_d = d
 			best = v
 	if best:
-		enter_vehicle(best)
+		if best.is_two_wheeler() or best.is_open_vehicle() or best.speed() > 3.0:
+			enter_vehicle(best)
+		else:
+			_enter_by_door(best)
 
-func enter_vehicle(v: Node) -> void:
+var _entering := false
+
+## Like a real carjack: walk to the driver's door, open it, drag the driver
+## out if there is one, get in, shut the door (Hiri, v0.7).
+func _enter_by_door(v: Node) -> void:
+	if _entering:
+		return
+	_entering = true
+	controls_enabled = false
+	velocity = Vector3.ZERO
+	var spot: Vector3 = v.door_spot()
+	var to_car: Vector3 = v.global_position - spot
+	var tw := create_tween()
+	tw.tween_property(self, "global_position", Vector3(spot.x, global_position.y, spot.z), clampf(global_position.distance_to(spot) / 4.0, 0.15, 0.6))
+	model.pose = "walk"
+	await tw.finished
+	if not is_instance_valid(v) or not v.can_enter() or dead:
+		_entering = false
+		controls_enabled = true
+		model.pose = "stand"
+		return
+	look_at(Vector3(v.global_position.x, global_position.y, v.global_position.z), Vector3.UP)
+	model.pose = "stand"
+	v.door_open()
+	await get_tree().create_timer(0.3, false).timeout
+	if is_instance_valid(v) and v.has_ai_driver():
+		model.punch(true)   # grab and haul
+		await get_tree().create_timer(0.2, false).timeout
+		if is_instance_valid(v) and v.has_ai_driver():
+			v.eject_driver(self)
+			Events.street_incident.emit("carjack", global_position, self)
+		await get_tree().create_timer(0.45, false).timeout
+	_entering = false
+	controls_enabled = true
+	if is_instance_valid(v) and v.can_enter() and not dead:
+		enter_vehicle(v, true)
+		v.door_close()
+
+func enter_vehicle(v: Node, door_done: bool = false) -> void:
+	# No instant wanted level for a theft: the owner decides what to do
+	# (fight, run, call the police, photo then call) - see NPC.carjacked().
 	if v.has_ai_driver():
 		v.eject_driver(self)
-		if not v.mission_owned:
-			Events.crime_committed.emit("vehicle_theft", global_position, v)
+		Events.street_incident.emit("carjack", global_position, self)
 	vehicle = v
-	if not v.is_two_wheeler() and not v.is_open_vehicle():
+	if not door_done and not v.is_two_wheeler() and not v.is_open_vehicle():
 		Audio.play_varied("car_door", v.global_position, -6.0)
 	add_collision_exception_with(v)
 	v.set_player_driver(self)

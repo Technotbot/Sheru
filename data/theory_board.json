@@ -1,0 +1,140 @@
+{
+ "_note": "Story v3 theory board (pause menu: Sheru ka board). A clue shows once its flag is set; questions take the player's guess (saved, can be called back later).",
+ "clues": [
+  {
+   "flag": "clue_sultan",
+   "title": "Naqaabposh",
+   "text": "\"Main tujhe tab se jaanta hoon... jab tere paas sirf ₹47 the.\" Ungli mein sone ki angoothi, us pe 'S'."
+  },
+  {
+   "flag": "clue_meera_car",
+   "title": "Meera ki gaadi",
+   "text": "Pichhli seat pe koi tha. \"Good girl.\" Meera ne kya kiya jo usne kaha?"
+  },
+  {
+   "flag": "clue_meter_card",
+   "title": "Meter card",
+   "text": "Gajju ki taxi mein Taxi 47 ka purana card. Peeche cassette dukaan ki parchi."
+  },
+  {
+   "flag": "clue_black_car",
+   "title": "Kaali gaadi",
+   "text": "Dadar station ke bahar. Bina number plate. Taxi ke peeche chal padi."
+  },
+  {
+   "flag": "clue_two_cups",
+   "title": "Do cup chai",
+   "text": "Ammi har raat Abba ke liye bhi chai rakhti hain."
+  },
+  {
+   "flag": "clue_sandu_call",
+   "title": "Sandu ka phone",
+   "text": "\"Bas ek hafta aur do.\" Sandu kiska paisa deta hai?"
+  },
+  {
+   "flag": "clue_dog_don",
+   "title": "Dog Don",
+   "text": "\"Yeh chehra maine pehle dekha hai.\" Kahan?"
+  },
+  {
+   "flag": "clue_photos",
+   "title": "Teen photo",
+   "text": "Kaali gaadi se kheenchi gayi Sheru ki photos."
+  },
+  {
+   "flag": "clue_ammi_call",
+   "title": "Ammi ka phone",
+   "text": "Ammi ne Sheru ko Abba samjha. \"Kab aaoge?\""
+  },
+  {
+   "flag": "clue_S_photo",
+   "title": "Darwaze ke neeche",
+   "text": "Abba aur Taxi 47 ki photo. Peeche laal syaahi: \"Hisaab baaki hai — S\"."
+  },
+  {
+   "flag": "clue_meera_money",
+   "title": "Lifafa",
+   "text": "Ammi ki dawai ke liye ₹5,000. \"Mera naam mat poochhna.\" Likhawat Meera jaisi."
+  },
+  {
+   "flag": "clue_raja_debt",
+   "title": "Raja ka phone",
+   "text": "Raja ke bhai pe Bhainsa ka karz. Raja chup ho gaya."
+  },
+  {
+   "flag": "clue_black_paw",
+   "title": "Kaala panja",
+   "text": "Race ki finish line pe kaali gaadi. Darwaze pe ek kaala panja."
+  },
+  {
+   "flag": "clue_asha_abba",
+   "title": "Asha Tai ka raaz",
+   "text": "Abba ne unki dukaan lagwayi thi. Us raat kisi ne unhe bhi chup rehne ko kaha tha."
+  },
+  {
+   "flag": "clue_panther_car",
+   "title": "Driver mil gaya",
+   "text": "Kaali gaadi Kaala Panther chalata hai. Kala Don ke kehne pe."
+  },
+  {
+   "flag": "clue_panther_photo",
+   "title": "Panther ki raat",
+   "text": "Panther us raat ke naam pe kaanp gaya. Kya chhupa raha hai?"
+  },
+  {
+   "flag": "clue_sandu_taken",
+   "title": "Paw print",
+   "text": "Sandu ko utha le gaye. Chitthi pe kutte ka panja."
+  },
+  {
+   "flag": "clue_47_zinda",
+   "title": "47 wala zinda hai",
+   "text": "Dog Don ne kisi ko phone kiya. Us haath mein 'S' wali angoothi."
+  }
+ ],
+ "questions": [
+  {
+   "id": "sultan",
+   "q": "Naqaabposh 'S' kaun hai?",
+   "flag": "clue_sultan",
+   "options": [
+    "Kala Don",
+    "Fox Seth",
+    "Dog Don",
+    "Koi naya"
+   ]
+  },
+  {
+   "id": "black_car",
+   "q": "Kaali gaadi mein kaun hai?",
+   "flag": "clue_black_car",
+   "options": [
+    "Police",
+    "Kala Don ka aadmi",
+    "Meera",
+    "Abba?!"
+   ]
+  },
+  {
+   "id": "meera",
+   "q": "Meera sach mein kyun gayi?",
+   "flag": "clue_meera_car",
+   "options": [
+    "Paise ke liye",
+    "Kisi ke darr se",
+    "Sheru ko bachane"
+   ]
+  },
+  {
+   "id": "leak",
+   "q": "Crew mein jaasoos kaun hoga?",
+   "flag": "clue_raja_debt",
+   "options": [
+    "Raja",
+    "Sandu",
+    "Panther",
+    "Chintu"
+   ]
+  }
+ ]
+}

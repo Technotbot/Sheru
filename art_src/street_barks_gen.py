@@ -25,7 +25,7 @@ KEEPERS = {
     "shop_irani":   {"mix": {"hm_omega": 0.6, "bm_george": 0.4}, "speed": 0.9, "pitch": 0.9, "fx": ["warm", "room"]},
     "shop_style":   {"mix": {"hf_alpha": 0.6, "af_heart": 0.4}, "speed": 1.08, "pitch": 1.04, "fx": ["bright"]},
 }
-MOODS = {"rain": "surprised", "crash": "surprised", "near_miss": "angry", "fight": "surprised",
+MOODS = {"carjack_fight": "angry", "carjack_flee": "surprised", "carjack_shout": "angry", "carjack_call": "angry", "rain": "surprised", "crash": "surprised", "near_miss": "angry", "fight": "surprised",
          "police_call": "angry", "chat": "happy", "phone_call": "neutral", "fan": "happy"}
 
 
@@ -33,6 +33,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--kokoro", default="/root/tts")
     ap.add_argument("--shops-only", action="store_true")
+    ap.add_argument("--kinds", default="", help="comma list of bark kinds to (re)make; skips shops")
     a = ap.parse_args()
     from kokoro_onnx import Kokoro
     k = Kokoro(os.path.join(a.kokoro, "kokoro-v1.0.onnx"), os.path.join(a.kokoro, "voices-v1.0.bin"))
@@ -41,6 +42,8 @@ def main():
     for vid, prof in (PEDS.items() if "--shops-only" not in sys.argv else []):
         fem = vid.startswith("ped_f")
         for kind, lst in barks.items():
+            if a.kinds and kind not in a.kinds.split(","):
+                continue
             for b in lst:
                 roman = b.get("f", b["t"]) if fem else b["t"]
                 hi = b.get("hi_f", b["hi"]) if fem else b["hi"]
@@ -53,7 +56,7 @@ def main():
                     sf.write(w, audio, vg.SR)
                     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", w, "-c:a", "libvorbis", "-q:a", "3", out], check=True)
                 n += 1
-    shops = json.load(open(os.path.join(vg.ROOT, "data/shops.json"))).get("stores", {})
+    shops = {} if a.kinds else json.load(open(os.path.join(vg.ROOT, "data/shops.json"))).get("stores", {})
     for sid, st in shops.items():
         vid = st["keeper"]
         prof = KEEPERS[vid]

@@ -13,6 +13,7 @@ var stores: Stores
 var cutscenes: CutscenePlayer
 var hud: Node            # HUD (CanvasLayer)
 var runner: Node         # MissionRunner
+var tapes: AbbaTapes      # story v3: Abba's cassettes
 var sun: DirectionalLight3D
 var sky_mat: ShaderMaterial
 var sea_near: MeshInstance3D
@@ -39,6 +40,7 @@ func _ready() -> void:
 	add_child(interiors)
 	Interiors.build_auction_hall(interiors)
 	Interiors.build_shared_room(interiors)
+	Interiors.build_fox_office(interiors)
 	player = Player.new()
 	player.name = "Player"
 	add_child(player)
@@ -72,6 +74,10 @@ func _ready() -> void:
 	runner = preload("res://missions/mission_runner.gd").new()
 	add_child(runner)
 	runner.setup(self)
+	tapes = AbbaTapes.new()
+	tapes.name = "AbbaTapes"
+	add_child(tapes)
+	tapes.setup(self)
 	_spawn_world_interactables()
 	Events.player_died.connect(_on_player_died)
 	Events.marker_set.connect(set_marker)
@@ -537,7 +543,14 @@ func run_action(act: Dictionary, instant: bool = false) -> void:
 		if actors.has(id) and is_instance_valid(actors[id]):
 			actors[id].queue_free()
 		var pos := _anchor_with_offset(act)
-		if not act.has("pose") and not act.get("exact", false):
+		if act.has("beside_vehicle") and get_actor(str(act["beside_vehicle"])) is Vehicle:
+			# standing at a car's kerbside door (stingers: someone talks from inside)
+			pos = (get_actor(str(act["beside_vehicle"])) as Vehicle).exit_position()
+		elif act.get("on_footpath", false):
+			# on the footpath beside the nearest road, never in a lane or a wall
+			var fr := road_spot(pos, float(act.get("along", 30.0)))
+			pos = fr[0] - (fr[1] as Vector3).cross(Vector3.UP).normalized() * 3.4
+		elif not act.has("pose") and not act.get("exact", false):
 			pos = free_spot(pos)
 		var npc := spawn_npc(str(act.get("cast", id)), pos, str(act.get("role", "story")))
 		npc.mission_tag = "mission"
@@ -665,6 +678,12 @@ func run_action(act: Dictionary, instant: bool = false) -> void:
 		# story vehicles keep one look: the taxi Sheru drives is always the
 		# black-and-yellow kaali-peeli (Abba's taxi 47 is one), unless a
 		# mission names its own design
+		if act.get("on_road", false):
+			# story cars parked or idling in a real lane near the spot, never inside a building
+			var rs := road_spot(vp, float(act.get("along", 30.0)))
+			vp = rs[0]
+			if not act.has("face_anchor") and not act.has("yaw"):
+				facing = rs[1]
 		var vcls := str(act.get("class", "hatchback"))
 		var vvar := str(act.get("variant", "taxi_kaalipeeli" if vcls == "taxi" and str(act.get("color", "")) == "" else ""))
 		var v := spawn_vehicle(vcls, vp, facing, str(act.get("color", "")), vvar)
@@ -702,6 +721,21 @@ func run_action(act: Dictionary, instant: bool = false) -> void:
 	if act.has("cash"):
 		Economy.wallet = int(act["cash"])
 		Events.cash_changed.emit(Economy.wallet, 0, "story")
+	if act.has("polaroid") and not instant:
+		hud.polaroid(Registry.format_text(str(act["polaroid"])), Color(1.0, 0.93, 0.82))
+	if act.has("sfx") and not instant:
+		Audio.play(str(act["sfx"]), null, float(act.get("sfx_db", 0.0)))
+	if act.has("smoke_stop"):
+		var ss := get_actor(str(act["smoke_stop"]))
+		if ss and ss.has_node("StorySmoke"):
+			for c in ss.get_node("StorySmoke").get_children():
+				(c as CPUParticles3D).emitting = false
+	if act.has("smoke"):
+		# story fx: smoke (and with "fire": true, flames) rising from an actor,
+		# e.g. a burnt-out engine; "time" seconds (0 = until the actor is freed)
+		var sa := get_actor(str(act["smoke"]))
+		if sa:
+			_story_smoke(sa, bool(act.get("fire", false)), float(act.get("time", 0.0)), act.get("at", [0, 0.7, 0]))
 	if act.has("sting"):
 		if not instant:
 			hud.sting(str(act["sting"]))
@@ -775,6 +809,30 @@ func free_spot(pos: Vector3) -> Vector3:
 			if not blocked:
 				return p
 	return pos
+
+## A kerbside lane spot on the road edge nearest `near`: [position, facing].
+func road_spot(near: Vector3, along: float = 30.0) -> Array:
+	var n := graph.nearest_node(near)
+	var p0: Vector3 = graph.nodes[n]
+	var best_dir := Vector3.FORWARD
+	var best_d := INF
+	var best_w := 9.0
+	for nb in graph.adj[n]:
+		var dir: Vector3 = (graph.nodes[nb] - p0)
+		dir.y = 0.0
+		var ln := dir.length()
+		if ln < along * 2.0:
+			continue
+		dir /= ln
+		var cand := p0 + dir * along
+		var d := cand.distance_to(near)
+		if d < best_d:
+			best_d = d
+			best_dir = dir
+			best_w = graph.width(n, nb)
+	var right := best_dir.cross(Vector3.UP).normalized()
+	var pos := p0 + best_dir * along - right * (best_w * 0.5 - 1.6)   # Mumbai drives on the left
+	return [pos, best_dir]
 
 func _anchor_with_offset(act: Dictionary) -> Vector3:
 	var p := Vector3.ZERO
@@ -863,3 +921,51 @@ func _on_player_died(cause: String) -> void:
 		Events.toast.emit("Bill: Rs %d" % lost)
 	Events.player_respawned.emit(best)
 	_death_busy = false
+
+
+func _story_smoke(on: Node3D, fire: bool, secs: float, at: Array) -> void:
+	var root := Node3D.new()
+	root.name = "StorySmoke"
+	on.add_child(root)
+	root.position = Vector3(float(at[0]), float(at[1]), float(at[2]))
+	# [colour, amount, lifetime, radius, gravity (drift)]
+	var specs := [[Color(0.28, 0.27, 0.26, 0.55), 26, 3.2, 0.35, Vector3(0.25, 0.9, 0.1)]]
+	if fire:
+		specs.append([Color(1.0, 0.5, 0.12, 0.9), 22, 0.6, 0.16, Vector3(0, 1.6, 0)])
+	for sp in specs:
+		var p := CPUParticles3D.new()
+		p.amount = int(sp[1])
+		p.lifetime = float(sp[2])
+		p.direction = Vector3.UP
+		p.spread = 14.0
+		p.initial_velocity_min = 0.5
+		p.initial_velocity_max = 1.1
+		p.gravity = sp[4]
+		p.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+		p.emission_sphere_radius = 0.18
+		var curve := Curve.new()
+		var flame: bool = float(sp[3]) < 0.2
+		curve.add_point(Vector2(0, 1.0 if flame else 0.45))
+		curve.add_point(Vector2(1, 0.15 if flame else 1.0))
+		p.scale_amount_curve = curve
+		var sm := SphereMesh.new()
+		sm.radius = float(sp[3])
+		sm.height = float(sp[3]) * 2.0
+		sm.radial_segments = 8
+		sm.rings = 4
+		var m := StandardMaterial3D.new()
+		m.albedo_color = sp[0]
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		sm.material = m
+		p.mesh = sm
+		root.add_child(p)
+	if secs > 0.0:
+		get_tree().create_timer(secs).timeout.connect(func():
+			if is_instance_valid(root):
+				for c in root.get_children():
+					(c as CPUParticles3D).emitting = false
+				get_tree().create_timer(3.5).timeout.connect(func():
+					if is_instance_valid(root):
+						root.queue_free()))

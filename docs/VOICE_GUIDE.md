@@ -15,7 +15,7 @@ All voices come from **Kokoro-82M v1.0** (Apache-2.0 open-licence text-to-speech
 
 **Consent rule:** no voice is cloned or imitated from a real person. The reel voice can only be used if its voice artist agrees in writing.
 
-## Sheru (`sheru`), 45 lines
+## Sheru (`sheru`), 117 lines
 
 Late 20s to 30s. Low, calm baritone that never shouts; the quieter he gets, the more dangerous. Slow, deliberate pace with a beat of silence before the punchline. Dry, deadpan wit; a slight smile in the voice on one-liners. Bambaiya Hindi, clean diction.
 
@@ -25,7 +25,7 @@ Late 20s to 30s. Low, calm baritone that never shouts; the quieter he gets, the 
 - Casting: Cast a deep, calm male voice actor to this brief. Using the reel voice artist's own voice is only possible with their written consent and a recording or licence agreement; no voice cloning without it.
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_omega 80% + am_onyx 20%; speed 0.86; pitch x0.89; effects warm, room
 
-## Sandu (`sandu`), 16 lines
+## Sandu (`sandu`), 39 lines
 
 Loud, warm best friend. Big chesty laugh, talks fast when excited, mechanic jokes. Heart on his sleeve; voice cracks when emotional.
 
@@ -34,7 +34,7 @@ Loud, warm best friend. Big chesty laugh, talks fast when excited, mechanic joke
 - Sample: "Bhai, dil ka engine theek hai, bas wallet ka battery down hai."
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_psi 85% + am_puck 15%; speed 1.10; pitch x0.97; effects bright
 
-## Chintu (`chintu`), 6 lines
+## Chintu (`chintu`), 14 lines
 
 Teen hype-man and reel maker. Fast, bright, Gen-Z Hinglish, always half-narrating to his phone camera.
 
@@ -43,7 +43,7 @@ Teen hype-man and reel maker. Fast, bright, Gen-Z Hinglish, always half-narratin
 - Sample: "Bhai literally aura farming kar raha hai. Content hai content!"
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_psi 100%; speed 1.18; pitch x1.17; effects bright
 
-## Raja (`raja`), 0 lines
+## Raja (`raja`), 17 lines
 
 Street-smart organiser in his 30s. Even, confident, speaks in proverbs. Later carries guilt: softer, slower, avoids finishing sentences.
 
@@ -52,7 +52,7 @@ Street-smart organiser in his 30s. Even, confident, speaks in proverbs. Later ca
 - Sample: "Akela sher shikaar karta hai. Team sher sheher chalati hai."
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_psi 70% + am_michael 30%; speed 1.00; pitch x0.97; effects none
 
-## Panther (`panther`), 2 lines
+## Panther (`panther`), 18 lines
 
 Bodyguard. Very few words, very low, long pauses. Every line sounds like it cost him something.
 
@@ -61,7 +61,7 @@ Bodyguard. Very few words, very low, long pauses. Every line sounds like it cost
 - Sample: "Main kam bolta hoon."
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_psi 65% + am_onyx 35%; speed 0.82; pitch x0.82; effects warm
 
-## Meera (`meera`), 4 lines
+## Meera (`meera`), 8 lines
 
 Late 20s, sharp and composed. Warm with Sheru early, guarded later. Speaks clearly, picks words carefully; never a damsel.
 
@@ -70,7 +70,7 @@ Late 20s, sharp and composed. Warm with Sheru early, guarded later. Speaks clear
 - Sample: "Sapne dekhna bura nahi, Sheru. Bill bharna padta hai."
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hf_alpha 100%; speed 1.00; pitch x1.00; effects room
 
-## Asha Tai (`asha_tai`), 4 lines
+## Asha Tai (`asha_tai`), 15 lines
 
 Chawl matriarch, 50s. Motherly but sharp-tongued, Marathi-tinged Bambaiya, scolds with love.
 
@@ -79,7 +79,7 @@ Chawl matriarch, 50s. Motherly but sharp-tongued, Marathi-tinged Bambaiya, scold
 - Sample: "Pehle kha le. Mumbai kal bhi yahin rahegi."
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hf_beta 85% + af_sarah 15%; speed 1.00; pitch x0.90; effects none
 
-## Gajju (`gajju`), 5 lines
+## Gajju (`gajju`), 10 lines
 
 Old taxi-wala, 60s. Raspy, unhurried, a smoker's chuckle. Talks like he has seen the whole city change.
 
@@ -88,7 +88,7 @@ Old taxi-wala, 60s. Raspy, unhurried, a smoker's chuckle. Talks like he has seen
 - Sample: "Meter se chal, beta. Shortcut mein hi accident hota hai."
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_omega 70% + am_santa 30%; speed 0.86; pitch x0.88; effects raspy
 
-## Dog Don (`dog_don`), 0 lines
+## Dog Don (`dog_don`), 7 lines
 
 Loud, insecure gang boss. Barks his lines, dog puns, laughs too long at his own threats. Cracks into a yelp when scared.
 
@@ -97,7 +97,7 @@ Loud, insecure gang boss. Barks his lines, dog puns, laughs too long at his own 
 - Sample: "Is gali mein sirf ek hi bhaunkta hai. Main."
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_psi 70% + am_fenrir 30%; speed 1.12; pitch x1.00; effects bright
 
-## Dholu (`dholu`), 4 lines
+## Dholu (`dholu`), 5 lines
 
 Big, slow enforcer. Heavy, flat, menacing; repeats questions instead of answering.
 
@@ -106,7 +106,7 @@ Big, slow enforcer. Heavy, flat, menacing; repeats questions instead of answerin
 - Sample: "Naam kya hai tera? Hafta kab dega?"
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_omega 70% + am_fenrir 30%; speed 0.86; pitch x0.80; effects warm
 
-## Kala Don (`kala_don`), 5 lines
+## Kala Don (`kala_don`), 13 lines
 
 Cold, polite, frightening. Soft velvet voice, perfect manners, smiles while threatening. Never in a hurry.
 
@@ -115,7 +115,7 @@ Cold, polite, frightening. Soft velvet voice, perfect manners, smiles while thre
 - Sample: "Sher bahut dekhe. Sab ki khaal deewar pe hai."
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_omega 75% + bm_lewis 25%; speed 0.90; pitch x0.90; effects velvet, room
 
-## Fox Seth (`fox_seth`), 5 lines
+## Fox Seth (`fox_seth`), 19 lines
 
 Posh businessman. English-mixed, nasal sneer, calls everyone 'darling'. Laughs through his nose.
 
@@ -124,7 +124,7 @@ Posh businessman. English-mixed, nasal sneer, calls everyone 'darling'. Laughs t
 - Sample: "Darling, boli mein dil nahi, balance chahiye."
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_psi 70% + bm_fable 30%; speed 1.04; pitch x1.06; effects nasal, room
 
-## Bagha (`bagha`), 1 lines
+## Bagha (`bagha`), 2 lines
 
 Kidnapper and muscle. Hissing, low, enjoys fear. Whispers his worst lines.
 
@@ -142,7 +142,7 @@ Masked villain. Barely heard; a low, processed-sounding whisper behind the mask.
 - Sample: "Hisaab baaki hai."
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_omega 100%; speed 0.80; pitch x0.74; effects mask, hall
 
-## Boli Master (`boli_master`), 6 lines
+## Boli Master (`boli_master`), 9 lines
 
 Auctioneer showman. Rapid-fire, theatrical, rising pitch with every bid, loves big Hindi number words.
 
@@ -151,7 +151,7 @@ Auctioneer showman. Rapid-fire, theatrical, rising pitch with every bid, loves b
 - Sample: "Deviyon aur sajjano! Aaj ka aakhri lot... LOT 47!"
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_psi 80% + am_puck 20%; speed 1.10; pitch x1.05; effects bright, hall
 
-## Bhainsa (`bhainsa`), 0 lines
+## Bhainsa (`bhainsa`), 4 lines
 
 Moneylender don. Thick, heavy, chews his words; every sentence is about money.
 
@@ -167,14 +167,14 @@ Young cocky street racer. Quick, teasing, cocky.
 - Sample: "Pakad sake toh pakad."
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_psi 100%; speed 1.12; pitch x1.08; effects bright
 
-## Landlord (`landlord`), 0 lines
+## Landlord (`landlord`), 3 lines
 
 Stingy landlord goat. Nasal, bleating complaints, counts every rupee.
 
 - Sample: "Rs 47 mein toh chai bhi aadhi milti hai."
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_psi 100%; speed 1.00; pitch x1.12; effects nasal
 
-## Shopkeeper (`shopkeeper`), 3 lines
+## Shopkeeper (`shopkeeper`), 7 lines
 
 Kirana Kaka. Friendly neighbourhood grocer, gossip, remembers everyone's credit.
 
@@ -213,3 +213,26 @@ Many voices; use crowd SFX (gasp, laugh, cheer) under the babble.
 Stage directions only; not voiced.
 
 - **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_omega 50% + hm_psi 50%; speed 1.00; pitch x1.00; effects none
+
+## Ammi (`ammi`), 8 lines
+
+Sheru's mother, late 50s, Dadar chawl. Soft, slow, loving; drifts mid-sentence because her memory is going. Still sets a cup of chai for Abba every evening.
+
+- Signature: Calls him 'beta', sometimes by Abba's name without noticing
+- Never: Shrill; Comic
+- Sample: "Tere Abba aate hi honge. Unki chai thandi ho jayegi."
+- **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hf_beta 70% + hf_alpha 30%; speed 0.86; pitch x0.87; effects room, warm
+
+## Back Seat (`back_seat`), 1 lines
+
+The unseen man in the back seat of Meera's car (M01 stinger). Never shown. Slow, velvet, cold; praises like he owns you.
+
+- Never: Loud
+- Sample: "Good girl."
+- **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_omega 60% + bm_lewis 40%; speed 0.84; pitch x0.84; effects velvet
+
+## Abba Tape (`abba_tape`), 33 lines
+
+Abba as heard on his own cassettes from taxi 47: same voice as Abba, through a cheap tape recorder (thin, a little wobble).
+
+- **Locked voice:** Kokoro-82M v1.0 (Apache-2.0); blend hm_omega 75% + bm_george 25%; speed 0.90; pitch x0.93; effects warm, tape

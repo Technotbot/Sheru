@@ -1,561 +1,770 @@
 {
- "_note": "Named world anchors. Missions reference these IDs, never raw coordinates. pos = [x, z] in metres (north = -z). Sidewalk anchors sit 6 m from a road centre line.",
- "anchors": {
-  "SPAWN_M01": {
-   "pos": [
-    306,
-    -906
-   ],
-   "zone": "Z02",
-   "kind": "spawn",
-   "label": "Near Marine Drive"
-  },
-  "MARINE_DRIVE_BREAKUP": {
-   "pos": [
-    100,
-    -950
-   ],
-   "zone": "Z02",
-   "kind": "story",
-   "label": "Marine Drive promenade",
-   "prop": "bench"
-  },
-  "MEERA_SPOT": {
-   "pos": [
-    100,
-    -958
-   ],
-   "zone": "Z02",
-   "kind": "npc"
-  },
-  "MARINE_DRIVE_TAXI_STAND": {
-   "pos": [
-    306,
-    -1206
-   ],
-   "zone": "Z02",
-   "kind": "story",
-   "label": "Gajju's taxi stand",
-   "prop": "taxi_stand",
-   "clear_radius": 14
-  },
-  "TAXI_SPAWN_M03": {
-   "pos": [
-    300,
-    -1225
-   ],
-   "zone": "Z02",
-   "kind": "vehicle"
-  },
-  "PASSENGER_M03": {
-   "pos": [
-    456,
-    -1356
-   ],
-   "zone": "Z02",
-   "kind": "npc",
-   "label": "Passenger"
-  },
-  "GOONS_M01": {
-   "pos": [
-    306,
-    -1056
-   ],
-   "zone": "Z02",
-   "kind": "npc"
-  },
-  "CHURCHGATE_FRONT": {
-   "pos": [
-    606,
-    -606
-   ],
-   "zone": "Z02",
-   "kind": "landmark",
-   "label": "Churchgate Station"
-  },
-  "GATEWAY_PLAZA": {
-   "pos": [
-    1456,
-    -190
-   ],
-   "zone": "Z02",
-   "kind": "landmark",
-   "label": "Gateway Plaza"
-  },
-  "HOSPITAL_SOUTH": {
-   "pos": [
-    906,
-    -1494
-   ],
-   "zone": "Z02",
-   "kind": "hospital",
-   "label": "City Hospital",
-   "prop": "hospital",
-   "clear_radius": 16
-  },
-  "POLICE_SOUTH": {
-   "pos": [
-    1206,
-    -906
-   ],
-   "zone": "Z02",
-   "kind": "police_station",
-   "label": "Police Chowki",
-   "prop": "police",
-   "clear_radius": 16
-  },
-  "CHINTU_SHOP": {
-   "pos": [
-    1056,
-    -2130
-   ],
-   "zone": "Z04",
-   "kind": "story",
-   "label": "Chintu Mobile Repair",
-   "prop": "stall_phone"
-  },
-  "CHOR_STALL_A": {
-   "pos": [
-    1056,
-    -2170
-   ],
-   "zone": "Z04",
-   "kind": "story",
-   "label": "Parts stall",
-   "prop": "stall"
-  },
-  "CHOR_STALL_B": {
-   "pos": [
-    1044,
-    -2215
-   ],
-   "zone": "Z04",
-   "kind": "story",
-   "label": "Parts stall",
-   "prop": "stall"
-  },
-  "CHOR_STALL_C": {
-   "pos": [
-    1056,
-    -2262
-   ],
-   "zone": "Z04",
-   "kind": "story",
-   "label": "Parts stall",
-   "prop": "stall"
-  },
-  "HOSPITAL_BYCULLA": {
-   "pos": [
-    1506,
-    -2706
-   ],
-   "zone": "Z04",
-   "kind": "hospital",
-   "label": "Byculla Hospital",
-   "prop": "hospital",
-   "clear_radius": 16
-  },
-  "DADAR_STATION": {
-   "pos": [
-    906,
-    -4506
-   ],
-   "zone": "Z05",
-   "kind": "landmark",
-   "label": "Dadar Station"
-  },
-  "DADAR_ROOM_A": {
-   "pos": [
-    756,
-    -4380
-   ],
-   "zone": "Z05",
-   "kind": "story",
-   "label": "Room for rent",
-   "prop": "door"
-  },
-  "DADAR_ROOM_B": {
-   "pos": [
-    1056,
-    -4620
-   ],
-   "zone": "Z05",
-   "kind": "story",
-   "label": "Room for rent",
-   "prop": "door"
-  },
-  "DADAR_ROOM_C": {
-   "pos": [
-    1356,
-    -4380
-   ],
-   "zone": "Z05",
-   "kind": "story",
-   "label": "Room for rent",
-   "prop": "door"
-  },
-  "DADAR_MARKET_TRUCK": {
-   "pos": [
-    1206,
-    -4806
-   ],
-   "zone": "Z05",
-   "kind": "story",
-   "label": "Market truck",
-   "prop": "crates",
-   "clear_radius": 10
-  },
-  "DADAR_MARKET_STALL": {
-   "pos": [
-    1206,
-    -4930
-   ],
-   "zone": "Z05",
-   "kind": "story",
-   "label": "Market stall",
-   "prop": "stall"
-  },
-  "DADAR_TEA_STALL": {
-   "pos": [
-    906,
-    -4620
-   ],
-   "zone": "Z05",
-   "kind": "shop",
-   "label": "Asha Tai Chai",
-   "prop": "tea_stall"
-  },
-  "DADAR_SHELTER": {
-   "pos": [
-    606,
-    -4806
-   ],
-   "zone": "Z05",
-   "kind": "safehouse",
-   "label": "Bus shelter",
-   "prop": "shelter"
-  },
-  "DADAR_VADA_PAV": {
-   "pos": [
-    1206,
-    -4494
-   ],
-   "zone": "Z05",
-   "kind": "shop",
-   "label": "Vada Pav",
-   "prop": "food_stall"
-  },
-  "WORLI_SEAFACE": {
-   "pos": [
-    195,
-    -5400
-   ],
-   "zone": "Z05",
-   "kind": "landmark",
-   "label": "Worli Sea Face"
-  },
-  "POLICE_DADAR": {
-   "pos": [
-    1506,
-    -5106
-   ],
-   "zone": "Z05",
-   "kind": "police_station",
-   "label": "Police Chowki",
-   "prop": "police",
-   "clear_radius": 16
-  },
-  "HOSPITAL_DADAR": {
-   "pos": [
-    606,
-    -5406
-   ],
-   "zone": "Z05",
-   "kind": "hospital",
-   "label": "Dadar Hospital",
-   "prop": "hospital",
-   "clear_radius": 16
-  },
-  "MAHIM_DHABA": {
-   "pos": [
-    456,
-    -6906
-   ],
-   "zone": "Z06",
-   "kind": "story",
-   "label": "Sandu Ka Dhaba",
-   "prop": "dhaba",
-   "clear_radius": 18
-  },
-  "MAHIM_GARAGE": {
-   "pos": [
-    456,
-    -6950
-   ],
-   "zone": "Z06",
-   "kind": "safehouse",
-   "label": "Sandu's garage corner"
-  },
-  "MAHIM_DEBRIS_1": {
-   "pos": [
-    444,
-    -6990
-   ],
-   "zone": "Z06",
-   "kind": "story",
-   "prop": "debris"
-  },
-  "MAHIM_DEBRIS_2": {
-   "pos": [
-    456,
-    -7040
-   ],
-   "zone": "Z06",
-   "kind": "story",
-   "prop": "debris"
-  },
-  "MAHIM_DEBRIS_3": {
-   "pos": [
-    500,
-    -7044
-   ],
-   "zone": "Z06",
-   "kind": "story",
-   "prop": "debris"
-  },
-  "VAN_SPAWN_M04": {
-   "pos": [
-    1215,
-    -4830
-   ],
-   "zone": "Z05",
-   "kind": "vehicle"
-  },
-  "DHARAVI_SHOP": {
-   "pos": [
-    1206,
-    -7206
-   ],
-   "zone": "Z06",
-   "kind": "story",
-   "label": "Kirana shop",
-   "prop": "stall"
-  },
-  "DHARAVI_SAFE": {
-   "pos": [
-    1506,
-    -7506
-   ],
-   "zone": "Z06",
-   "kind": "story",
-   "label": "Safe spot"
-  },
-  "DHARAVI_BRAWL": {
-   "pos": [
-    1356,
-    -7206
-   ],
-   "zone": "Z06",
-   "kind": "npc"
-  },
-  "DHARAVI_SHARED_ROOM": {
-   "pos": [
-    1206,
-    -7806
-   ],
-   "zone": "Z06",
-   "kind": "safehouse",
-   "label": "Shared room",
-   "prop": "door"
-  },
-  "SCOOTER_SPAWN_M07": {
-   "pos": [
-    470,
-    -6880
-   ],
-   "zone": "Z06",
-   "kind": "vehicle"
-  },
-  "DELIVERY_1": {
-   "pos": [
-    756,
-    -6306
-   ],
-   "zone": "Z06",
-   "kind": "delivery",
-   "prop": "door"
-  },
-  "DELIVERY_2": {
-   "pos": [
-    1656,
-    -6906
-   ],
-   "zone": "Z06",
-   "kind": "delivery",
-   "prop": "door"
-  },
-  "DELIVERY_3": {
-   "pos": [
-    906,
-    -7956
-   ],
-   "zone": "Z06",
-   "kind": "delivery",
-   "prop": "door"
-  },
-  "STRANDED_NPC": {
-   "pos": [
-    1056,
-    -6606
-   ],
-   "zone": "Z06",
-   "kind": "npc",
-   "label": "Stranded auto"
-  },
-  "GARAGE_JOB_CAR": {
-   "pos": [
-    1806,
-    -7656
-   ],
-   "zone": "Z06",
-   "kind": "vehicle"
-  },
-  "SION_JUNCTION": {
-   "pos": [
-    2106,
-    -7506
-   ],
-   "zone": "Z06",
-   "kind": "landmark",
-   "label": "Sion Junction"
-  },
-  "HOSPITAL_NORTH": {
-   "pos": [
-    1806,
-    -6606
-   ],
-   "zone": "Z06",
-   "kind": "hospital",
-   "label": "Sion Hospital",
-   "prop": "hospital",
-   "clear_radius": 16
-  },
-  "POLICE_NORTH": {
-   "pos": [
-    906,
-    -7356
-   ],
-   "zone": "Z06",
-   "kind": "police_station",
-   "label": "Police Chowki",
-   "prop": "police",
-   "clear_radius": 16
-  },
-  "BOLI_HALL_EXT": {
-   "pos": [
-    1236,
-    -680
-   ],
-   "zone": "Z02",
-   "kind": "story",
-   "label": "Sone Ki Boli Hall"
-  },
-  "BOLI_HALL_CAR": {
-   "pos": [
-    1206,
-    -700
-   ],
-   "zone": "Z02",
-   "kind": "vehicle"
-  },
-  "BOLI_CROWD": {
-   "pos": [
-    1220,
-    -694
-   ],
-   "zone": "Z02",
-   "kind": "npc"
-  },
-  "VAN_START_P0": {
-   "pos": [
-    1206,
-    -640
-   ],
-   "zone": "Z02",
-   "kind": "vehicle"
-  },
-  "VAN_STOP_MD": {
-   "pos": [
-    156,
-    -1056
-   ],
-   "zone": "Z02",
-   "kind": "vehicle"
-  },
-  "SULTAN_SPOT": {
-   "pos": [
-    96,
-    -1062
-   ],
-   "zone": "Z02",
-   "kind": "story",
-   "label": "Sea wall"
-  },
-  "CUB_SPOT": {
-   "pos": [
-    94,
-    -1059
-   ],
-   "zone": "Z02",
-   "kind": "npc"
-  },
-  "PLAYER_MEETS_SULTAN": {
-   "pos": [
-    112,
-    -1062
-   ],
-   "zone": "Z02",
-   "kind": "story"
-  },
-  "GOONS_BENCH": {
-   "pos": [
-    118,
-    -962
-   ],
-   "zone": "Z02",
-   "kind": "npc"
-  },
-  "MEERA_EXIT": {
-   "pos": [
-    150,
-    -930
-   ],
-   "zone": "Z02",
-   "kind": "npc"
-  },
-  "GAJJU_SPOT": {
-   "pos": [
-    312,
-    -1200
-   ],
-   "zone": "Z02",
-   "kind": "npc"
-  },
-  "DHARAVI_SHOP_FRONT": {
-   "pos": [
-    1222,
-    -7212
-   ],
-   "zone": "Z06",
-   "kind": "npc"
-  },
-  "DHOLU_ENTRY": {
-   "pos": [
-    1262,
-    -7206
-   ],
-   "zone": "Z06",
-   "kind": "npc"
+  "_note": "Named world anchors. Missions reference these IDs, never raw coordinates. pos = [x, z] in metres (north = -z). Sidewalk anchors sit 6 m from a road centre line.",
+  "anchors": {
+    "SPAWN_M01": {
+      "pos": [
+        306,
+        -906
+      ],
+      "zone": "Z02",
+      "kind": "spawn",
+      "label": "Near Marine Drive"
+    },
+    "MARINE_DRIVE_BREAKUP": {
+      "pos": [
+        100,
+        -950
+      ],
+      "zone": "Z02",
+      "kind": "story",
+      "label": "Marine Drive promenade"
+    },
+    "MEERA_SPOT": {
+      "pos": [
+        100,
+        -958
+      ],
+      "zone": "Z02",
+      "kind": "npc"
+    },
+    "MARINE_DRIVE_TAXI_STAND": {
+      "pos": [
+        306,
+        -1206
+      ],
+      "zone": "Z02",
+      "kind": "story",
+      "label": "Gajju's taxi stand",
+      "prop": "taxi_stand",
+      "clear_radius": 14
+    },
+    "TAXI_SPAWN_M03": {
+      "pos": [
+        300,
+        -1225
+      ],
+      "zone": "Z02",
+      "kind": "vehicle"
+    },
+    "PASSENGER_M03": {
+      "pos": [
+        456,
+        -1356
+      ],
+      "zone": "Z02",
+      "kind": "npc",
+      "label": "Passenger"
+    },
+    "GOONS_M01": {
+      "pos": [
+        306,
+        -1056
+      ],
+      "zone": "Z02",
+      "kind": "npc"
+    },
+    "CHURCHGATE_FRONT": {
+      "pos": [
+        606,
+        -606
+      ],
+      "zone": "Z02",
+      "kind": "landmark",
+      "label": "Churchgate Station"
+    },
+    "GATEWAY_PLAZA": {
+      "pos": [
+        1456,
+        -190
+      ],
+      "zone": "Z02",
+      "kind": "landmark",
+      "label": "Gateway Plaza"
+    },
+    "HOSPITAL_SOUTH": {
+      "pos": [
+        906,
+        -1494
+      ],
+      "zone": "Z02",
+      "kind": "hospital",
+      "label": "City Hospital",
+      "prop": "hospital",
+      "clear_radius": 16
+    },
+    "POLICE_SOUTH": {
+      "pos": [
+        1206,
+        -906
+      ],
+      "zone": "Z02",
+      "kind": "police_station",
+      "label": "Police Chowki",
+      "prop": "police",
+      "clear_radius": 16
+    },
+    "CHINTU_SHOP": {
+      "pos": [
+        1056,
+        -2130
+      ],
+      "zone": "Z04",
+      "kind": "story",
+      "label": "Chintu Mobile Repair",
+      "prop": "stall_phone"
+    },
+    "CHOR_STALL_A": {
+      "pos": [
+        1056,
+        -2170
+      ],
+      "zone": "Z04",
+      "kind": "story",
+      "label": "Parts stall",
+      "prop": "stall"
+    },
+    "CHOR_STALL_B": {
+      "pos": [
+        1044,
+        -2215
+      ],
+      "zone": "Z04",
+      "kind": "story",
+      "label": "Parts stall",
+      "prop": "stall"
+    },
+    "CHOR_STALL_C": {
+      "pos": [
+        1056,
+        -2262
+      ],
+      "zone": "Z04",
+      "kind": "story",
+      "label": "Parts stall",
+      "prop": "stall"
+    },
+    "HOSPITAL_BYCULLA": {
+      "pos": [
+        1506,
+        -2706
+      ],
+      "zone": "Z04",
+      "kind": "hospital",
+      "label": "Byculla Hospital",
+      "prop": "hospital",
+      "clear_radius": 16
+    },
+    "DADAR_STATION": {
+      "pos": [
+        906,
+        -4506
+      ],
+      "zone": "Z05",
+      "kind": "landmark",
+      "label": "Dadar Station"
+    },
+    "DADAR_ROOM_A": {
+      "pos": [
+        756,
+        -4380
+      ],
+      "zone": "Z05",
+      "kind": "story",
+      "label": "Room for rent",
+      "prop": "door"
+    },
+    "DADAR_ROOM_B": {
+      "pos": [
+        1056,
+        -4620
+      ],
+      "zone": "Z05",
+      "kind": "story",
+      "label": "Room for rent",
+      "prop": "door"
+    },
+    "DADAR_ROOM_C": {
+      "pos": [
+        1356,
+        -4380
+      ],
+      "zone": "Z05",
+      "kind": "story",
+      "label": "Room for rent",
+      "prop": "door"
+    },
+    "DADAR_MARKET_TRUCK": {
+      "pos": [
+        1206,
+        -4806
+      ],
+      "zone": "Z05",
+      "kind": "story",
+      "label": "Market truck",
+      "prop": "crates",
+      "clear_radius": 10
+    },
+    "DADAR_MARKET_STALL": {
+      "pos": [
+        1206,
+        -4930
+      ],
+      "zone": "Z05",
+      "kind": "story",
+      "label": "Market stall",
+      "prop": "stall"
+    },
+    "DADAR_TEA_STALL": {
+      "pos": [
+        906,
+        -4620
+      ],
+      "zone": "Z05",
+      "kind": "shop",
+      "label": "Asha Tai Chai",
+      "prop": "tea_stall"
+    },
+    "DADAR_SHELTER": {
+      "pos": [
+        606,
+        -4806
+      ],
+      "zone": "Z05",
+      "kind": "safehouse",
+      "label": "Bus shelter",
+      "prop": "shelter"
+    },
+    "DADAR_VADA_PAV": {
+      "pos": [
+        1206,
+        -4494
+      ],
+      "zone": "Z05",
+      "kind": "shop",
+      "label": "Vada Pav",
+      "prop": "food_stall"
+    },
+    "WORLI_SEAFACE": {
+      "pos": [
+        195,
+        -5400
+      ],
+      "zone": "Z05",
+      "kind": "landmark",
+      "label": "Worli Sea Face"
+    },
+    "POLICE_DADAR": {
+      "pos": [
+        1506,
+        -5106
+      ],
+      "zone": "Z05",
+      "kind": "police_station",
+      "label": "Police Chowki",
+      "prop": "police",
+      "clear_radius": 16
+    },
+    "HOSPITAL_DADAR": {
+      "pos": [
+        606,
+        -5406
+      ],
+      "zone": "Z05",
+      "kind": "hospital",
+      "label": "Dadar Hospital",
+      "prop": "hospital",
+      "clear_radius": 16
+    },
+    "MAHIM_DHABA": {
+      "pos": [
+        456,
+        -6906
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "label": "Sandu Ka Dhaba",
+      "prop": "dhaba",
+      "clear_radius": 18
+    },
+    "MAHIM_GARAGE": {
+      "pos": [
+        456,
+        -6950
+      ],
+      "zone": "Z06",
+      "kind": "safehouse",
+      "label": "Sandu's garage corner"
+    },
+    "MAHIM_DEBRIS_1": {
+      "pos": [
+        444,
+        -6990
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "prop": "debris"
+    },
+    "MAHIM_DEBRIS_2": {
+      "pos": [
+        456,
+        -7040
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "prop": "debris"
+    },
+    "MAHIM_DEBRIS_3": {
+      "pos": [
+        500,
+        -7044
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "prop": "debris"
+    },
+    "VAN_SPAWN_M04": {
+      "pos": [
+        1215,
+        -4830
+      ],
+      "zone": "Z05",
+      "kind": "vehicle"
+    },
+    "DHARAVI_SHOP": {
+      "pos": [
+        1206,
+        -7206
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "label": "Kirana shop",
+      "prop": "stall"
+    },
+    "DHARAVI_SAFE": {
+      "pos": [
+        1506,
+        -7506
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "label": "Safe spot"
+    },
+    "DHARAVI_BRAWL": {
+      "pos": [
+        1356,
+        -7206
+      ],
+      "zone": "Z06",
+      "kind": "npc"
+    },
+    "DHARAVI_SHARED_ROOM": {
+      "pos": [
+        1206,
+        -7806
+      ],
+      "zone": "Z06",
+      "kind": "safehouse",
+      "label": "Shared room",
+      "prop": "door"
+    },
+    "SCOOTER_SPAWN_M07": {
+      "pos": [
+        470,
+        -6880
+      ],
+      "zone": "Z06",
+      "kind": "vehicle"
+    },
+    "DELIVERY_1": {
+      "pos": [
+        756,
+        -6306
+      ],
+      "zone": "Z06",
+      "kind": "delivery",
+      "prop": "door"
+    },
+    "DELIVERY_2": {
+      "pos": [
+        1656,
+        -6906
+      ],
+      "zone": "Z06",
+      "kind": "delivery",
+      "prop": "door"
+    },
+    "DELIVERY_3": {
+      "pos": [
+        906,
+        -7956
+      ],
+      "zone": "Z06",
+      "kind": "delivery",
+      "prop": "door"
+    },
+    "STRANDED_NPC": {
+      "pos": [
+        1056,
+        -6606
+      ],
+      "zone": "Z06",
+      "kind": "npc",
+      "label": "Stranded auto"
+    },
+    "GARAGE_JOB_CAR": {
+      "pos": [
+        1806,
+        -7656
+      ],
+      "zone": "Z06",
+      "kind": "vehicle"
+    },
+    "SION_JUNCTION": {
+      "pos": [
+        2106,
+        -7506
+      ],
+      "zone": "Z06",
+      "kind": "landmark",
+      "label": "Sion Junction"
+    },
+    "HOSPITAL_NORTH": {
+      "pos": [
+        1806,
+        -6606
+      ],
+      "zone": "Z06",
+      "kind": "hospital",
+      "label": "Sion Hospital",
+      "prop": "hospital",
+      "clear_radius": 16
+    },
+    "POLICE_NORTH": {
+      "pos": [
+        906,
+        -7356
+      ],
+      "zone": "Z06",
+      "kind": "police_station",
+      "label": "Police Chowki",
+      "prop": "police",
+      "clear_radius": 16
+    },
+    "BOLI_HALL_EXT": {
+      "pos": [
+        1236,
+        -680
+      ],
+      "zone": "Z02",
+      "kind": "story",
+      "label": "Sone Ki Boli Hall"
+    },
+    "BOLI_HALL_CAR": {
+      "pos": [
+        1206,
+        -700
+      ],
+      "zone": "Z02",
+      "kind": "vehicle"
+    },
+    "BOLI_CROWD": {
+      "pos": [
+        1220,
+        -694
+      ],
+      "zone": "Z02",
+      "kind": "npc"
+    },
+    "VAN_START_P0": {
+      "pos": [
+        1206,
+        -640
+      ],
+      "zone": "Z02",
+      "kind": "vehicle"
+    },
+    "VAN_STOP_MD": {
+      "pos": [
+        156,
+        -1056
+      ],
+      "zone": "Z02",
+      "kind": "vehicle"
+    },
+    "SULTAN_SPOT": {
+      "pos": [
+        96,
+        -1062
+      ],
+      "zone": "Z02",
+      "kind": "story",
+      "label": "Sea wall"
+    },
+    "CUB_SPOT": {
+      "pos": [
+        94,
+        -1059
+      ],
+      "zone": "Z02",
+      "kind": "npc"
+    },
+    "PLAYER_MEETS_SULTAN": {
+      "pos": [
+        112,
+        -1062
+      ],
+      "zone": "Z02",
+      "kind": "story"
+    },
+    "GOONS_BENCH": {
+      "pos": [
+        118,
+        -962
+      ],
+      "zone": "Z02",
+      "kind": "npc"
+    },
+    "MEERA_EXIT": {
+      "pos": [
+        150,
+        -930
+      ],
+      "zone": "Z02",
+      "kind": "npc"
+    },
+    "GAJJU_SPOT": {
+      "pos": [
+        312,
+        -1200
+      ],
+      "zone": "Z02",
+      "kind": "npc"
+    },
+    "DHARAVI_SHOP_FRONT": {
+      "pos": [
+        1222,
+        -7212
+      ],
+      "zone": "Z06",
+      "kind": "npc"
+    },
+    "DHOLU_ENTRY": {
+      "pos": [
+        1262,
+        -7206
+      ],
+      "zone": "Z06",
+      "kind": "npc"
+    },
+    "COURIER_OFFICE": {
+      "pos": [
+        2256,
+        -7356
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "label": "Sion courier office"
+    },
+    "COURIER_DROP": {
+      "pos": [
+        1656,
+        -6456
+      ],
+      "zone": "Z06",
+      "kind": "npc"
+    },
+    "MATUNGA_GULLY": {
+      "pos": [
+        1530,
+        -5730
+      ],
+      "zone": "Z05",
+      "kind": "story",
+      "label": "Matunga gully ground",
+      "prop": "gully_ground",
+      "clear_radius": 18
+    },
+    "MATUNGA_RACE_END": {
+      "pos": [
+        2106,
+        -5706
+      ],
+      "zone": "Z05",
+      "kind": "npc"
+    },
+    "RICH_CAR": {
+      "pos": [
+        1521,
+        -5712
+      ],
+      "zone": "Z05",
+      "kind": "npc"
+    },
+    "RACE_START_DHARAVI": {
+      "pos": [
+        1356,
+        -7656
+      ],
+      "zone": "Z06",
+      "kind": "npc"
+    },
+    "RACE_END_DHARAVI": {
+      "pos": [
+        2256,
+        -6756
+      ],
+      "zone": "Z06",
+      "kind": "npc"
+    },
+    "AMMI_SEARCH_1": {
+      "pos": [
+        1056,
+        -4806
+      ],
+      "zone": "Z05",
+      "kind": "npc"
+    },
+    "AMMI_SEARCH_2": {
+      "pos": [
+        606,
+        -4656
+      ],
+      "zone": "Z05",
+      "kind": "npc"
+    },
+    "AMMI_FOUND": {
+      "pos": [
+        756,
+        -4956
+      ],
+      "zone": "Z05",
+      "kind": "npc"
+    },
+    "RAJA_SPOT": {
+      "pos": [
+        1506,
+        -5556
+      ],
+      "zone": "Z05",
+      "kind": "story",
+      "label": "Raja ka adda"
+    },
+    "CLINIC_BLOCK": {
+      "pos": [
+        1806,
+        -6456
+      ],
+      "zone": "Z06",
+      "kind": "npc"
+    },
+    "RING_LOWER_PAREL": {
+      "pos": [
+        930,
+        -3930
+      ],
+      "zone": "Z05",
+      "kind": "story",
+      "label": "Lower Parel godown",
+      "prop": "fight_ring",
+      "clear_radius": 18
+    },
+    "DHARAVI_FINAL": {
+      "pos": [
+        1656,
+        -7356
+      ],
+      "zone": "Z06",
+      "kind": "npc"
+    },
+    "BKC_TOWER_PLAZA": {
+      "pos": [
+        1806,
+        -7944
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "label": "BKC Glass Towers",
+      "clear_radius": 14
+    },
+    "BKC_FOX_GATE": {
+      "pos": [
+        1956,
+        -7944
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "label": "Fox Holdings Tower"
+    },
+    "BKC_CONVOY_START": {
+      "pos": [
+        1806,
+        -7962
+      ],
+      "zone": "Z06",
+      "kind": "vehicle"
+    },
+    "BKC_ESCAPE_ALLEY": {
+      "pos": [
+        2106,
+        -8106
+      ],
+      "zone": "Z06",
+      "kind": "npc"
+    },
+    "BKC_HELIPAD_LANE": {
+      "pos": [
+        1956,
+        -8244
+      ],
+      "zone": "Z06",
+      "kind": "story",
+      "label": "North BKC Courtyard",
+      "clear_radius": 14
+    },
+    "BHAINSA_DAIRY_YARD": {
+      "pos": [
+        2025,
+        -3075
+      ],
+      "zone": "Z04",
+      "kind": "story",
+      "label": "Bhainsa Dairy Yard",
+      "prop": "dairy_yard",
+      "clear_radius": 24
+    },
+    "BHAINSA_DAIRY_GATE": {
+      "pos": [
+        1956,
+        -3075
+      ],
+      "zone": "Z04",
+      "kind": "story",
+      "label": "Dairy Yard Gate"
+    },
+    "BHAINSA_MILK_CRATES_1": {
+      "pos": [
+        2012,
+        -3066
+      ],
+      "zone": "Z04",
+      "kind": "npc"
+    },
+    "BHAINSA_MILK_CRATES_2": {
+      "pos": [
+        2038,
+        -3084
+      ],
+      "zone": "Z04",
+      "kind": "npc"
+    },
+    "MAZG_CARGO_GATE": {
+      "pos": [
+        1806,
+        -3006
+      ],
+      "zone": "Z04",
+      "kind": "story",
+      "label": "Mazgaon Cargo Gate"
+    }
   }
- }
 }

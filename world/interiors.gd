@@ -73,6 +73,15 @@ static func build_auction_hall(parent: Node3D) -> Node3D:
 	var lot := MeshKit.label(n, "LOT 47", Vector3(4, 6.4, -L * 0.5 + 0.6), 130, Color(1, 0.95, 0.85))
 	lot.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	build_rusty_taxi(n, Vector3(4, 1.0, -L * 0.5 + 5))
+	# warm gold wall sconces + stage brass trim batched into two MultiMesh draw calls
+	var sconce_xf: Array[Transform3D] = []
+	for sx: float in [-1.0, 1.0]:
+		for i in 6:
+			sconce_xf.append(Transform3D(Basis.IDENTITY, Vector3(sx * (W * 0.5 - 0.18), 4.2, -L * 0.36 + i * (L * 0.14))))
+	MeshKit.multi_box(n, Vector3(0.18, 0.55, 0.24), "#ffd884", sconce_xf, true, 0.3)
+	var crest := MeshKit.label(n, "GOLD CIRCLE AUCTIONEERS", Vector3(0, 7.2, -L * 0.5 + 0.62), 78, Color(0.95, 0.86, 0.62))
+	crest.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	crest.double_sided = false
 	# velvet rope lines along the aisle
 	if props:
 		for sx: float in [-1.0, 1.0]:
@@ -122,7 +131,7 @@ static func build_auction_hall(parent: Node3D) -> Node3D:
 	for i in 7:
 		cols.append(1.6 + i * (9.2 - 1.6) / 6.0)
 	var rows: Array[float] = [-6.4, -3.2, 0.0, 3.2, 6.4]
-	var reserved: Array[Vector2] = [Vector2(1.6, -6.4), Vector2(-5.4, -6.4), Vector2(5.4, -6.4),
+	var reserved: Array[Vector2] = [Vector2(1.6, -6.4), Vector2(-5.4, -6.4), Vector2(5.4, -6.4), Vector2(6.667, -6.4),
 		Vector2(-4.133, 6.4), Vector2(4.133, 6.4)]
 	var no_chair: Array[Vector2] = [Vector2(2.867, -6.4)]  # Panther stands here, behind Bhai
 	var xf: Array[Transform3D] = []
@@ -173,6 +182,8 @@ static func build_auction_hall(parent: Node3D) -> Node3D:
 	Registry.register_anchor("AUCTION_SEAT_SHERU", o + Vector3(1.6, 0.05, -L * 0.5 + 13.6))
 	Registry.register_anchor("AUCTION_KALA", o + Vector3(-5.4, 0.05, -L * 0.5 + 13.6))
 	Registry.register_anchor("AUCTION_FOX", o + Vector3(5.4, 0.05, -L * 0.5 + 13.6))
+	Registry.register_anchor("AUCTION_MEERA", o + Vector3(6.667, 0.05, -L * 0.5 + 13.6))
+	Registry.register_anchor("AUCTION_FOYER", o + Vector3(0, 0.05, L * 0.5 - 5.0))
 	Registry.register_anchor("AUCTION_HOST", o + Vector3(-7, 1.0, -L * 0.5 + 6.6))
 	Registry.register_anchor("AUCTION_LOT", o + Vector3(4, 1.0, -L * 0.5 + 5))
 	Registry.register_anchor("AUCTION_STAGE_VIEW", o + Vector3(0, 1.0, -L * 0.5 + 9))
@@ -320,4 +331,105 @@ static func build_shared_room(parent: Node3D) -> Node3D:
 	Registry.register_anchor("ROOM_COT", o + cot + Vector3(0.25, 0.05, -0.75))
 	Registry.register_anchor("ROOM_VIEW", o + Vector3(0.0, 0.0, 0.6))
 	Registry.register_anchor("ROOM_ENVELOPE", o + Vector3(0.95, 0.0, -L * 0.5 + 0.22))
+	return n
+
+## Fox Seth's BKC penthouse office (Chapter 3): marble & walnut floor, panoramic
+## night-glass skyline (batched MultiMesh backdrop), mahogany CEO desk, VIP sofa,
+## trophy cabinet and seats.
+static func build_fox_office(parent: Node3D) -> Node3D:
+	var o := Vector3(1350, 400, -5150)
+	var n := Node3D.new()
+	n.name = "FoxOffice"
+	n.position = o
+	parent.add_child(n)
+	var W := 20.0
+	var L := 16.0
+	var H := 4.4
+	# dark marble floor + gold wool carpet under the CEO desk
+	var floor_m := MeshKit.box(n, Vector3(W, 0.3, L), Vector3(0, -0.15, 0), "#2b2d34")
+	floor_m.material_override = MeshKit.mat("#2b2d34", false, 0.14)
+	MeshKit.static_box(n, Vector3(W, 0.3, L), Vector3(0, -0.15, 0))
+	var rug := MeshKit.box(n, Vector3(6.5, 0.02, 5.2), Vector3(0, 0.01, -2.5), "#6e5220")
+	rug.material_override = MeshKit.mat("#6e5220", false, 0.92)
+	# walnut side walls + glass curtain wall behind desk (-Z) overlooking BKC night skyline
+	for sx: float in [-1.0, 1.0]:
+		MeshKit.box(n, Vector3(0.25, H, L), Vector3(sx * (W * 0.5 + 0.125), H * 0.5, 0), "#3e2b20")
+		MeshKit.static_box(n, Vector3(0.25, H, L), Vector3(sx * (W * 0.5 + 0.125), H * 0.5, 0))
+	MeshKit.box(n, Vector3(W, H, 0.25), Vector3(0, H * 0.5, L * 0.5 + 0.125), "#262830")
+	MeshKit.static_box(n, Vector3(W, H, 0.25), Vector3(0, H * 0.5, L * 0.5 + 0.125))
+	MeshKit.box(n, Vector3(W, 0.4, L), Vector3(0, H + 0.2, 0), "#1f222a")
+	# invisible collision on panoramic back window wall + mullions batched
+	MeshKit.static_box(n, Vector3(W, H, 0.2), Vector3(0, H * 0.5, -L * 0.5))
+	var mul_xf: Array[Transform3D] = []
+	for mx in 6:
+		mul_xf.append(Transform3D(Basis.IDENTITY, Vector3(-W * 0.42 + mx * (W * 0.84 / 5.0), H * 0.5, -L * 0.5)))
+	MeshKit.multi_box(n, Vector3(0.16, H, 0.16), "#c9a227", mul_xf, false, 0.25)
+	# outside BKC night backdrop slab + distant lit windows (2 draw calls total)
+	MeshKit.box(n, Vector3(44, 24, 0.4), Vector3(0, 2.0, -L * 0.5 - 14.0), "#0a1222")
+	var sky_xf: Array[Transform3D] = []
+	for si in 18:
+		sky_xf.append(Transform3D(Basis.IDENTITY, Vector3(-16.0 + (si % 6) * 6.4, -1.5 + int(si / 6) * 3.8, -L * 0.5 - 13.5)))
+	MeshKit.multi_box(n, Vector3(2.2, 1.1, 0.2), "#ffd98a", sky_xf, true, 0.2)
+	# mahogany CEO desk + brass nameplate
+	var desk_p := Vector3(0, 0, -4.0)
+	MeshKit.box(n, Vector3(3.6, 0.82, 1.5), desk_p + Vector3(0, 0.41, 0), "#542a18")
+	MeshKit.static_box(n, Vector3(3.6, 0.82, 1.5), desk_p + Vector3(0, 0.41, 0))
+	MeshKit.box(n, Vector3(0.75, 0.22, 0.14), desk_p + Vector3(0, 0.93, 0.55), "#d4af37")
+	var plaque := MeshKit.label(n, "FOX HOLDINGS · GOLD CIRCLE", Vector3(0, 2.6, L * 0.5 - 0.1), 86, Color(0.95, 0.82, 0.4))
+	plaque.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	plaque.rotation.y = PI
+	# executive chair behind desk + 2 visitor chairs in front (added to "seat" group)
+	var exec_seat := Node3D.new()
+	exec_seat.name = "FoxChair"
+	exec_seat.position = desk_p + Vector3(0, 0, -1.35)
+	exec_seat.add_to_group("seat")
+	n.add_child(exec_seat)
+	MeshKit.box(n, Vector3(0.9, 0.55, 0.85), exec_seat.position + Vector3(0, 0.28, 0), "#1c1c20")
+	MeshKit.box(n, Vector3(0.9, 1.1, 0.18), exec_seat.position + Vector3(0, 0.82, -0.34), "#1c1c20")
+	# leather lounge sofa + glass coffee table on left side
+	var sofa_p := Vector3(-6.2, 0, 1.8)
+	MeshKit.box(n, Vector3(1.1, 0.5, 3.2), sofa_p + Vector3(0, 0.25, 0), "#3b2316")
+	MeshKit.box(n, Vector3(0.22, 0.9, 3.2), sofa_p + Vector3(-0.45, 0.45, 0), "#3b2316")
+	MeshKit.static_box(n, Vector3(1.1, 0.8, 3.2), sofa_p + Vector3(0, 0.4, 0))
+	var tbl := MeshKit.box(n, Vector3(1.2, 0.42, 2.0), sofa_p + Vector3(1.9, 0.21, 0), "#7eb2c9")
+	tbl.material_override = MeshKit.mat("#7eb2c9", false, 0.1)
+	# trophy/bar cabinet on right wall
+	MeshKit.box(n, Vector3(0.8, 2.4, 3.6), Vector3(W * 0.5 - 0.5, 1.2, 0), "#2e1e16")
+	MeshKit.box(n, Vector3(0.28, 0.45, 0.28), Vector3(W * 0.5 - 0.45, 1.6, -0.6), "#d4af37")
+	# warm ceiling lights (no shadows for 30+ FPS on phones)
+	for lz: float in [-3.5, 3.0]:
+		var l := OmniLight3D.new()
+		l.position = Vector3(0, H - 0.4, lz)
+		l.omni_range = 14.0
+		l.light_energy = 1.8
+		l.light_color = Color(1.0, 0.9, 0.72)
+		n.add_child(l)
+	var probe := ReflectionProbe.new()
+	probe.size = Vector3(W, H, L)
+	probe.position = Vector3(0, H * 0.5, 0)
+	probe.box_projection = true
+	probe.interior = true
+	probe.ambient_mode = ReflectionProbe.AMBIENT_COLOR
+	probe.ambient_color = Color(0.22, 0.2, 0.18)
+	probe.ambient_color_energy = 0.55
+	n.add_child(probe)
+	var area := Area3D.new()
+	area.add_to_group("interior")
+	area.set_meta("ambience", "room_small")
+	var acs := CollisionShape3D.new()
+	var abs_ := BoxShape3D.new()
+	abs_.size = Vector3(W, H, L)
+	acs.shape = abs_
+	acs.position = Vector3(0, H * 0.5, 0)
+	area.add_child(acs)
+	area.monitoring = false
+	area.monitorable = false
+	n.add_child(area)
+	Registry.register_anchor("FOX_OFFICE_IN", o + Vector3(0, 0.05, L * 0.5 - 1.5), "Fox Seth Office")
+	Registry.register_anchor("FOX_OFFICE_DESK", o + exec_seat.position + Vector3(0, 0.05, 0))
+	Registry.register_anchor("FOX_OFFICE_SHERU", o + desk_p + Vector3(0, 0.05, 2.2))
+	Registry.register_anchor("FOX_OFFICE_MEERA", o + Vector3(4.2, 0.05, -2.5))
+	Registry.register_anchor("FOX_OFFICE_SOFA", o + sofa_p + Vector3(1.8, 0.05, 0.0))
+	Registry.register_anchor("FOX_OFFICE_VIEW", o + Vector3(0, 0.05, 1.5))
+	Registry.register_anchor("FOX_OFFICE_WINDOW", o + Vector3(-3.5, 0.05, -L * 0.5 + 1.4))
 	return n

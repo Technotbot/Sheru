@@ -1,7 +1,7 @@
 extends Node3D
 ## Hero turnaround for the Sheru model: front, 3/4, profile and full body with
 ## film-style key/fill/rim lights (xvfb-run + opengl3). Not CI.
-var out := "/tmp/hero"
+var out := OS.get_environment("HERO_OUT") if OS.get_environment("HERO_OUT") != "" else "/tmp/hero"
 var frame := 0
 var cam: Camera3D
 var m: CharacterModel

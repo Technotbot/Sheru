@@ -1,0 +1,380 @@
+{
+  "id": "M13",
+  "order": 13,
+  "chapter": 2,
+  "title": "Raja Ka Test",
+  "requires": [
+    "M12"
+  ],
+  "start_anchor": "RAJA_SPOT",
+  "oneliner": "Beqasoor log, safe. Yeh rule hai.",
+  "episode": 13,
+  "question": "Kala Don Sheru se kya chahta hai?",
+  "recap": "Ammi baarish mein kho gayi, poori gully ne dhoondha. Aur Asha Tai ne bataya: Abba unka bhai jaisa tha.",
+  "rewards": {
+    "cash": 500,
+    "flags": [
+      "raja_trust"
+    ],
+    "standing": {
+      "neighbourhood": 5
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 23.0
+        },
+        {
+          "spawn": "raja",
+          "anchor": "RAJA_SPOT",
+          "on_footpath": true,
+          "face": "player"
+        },
+        {
+          "vehicle": "raja_car",
+          "class": "suv",
+          "color": "#2a3a4a",
+          "anchor": "RAJA_SPOT",
+          "on_road": true,
+          "along": 22
+        },
+        {
+          "spawn": "mate",
+          "cast": "town_6",
+          "beside_vehicle": "raja_car",
+          "pose": "knocked"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "a": "raja",
+            "dist": 8,
+            "height": 2.4,
+            "yaw": 0.6
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Sheru! Mera aadmi, Pappu. Bhainsa ke logon ne chaku maara. Khoon ruk nahi raha.",
+            "mood": "surprised",
+            "gesture": "point"
+          },
+          "do": [
+            {
+              "face": "raja",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Gaadi mein daalo. Clinic paanch minute.",
+            "mood": "angry",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "raja",
+            "side": -1
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Ek baat. Raste mein jo bhi ho, beqasoor log safe. Yeh mera rule hai.",
+            "gesture": "point",
+            "mood": "angry"
+          },
+          "do": [
+            {
+              "score_stop": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "raja_car",
+      "text": "Raja ki gaadi chalao"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "mate",
+          "in": "raja_car"
+        },
+        {
+          "seat": "raja",
+          "in": "raja_car"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "RAJA_SPOT"
+    },
+    {
+      "type": "timer",
+      "time": 170,
+      "fail": "Der ho gayi. Pappu ko waqt pe nahi pahuncha paaye."
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "raja",
+          "text": "Aankhein khuli rakh, Pappu. Bas thodi der.",
+          "mood": "sad",
+          "gesture": "lean_in"
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "vehicle": "black_car",
+          "class": "sedan",
+          "variant": "sedan_lux",
+          "color": "#0b0b0d",
+          "anchor": "CLINIC_BLOCK",
+          "on_road": true,
+          "along": 30
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "CLINIC_BLOCK",
+      "radius": 12,
+      "text": "Clinic ki taraf chalo",
+      "in_vehicle": "any"
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "raja",
+          "text": "Kaali gaadi! Raasta rok ke khadi hai. Ghoom ke chal, footpath pe log hain!",
+          "mood": "angry",
+          "gesture": "point"
+        },
+        {
+          "speaker": "sheru",
+          "text": "Pata hai. Koi beqasoor nahi girega.",
+          "mood": "neutral",
+          "gesture": "nod"
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "HOSPITAL_NORTH",
+      "radius": 10,
+      "text": "Doosre raaste se clinic pahuncho (logon ko bachate hue)",
+      "in_vehicle": "any",
+      "stop": true
+    },
+    {
+      "type": "stop_timer"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "raja",
+          "from": "_player_vehicle"
+        },
+        {
+          "unseat": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "raja"
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Doctor bol raha hai bach jayega. Aur tune ek bhi aadmi ko nahi thoka.",
+            "mood": "happy",
+            "gesture": "nod"
+          },
+          "do": [
+            {
+              "face": "raja",
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "raja"
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Aaj se Matunga tera bhi hai, Sheru.",
+            "gesture": "hand_heart",
+            "mood": "happy"
+          },
+          "do": [
+            {
+              "music_sting": "boss_win"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "vehicle": "black_car2",
+          "class": "sedan",
+          "variant": "sedan_lux",
+          "color": "#0b0b0d",
+          "anchor": "HOSPITAL_NORTH",
+          "on_road": true,
+          "along": 40
+        },
+        {
+          "spawn": "panther",
+          "beside_vehicle": "black_car2",
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "custom",
+            "a": "black_car2",
+            "local": true,
+            "offset": [
+              -3,
+              1.2,
+              -6
+            ],
+            "look": [
+              0,
+              1.0,
+              0
+            ]
+          },
+          "do": [
+            {
+              "sfx": "car_door"
+            },
+            {
+              "score": "sheru_theme"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Kaali gaadi ka darwaza khulta hai.)"
+          },
+          "time": 2.2
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "panther"
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Kaala Panther.)"
+          },
+          "time": 2.0,
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            },
+            {
+              "face": "panther",
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther"
+          },
+          "do": [
+            {
+              "flag": "clue_panther_car"
+            }
+          ],
+          "line": {
+            "speaker": "panther",
+            "text": "Kala Don ne bheja hai. Kal raat, Lower Parel ka godown. Akela aana.",
+            "mood": "smug",
+            "gesture": "cross_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Itne din se peeche tum the?",
+            "mood": "angry",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther",
+            "side": -1
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Main sirf dekhta hoon. Faisla Kala Don karta hai.",
+            "mood": "neutral",
+            "gesture": "palm_up"
+          },
+          "do": [
+            {
+              "score_stop": 1.2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Ek godown. Ek ring.",
+    "Dus pe ek ki shart",
+    "Ek purani photo"
+  ]
+}

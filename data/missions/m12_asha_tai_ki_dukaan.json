@@ -1,0 +1,444 @@
+{
+  "id": "M12",
+  "order": 12,
+  "chapter": 2,
+  "title": "Asha Tai Ki Dukaan",
+  "requires": [
+    "M11"
+  ],
+  "start_anchor": "DADAR_TEA_STALL",
+  "oneliner": "Jo gully ka hai, gully uski hai.",
+  "episode": 12,
+  "question": "Asha Tai Abba ko kaise jaanti thi?",
+  "recap": "Sheru ne Dog Don ki race jeeti. Aur finish line pe kaali gaadi phir khadi thi.",
+  "rewards": {
+    "cash": 250,
+    "flags": [
+      "lane_family"
+    ],
+    "standing": {
+      "neighbourhood": 10
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 19.0
+        },
+        {
+          "weather": "rain"
+        },
+        {
+          "spawn": "asha_tai",
+          "anchor": "DADAR_TEA_STALL",
+          "offset": [
+            1.5,
+            0
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "DADAR_TEA_STALL",
+            "dist": 10,
+            "height": 3,
+            "yaw": 2.4
+          },
+          "line": {
+            "speaker": "narrator",
+            "text": "(Dadar. Baarish. Asha Tai bheegi hui, bhaag ke aati hain.)"
+          },
+          "time": 2.4,
+          "do": [
+            {
+              "sfx": "thunder"
+            },
+            {
+              "face": "asha_tai",
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "asha_tai"
+          },
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Sheru! Ammi ghar pe nahi hai. Chai rakh ke gayi thi, aur laut ke nahi aayi.",
+            "mood": "sad",
+            "gesture": "wipe_tears"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Kab se?",
+            "mood": "surprised",
+            "gesture": "lean_in"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "asha_tai"
+          },
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Do ghante. Baarish mein. Woh station ki taraf jaati hai... Abba ko lene.",
+            "mood": "sad",
+            "gesture": "point"
+          }
+        }
+      ]
+    },
+    {
+      "type": "collect",
+      "anchors": [
+        "AMMI_SEARCH_1",
+        "AMMI_SEARCH_2",
+        "DADAR_STATION"
+      ],
+      "text": "Ammi ko dhoondo (gully ke log bhi dhoondh rahe hain)",
+      "prompt": "E: poochho",
+      "lines": {
+        "AMMI_SEARCH_1": {
+          "speaker": "narrator",
+          "text": "(Phoolwali: \"Safed saree wali? Idhar se gayi thi, beta.\")"
+        },
+        "AMMI_SEARCH_2": {
+          "speaker": "narrator",
+          "text": "(Chaiwala: \"Station ki taraf. Main bhi chalta hoon.\")"
+        },
+        "DADAR_STATION": {
+          "speaker": "narrator",
+          "text": "(Auto stand ke ladke: \"Bhai, hum sab dhoondh rahe hain. Bench ke paas dekho!\")"
+        }
+      }
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "ammi",
+          "anchor": "AMMI_FOUND",
+          "on_footpath": true,
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "AMMI_FOUND",
+      "radius": 6,
+      "text": "Ammi mil gayi! Unke paas jao",
+      "on_foot": true
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "ammi"
+          },
+          "line": {
+            "speaker": "ammi",
+            "text": "Taxi 47 abhi tak nahi aayi. Tere Abba ne kaha tha, saat baje.",
+            "mood": "sad",
+            "gesture": "head_down"
+          },
+          "do": [
+            {
+              "face": "ammi",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Ammi... chalo ghar. Main hoon na.",
+            "gesture": "hand_heart",
+            "mood": "sad"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "ammi",
+            "side": -1
+          },
+          "line": {
+            "speaker": "ammi",
+            "text": "Tu bilkul unke jaisa bolta hai.",
+            "gesture": "tilt",
+            "mood": "sad"
+          },
+          "do": [
+            {
+              "score_stop": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "escort",
+      "actor": "ammi",
+      "anchor": "DADAR_TEA_STALL",
+      "radius": 6,
+      "max_distance": 30,
+      "text": "Ammi ko Asha Tai ke ghar le chalo"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "goon",
+          "cast": "gang_kutta_gang_0",
+          "anchor": "DADAR_TEA_STALL",
+          "offset": [
+            -4,
+            3
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "goon"
+          },
+          "do": [
+            {
+              "sfx": "glass"
+            },
+            {
+              "face": "goon",
+              "target": "player"
+            }
+          ],
+          "line": {
+            "speaker": "goon",
+            "text": "Dog Don ka order hai. Yeh dukaan aaj se band.",
+            "mood": "angry",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Ammi andar chalo. Tai, chai garam rakhna.",
+            "mood": "neutral",
+            "gesture": "cross_arms"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_entrance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "goon"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "DADAR_TEA_STALL"
+    },
+    {
+      "type": "brawl",
+      "text": "Asha Tai ki dukaan bachao",
+      "enemies": [
+        {
+          "cast": "gang_kutta_gang_0",
+          "anchor": "DADAR_TEA_STALL",
+          "count": 2,
+          "health": 55
+        },
+        {
+          "cast": "gang_kutta_gang_1",
+          "anchor": "DADAR_TEA_STALL",
+          "count": 2,
+          "health": 55
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "DADAR_TEA_STALL",
+            "dist": 9,
+            "height": 3,
+            "yaw": 1.2
+          },
+          "do": [
+            {
+              "weather": "clear"
+            }
+          ],
+          "line": {
+            "speaker": "narrator",
+            "text": "(Gully ke log nikal aate hain. Koi kursi uthata hai, koi tarpaulin. Dukaan phir khadi hoti hai.)"
+          },
+          "time": 3.0
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "asha_tai"
+          },
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Aaj chai sabke liye muft. Sheru ke naam pe.",
+            "mood": "happy",
+            "gesture": "open_arms"
+          },
+          "do": [
+            {
+              "music_sting": "boss_win"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "asha_s",
+          "cast": "asha_tai",
+          "anchor": "DADAR_TEA_STALL",
+          "offset": [
+            1.5,
+            0
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "asha_s"
+          },
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Tujhe pata hai, yeh chai ki dukaan kisne lagwayi thi?",
+            "mood": "sad",
+            "gesture": "palm_up"
+          },
+          "do": [
+            {
+              "face": "asha_s",
+              "target": "player"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "asha_s"
+          },
+          "do": [
+            {
+              "flag": "clue_asha_abba"
+            }
+          ],
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Tere Abba ne. Woh mera bhai jaisa tha, Sheru.",
+            "mood": "sad",
+            "gesture": "hand_heart"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Aapne kabhi bataya kyun nahi?",
+            "mood": "surprised",
+            "gesture": "lean_in"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "asha_s",
+            "side": -1
+          },
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Kyunki jis raat woh gaya, kisi ne mujhe bhi kaha tha... chup rehna.",
+            "mood": "sad",
+            "gesture": "head_down"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Pichhli seat pe khoon",
+    "Clinic ka raasta band",
+    "Kaali gaadi ka darwaza khulta hai"
+  ],
+  "on_quit": [
+    {
+      "weather": "clear"
+    }
+  ]
+}

@@ -74,13 +74,32 @@ func refresh_contacts() -> void:
 
 var _starting := false
 
+func _episode_busy() -> bool:
+	## the mission-passed card, stinger and next-episode card play out first
+	if not is_instance_valid(world):
+		return false
+	if world.hud and world.hud.get("tadban_on"):
+		return true
+	return world.runner != null and bool(world.runner.get("stinger_on"))
+
+## The story mission that unlocks after `id` (for "Agle episode mein...").
+func next_after(id: String) -> String:
+	var best := ""
+	var best_order := 1 << 30
+	for mid in Registry.missions.keys():
+		var m: Dictionary = Registry.missions[mid]
+		if id in m.get("requires", []) and int(m.get("order", 999)) < best_order:
+			best = str(mid)
+			best_order = int(m.get("order", 999))
+	return best
+
 func start(id: String) -> void:
 	if active_id != "" or world == null or _starting:
 		return
 	# the mission-passed card finishes before the next story beat begins
-	if world.hud and world.hud.get("tadban_on"):
+	if _episode_busy():
 		_starting = true
-		while is_instance_valid(world) and world.hud and world.hud.get("tadban_on"):
+		while _episode_busy():
 			await get_tree().process_frame
 		_starting = false
 		if world == null or active_id != "":
