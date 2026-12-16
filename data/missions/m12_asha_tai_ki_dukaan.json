@@ -56,7 +56,16 @@
             "speaker": "narrator",
             "text": "(Dadar. Baarish. Asha Tai bheegi hui, bhaag ke aati hain.)"
           },
-          "time": 2.4
+          "time": 2.4,
+          "do": [
+            {
+              "sfx": "thunder"
+            },
+            {
+              "face": "asha_tai",
+              "target": "player"
+            }
+          ]
         },
         {
           "shot": {
@@ -78,7 +87,8 @@
           "line": {
             "speaker": "sheru",
             "text": "Kab se?",
-            "mood": "surprised"
+            "mood": "surprised",
+            "gesture": "lean_in"
           }
         },
         {
@@ -89,7 +99,8 @@
           "line": {
             "speaker": "asha_tai",
             "text": "Do ghante. Baarish mein. Woh station ki taraf jaati hai... Abba ko lene.",
-            "mood": "sad"
+            "mood": "sad",
+            "gesture": "point"
           }
         }
       ]
@@ -148,8 +159,18 @@
           "line": {
             "speaker": "ammi",
             "text": "Taxi 47 abhi tak nahi aayi. Tere Abba ne kaha tha, saat baje.",
-            "mood": "sad"
-          }
+            "mood": "sad",
+            "gesture": "head_down"
+          },
+          "do": [
+            {
+              "face": "ammi",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme"
+            }
+          ]
         },
         {
           "shot": {
@@ -172,8 +193,14 @@
           "line": {
             "speaker": "ammi",
             "text": "Tu bilkul unke jaisa bolta hai.",
-            "gesture": "tilt"
-          }
+            "gesture": "tilt",
+            "mood": "sad"
+          },
+          "do": [
+            {
+              "score_stop": 1.5
+            }
+          ]
         }
       ]
     },
@@ -205,12 +232,17 @@
       "beats": [
         {
           "shot": {
-            "type": "medium",
-            "a": "goon"
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "goon"
           },
           "do": [
             {
               "sfx": "glass"
+            },
+            {
+              "face": "goon",
+              "target": "player"
             }
           ],
           "line": {
@@ -227,8 +259,15 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Ammi andar chalo. Tai, chai garam rakhna."
-          }
+            "text": "Ammi andar chalo. Tai, chai garam rakhna.",
+            "mood": "neutral",
+            "gesture": "cross_arms"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_entrance"
+            }
+          ]
         }
       ]
     },
@@ -294,7 +333,12 @@
             "text": "Aaj chai sabke liye muft. Sheru ke naam pe.",
             "mood": "happy",
             "gesture": "open_arms"
-          }
+          },
+          "do": [
+            {
+              "music_sting": "boss_win"
+            }
+          ]
         }
       ]
     }
@@ -326,8 +370,16 @@
           },
           "line": {
             "speaker": "asha_tai",
-            "text": "Tujhe pata hai, yeh chai ki dukaan kisne lagwayi thi?"
-          }
+            "text": "Tujhe pata hai, yeh chai ki dukaan kisne lagwayi thi?",
+            "mood": "sad",
+            "gesture": "palm_up"
+          },
+          "do": [
+            {
+              "face": "asha_s",
+              "target": "player"
+            }
+          ]
         },
         {
           "shot": {
@@ -354,7 +406,8 @@
           "line": {
             "speaker": "sheru",
             "text": "Aapne kabhi bataya kyun nahi?",
-            "mood": "surprised"
+            "mood": "surprised",
+            "gesture": "lean_in"
           }
         },
         {
@@ -366,8 +419,14 @@
           "line": {
             "speaker": "asha_tai",
             "text": "Kyunki jis raat woh gaya, kisi ne mujhe bhi kaha tha... chup rehna.",
-            "mood": "sad"
-          }
+            "mood": "sad",
+            "gesture": "head_down"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ]
         }
       ]
     }
@@ -376,5 +435,10 @@
     "Pichhli seat pe khoon",
     "Clinic ka raasta band",
     "Kaali gaadi ka darwaza khulta hai"
+  ],
+  "on_quit": [
+    {
+      "weather": "clear"
+    }
   ]
 }

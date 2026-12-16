@@ -94,6 +94,13 @@
             {
               "face": "dog_don",
               "target": "player"
+            },
+            {
+              "score": "sheru_theme"
+            },
+            {
+              "face": "chintu",
+              "target": "player"
             }
           ]
         },
@@ -105,7 +112,8 @@
           "line": {
             "speaker": "chintu",
             "text": "Live! Live! Bhai aa gaya! Comments mein likho: Sheru Bhai!",
-            "mood": "happy"
+            "mood": "happy",
+            "gesture": "wave"
           }
         },
         {
@@ -132,7 +140,12 @@
             "text": "Sandu ko chhod. Phir hisaab tujhse.",
             "mood": "angry",
             "gesture": "point"
-          }
+          },
+          "do": [
+            {
+              "music_sting": "sheru_entrance"
+            }
+          ]
         },
         {
           "shot": {
@@ -145,7 +158,12 @@
             "text": "Hisaab? Gully mein hisaab haath se hota hai. Aa.",
             "mood": "angry",
             "gesture": "fist"
-          }
+          },
+          "do": [
+            {
+              "score_stop": 0.8
+            }
+          ]
         }
       ]
     },
@@ -221,6 +239,9 @@
             },
             {
               "glasses": "player"
+            },
+            {
+              "music_sting": "sheru_slowmo"
             }
           ],
           "line": {
@@ -242,7 +263,8 @@
           "line": {
             "speaker": "chintu",
             "text": "Das lakh! Bhai, das lakh log! Poora Mumbai dekh raha hai!",
-            "mood": "happy"
+            "mood": "happy",
+            "gesture": "open_arms"
           }
         },
         {
@@ -259,12 +281,24 @@
             },
             {
               "sting": "tadban"
+            },
+            {
+              "music_sting": "boss_win"
+            },
+            {
+              "pose": "stand",
+              "actor": "sandu_tied"
+            },
+            {
+              "face": "sandu_tied",
+              "target": "player"
             }
           ],
           "line": {
             "speaker": "crowd",
             "text": "Sheru Bhai! Tadban! Sheru Bhai! Tadban!",
-            "mood": "happy"
+            "mood": "happy",
+            "gesture": "open_arms"
           },
           "time": 3.0
         },
@@ -277,7 +311,8 @@
           "line": {
             "speaker": "sandu",
             "text": "Bhai... tu aaya. Main jaanta tha.",
-            "mood": "happy"
+            "mood": "happy",
+            "gesture": "nod"
           }
         },
         {
@@ -288,7 +323,8 @@
           "line": {
             "speaker": "sheru",
             "text": "Gully ka hisaab barabar. Ab chal, chai pilani hai.",
-            "gesture": "hand_heart"
+            "gesture": "hand_heart",
+            "mood": "happy"
           }
         }
       ]
@@ -314,6 +350,27 @@
         {
           "hold": "phone",
           "actor": "dog_don_s"
+        },
+        {
+          "spawn": "sultan_s",
+          "cast": "sultan",
+          "anchor": "BOLI_HALL_EXT",
+          "offset": [
+            0,
+            0
+          ],
+          "pose": "show_ring",
+          "hold": "ring"
+        },
+        {
+          "spawn": "panther_s2",
+          "cast": "panther",
+          "anchor": "BOLI_HALL_EXT",
+          "offset": [
+            2,
+            2
+          ],
+          "pose": "knocked"
         }
       ]
     },
@@ -332,7 +389,13 @@
             "speaker": "narrator",
             "text": "(Andhere mein, akela, Dog Don. Phone pe.)"
           },
-          "time": 2.4
+          "time": 2.4,
+          "do": [
+            {
+              "face": "dog_don_s",
+              "target": "player"
+            }
+          ]
         },
         {
           "shot": {
@@ -348,19 +411,25 @@
             "speaker": "dog_don",
             "text": "Haan... main haar gaya. Par sun. Woh 47 wala... zinda hai.",
             "via": "phone",
-            "mood": "sad"
+            "mood": "sad",
+            "gesture": "head_down"
           }
         },
         {
           "shot": {
             "type": "insert_hand",
-            "a": "dog_don_s"
+            "a": "sultan_s"
           },
           "line": {
             "speaker": "narrator",
             "text": "(Phone ke us paar, ek haath. Ungli mein sone ki angoothi. Us pe 'S'.)"
           },
-          "time": 3.0
+          "time": 3.0,
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ]
         },
         {
           "shot": {
@@ -374,6 +443,9 @@
             {
               "title": "Kuch saal baad",
               "sub": "Nilaami ki raat"
+            },
+            {
+              "despawn": "sultan_s"
             }
           ],
           "line": {

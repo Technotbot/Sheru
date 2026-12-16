@@ -68,7 +68,13 @@
             "speaker": "narrator",
             "text": "(Dharavi. Raat. Dholu ki crew ne sadak band kar di hai.)"
           },
-          "time": 2.6
+          "time": 2.6,
+          "do": [
+            {
+              "face": "dholu",
+              "target": "player"
+            }
+          ]
         },
         {
           "shot": {
@@ -78,7 +84,8 @@
           "line": {
             "speaker": "dholu",
             "text": "Phone pe Dog Don hai. Sun le, sher.",
-            "gesture": "beckon"
+            "gesture": "beckon",
+            "mood": "smug"
           },
           "do": [
             {
@@ -101,8 +108,14 @@
             "speaker": "dog_don",
             "text": "Yahan mere bina koi Bhai nahi. Race jeet, toh sadak teri. Haara, toh Dharavi chhod.",
             "via": "phone",
-            "mood": "smug"
-          }
+            "mood": "smug",
+            "gesture": "point"
+          },
+          "do": [
+            {
+              "score": "sheru_theme"
+            }
+          ]
         },
         {
           "shot": {
@@ -112,12 +125,19 @@
           "line": {
             "speaker": "sheru",
             "text": "Sadak kisi ki nahi hoti, Don. Bas raftaar hoti hai.",
-            "gesture": "lean_in"
+            "gesture": "lean_in",
+            "mood": "angry"
           },
           "do": [
             {
               "pose": "stand",
               "actor": "dholu"
+            },
+            {
+              "music_sting": "sheru_entrance"
+            },
+            {
+              "score_stop": 1.0
             }
           ]
         }
@@ -160,7 +180,8 @@
           "speaker": "chintu",
           "text": "Bhai! Race ka video live gaya! Dholu ka chehra dekha? Lal tamatar!",
           "via": "phone",
-          "mood": "happy"
+          "mood": "happy",
+          "gesture": "open_arms"
         }
       ]
     },
@@ -230,7 +251,12 @@
             "speaker": "narrator",
             "text": "(Darwaze pe ek kaala panja. Sone ki koi angoothi nahi. Bas purane zakhm.)"
           },
-          "time": 2.8
+          "time": 2.8,
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ]
         },
         {
           "shot": {
