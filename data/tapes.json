@@ -255,6 +255,26 @@
      "text": "...Nahi. Main aaunga. Meter abhi chal raha hai."
     }
    ]
+  },
+  {
+   "id": 12,
+   "title": "Aakhri raat",
+   "placed": false,
+   "anchor": "DADAR_ROOM_A",
+   "offset": [
+    0,
+    0
+   ],
+   "lines": [
+    {
+     "speaker": "abba_tape",
+     "text": "Beta, agar kal main wapas na aaya toh... ruko, gaadi ka darwaza—"
+    },
+    {
+     "speaker": "sultan",
+     "text": "Hisaab ka waqt ho gaya."
+    }
+   ]
   }
  ]
 }

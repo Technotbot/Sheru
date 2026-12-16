@@ -12,13 +12,13 @@
 
 One betrayal at the auction hall. One briefcase gone. Just **₹47** left in your pocket on a rainy Marine Drive night.
 
-Step into **Sheru Bhai: Mumbai Origins (Part I: Sadak Se Izzat Tak)** — an open-city action drama set across real-scale Mumbai streets from Marine Drive and Churchgate to Byculla, Dadar, Matunga, Mahim, Dharavi, and Sion.
+Step into **Sheru Bhai: Mumbai Origins (Part I: Sadak Se Izzat Tak)** — an open-city action drama set across real-scale Mumbai streets from Marine Drive, Churchgate, and Worli to Byculla, Dadar, Matunga, Mahim, Dharavi, Sion, and BKC.
 
 Start with almost nothing. Drive kaali-peeli taxis, scooters, and street rides through busy chowks. Protect neighbourhood shops, settle gully scores with stylized hand-to-hand brawls, unlock your signature slow-mo **Chashma** move, and chase the truth behind a vanished **Taxi 47**, a mysterious unmarked black sedan, and the masked **'S'** ring.
 
 ### Key Features
-- **Open Mumbai City at 1:1 Scale:** Explore Marine Drive promenade, Chor Bazaar, Dadar market, Lower Parel, and Dharavi lanes mapped from real Mumbai geometry with working city traffic and monsoons.
-- **Episodic Crime & Mystery Story (17 Episodes):** Play Prologue + Chapter 1 & Chapter 2 with Hindi film-style cutscenes, cliffhanger stingers, cassette tape collectibles, and an interactive Detective Theory Board.
+- **Open Mumbai City at 1:1 Scale:** Explore Marine Drive promenade, Chor Bazaar, Dadar market, Worli, BKC towers, and Dharavi lanes mapped from real Mumbai geometry with working city traffic and monsoons.
+- **Episodic Crime & Mystery Story (33 Episodes):** Play Prologue + Chapters 1–4 (*Sadak Ka Sher*, *Gully Ka Bhai*, *Sheher Ke Khiladi*, and *Mumbai Ka Hisaab*) with Hindi film-style cutscenes, cliffhanger stingers, Abba's 12 cassette tapes, and an interactive Detective Theory Board.
 - **SheruOS In-Game Smartphone:** Check story texts and threats, snap clue & Chashma selfie photos with filters, browse **GullyGram** trends and viral **Reels**, read live headlines on **Mumbai Khabar**, pay shopkeepers with **PaisaPay** QR scans, and accept side gigs on **Sawari**.
 - **Built-In Mobile Comfort:** Responsive touch controls, left-handed option, tilt or joystick driving, adjustable subtitle size & Roman Hindi / English UI switch, colour-blind shader modes, and reduce-motion/flash options.
 - **Honest Monetization & Privacy:** Optional rewarded ads only (bonus job payouts), frequency-capped breaks, zero pay-to-win cash bundles, and strict consent controls for analytics and ads.

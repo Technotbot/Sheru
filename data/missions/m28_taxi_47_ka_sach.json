@@ -1,0 +1,463 @@
+{
+  "id": "M28",
+  "order": 28,
+  "chapter": 4,
+  "episode": 28,
+  "title": "Taxi 47 Ka Sach",
+  "requires": [
+    "M27"
+  ],
+  "start_anchor": "MARINE_DRIVE_TAXI_STAND",
+  "question": "Us raat Taxi 47 aur Abba ke saath asal mein kya hua tha?",
+  "recap": "Baarish mein {kala_don} ki convoy rokne ke baad {gajju} ne call kiya: Ammi ko aaj sab yaad aa raha hai.",
+  "oneliner": "Bhaagte log hisaab chhupate hain. Main poora karunga.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "MARINE_DRIVE_TAXI_STAND"
+    }
+  ],
+  "rewards": {
+    "cash": 4500,
+    "flags": [
+      "clue_gajju_truth",
+      "clue_ammi_ring",
+      "tape_12"
+    ],
+    "standing": {
+      "neighbourhood": 25
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 19.5
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "MARINE_DRIVE_TAXI_STAND",
+          "face_anchor": "GAJJU_SPOT"
+        },
+        {
+          "spawn": "gajju",
+          "anchor": "GAJJU_SPOT",
+          "face": "player"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "MARINE_DRIVE_TAXI_STAND",
+          "offset": [
+            2.0,
+            1.4
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "gajju_taxi",
+          "class": "taxi",
+          "variant": "taxi_kaalipeeli",
+          "anchor": "TAXI_SPAWN_M03"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "gajju"
+          },
+          "line": {
+            "speaker": "gajju",
+            "text": "Tera Abba aur main saath taxi chalate the, beta. Woh kabhi bina meter ke kisi ka kaam nahi karta tha.",
+            "mood": "sad"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "gajju"
+          },
+          "line": {
+            "speaker": "gajju",
+            "text": "Us raat ek jawaan Don ne usse galat saamaan dhone ko kaha. Abba ne mana kiya — aur agle din gayab ho gaya.",
+            "mood": "sad"
+          },
+          "do": [
+            {
+              "flag": "clue_gajju_truth"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Aur woh Sone Ki Boli mein sadi hui Taxi 47... woh Abba ki hi thi?",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "gajju"
+          },
+          "line": {
+            "speaker": "gajju",
+            "text": "Haan. Aur aakhri cassette aaj bhi mere paas thi. Pehle Ammi se mil, phir sun.",
+            "mood": "serious"
+          }
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "MARINE_DRIVE_TAXI_STAND"
+    },
+    {
+      "type": "objective",
+      "text": "{gajju} ki kaali-peeli Taxi mein baitho aur Dadar Ammi ke paas chalo"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "gajju_taxi"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "gajju",
+          "in": "gajju_taxi"
+        },
+        {
+          "seat": "sandu",
+          "in": "gajju_taxi"
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "CHURCHGATE_FRONT",
+      "radius": 18.0,
+      "text": "Churchgate ke raaste Dadar ki taraf niklo"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "gajju",
+          "from": "gajju_taxi"
+        },
+        {
+          "unseat": "sandu",
+          "from": "gajju_taxi"
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Raasta rokne wale Black Claw scouts ko hatao"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_black_claw_0",
+          "anchor": "CHURCHGATE_FRONT",
+          "count": 2,
+          "health": 100,
+          "damage": 14
+        },
+        {
+          "cast": "gang_black_claw_1",
+          "anchor": "CHURCHGATE_FRONT",
+          "count": 1,
+          "health": 105,
+          "damage": 15
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Wapas taxi mein baitho aur Dadar pahunch kar Ammi se milo"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "gajju_taxi"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "gajju",
+          "in": "gajju_taxi"
+        },
+        {
+          "seat": "sandu",
+          "in": "gajju_taxi"
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "DADAR_ROOM_A",
+      "radius": 16.0,
+      "text": "Dadar Chawl pahuncho"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "gajju",
+          "from": "gajju_taxi"
+        },
+        {
+          "unseat": "sandu",
+          "from": "gajju_taxi"
+        },
+        {
+          "despawn": "gajju_taxi"
+        },
+        {
+          "fade": "out",
+          "fade_time": 0.4
+        },
+        {
+          "teleport": "player",
+          "anchor": "ROOM_IN",
+          "face_anchor": "ROOM_BED"
+        },
+        {
+          "teleport": "gajju",
+          "anchor": "ROOM_DOOR",
+          "face_anchor": "ROOM_BED"
+        },
+        {
+          "teleport": "sandu",
+          "anchor": "ROOM_IN",
+          "offset": [
+            -1.0,
+            0.8
+          ],
+          "face_anchor": "ROOM_BED"
+        },
+        {
+          "spawn": "ammi",
+          "anchor": "ROOM_BED",
+          "pose": "sit",
+          "face": "player"
+        },
+        {
+          "spawn": "asha_tai",
+          "anchor": "ROOM_BED",
+          "offset": [
+            1.1,
+            0.4
+          ],
+          "face": "player"
+        },
+        {
+          "fade": "in",
+          "fade_time": 0.5
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "ammi"
+          },
+          "line": {
+            "speaker": "ammi",
+            "text": "Us raat baarish thi, beta. Darwaze pe ek aadmi aaya tha... uske haath ki angoothi pe S tha.",
+            "mood": "sad"
+          },
+          "do": [
+            {
+              "flag": "clue_ammi_ring"
+            },
+            {
+              "polaroid": "Ammi ko yaad aaya: 'Ek aadmi aaya tha. Angoothi pe S tha.'"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "gajju"
+          },
+          "line": {
+            "speaker": "gajju",
+            "text": "Aur yeh barahvi cassette, beta. Abba ki aakhri awaaz ismein hai.",
+            "mood": "serious"
+          },
+          "do": [
+            {
+              "flag": "tape_12"
+            },
+            {
+              "sfx": "ui_click"
+            }
+          ]
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "abba",
+            "via": "phone",
+            "name": "Abba (Tape 12)",
+            "text": "Beta, agar kal main wapas na aaya toh... ruko, gaadi ka darwaza—",
+            "mood": "sad"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sultan",
+            "via": "phone",
+            "name": "Tape 12 (Awaaz)",
+            "text": "Hisaab ka waqt ho gaya.",
+            "mood": "cold"
+          }
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "music_sting": "boss_win"
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "Bhaagte log hisaab chhupate hain. Main hisaab poora karunga.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "fade": "out",
+          "fade_time": 0.4
+        },
+        {
+          "teleport": "player",
+          "anchor": "DADAR_ROOM_A",
+          "face_anchor": "DADAR_STATION"
+        },
+        {
+          "despawn": "gajju"
+        },
+        {
+          "despawn": "sandu"
+        },
+        {
+          "despawn": "ammi"
+        },
+        {
+          "despawn": "asha_tai"
+        },
+        {
+          "fade": "in",
+          "fade_time": 0.5
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "sandu_st",
+          "cast": "sandu",
+          "anchor": "MAHIM_GARAGE"
+        },
+        {
+          "spawn": "raja_st",
+          "cast": "raja",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            1.6,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "sandu_st",
+            "b": "raja_st"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Kal se naya supply route shuru hoga — aur pehli baar poori team ko salary milegi!",
+            "mood": "happy"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "raja_st"
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Route sirf hum chaaron ke paas rehna chahiye, {sandu}. Kisi ke kaan tak baat na jaaye.",
+            "mood": "serious"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "sandu_st"
+        },
+        {
+          "despawn": "raja_st"
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Secret route pe {dog_don} ka ghera",
+    "Rasta bahar kisne bataya?!",
+    "Crew mein pehli darar"
+  ]
+}

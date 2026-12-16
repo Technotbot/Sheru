@@ -1,0 +1,321 @@
+{
+  "id": "M27",
+  "order": 27,
+  "chapter": 4,
+  "episode": 27,
+  "title": "Kala Qafila",
+  "requires": [
+    "M26"
+  ],
+  "start_anchor": "BLACK_CLAW_YARD",
+  "question": "Baarish ki raat mein {kala_don} ki convoy kaunsi keemat vasoolne nikli hai?",
+  "recap": "Worli Yard se Black Claw ke hafta parcha ukhaadne par register mein purane taxi numbers ke phate panne mile.",
+  "oneliner": "Abba ki chillar kam nahi hoti... badhti hai.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "BLACK_CLAW_YARD"
+    }
+  ],
+  "rewards": {
+    "cash": 4600,
+    "flags": [
+      "convoy_intercepted"
+    ],
+    "standing": {
+      "black_claw": -25,
+      "neighbourhood": 20
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 21.5
+        },
+        {
+          "weather": "rain"
+        },
+        {
+          "teleport": "player",
+          "anchor": "BLACK_CLAW_YARD",
+          "face_anchor": "WORLI_SEAFACE"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "BLACK_CLAW_YARD",
+          "offset": [
+            1.8,
+            1.0
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "sheru_sedan",
+          "class": "sedan",
+          "color": "#f4f1e8",
+          "anchor": "BLACK_CLAW_GATE",
+          "on_road": true
+        },
+        {
+          "vehicle": "kala_convoy",
+          "class": "suv",
+          "color": "#14161a",
+          "anchor": "KALA_CONVOY_START",
+          "on_road": true
+        },
+        {
+          "spawn": "convoy_drv",
+          "cast": "bodyguard_a",
+          "anchor": "KALA_CONVOY_START"
+        },
+        {
+          "seat": "convoy_drv",
+          "in": "kala_convoy"
+        },
+        {
+          "spawn": "bagha",
+          "anchor": "BLACK_CLAW_GATE",
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "bagha"
+          },
+          "line": {
+            "speaker": "bagha",
+            "text": "Yeh le apna saintalis rupaye ka chillar wapas. {kala_don} ke qaafile ke aage aane ki aukaat nahi teri.",
+            "mood": "angry",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Chillar zameen pe mat phenk, {bagha}. Iske hisaab se hi sheher chalta hai.",
+            "mood": "calm"
+          },
+          "do": [
+            {
+              "despawn": "bagha"
+            },
+            {
+              "drive": "convoy_drv",
+              "to": "DADAR_MARKET_TRUCK",
+              "speed": 21.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "BLACK_CLAW_GATE"
+    },
+    {
+      "type": "objective",
+      "text": "Safed Sedan mein baitho aur {kala_don} ki kaali convoy ko roko"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "sheru_sedan"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "sandu",
+          "in": "sheru_sedan"
+        }
+      ]
+    },
+    {
+      "type": "chase",
+      "target": "kala_convoy",
+      "anchor": "DADAR_MARKET_TRUCK",
+      "lose_distance": 220.0,
+      "cannot_fail": true
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "sandu",
+          "from": "sheru_sedan"
+        },
+        {
+          "unseat": "convoy_drv",
+          "from": "kala_convoy"
+        },
+        {
+          "despawn": "convoy_drv"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "DADAR_MARKET_TRUCK"
+    },
+    {
+      "type": "objective",
+      "text": "Dadar Market ke paas Black Claw escort team ko harao"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "bodyguard_a",
+          "anchor": "DADAR_MARKET_TRUCK",
+          "count": 2,
+          "health": 110,
+          "damage": 15
+        },
+        {
+          "cast": "gang_black_claw_0",
+          "anchor": "DADAR_MARKET_STALL",
+          "count": 2,
+          "health": 100,
+          "damage": 15
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "teleport": "sandu",
+          "anchor": "DADAR_MARKET_TRUCK",
+          "offset": [
+            2.0,
+            1.2
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "music_sting": "boss_win"
+            },
+            {
+              "sfx": "coin"
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "Abba ki chillar kam nahi hoti... badhti hai. Aur ab hisaab seedha Dadar tak aayega.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Bhai, tera phone baj raha hai! {gajju} kaka ka number hai, awaaz kaanp rahi hai!",
+            "mood": "urgent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "gajju",
+          "via": "phone",
+          "text": "Beta, ab aur chup nahi reh sakta... Dadar mein Ammi ke paas aaja. Aaj woh aur main sab kuch batayenge.",
+          "mood": "sad"
+        },
+        {
+          "speaker": "sheru",
+          "text": "Stand pe ruko kaka. Main abhi aa raha hoon.",
+          "mood": "calm"
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "sandu"
+        },
+        {
+          "despawn": "sheru_sedan"
+        },
+        {
+          "despawn": "kala_convoy"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "ammi_st",
+          "cast": "ammi",
+          "anchor": "DADAR_TEA_STALL"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "ammi_st"
+          },
+          "line": {
+            "speaker": "ammi",
+            "text": "Aaj neend khul gayi hai, beta... woh gaadi, woh baarish, sab yaad aa raha hai.",
+            "mood": "sad"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "ammi_st"
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "EPISODE 28 BIG REVEAL: Taxi 47 ka sach",
+    "Ammi ko yaad aaya: 'Angoothi pe S'",
+    "Abba ki 12th cassette: 'Hisaab ka waqt ho gaya'"
+  ]
+}

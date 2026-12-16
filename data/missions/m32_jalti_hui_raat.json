@@ -1,0 +1,456 @@
+{
+  "id": "M32",
+  "order": 32,
+  "chapter": 4,
+  "episode": 32,
+  "title": "Jalti Hui Raat",
+  "requires": [
+    "M31"
+  ],
+  "start_anchor": "MAHIM_GARAGE",
+  "question": "Pehli salary ki raat kya Safed Panja is aag se bach paayega?",
+  "recap": "Anjaan caller ne Dharavi mein aag lagane ki koshish ki aur kaha: 'Tumhari har chal mere table pe hai.'",
+  "oneliner": "Deewar jali hai, himmat nahi. Ab hisaab maangenge.",
+  "boss": true,
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "outfit": "default"
+    },
+    {
+      "teleport": "player",
+      "anchor": "MAHIM_GARAGE"
+    }
+  ],
+  "rewards": {
+    "cash": 6000,
+    "flags": [
+      "chapter4_done",
+      "clue_workshop_ashes",
+      "flash_forward_ch4",
+      "clue_glovebox_empty"
+    ],
+    "chapter": 5,
+    "story_month": 8,
+    "standing": {
+      "black_claw": -30,
+      "neighbourhood": 30
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 23.0
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "MAHIM_GARAGE",
+          "face_anchor": "MAHIM_DHABA"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            2.0,
+            1.0
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "raja",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            -2.0,
+            1.2
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            0.0,
+            2.4
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "chintu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            -1.4,
+            -1.4
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "garage_van",
+          "class": "van",
+          "color": "#55606e",
+          "anchor": "MAHIM_DEBRIS_1"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "MAHIM_GARAGE",
+            "dist": 9,
+            "height": 2.3,
+            "yaw": 0.4
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Sabki pehli poori tankhwaah, bhai! Ek rupiya kam nahi, kisi ke aage haath nahi failaaya!",
+            "mood": "happy",
+            "gesture": "open_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Yeh sirf shuruaat hai. Sabne saath nibhaya, isliye aaj hum yahan hain.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "chintu"
+          },
+          "do": [
+            {
+              "smoke": "garage_van",
+              "fire": true,
+              "time": 45.0
+            },
+            {
+              "shake": 0.45
+            },
+            {
+              "spawn": "bagha",
+              "anchor": "MAHIM_DHABA",
+              "face": "player"
+            }
+          ],
+          "line": {
+            "speaker": "chintu",
+            "text": "Bhai! Workshop ke kone mein aag lag gayi! {bagha} apni poori toli ke saath bahar khada hai!",
+            "mood": "urgent",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "bagha"
+          },
+          "line": {
+            "speaker": "bagha",
+            "text": "Jashn mana lo, {sheru}! Aaj raakh ke siwa yahan kuch nahi bachega!",
+            "mood": "angry"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "chintu"
+        },
+        {
+          "despawn": "sandu"
+        },
+        {
+          "despawn": "raja"
+        },
+        {
+          "despawn": "panther"
+        },
+        {
+          "despawn": "bagha"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "MAHIM_GARAGE"
+    },
+    {
+      "type": "objective",
+      "text": "Jalte hue Mahim Garage ke bahar Black Claw squad ko harao"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_black_claw_0",
+          "anchor": "MAHIM_DHABA",
+          "count": 2,
+          "health": 115,
+          "damage": 16
+        },
+        {
+          "cast": "gang_black_claw_1",
+          "anchor": "MAHIM_DEBRIS_2",
+          "count": 2,
+          "health": 115,
+          "damage": 16
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "BOSS FIGHT: {bagha} aur uske guards ko chit karo!"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "bagha",
+          "anchor": "MAHIM_DHABA",
+          "count": 1,
+          "health": 260,
+          "damage": 19
+        },
+        {
+          "cast": "bodyguard_a",
+          "anchor": "MAHIM_DEBRIS_3",
+          "count": 1,
+          "health": 120,
+          "damage": 16
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "smoke_stop": "garage_van"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            2.0,
+            1.0
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            -2.0,
+            1.4
+          ],
+          "face": "player"
+        },
+        {
+          "flag": "clue_workshop_ashes"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sandu"
+          },
+          "do": [
+            {
+              "polaroid": "Jali hui workshop ki raakh mein ek adh-jala Black Claw patch mila."
+            }
+          ],
+          "line": {
+            "speaker": "sandu",
+            "text": "Sab jal gaya bhai... aur dekho raakh mein kya pada hai — Black Claw ka nishaan.",
+            "mood": "sad"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Yeh nishaan jaan-boojh kar chhoda gaya hai. Seedhi jung ka elaan hai.",
+            "mood": "serious"
+          }
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "music_sting": "boss_win"
+            },
+            {
+              "slowmo": 0.6
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "Deewar jali hai, himmat nahi. Ab Safed Panja chhupega nahi — hisaab maangega.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "slowmo": 1.0
+        },
+        {
+          "despawn": "sandu"
+        },
+        {
+          "despawn": "panther"
+        },
+        {
+          "despawn": "garage_van"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "fade": "out",
+          "fade_time": 0.5
+        },
+        {
+          "title": "KUCH SAAL BAAD...",
+          "sub": "Sone Ki Boli — Auction Stage"
+        },
+        {
+          "outfit": "white_suit"
+        },
+        {
+          "teleport": "player",
+          "anchor": "AUCTION_STAGE_VIEW",
+          "face_anchor": "AUCTION_LOT"
+        },
+        {
+          "spawn": "sandu_ff",
+          "cast": "sandu",
+          "anchor": "AUCTION_SANDU",
+          "face_anchor": "AUCTION_LOT"
+        },
+        {
+          "spawn": "panther_ff",
+          "cast": "panther",
+          "anchor": "AUCTION_PANTHER",
+          "face_anchor": "AUCTION_LOT"
+        },
+        {
+          "flag": "flash_forward_ch4"
+        },
+        {
+          "flag": "clue_glovebox_empty"
+        },
+        {
+          "fade": "in",
+          "fade_time": 0.5
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "AUCTION_STAGE_VIEW",
+            "dist": 7.0,
+            "height": 2.0,
+            "yaw": 0.3
+          },
+          "do": [
+            {
+              "sfx": "ui_click"
+            },
+            {
+              "hide_title": true
+            }
+          ],
+          "line": {
+            "speaker": "sandu",
+            "text": "Taxi 47 ka glovebox khul gaya bhai! Par andar dekho... yeh toh bilkul khaali hai!",
+            "mood": "shocked"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Koi humse pehle yahan tak pahuncha tha.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "fade": "out",
+          "fade_time": 0.4
+        },
+        {
+          "outfit": "default"
+        },
+        {
+          "teleport": "player",
+          "anchor": "MAHIM_GARAGE"
+        },
+        {
+          "despawn": "sandu_ff"
+        },
+        {
+          "despawn": "panther_ff"
+        },
+        {
+          "fade": "in",
+          "fade_time": 0.4
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Chapter 5: Dosti Ki Keemat",
+    "Workshop ki raakh aur ek bheed mein chhupa gaddaar",
+    "Kya {sandu} ko phansaya gaya hai?!"
+  ]
+}

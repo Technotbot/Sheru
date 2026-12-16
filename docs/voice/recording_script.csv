@@ -303,6 +303,73 @@ m24_sheher_ka_naya_hisaab,sheru,sheru_06366258,calm,"Gully jeet li, Boli dekh li
 m24_sheher_ka_naya_hisaab,chintu,chintu_936ea0f7,happy,BKC plaza pe LIVE! Safed Panja ab street crew nahi — poori Mumbai ka naya player hai!,audio/voice/chintu/chintu_936ea0f7.ogg
 m24_sheher_ka_naya_hisaab,raja,raja_fbff723b,calm,"Khel bada ho gaya hai, {sheru}. Ab har dost aur har dushman pe nazar rakhni padegi.",audio/voice/raja/raja_fbff723b.ogg
 m24_sheher_ka_naya_hisaab,gajju,gajju_1e40aede,sad,Taxi 47 ka maalik laut aaya hai sheher mein... ab mere chhupane se kuch nahi rukega.,audio/voice/gajju/gajju_1e40aede.ogg
+m25_kala_don_ka_salaam,bagha,bagha_319ab4a3,angry,"Gully jeet li, BKC dekh li... ab {kala_don} ka hisaab baaki hai, {sheru}.",audio/voice/bagha/bagha_319ab4a3.ogg
+m25_kala_don_ka_salaam,sandu,sandu_627c25c9,urgent,"Bhai, iske aadmiyon ne shatranj ki chaal shuru kar di... Marine Drive pe {gajju} kaka akele hain!",audio/voice/sandu/sandu_627c25c9.ogg
+m25_kala_don_ka_salaam,bagha,bagha_7dbaa403,smug,Purana taxi-wala zyada bolne laga tha. Dekhte hain tu pehle pahunchta hai ya mere log.,audio/voice/bagha/bagha_7dbaa403.ogg
+m25_kala_don_ka_salaam,gajju,gajju_474ef20b,sad,Main darr gaya tha beta... unhone kaha agar purani Taxi 47 ka naam liya toh jaan jaayegi.,audio/voice/gajju/gajju_474ef20b.ogg
+m25_kala_don_ka_salaam,sheru,sheru_2c2830ce,calm,"Jisne meter chalaaya tha, uska hisaab band nahi hua. Aap safe ho, kaka.",audio/voice/sheru/sheru_2c2830ce.ogg
+m25_kala_don_ka_salaam,sandu,sandu_02d07587,serious,Black Claw seedha ghar aur stand pe haath daalne laga hai. Inka godown band karna padega.,audio/voice/sandu/sandu_02d07587.ogg
+m25_kala_don_ka_salaam,bagha,bagha_98696594,angry,"Taxi-wala haath se nikal gaya, boss. Safed Panja beech mein aa gaya.",audio/voice/bagha/bagha_98696594.ogg
+m25_kala_don_ka_salaam,kala_don,kala_don_23c56f4e,calm,"Garmi badhao, {bagha}. Jab dard apnon ke kareeb jaaye, sher khud bahar aata hai.",audio/voice/kala_don/kala_don_23c56f4e.ogg
+m26_doosra_hisaab,raja,raja_2beb25d1,serious,Matunga se Worli tak teen godown par Black Claw ne tala lagaya hai — traders darr ke maare band kar rahe hain.,audio/voice/raja/raja_2beb25d1.ogg
+m26_doosra_hisaab,panther,panther_2d427685,calm,Worli Yard mein unka main register rakha hai. Wahan jaana matlab seedha {kala_don} ke ghar mein haath daalna.,audio/voice/panther/panther_2d427685.ogg
+m26_doosra_hisaab,sheru,sheru_2496a3ab,calm,"Tala lagane wale bhi toh yahin ke hain. Chalo, register uthaate hain.",audio/voice/sheru/sheru_2496a3ab.ogg
+m26_doosra_hisaab,raja,raja_23696229,neutral,Pehla parcha hata. Agli gali mein dekhte hain.,audio/voice/raja/raja_23696229.ogg
+m26_doosra_hisaab,sheru,sheru_ec722528,neutral,"Yeh hafta nahi, dhamki ki raseed hai.",audio/voice/sheru/sheru_ec722528.ogg
+m26_doosra_hisaab,panther,panther_6cfe0f18,neutral,Yard andar se bhari hai. Taiyaar raho.,audio/voice/panther/panther_6cfe0f18.ogg
+m26_doosra_hisaab,sheru,sheru_57d6e8e8,calm,"Jitne parcha faadoge, utni chuppi tootegi. Aaj se yahan koi haftawari nahi chalegi.",audio/voice/sheru/sheru_57d6e8e8.ogg
+m26_doosra_hisaab,panther,panther_a90da1c5,serious,Ruko... is register mein pichhle saalon ke taxi numbers bhi likhe hain. Par beech ke panne phate hue hain.,audio/voice/panther/panther_a90da1c5.ogg
+m26_doosra_hisaab,sandu,sandu_73e8a61f,happy,"Is mahine dhandha double hua hai, {chintu}! Pehli baar sabko poori tankhwaah denge!",audio/voice/sandu/sandu_73e8a61f.ogg
+m26_doosra_hisaab,chintu,chintu_12842b3a,urgent,"Bhai, par Worli se abhi breaking alert aaya — {kala_don} ki kaali convoy nikli hai!",audio/voice/chintu/chintu_12842b3a.ogg
+m27_kala_qafila,bagha,bagha_04f955e3,angry,Yeh le apna saintalis rupaye ka chillar wapas. {kala_don} ke qaafile ke aage aane ki aukaat nahi teri.,audio/voice/bagha/bagha_04f955e3.ogg
+m27_kala_qafila,sheru,sheru_6f629486,calm,"Chillar zameen pe mat phenk, {bagha}. Iske hisaab se hi sheher chalta hai.",audio/voice/sheru/sheru_6f629486.ogg
+m27_kala_qafila,sheru,sheru_56e5abf2,calm,Abba ki chillar kam nahi hoti... badhti hai. Aur ab hisaab seedha Dadar tak aayega.,audio/voice/sheru/sheru_56e5abf2.ogg
+m27_kala_qafila,sandu,sandu_c897b9e8,urgent,"Bhai, tera phone baj raha hai! {gajju} kaka ka number hai, awaaz kaanp rahi hai!",audio/voice/sandu/sandu_c897b9e8.ogg
+m27_kala_qafila,gajju,gajju_60597afb,sad,"Beta, ab aur chup nahi reh sakta... Dadar mein Ammi ke paas aaja. Aaj woh aur main sab kuch batayenge.",audio/voice/gajju/gajju_60597afb.ogg
+m27_kala_qafila,sheru,sheru_ad310469,calm,Stand pe ruko kaka. Main abhi aa raha hoon.,audio/voice/sheru/sheru_ad310469.ogg
+m27_kala_qafila,ammi,ammi_92e7bc16,sad,"Aaj neend khul gayi hai, beta... woh gaadi, woh baarish, sab yaad aa raha hai.",audio/voice/ammi/ammi_92e7bc16.ogg
+m28_taxi_47_ka_sach,gajju,gajju_c0f1757c,sad,"Tera Abba aur main saath taxi chalate the, beta. Woh kabhi bina meter ke kisi ka kaam nahi karta tha.",audio/voice/gajju/gajju_c0f1757c.ogg
+m28_taxi_47_ka_sach,gajju,gajju_31dab0b9,sad,Us raat ek jawaan Don ne usse galat saamaan dhone ko kaha. Abba ne mana kiya — aur agle din gayab ho gaya.,audio/voice/gajju/gajju_31dab0b9.ogg
+m28_taxi_47_ka_sach,sheru,sheru_15baafe1,calm,Aur woh Sone Ki Boli mein sadi hui Taxi 47... woh Abba ki hi thi?,audio/voice/sheru/sheru_15baafe1.ogg
+m28_taxi_47_ka_sach,gajju,gajju_cce6fe3c,serious,"Haan. Aur aakhri cassette aaj bhi mere paas thi. Pehle Ammi se mil, phir sun.",audio/voice/gajju/gajju_cce6fe3c.ogg
+m28_taxi_47_ka_sach,ammi,ammi_46c1a8fd,sad,"Us raat baarish thi, beta. Darwaze pe ek aadmi aaya tha... uske haath ki angoothi pe S tha.",audio/voice/ammi/ammi_46c1a8fd.ogg
+m28_taxi_47_ka_sach,gajju,gajju_bd126841,serious,"Aur yeh barahvi cassette, beta. Abba ki aakhri awaaz ismein hai.",audio/voice/gajju/gajju_bd126841.ogg
+m28_taxi_47_ka_sach,abba,abba_619c41f1,sad,"Beta, agar kal main wapas na aaya toh... ruko, gaadi ka darwaza—",audio/voice/abba/abba_619c41f1.ogg
+m28_taxi_47_ka_sach,sultan,sultan_80d2e784,cold,Hisaab ka waqt ho gaya.,audio/voice/sultan/sultan_80d2e784.ogg
+m28_taxi_47_ka_sach,sheru,sheru_c38d3e26,calm,Bhaagte log hisaab chhupate hain. Main hisaab poora karunga.,audio/voice/sheru/sheru_c38d3e26.ogg
+m28_taxi_47_ka_sach,sandu,sandu_9ae331bd,happy,Kal se naya supply route shuru hoga — aur pehli baar poori team ko salary milegi!,audio/voice/sandu/sandu_9ae331bd.ogg
+m28_taxi_47_ka_sach,raja,raja_32194f02,serious,"Route sirf hum chaaron ke paas rehna chahiye, {sandu}. Kisi ke kaan tak baat na jaaye.",audio/voice/raja/raja_32194f02.ogg
+m29_rasta_kisne_bataya,raja,raja_cdd5e282,calm,Bhainsa ki gate se Mazgaon aur wapas — yeh beech ka rasta sirf hum chaaron ke paas hai.,audio/voice/raja/raja_cdd5e282.ogg
+m29_rasta_kisne_bataya,sandu,sandu_8c1f05f2,happy,Aaj maal pahuncha toh kal poori crew ki tankhwaah pakki! Main tempo aage le chalta hoon!,audio/voice/sandu/sandu_8c1f05f2.ogg
+m29_rasta_kisne_bataya,sheru,sheru_e3d97cad,calm,"Dhyaan se chalna. Raat ke raaste khali dikhte hain, hote nahi.",audio/voice/sheru/sheru_e3d97cad.ogg
+m29_rasta_kisne_bataya,dog_don,dog_don_6a7ff0df,smug,Haan bhai! Naya secret rasta chuna hai na tune? Subah hi kisi ne poochha tha — bhaunkne mein der nahi lagti!,audio/voice/dog_don/dog_don_6a7ff0df.ogg
+m29_rasta_kisne_bataya,sandu,sandu_eb890ee9,shocked,Isko is gali ka waqt aur rasta dono kaise pata?! Yeh toh sirf crew mein tha!,audio/voice/sandu/sandu_eb890ee9.ogg
+m29_rasta_kisne_bataya,sheru,sheru_cf83e2a8,calm,Sawaal baad mein. Pehle ghera todo.,audio/voice/sheru/sheru_cf83e2a8.ogg
+m29_rasta_kisne_bataya,panther,panther_3df37b66,serious,Woh rasta sirf hum chaaron ke room mein tha. Kisi ke bahar baat gayi hai.,audio/voice/panther/panther_3df37b66.ogg
+m29_rasta_kisne_bataya,raja,raja_3840e1c2,calm,"Bheed mein gaddaar dhoondhne se pehle sabko surakshit rakho, {sheru}.",audio/voice/raja/raja_3840e1c2.ogg
+m29_rasta_kisne_bataya,sheru,sheru_dc59952a,calm,"Rasta badal sakte ho, niyat nahi. Jisne khabar di, uska hisaab bhi aayega.",audio/voice/sheru/sheru_dc59952a.ogg
+m29_rasta_kisne_bataya,dholu,dholu_ea57c715,angry,"Gadi nikal gayi, boss... par agla plan aur bhi tagda hai. {bagha} ne stand ke driver ko utha liya.",audio/voice/dholu/dholu_ea57c715.ogg
+m30_goonj_aur_sannata,bagha,bagha_05a1cf84,angry,"Apne Abba ka naam bacha nahi paaya, {sheru}, aur Mumbai ka hisaab karega? Himmat hai toh Yard mein aa.",audio/voice/bagha/bagha_05a1cf84.ogg
+m30_goonj_aur_sannata,panther,panther_1bea2669,calm,"Bahar ke guards ko chup karao, phir lohe ka shutter todte hain.",audio/voice/panther/panther_1bea2669.ogg
+m30_goonj_aur_sannata,sheru,sheru_ae640603,calm,Abba ne meter nahi toda. Main unka waada nahi todunga.,audio/voice/sheru/sheru_ae640603.ogg
+m30_goonj_aur_sannata,asha_tai,asha_tai_b37c5a2e,serious,"Shabash, beta. Par ek baat bolun? Kal raat teri garage ke bahar ek gaadi bina light ke khadi rahi.",audio/voice/asha_tai/asha_tai_b37c5a2e.ogg
+m30_goonj_aur_sannata,sandu,sandu_8d33f8f4,serious,Kal shaam sabke lifafe taiyaar hain bhai! Par yeh naya number baar baar miss call kyun maar raha hai?,audio/voice/sandu/sandu_8d33f8f4.ogg
+m31_anjaan_number,sandu,sandu_4d78b31d,serious,"Kal salary night hai bhai! Saare lifafe bhar diye — bas ek call dekh le, koi private number se laga raha hai.",audio/voice/sandu/sandu_4d78b31d.ogg
+m31_anjaan_number,sultan,sultan_3785cb1d,cold,"Kal salary baantne se pehle hisaab dekh lena, 47 ke bete. Tumhari har chal mere table pe hai.",audio/voice/sultan/sultan_3785cb1d.ogg
+m31_anjaan_number,sheru,sheru_727bf43c,calm,Chhup kar phone karne se koi don nahi banta. Saamne aa.,audio/voice/sheru/sheru_727bf43c.ogg
+m31_anjaan_number,sultan,sultan_1d15fe5b,smug,Abhi toh sirf Dharavi mein aag lagayi hai. Dekho bacha paate ho ya nahi.,audio/voice/sultan/sultan_1d15fe5b.ogg
+m31_anjaan_number,sheru,sheru_1635c639,calm,"Jo phone pe dhamki deta hai, woh saamne aane se darta hai.",audio/voice/sheru/sheru_1635c639.ogg
+m31_anjaan_number,panther,panther_cdc25f5d,serious,Yeh call kisi bahari ki nahi lagti... andar ki khabar bahar ja rahi hai. Kal raat sambhal kar.,audio/voice/panther/panther_cdc25f5d.ogg
+m31_anjaan_number,bagha,bagha_9c933fb5,smug,Kal unki pehli tankhwaah ki dawaat hai na? Aag se hi salaami denge.,audio/voice/bagha/bagha_9c933fb5.ogg
+m32_jalti_hui_raat,sandu,sandu_dc8fd477,happy,"Sabki pehli poori tankhwaah, bhai! Ek rupiya kam nahi, kisi ke aage haath nahi failaaya!",audio/voice/sandu/sandu_dc8fd477.ogg
+m32_jalti_hui_raat,sheru,sheru_31ce381f,calm,"Yeh sirf shuruaat hai. Sabne saath nibhaya, isliye aaj hum yahan hain.",audio/voice/sheru/sheru_31ce381f.ogg
+m32_jalti_hui_raat,chintu,chintu_935223f4,urgent,Bhai! Workshop ke kone mein aag lag gayi! {bagha} apni poori toli ke saath bahar khada hai!,audio/voice/chintu/chintu_935223f4.ogg
+m32_jalti_hui_raat,bagha,bagha_2f2cf136,angry,"Jashn mana lo, {sheru}! Aaj raakh ke siwa yahan kuch nahi bachega!",audio/voice/bagha/bagha_2f2cf136.ogg
+m32_jalti_hui_raat,sandu,sandu_2f34a851,sad,Sab jal gaya bhai... aur dekho raakh mein kya pada hai — Black Claw ka nishaan.,audio/voice/sandu/sandu_2f34a851.ogg
+m32_jalti_hui_raat,panther,panther_f4feca27,serious,Yeh nishaan jaan-boojh kar chhoda gaya hai. Seedhi jung ka elaan hai.,audio/voice/panther/panther_f4feca27.ogg
+m32_jalti_hui_raat,sheru,sheru_5d7400a0,calm,"Deewar jali hai, himmat nahi. Ab Safed Panja chhupega nahi — hisaab maangega.",audio/voice/sheru/sheru_5d7400a0.ogg
+m32_jalti_hui_raat,sandu,sandu_036caf25,shocked,Taxi 47 ka glovebox khul gaya bhai! Par andar dekho... yeh toh bilkul khaali hai!,audio/voice/sandu/sandu_036caf25.ogg
+m32_jalti_hui_raat,sheru,sheru_d5a4b5f2,calm,Koi humse pehle yahan tak pahuncha tha.,audio/voice/sheru/sheru_d5a4b5f2.ogg
 p0_billion_trillion,sandu,sandu_fd5fd93f,happy,"Bhai, aaj kya khareedna hai? Chand? Taj? Pura Colaba?",audio/voice/sandu/sandu_fd5fd93f.ogg
 p0_billion_trillion,sheru,sheru_dcf917cc,smug,Ek purani cheez... jo kabhi humari thi.,audio/voice/sheru/sheru_dcf917cc.ogg
 p0_billion_trillion,boli_master,boli_master_99a7cd55,happy,Deviyon aur sajjano! Aaj ka aakhri lot... LOT 47!,audio/voice/boli_master/boli_master_99a7cd55.ogg
@@ -374,3 +441,4 @@ tapes,abba_tape,abba_tape_fe201105,neutral,"Agar yeh tape tu sun raha hai, beta.
 tapes,abba_tape,abba_tape_73c3098b,neutral,Kal ek bada kaam hai. Ek purana hisaab barabar karna hai.,audio/voice/abba_tape/abba_tape_73c3098b.ogg
 tapes,abba_tape,abba_tape_debace82,sad,Agar main laut ke na aaun...,audio/voice/abba_tape/abba_tape_debace82.ogg
 tapes,abba_tape,abba_tape_af18a385,neutral,...Nahi. Main aaunga. Meter abhi chal raha hai.,audio/voice/abba_tape/abba_tape_af18a385.ogg
+tapes,abba_tape,abba_tape_619c41f1,neutral,"Beta, agar kal main wapas na aaya toh... ruko, gaadi ka darwaza—",audio/voice/abba_tape/abba_tape_619c41f1.ogg

@@ -1,0 +1,334 @@
+{
+  "id": "M26",
+  "order": 26,
+  "chapter": 4,
+  "episode": 26,
+  "title": "Doosra Hisaab",
+  "requires": [
+    "M25"
+  ],
+  "start_anchor": "RAJA_SPOT",
+  "question": "Worli ke godown mein Black Claw itna bada hisaab kyun dabaa raha hai?",
+  "recap": "{bagha} ne {gajju} par hamla karwaya par {sheru} ne unhe bacha liya. Ab {kala_don} ne Black Claw ko aage bheja hai.",
+  "oneliner": "Jitne parcha faadoge, utni chuppi tootegi.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "RAJA_SPOT"
+    }
+  ],
+  "rewards": {
+    "cash": 4200,
+    "flags": [
+      "worli_yard_cleared",
+      "clue_claw_ledger"
+    ],
+    "standing": {
+      "black_claw": -20,
+      "neighbourhood": 20
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 17.5
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "RAJA_SPOT",
+          "face_anchor": "RING_LOWER_PAREL"
+        },
+        {
+          "spawn": "raja",
+          "anchor": "RAJA_SPOT",
+          "offset": [
+            1.8,
+            1.0
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "RAJA_SPOT",
+          "offset": [
+            -1.8,
+            1.4
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "crew_sedan",
+          "class": "sedan",
+          "color": "#38424d",
+          "anchor": "RAJA_SPOT",
+          "on_road": true
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "RAJA_SPOT",
+            "dist": 9,
+            "height": 2.2,
+            "yaw": 0.4
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Matunga se Worli tak teen godown par Black Claw ne tala lagaya hai — traders darr ke maare band kar rahe hain.",
+            "mood": "serious",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Worli Yard mein unka main register rakha hai. Wahan jaana matlab seedha {kala_don} ke ghar mein haath daalna.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Tala lagane wale bhi toh yahin ke hain. Chalo, register uthaate hain.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "RAJA_SPOT"
+    },
+    {
+      "type": "objective",
+      "text": "Black Claw Yard (Worli) jao aur pehle teen naake check karo"
+    },
+    {
+      "type": "collect",
+      "anchors": [
+        "COURIER_DROP",
+        "RING_LOWER_PAREL",
+        "BLACK_CLAW_GATE"
+      ],
+      "text": "Black Claw ke hafta parcha jabt karo",
+      "prompt": "E: Parcha jabt karo",
+      "lines": {
+        "COURIER_DROP": {
+          "speaker": "raja",
+          "text": "Pehla parcha hata. Agli gali mein dekhte hain."
+        },
+        "RING_LOWER_PAREL": {
+          "speaker": "sheru",
+          "text": "Yeh hafta nahi, dhamki ki raseed hai."
+        },
+        "BLACK_CLAW_GATE": {
+          "speaker": "panther",
+          "text": "Yard andar se bhari hai. Taiyaar raho."
+        }
+      }
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "teleport": "panther",
+          "anchor": "BLACK_CLAW_GATE",
+          "offset": [
+            -2.0,
+            1.4
+          ],
+          "face_anchor": "BLACK_CLAW_YARD"
+        },
+        {
+          "teleport": "raja",
+          "anchor": "BLACK_CLAW_GATE",
+          "offset": [
+            2.0,
+            1.6
+          ],
+          "face_anchor": "BLACK_CLAW_YARD"
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "BLACK_CLAW_YARD",
+      "radius": 10.0,
+      "on_foot": true,
+      "escort": [
+        "panther",
+        "raja"
+      ],
+      "text": "Black Claw Yard ke andar pahuncho"
+    },
+    {
+      "type": "objective",
+      "text": "Worli Yard mein Black Claw ke gundo ko chit karo"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_black_claw_0",
+          "anchor": "BLACK_CLAW_YARD",
+          "count": 2,
+          "health": 105,
+          "damage": 15
+        },
+        {
+          "cast": "gang_black_claw_1",
+          "anchor": "BLACK_CLAW_YARD",
+          "count": 2,
+          "health": 105,
+          "damage": 15
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "medium",
+            "a": "player"
+          },
+          "do": [
+            {
+              "sfx": "coin"
+            },
+            {
+              "music_sting": "boss_win"
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "Jitne parcha faadoge, utni chuppi tootegi. Aaj se yahan koi haftawari nahi chalegi.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Ruko... is register mein pichhle saalon ke taxi numbers bhi likhe hain. Par beech ke panne phate hue hain.",
+            "mood": "serious"
+          },
+          "do": [
+            {
+              "flag": "clue_claw_ledger"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "raja"
+        },
+        {
+          "despawn": "panther"
+        },
+        {
+          "despawn": "crew_sedan"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 22.0
+        },
+        {
+          "spawn": "chintu_st",
+          "cast": "chintu",
+          "anchor": "MAHIM_GARAGE"
+        },
+        {
+          "spawn": "sandu_st",
+          "cast": "sandu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            1.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "chintu_st",
+            "b": "sandu_st"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Is mahine dhandha double hua hai, {chintu}! Pehli baar sabko poori tankhwaah denge!",
+            "mood": "happy"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "chintu_st"
+          },
+          "line": {
+            "speaker": "chintu",
+            "text": "Bhai, par Worli se abhi breaking alert aaya — {kala_don} ki kaali convoy nikli hai!",
+            "mood": "urgent"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "chintu_st"
+        },
+        {
+          "despawn": "sandu_st"
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Baarish mein {kala_don} ki convoy",
+    "₹47 ke sikke aur sadak pe takkar",
+    "{gajju} ka aakhri phone call"
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "id": "M25",
+  "order": 25,
+  "chapter": 4,
+  "episode": 25,
+  "title": "Kala Don Ka Salaam",
+  "requires": [
+    "M24"
+  ],
+  "start_anchor": "MAHIM_GARAGE",
+  "question": "{gajju} jo sach chhupa raha hai — kya woh subah tak zinda bachega?",
+  "recap": "BKC mein {fox_seth} peeche hata, par Marine Drive par {gajju} ne kaha: Taxi 47 ka maalik laut aaya hai.",
+  "oneliner": "Jisne meter chalaaya tha, uska hisaab band nahi hua.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "MAHIM_GARAGE"
+    }
+  ],
+  "rewards": {
+    "cash": 3800,
+    "flags": [
+      "chapter4_started",
+      "bagha_introduced"
+    ],
+    "chapter": 4,
+    "story_month": 7,
+    "standing": {
+      "black_claw": -15,
+      "neighbourhood": 15
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 6.5
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "MAHIM_GARAGE",
+          "face_anchor": "MAHIM_DHABA"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            2.2,
+            1.0
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "bagha",
+          "anchor": "MAHIM_DHABA",
+          "face": "player"
+        },
+        {
+          "vehicle": "sheru_sedan",
+          "class": "sedan",
+          "color": "#f4f1e8",
+          "anchor": "GARAGE_JOB_CAR",
+          "on_road": true
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "bagha"
+          },
+          "line": {
+            "speaker": "bagha",
+            "text": "Gully jeet li, BKC dekh li... ab {kala_don} ka hisaab baaki hai, {sheru}.",
+            "mood": "angry",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Bhai, iske aadmiyon ne shatranj ki chaal shuru kar di... Marine Drive pe {gajju} kaka akele hain!",
+            "mood": "urgent",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "bagha"
+          },
+          "line": {
+            "speaker": "bagha",
+            "text": "Purana taxi-wala zyada bolne laga tha. Dekhte hain tu pehle pahunchta hai ya mere log.",
+            "mood": "smug"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "bagha"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "MAHIM_GARAGE"
+    },
+    {
+      "type": "objective",
+      "text": "Mahim Garage ke bahar Black Claw ke scouts ko harao"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_black_claw_0",
+          "anchor": "MAHIM_DHABA",
+          "count": 2,
+          "health": 95,
+          "damage": 14
+        },
+        {
+          "cast": "gang_black_claw_1",
+          "anchor": "GARAGE_JOB_CAR",
+          "count": 1,
+          "health": 100,
+          "damage": 14
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Safed Sedan mein baitho aur turant Marine Drive stand niklo"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "sheru_sedan"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "sandu",
+          "in": "sheru_sedan"
+        },
+        {
+          "spawn": "gajju",
+          "anchor": "MARINE_DRIVE_TAXI_STAND",
+          "face": "GAJJU_SPOT"
+        }
+      ]
+    },
+    {
+      "type": "timer",
+      "time": 165.0,
+      "fail": "Marine Drive pahunchne mein der ho gayi — {gajju} pakda gaya."
+    },
+    {
+      "type": "goto",
+      "anchor": "MARINE_DRIVE_TAXI_STAND",
+      "radius": 18.0,
+      "text": "Marine Drive Taxi Stand pahuncho"
+    },
+    {
+      "type": "stop_timer"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "sandu",
+          "from": "sheru_sedan"
+        },
+        {
+          "teleport": "player",
+          "anchor": "MARINE_DRIVE_TAXI_STAND",
+          "face": "gajju"
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "{gajju} ko gherne wale Black Claw doston ko roko"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_black_claw_0",
+          "anchor": "GAJJU_SPOT",
+          "count": 2,
+          "health": 105,
+          "damage": 15
+        },
+        {
+          "cast": "bodyguard_a",
+          "anchor": "TAXI_SPAWN_M03",
+          "count": 1,
+          "health": 115,
+          "damage": 16
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "teleport": "sandu",
+          "anchor": "MARINE_DRIVE_TAXI_STAND",
+          "offset": [
+            2.0,
+            1.4
+          ],
+          "face": "player"
+        },
+        {
+          "teleport": "gajju",
+          "anchor": "MARINE_DRIVE_TAXI_STAND",
+          "offset": [
+            -2.0,
+            1.2
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "medium",
+            "a": "gajju"
+          },
+          "line": {
+            "speaker": "gajju",
+            "text": "Main darr gaya tha beta... unhone kaha agar purani Taxi 47 ka naam liya toh jaan jaayegi.",
+            "mood": "sad"
+          }
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "glasses": "player",
+              "on": true
+            },
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "Jisne meter chalaaya tha, uska hisaab band nahi hua. Aap safe ho, kaka.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Black Claw seedha ghar aur stand pe haath daalne laga hai. Inka godown band karna padega.",
+            "mood": "serious"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "sandu"
+        },
+        {
+          "despawn": "gajju"
+        },
+        {
+          "despawn": "sheru_sedan"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 23.0
+        },
+        {
+          "spawn": "bagha_st",
+          "cast": "bagha",
+          "anchor": "WORLI_SEAFACE"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "bagha_st"
+          },
+          "do": [
+            {
+              "hold": "phone",
+              "actor": "bagha_st"
+            }
+          ],
+          "line": {
+            "speaker": "bagha",
+            "text": "Taxi-wala haath se nikal gaya, boss. Safed Panja beech mein aa gaya.",
+            "mood": "angry"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "bagha_st"
+          },
+          "line": {
+            "speaker": "kala_don",
+            "via": "phone",
+            "text": "Garmi badhao, {bagha}. Jab dard apnon ke kareeb jaaye, sher khud bahar aata hai.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "bagha_st"
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Black Claw ka Worli godown",
+    "Purane kagaz aur 'S' ki muhr",
+    "{panther} ka chaukanna chehra"
+  ]
+}

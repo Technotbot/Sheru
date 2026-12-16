@@ -195,6 +195,76 @@
         "tag": "dhamki",
         "text": "Sher bahut dekhe. Dekhte hain kab tak tikta hai. — {kala_don}"
       }
+    ],
+    "M20": [
+      {
+        "id": "m20_ammi_1",
+        "sender": "ammi",
+        "text": "Beta, hospital ka bill kisi bade aadmi ne bhar diya? Tu kisi ke karz mein mat padna."
+      }
+    ],
+    "M21": [
+      {
+        "id": "m21_fox_1",
+        "sender": "fox_seth",
+        "tag": "dhamki",
+        "text": "Sone Ki Boli mein table bhaari hota hai, darling. Gully ke sikke wahan nahi chalte."
+      }
+    ],
+    "M24": [
+      {
+        "id": "m24_gajju_1",
+        "sender": "gajju",
+        "text": "Beta, jab bhi waqt mile stand pe aa jaana. Taxi 47 ka sach ab aur nahi chhupa sakta."
+      }
+    ],
+    "M25": [
+      {
+        "id": "m25_bagha_1",
+        "sender": "bagha",
+        "tag": "dhamki",
+        "text": "Worli aaoge toh mehman-nawazi Black Claw ke tareeke se hogi, {sheru}."
+      }
+    ],
+    "M28": [
+      {
+        "id": "m28_ammi_1",
+        "sender": "ammi",
+        "text": "Woh 'S' wali angoothi ab bhi aankhon ke saamne ghoomti hai beta. Apna dhyaan rakhna."
+      },
+      {
+        "id": "m28_gajju_1",
+        "sender": "gajju",
+        "text": "Abba ki barahvi cassette ab tere phone aur board par bhi save hai. Meter imaandaari ka rakhna."
+      }
+    ],
+    "M29": [
+      {
+        "id": "m29_sandu_1",
+        "sender": "sandu",
+        "text": "Bhai yeh route sirf hum chaar jaante the. Ab kisko bharosa karein?"
+      }
+    ],
+    "M31": [
+      {
+        "id": "m31_unknown_1",
+        "sender": "sultan",
+        "name": "Unknown Caller",
+        "tag": "raaz",
+        "text": "Kal salary ki dawaat acchi rakhna. Aakhri hisaab wahin aayega."
+      }
+    ],
+    "M32": [
+      {
+        "id": "m32_sandu_1",
+        "sender": "sandu",
+        "text": "Workshop ki raakh thandi ho gayi bhai, par Safed Panja nahi jala. Agli subah se phir shuru!"
+      },
+      {
+        "id": "m32_raja_1",
+        "sender": "raja",
+        "text": "Black Claw ne seedhi jung shuru ki hai. Poori crew ek saath khadi hai."
+      }
     ]
   }
 }

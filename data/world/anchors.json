@@ -765,6 +765,42 @@
       "zone": "Z04",
       "kind": "story",
       "label": "Mazgaon Cargo Gate"
+    },
+    "BLACK_CLAW_YARD": {
+      "pos": [
+        525,
+        -5175
+      ],
+      "zone": "Z05",
+      "kind": "story",
+      "label": "Black Claw Yard",
+      "prop": "black_claw_yard",
+      "clear_radius": 24
+    },
+    "BLACK_CLAW_GATE": {
+      "pos": [
+        456,
+        -5175
+      ],
+      "zone": "Z05",
+      "kind": "story",
+      "label": "Black Claw Gate"
+    },
+    "WORLI_PIER_ALLEY": {
+      "pos": [
+        306,
+        -5406
+      ],
+      "zone": "Z05",
+      "kind": "npc"
+    },
+    "KALA_CONVOY_START": {
+      "pos": [
+        456,
+        -5406
+      ],
+      "zone": "Z05",
+      "kind": "vehicle"
     }
   }
 }

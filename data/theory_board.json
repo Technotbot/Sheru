@@ -90,6 +90,46 @@
    "flag": "clue_47_zinda",
    "title": "47 wala zinda hai",
    "text": "Dog Don ne kisi ko phone kiya. Us haath mein 'S' wali angoothi."
+  },
+  {
+   "flag": "clue_claw_ledger",
+   "title": "Phate panne",
+   "text": "Worli Black Claw godown ke register mein purane taxi numbers ke panne phate hain."
+  },
+  {
+   "flag": "clue_gajju_truth",
+   "title": "Gajju ka sach",
+   "text": "Abba aur Gajju saath chalte the. Abba ne galat saamaan se mana kiya aur gayab ho gaye. Taxi 47 unhi ki thi."
+  },
+  {
+   "flag": "clue_ammi_ring",
+   "title": "Ammi ki yaad",
+   "text": "Us raat darwaze par ek aadmi aaya tha — uske haath ki angoothi par 'S' tha."
+  },
+  {
+   "flag": "tape_12",
+   "title": "Tape 12 (Aakhri raat)",
+   "text": "Car ka darwaza band hua, aur ek thandi awaaz aayi: \"Hisaab ka waqt ho gaya.\""
+  },
+  {
+   "flag": "clue_crew_leak",
+   "title": "Secret route leak",
+   "text": "Supply shortcut sirf chaaron ko pata tha — phir bhi Dog Don wahin ghera daale khada tha."
+  },
+  {
+   "flag": "clue_unknown_caller",
+   "title": "Anjaan number",
+   "text": "\"Tumhari har chal mere table pe hai.\" Dharavi aag ki khabar pehle se thi."
+  },
+  {
+   "flag": "clue_workshop_ashes",
+   "title": "Jali hui workshop",
+   "text": "Pehli salary ki raat garaj jal gaya. Raakh mein Black Claw ka adh-jala patch."
+  },
+  {
+   "flag": "clue_glovebox_empty",
+   "title": "Khaali glovebox",
+   "text": "Flash-forward: Sone Ki Boli stage par Taxi 47 ka glovebox khaali nikla. Koi pehle aa chuka tha."
   }
  ],
  "questions": [

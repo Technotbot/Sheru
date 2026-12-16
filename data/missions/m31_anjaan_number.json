@@ -1,0 +1,374 @@
+{
+  "id": "M31",
+  "order": 31,
+  "chapter": 4,
+  "episode": 31,
+  "title": "Anjaan Number",
+  "requires": [
+    "M30"
+  ],
+  "start_anchor": "SION_JUNCTION",
+  "question": "Phone par woh anjaan awaaz kaun hai jo humara agla qadam pehle se jaanta hai?",
+  "recap": "Worli Yard se driver chhudane ke baad Asha Tai ne garaj ke bahar bina light ki gaadi dekhi. Ab ek anjaan number call kar raha hai.",
+  "oneliner": "Jo phone pe dhamki deta hai, woh saamne aane se darta hai.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "SION_JUNCTION"
+    }
+  ],
+  "rewards": {
+    "cash": 5400,
+    "flags": [
+      "clue_unknown_caller"
+    ],
+    "standing": {
+      "black_claw": -20,
+      "neighbourhood": 20
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 19.0
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "SION_JUNCTION",
+          "face_anchor": "COURIER_OFFICE"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "SION_JUNCTION",
+          "offset": [
+            1.8,
+            1.0
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "sheru_sedan",
+          "class": "sedan",
+          "color": "#f4f1e8",
+          "anchor": "GARAGE_JOB_CAR",
+          "on_road": true
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Kal salary night hai bhai! Saare lifafe bhar diye — bas ek call dekh le, koi private number se laga raha hai.",
+            "mood": "serious"
+          }
+        }
+      ]
+    },
+    {
+      "type": "say",
+      "lines": [
+        {
+          "speaker": "sultan",
+          "via": "phone",
+          "name": "Unknown Caller",
+          "text": "Kal salary baantne se pehle hisaab dekh lena, 47 ke bete. Tumhari har chal mere table pe hai.",
+          "mood": "cold"
+        },
+        {
+          "speaker": "sheru",
+          "text": "Chhup kar phone karne se koi don nahi banta. Saamne aa.",
+          "mood": "calm"
+        },
+        {
+          "speaker": "sultan",
+          "via": "phone",
+          "name": "Unknown Caller",
+          "text": "Abhi toh sirf Dharavi mein aag lagayi hai. Dekho bacha paate ho ya nahi.",
+          "mood": "smug"
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "flag": "clue_unknown_caller"
+        },
+        {
+          "vehicle": "arson_van",
+          "class": "van",
+          "color": "#26282e",
+          "anchor": "DHARAVI_SAFE",
+          "on_road": true
+        },
+        {
+          "spawn": "arson_drv",
+          "cast": "gang_black_claw_0",
+          "anchor": "DHARAVI_SAFE"
+        },
+        {
+          "seat": "arson_drv",
+          "in": "arson_van"
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "SION_JUNCTION"
+    },
+    {
+      "type": "objective",
+      "text": "Safed Sedan lekar turant Dharavi Kirana Dukaan pahuncho!"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "sheru_sedan"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "sandu",
+          "in": "sheru_sedan"
+        }
+      ]
+    },
+    {
+      "type": "timer",
+      "time": 150.0,
+      "fail": "Dharavi ki dukaan mein aag fail gayi!"
+    },
+    {
+      "type": "goto",
+      "anchor": "DHARAVI_SHOP",
+      "radius": 18.0,
+      "text": "Dharavi Shop pahuncho"
+    },
+    {
+      "type": "stop_timer"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "sandu",
+          "from": "sheru_sedan"
+        },
+        {
+          "teleport": "player",
+          "anchor": "DHARAVI_SHOP_FRONT",
+          "face_anchor": "DHARAVI_SHOP"
+        },
+        {
+          "teleport": "sandu",
+          "anchor": "DHARAVI_SHOP_FRONT",
+          "offset": [
+            2.0,
+            1.2
+          ],
+          "face_anchor": "DHARAVI_SHOP"
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Dharavi mein hamla karne wale Black Claw arsonists ko harao"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_black_claw_0",
+          "anchor": "DHARAVI_SHOP",
+          "count": 2,
+          "health": 110,
+          "damage": 15
+        },
+        {
+          "cast": "gang_black_claw_1",
+          "anchor": "DHOLU_ENTRY",
+          "count": 2,
+          "health": 110,
+          "damage": 15
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "drive": "arson_drv",
+          "to": "BLACK_CLAW_GATE",
+          "speed": 22.0
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Bhaag rahi arson van ko Black Claw Gate tak roko!"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "sheru_sedan"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "sandu",
+          "in": "sheru_sedan"
+        }
+      ]
+    },
+    {
+      "type": "chase",
+      "target": "arson_van",
+      "anchor": "BLACK_CLAW_GATE",
+      "lose_distance": 220.0,
+      "cannot_fail": true
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "sandu",
+          "from": "sheru_sedan"
+        },
+        {
+          "unseat": "arson_drv",
+          "from": "arson_van"
+        },
+        {
+          "despawn": "arson_drv"
+        },
+        {
+          "teleport": "sandu",
+          "anchor": "BLACK_CLAW_GATE",
+          "offset": [
+            2.2,
+            1.2
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "BLACK_CLAW_GATE",
+          "offset": [
+            -2.0,
+            1.4
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "music_sting": "boss_win"
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "Jo phone pe dhamki deta hai, woh saamne aane se darta hai.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Yeh call kisi bahari ki nahi lagti... andar ki khabar bahar ja rahi hai. Kal raat sambhal kar.",
+            "mood": "serious"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "sandu"
+        },
+        {
+          "despawn": "panther"
+        },
+        {
+          "despawn": "sheru_sedan"
+        },
+        {
+          "despawn": "arson_van"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "bagha_st",
+          "cast": "bagha",
+          "anchor": "BLACK_CLAW_YARD"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "bagha_st"
+          },
+          "line": {
+            "speaker": "bagha",
+            "text": "Kal unki pehli tankhwaah ki dawaat hai na? Aag se hi salaami denge.",
+            "mood": "smug"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "bagha_st"
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "EPISODE 32 SEASON FINALE: Jalti Hui Raat",
+    "Pehli salary... aur workshop mein aag!",
+    "FLASH-FORWARD: Auction stage par Taxi 47 ka khaali glovebox"
+  ]
+}

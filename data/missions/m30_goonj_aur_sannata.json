@@ -1,0 +1,321 @@
+{
+  "id": "M30",
+  "order": 30,
+  "chapter": 4,
+  "episode": 30,
+  "title": "Goonj Aur Sannata",
+  "requires": [
+    "M29"
+  ],
+  "start_anchor": "WORLI_SEAFACE",
+  "question": "Kya {bagha} ke godown se {gajju} ke sathi driver ko zinda nikaal paoge?",
+  "recap": "{dog_don} ko humara secret route pata tha — crew ke andar kisi ne rasta leak kiya hai. Ab {bagha} ne stand ka ek driver utha liya.",
+  "oneliner": "Abba ne meter nahi toda. Main unka waada nahi todunga.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "WORLI_SEAFACE"
+    }
+  ],
+  "rewards": {
+    "cash": 5200,
+    "flags": [
+      "union_driver_rescued"
+    ],
+    "standing": {
+      "black_claw": -25,
+      "neighbourhood": 25
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 22.5
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "WORLI_SEAFACE",
+          "face_anchor": "WORLI_PIER_ALLEY"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "WORLI_SEAFACE",
+          "offset": [
+            1.6,
+            1.4
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "bagha",
+          "anchor": "WORLI_PIER_ALLEY",
+          "face": "player"
+        },
+        {
+          "spawn": "hostage_drv",
+          "cast": "stranded",
+          "anchor": "BLACK_CLAW_YARD",
+          "pose": "sit"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "bagha"
+          },
+          "line": {
+            "speaker": "bagha",
+            "text": "Apne Abba ka naam bacha nahi paaya, {sheru}, aur Mumbai ka hisaab karega? Himmat hai toh Yard mein aa.",
+            "mood": "angry"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Bahar ke guards ko chup karao, phir lohe ka shutter todte hain.",
+            "mood": "calm"
+          },
+          "do": [
+            {
+              "despawn": "bagha"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "WORLI_SEAFACE"
+    },
+    {
+      "type": "objective",
+      "text": "Black Claw Gate par pahuncho aur bahari pehredaron ko harao"
+    },
+    {
+      "type": "goto",
+      "anchor": "BLACK_CLAW_GATE",
+      "radius": 8.0,
+      "on_foot": true,
+      "escort": [
+        "panther"
+      ],
+      "text": "Black Claw Gate par jao"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_black_claw_0",
+          "anchor": "BLACK_CLAW_GATE",
+          "count": 2,
+          "health": 110,
+          "damage": 15
+        },
+        {
+          "cast": "gang_black_claw_1",
+          "anchor": "WORLI_PIER_ALLEY",
+          "count": 1,
+          "health": 110,
+          "damage": 15
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Yard ka bhaari tala aur shutter todo!"
+    },
+    {
+      "type": "mash",
+      "text": "Zor lagao — shutter kholo!",
+      "presses": 24,
+      "time": 10.0,
+      "drain": 1.6
+    },
+    {
+      "type": "objective",
+      "text": "Black Claw Yard ke andar aakhri squad ko chit karo"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "bodyguard_b",
+          "anchor": "BLACK_CLAW_YARD",
+          "count": 2,
+          "health": 115,
+          "damage": 16
+        },
+        {
+          "cast": "gang_black_claw_0",
+          "anchor": "BLACK_CLAW_YARD",
+          "count": 2,
+          "health": 105,
+          "damage": 15
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "pose": "stand",
+          "actor": "hostage_drv"
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Driver ko surakshit Dadar Chai Stall tak le aao"
+    },
+    {
+      "type": "escort",
+      "actor": "hostage_drv",
+      "anchor": "DADAR_TEA_STALL",
+      "radius": 6.0,
+      "text": "Driver ko Dadar Chai Stall pahunchao"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "asha_tai",
+          "anchor": "DADAR_TEA_STALL",
+          "offset": [
+            -2.0,
+            0.8
+          ],
+          "face": "player"
+        },
+        {
+          "teleport": "panther",
+          "anchor": "DADAR_TEA_STALL",
+          "offset": [
+            2.0,
+            1.4
+          ],
+          "face": "player"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "do": [
+            {
+              "glasses": "player",
+              "on": true
+            },
+            {
+              "slowmo": 0.6
+            },
+            {
+              "music_sting": "boss_win"
+            }
+          ],
+          "line": {
+            "speaker": "sheru",
+            "text": "Abba ne meter nahi toda. Main unka waada nahi todunga.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "asha_tai"
+          },
+          "do": [
+            {
+              "slowmo": 1.0
+            }
+          ],
+          "line": {
+            "speaker": "asha_tai",
+            "text": "Shabash, beta. Par ek baat bolun? Kal raat teri garage ke bahar ek gaadi bina light ke khadi rahi.",
+            "mood": "serious"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "hostage_drv"
+        },
+        {
+          "despawn": "panther"
+        },
+        {
+          "despawn": "asha_tai"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "sandu_st",
+          "cast": "sandu",
+          "anchor": "MAHIM_GARAGE"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "sandu_st"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Kal shaam sabke lifafe taiyaar hain bhai! Par yeh naya number baar baar miss call kyun maar raha hai?",
+            "mood": "serious"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "sandu_st"
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Ek anjaan phone call",
+    "Dharavi aur Mahim par dohra hamla",
+    "Pehli tankhwaah ki raat ka toofan"
+  ]
+}

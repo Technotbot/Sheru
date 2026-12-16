@@ -365,6 +365,118 @@
         {"user": "@gajju_taxi47", "text": "Ab waqt aa gaya hai beta... Taxi 47 ka sach batana padega."},
         {"user": "@indore_boy_19", "text": "Pehle Dharavi, ab BKC — agla Chapter Mumbai hila dega 🚀"}
       ]
+    },
+    "M25": {
+      "id": "post_m25",
+      "handle": "@south_mumbai_wire",
+      "author": "Marine Stand Buzz",
+      "location": "Marine Drive Stand",
+      "caption": "SUBAH-SUBAH BLACK CLAW KA HAMLA!! Mahim se Marine Drive tak race kar ke Sheru ne purane taxi kaka ko bacha liya. Bagha ke gunde chupchaap bhaage! 🚕⚡",
+      "likes": 2210000,
+      "tags": ["#MarineDrive", "#BaghaEntry", "#SaveGajju"],
+      "comments": [
+        {"user": "@gajju_taxi47", "text": "Beta waqt pe aa gaya... aaj meter se zyada bharosa jeet gaya."},
+        {"user": "@sandu_mahim_dhaba", "text": "Black Claw ke scouts ko Marine wall ki hawa khilayi!"},
+        {"user": "@chintu_reels", "text": "Ab seedha Worli ke godowns ki baari hai!"}
+      ]
+    },
+    "M26": {
+      "id": "post_m26",
+      "handle": "@worli_dock_pulse",
+      "author": "Worli Yard Insider",
+      "location": "Black Claw Yard, Worli",
+      "caption": "WORLI BLACK CLAW YARD KHULA!! Safed Panja ne hafta parcha faad kar traders ka godown azaad karwaya — par purane taxi registers se kuch panne gayab hain! 📄🔥",
+      "likes": 2340000,
+      "tags": ["#WorliYard", "#BlackClaw", "#NoHafta"],
+      "comments": [
+        {"user": "@raja_matunga", "text": "Matunga se Worli tak ab traders sukoon se kaam karenge."},
+        {"user": "@mystery_hunter_in", "text": "Taxi register ke phate panne?! Yeh sab Taxi 47 se juda hai kya?!"},
+        {"user": "@black_claw_watcher", "text": "Kala Don ka main adda chhed diya... ab jawaab tez aayega."}
+      ]
+    },
+    "M27": {
+      "id": "post_m27",
+      "handle": "@mumbai_rain_reels",
+      "author": "Baarish Beats",
+      "location": "Worli -> Dadar",
+      "caption": "BAARISH MEIN KALA QAFILA ROKA!! Bagha ne zameen pe ₹47 ka chillar phenka tha — Sheru ne wohi sikke utha ke convoy rok di! 🌧️🦁",
+      "likes": 2490000,
+      "tags": ["#KalaQafila", "#47Rupees", "#DadarChase"],
+      "comments": [
+        {"user": "@indore_boy_19", "text": "Chillar zameen se uthane wala scene goosebumps de gaya 🔥"},
+        {"user": "@south_meme_wala", "text": "₹47 ab emotion nahi, brand ban gaya hai Mumbai ka 😭"},
+        {"user": "@sandu_mahim_dhaba", "text": "Dadagiri khatam, kal Dadar mein bada sach saamne aane wala hai."}
+      ]
+    },
+    "M28": {
+      "id": "post_m28",
+      "handle": "@dadar_gully_updates",
+      "author": "Dadar Chawl Network",
+      "location": "Dadar Chawl",
+      "caption": "TAXI 47 KA SACH SAAAMNE AAYA... 🕯️🚕 15 saal baad Ammi ko yaad aaya: 'Angoothi pe S tha.' Aur Tape 12 mein Abba ki aakhri awaaz. Poora sheher sannate mein hai.",
+      "likes": 2890000,
+      "tags": ["#Taxi47", "#Tape12", "#WhoIsS"],
+      "comments": [
+        {"user": "@mystery_hunter_in", "text": "Boli Hall wali sadi Taxi 47 Abba ki hi thi... sab kuch jud gaya bhai 🤯💔"},
+        {"user": "@asha_tai_official", "text": "Bhagwan Sheru ko himmat de. Aaj pehli baar Ammi ki aankh mein ujala dikha."},
+        {"user": "@chintu_reels", "text": "Aaj koi joke nahi... sirf izzat. #JusticeForTaxi47"}
+      ]
+    },
+    "M29": {
+      "id": "post_m29",
+      "handle": "@mahim_street_watch",
+      "author": "Mahim Beats",
+      "location": "Chor Bazaar Shortcut",
+      "caption": "SECRET ROUTE PAR AMBUSH!! Sirf chaar logon ko pata tha rasta — phir bhi Dog Don aur Black Claw wahan pehle se kaise khade the?! 🕵️‍♂️⚠️",
+      "likes": 2710000,
+      "tags": ["#RouteLeak", "#KuttaGang", "#WhoLeaked"],
+      "comments": [
+        {"user": "@mystery_hunter_in", "text": "Crew ke andar koi baat bahar bhej raha hai kya?! Par kaun?! 👀"},
+        {"user": "@dog_don_official", "text": "Tumhari khidki khuli hai, Sheru. Subah hi khabar mili thi."},
+        {"user": "@sandu_mahim_dhaba", "text": "Jo bhi rasta bech raha hai, chhup nahi paayega."}
+      ]
+    },
+    "M30": {
+      "id": "post_m30",
+      "handle": "@worli_dock_pulse",
+      "author": "Worli Yard Insider",
+      "location": "Worli Pier -> Dadar Chai Stall",
+      "caption": "SHUTTER TOD KAR DRIVER KO CHHUDAYA!! Bagha ke lohe ke yard se taxi union ka aadmi surakshit wapas! Asha Tai ke stall pe taaliyan goonj uthin! 💪☕",
+      "likes": 2840000,
+      "tags": ["#GoonjAurSannata", "#TaxiUnion", "#SheruBhai"],
+      "comments": [
+        {"user": "@gajju_taxi47", "text": "Stand ke har driver ki dua tere saath hai beta."},
+        {"user": "@asha_tai_official", "text": "Par garage ke bahar woh bina light wali gaadi kaun chhod kar gaya..."},
+        {"user": "@chintu_reels", "text": "Slow-mo chashma walk after gate break = peak cinema 😎🔥"}
+      ]
+    },
+    "M31": {
+      "id": "post_m31",
+      "handle": "@dharavi_courier_gossip",
+      "author": "Dharavi Wire",
+      "location": "Dharavi Shop -> Worli Gate",
+      "caption": "ANJAAN CALLER KI DHAMKI AUR DHARAVI MEIN AAG KI KOSHISH!! Sheru ne arson van Worli gate tak dauda kar roki — par caller ke paas sab plans kaise hain?! 📞🚨",
+      "likes": 2980000,
+      "tags": ["#AnjaanNumber", "#DharaviSafe", "#InsideLeak"],
+      "comments": [
+        {"user": "@mystery_hunter_in", "text": "'Har chal mere table pe hai'... yeh koi bahut paas wala hai ya upar se dekh raha hai!"},
+        {"user": "@panther_silent", "text": "..."},
+        {"user": "@indore_boy_19", "text": "Kal salary night hai bhai, team ko kuch na ho bas 🙏"}
+      ]
+    },
+    "M32": {
+      "id": "post_m32",
+      "handle": "@chintu_reels",
+      "author": "Chintu Editz",
+      "location": "Mahim Garage (Ashes)",
+      "caption": "CHAPTER 4 FINALE: JALTI HUI RAAT!! Pehli salary ki khushi ke beech Bagha ne workshop jala di... par Bagha chit hua aur raakh se Black Claw ka patch mila! 🔥🖤",
+      "likes": 3470000,
+      "tags": ["#JaltiHuiRaat", "#MumbaiKaHisaab", "#SafedPanja"],
+      "comments": [
+        {"user": "@sandu_mahim_dhaba", "text": "Deewar jali hai, himmat nahi. Hum phir khada karenge."},
+        {"user": "@raja_matunga", "text": "Poori crew zinda hai. Ab hisaab barabar karne ka waqt aa gaya."},
+        {"user": "@mystery_hunter_in", "text": "WAIT — woh Flash-Forward mein Taxi 47 ka glovebox khaali kyun tha?! Chapter 5 kab?! 🤯"}
+      ]
     }
   },
   "trends": {

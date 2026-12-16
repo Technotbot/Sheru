@@ -125,6 +125,46 @@
       "beat": "CITY EDITION",
       "headline": "BKC CORPORATE PLAZA TAK PAHUCH GAYA SAFED PANJA — FOX SETH PEECHE HATE",
       "subhead": "Mahim aur Dharavi routes par ab naye city player Sheru Bhai ka asar; purane cases phir khulenge."
+    },
+    "M25": {
+      "beat": "MARINE BEAT",
+      "headline": "MARINE DRIVE STAND PAR BLACK CLAW KI KOSHISH NAKAM — GAJJU SURAKSHIT",
+      "subhead": "Mahim se tej car dauda kar Sheru ne purane taxi-wale ko ghere se nikaala; Bagha ka pehla sandesh."
+    },
+    "M26": {
+      "beat": "WORLI CRIME",
+      "headline": "WORLI INDUSTRIAL YARD PAR CHHAPA: BLACK CLAW KA HAFTA REGISTER JABT",
+      "subhead": "Matunga-Worli traders ne dukaan kholi; purane taxi records ke phate panno par charcha tez."
+    },
+    "M27": {
+      "beat": "MONSOON WIRE",
+      "headline": "BAARISH MEIN DADAR TAK KALA QAFILA PEECHA — ESCORT VAN CHIT",
+      "subhead": "Worli se Dadar Market tak high-speed chase; Safed Panja aur Black Claw ke beech seedhi takkar."
+    },
+    "M28": {
+      "beat": "CITY ARCHIVE",
+      "headline": "PURANE TAXI 47 CASE MEIN NAYA MOD: DADAR CHAWL MEIN GAREEB PARIVAR KA BAYAN",
+      "subhead": "15 saal purane gayab driver aur unke tape records ki charcha galiyon mein tez."
+    },
+    "M29": {
+      "beat": "UNDERWORLD DESK",
+      "headline": "CHOR BAZAAR GALI MEIN KUTTA GANG AUR BLACK CLAW KA SAJHA AMBUSH FAIL",
+      "subhead": "Secret supply route bahar kaise gaya, is par gully bazaar mein jaasoos hone ki afwaah."
+    },
+    "M30": {
+      "beat": "DOCKYARD UNION",
+      "headline": "WORLI PIER GODOWN SE TAXI UNION DRIVER CHHUDAYA — DADAR STAND PAR JASHN",
+      "subhead": "Black Claw ke lohe shutter tootne ke baad drivers union ne Safed Panja ka saath diya."
+    },
+    "M31": {
+      "beat": "NIGHT ALERT",
+      "headline": "DHARAVI KIRANA DUKAAN PAR ARSON HAMLA ROKA — ANJAAN CALLS SE TANAAV",
+      "subhead": "Arson van Worli gate par pakdi gayi; police aur gangs dono anjaan caller ki khoj mein."
+    },
+    "M32": {
+      "beat": "BREAKING NEWS",
+      "headline": "MAHIM WORKSHOP MEIN AADHI RAAT KI AAG: BAGHA ZAKHMI, RAAKH MEIN BLACK CLAW NISHAN",
+      "subhead": "Safed Panja ke headquarter par bada hamla; sheher ke naye gang yuddh ki aashanka."
     }
   },
   "wanted_templates": {

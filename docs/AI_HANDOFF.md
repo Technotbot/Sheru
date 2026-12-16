@@ -210,6 +210,15 @@ touch layout on notched screens, FPS on 4 GB phones, AdMob (plugin not installed
   - **Boli v2 (`missions/boli_v2.gd`, `data/boli_presets.json`, `ui/hud.gd`, `missions/mission_runner.gd`):** Rival AI bidder personalities (`fox_seth`, `kala_don`, `bhainsa`), `[BLUFF]` evaluation & hype panel, and Indian number word ladder up to `"Billion Trillion Ghop Ghop Dollar"` for M21 & M43. Test: `tests/boli_check.tscn`.
 - **Pending Verification (Godot 4.8 not installed locally on Mac):** Run `bash tools/qa_all.sh` (includes `test_data.tscn`, `pay_check.tscn`, `ads_check.tscn`, `boli_check.tscn`, `autoplay.tscn`), generate Ch3 Kokoro voices (`art_src/voice_gen.py`), wire AdMob SDK (`docs/ADS.md`), and export signed AAB/APK.
 
+## 8e. Status update (Dec 16, 2026, v0.10.0 Chapter 4 + Play Store prep)
+- **Branch:** `claude/v0.10-chapter4` (from `main` `523c56c`; version bumped to `0.10.0`, `version/code=11` in `project.godot` and `export_presets.cfg`).
+- **Chapter 4 Content (`M25–M32`, *Mumbai Ka Hisaab*):**
+  - **Missions (`data/missions/m25_*` .. `m32_*`):** Full 8-episode Chapter 4 arc with Kala Don & Bagha, M28 midpoint reveals (Gajju's Taxi 47 confession, Ammi's `"Angoothi pe S tha"`, and Abba's 12th cassette), M29 & M31 crew-leak tension (zero Part II spoilers), M32 Mahim Garage arson showdown + Bagha boss fight, and the Chapter 4 Flash-Forward (`AUCTION_STAGE_VIEW`, Taxi 47 empty glovebox).
+  - **Places & Collectibles:** Added Worli `BLACK_CLAW_YARD` (`black_claw_yard` batched `MultiMesh` compound in `world/city_builder.gd`), `BLACK_CLAW_GATE`, `WORLI_PIER_ALLEY`, and `KALA_CONVOY_START` in `data/world/anchors.json`; added Tape 12 (`"placed": false`) to `data/tapes.json`; added Chapter 4 clues (`clue_claw_ledger`, `clue_gajju_truth`, `clue_ammi_ring`, `tape_12`, `clue_crew_leak`, `clue_unknown_caller`, `clue_workshop_ashes`, `clue_glovebox_empty`) to `data/theory_board.json`.
+  - **Phone Feed, News, Chats & Devanagari Voice Text:** Extended `data/social.json`, `data/news.json`, and `data/chats.json` through `M32`; exported `docs/voice/recording_script.csv` (443 total rows) and added all 68 Chapter 4 / Tape 12 Devanagari Hindi entries to `data/voice_lines_hi.json` (zero `!!`, zero unmapped lines).
+  - **Tests & Play Store Docs:** Extended `tests/autoplay.gd` & `tools/qa_all.sh` to `STOP_AFTER=M32`; updated `docs/store_listing.md` to 33 episodes (P0 + Ch 1–4); added `docs/PLAY_STORE_CHECKLIST.md`.
+- **Pending Verification (Godot 4.8 not installed locally on Mac):** Run `tests/test_data.tscn`, `tests/autoplay.tscn` (`STOP_AFTER=M32`), Kokoro TTS generation for Ch4 lines (`art_src/voice_gen.py`), and universal AAB/APK export.
+
 ## 9. Future plan (in order)
 
 1. **Phone playtest** of the APK, P0 → M08; tune timers, enemy health, car handling, traffic density, touch layout.

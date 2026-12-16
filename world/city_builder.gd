@@ -1430,6 +1430,32 @@ func _build_anchor_props() -> void:
 				sign_d.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 				sign_d.double_sided = false
 				label = ""
+			"black_claw_yard":
+				# Chapter 4 Worli: Kala Don & Bagha's Black Claw warehouse compound (batched MultiMesh)
+				MeshKit.box(n, Vector3(34, 0.08, 30), Vector3(0, 0.04, 0), "#3f434a")
+				MeshKit.box(n, Vector3(18, 5.2, 0.4), Vector3(0, 2.6, -14.5), "#1b1d22")
+				MeshKit.static_box(n, Vector3(18, 5.2, 0.4), Vector3(0, 2.6, -14.5))
+				MeshKit.box(n, Vector3(18, 0.28, 8.5), Vector3(0, 5.3, -10.5), "#262a31")
+				var post_c: Array[Transform3D] = []
+				for px: float in [-8.6, 0.0, 8.6]:
+					post_c.append(Transform3D(Basis.IDENTITY, Vector3(px, 2.6, -6.4)))
+				for fx: float in [-16.0, -9.0, 9.0, 16.0]:
+					post_c.append(Transform3D(Basis.IDENTITY, Vector3(fx, 1.1, 14.5)))
+				MeshKit.multi_box(n, Vector3(0.28, 2.2, 0.28), "#14161a", post_c, false, 0.45)
+				var cont_xf: Array[Transform3D] = [
+					Transform3D(Basis.IDENTITY, Vector3(-11.5, 1.4, -7.0)),
+					Transform3D(Basis.IDENTITY, Vector3(11.5, 1.4, -7.0)),
+					Transform3D(Basis.IDENTITY, Vector3(-11.5, 1.4, 3.5)),
+					Transform3D(Basis.IDENTITY, Vector3(11.5, 4.2, -7.0)),
+				]
+				MeshKit.multi_box(n, Vector3(2.8, 2.8, 6.2), "#1e242c", cont_xf, false, 0.6)
+				for cx: float in [-11.5, 11.5]:
+					MeshKit.static_box(n, Vector3(2.8, 2.8, 6.2), Vector3(cx, 1.4, -7.0))
+				MeshKit.static_box(n, Vector3(2.8, 2.8, 6.2), Vector3(-11.5, 1.4, 3.5))
+				var sign_c := MeshKit.label(n, "BLACK CLAW · WORLI YARD", Vector3(0, 5.9, -6.2), 105, Color(0.92, 0.34, 0.28))
+				sign_c.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+				sign_c.double_sided = false
+				label = ""
 			"hospital":
 				var hb := back * 10.0
 				MeshKit.box(n, Vector3(18, 12, 12), hb + Vector3(0, 6, 0), "#eeeeee")

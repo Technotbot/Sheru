@@ -110,6 +110,12 @@ Last updated: Dec 16 2026, 00:15 IST (v0.9.0 release prep on agent/antigravity-v
 - DONE (v0.9.0): Contextual 7-card Tutorial (`ui/tutorial.gd`, `data/tutorial.json`), Roman Hindi + English UI toggle (`UIKit.t`, `data/i18n/{hi_roman,en}.json`), Play Store listing draft (`docs/store_listing.md`).
 - TO DO (v0.9.0 build): Replace placeholder `PRIVACY_POLICY_URL`, wire real AdMob SDK/Gradle plugin (`docs/ADS.md`), install Godot 4.8 and run `tools/qa_all.sh` + export signed AAB/APK.
 
+## v0.10.0: Chapter 4 (Mumbai Ka Hisaab) & Play Store readiness
+- DONE (v0.10.0): Chapter 4 missions `M25–M32` (*Mumbai Ka Hisaab*) featuring Kala Don & Bagha, `M28` Gajju/Ammi (`"Angoothi pe S tha"`) & Tape 12 payoff, `M29`/`M31` crew-leak plants (no Part II spoilers), `M32` Mahim workshop fire + Bagha boss fight + Auction Hall empty-glovebox flash-forward.
+- DONE (v0.10.0): Worli `BLACK_CLAW_YARD` (`black_claw_yard` batched prop) & Chapter 4 anchors (`data/world/anchors.json`), Tape 12 (`data/tapes.json`), Chapter 4 Theory Board clues (`data/theory_board.json`), `social.json`/`news.json`/`chats.json` through `M32`, and all 68 Chapter 4 Devanagari Hindi entries in `data/voice_lines_hi.json` (443/443 CSV rows mapped).
+- DONE (v0.10.0 docs): Updated Play Store listing (`docs/store_listing.md`) for 33 episodes (P0 + Ch 1–4) and added step-by-step `docs/PLAY_STORE_CHECKLIST.md`.
+- TO DO (v0.10.0 build): Run Godot 4.8 QA (`autoplay` P0..M32 + cutscene render review), generate Kokoro voices for Ch4 lines (`art_src/voice_gen.py`), finish Hiri's Play Console items (`docs/PLAY_STORE_CHECKLIST.md`), and export universal AAB/APK.
+
 ## Release
 - DONE: v0.1.0 / v0.1.1 APKs. PR #1 merged.
 - DONE: v0.2.0, PR #2 with APK in releases/.

@@ -1,0 +1,438 @@
+{
+  "id": "M29",
+  "order": 29,
+  "chapter": 4,
+  "episode": 29,
+  "title": "Rasta Kisne Bataya?",
+  "requires": [
+    "M28"
+  ],
+  "start_anchor": "MAHIM_GARAGE",
+  "question": "Jo supply route sirf hum chaaron ko pata tha — woh {dog_don} tak kaise pahuncha?",
+  "recap": "{gajju} aur Ammi ne Taxi 47 ka sach bataya — ek 'S' angoothi wala aadmi. Ab team ki pehli tankhwaah ki raat kareeb hai.",
+  "oneliner": "Rasta badal sakte ho, niyat nahi.",
+  "on_quit": [
+    {
+      "weather": "clear"
+    },
+    {
+      "traffic": true
+    },
+    {
+      "teleport": "player",
+      "anchor": "MAHIM_GARAGE"
+    }
+  ],
+  "rewards": {
+    "cash": 4800,
+    "flags": [
+      "clue_crew_leak"
+    ],
+    "standing": {
+      "kutta_gang": -20,
+      "black_claw": -10,
+      "neighbourhood": 20
+    }
+  },
+  "steps": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "hour": 23.0
+        },
+        {
+          "weather": "clear"
+        },
+        {
+          "teleport": "player",
+          "anchor": "MAHIM_GARAGE",
+          "face_anchor": "MAHIM_DHABA"
+        },
+        {
+          "spawn": "sandu",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            2.0,
+            1.0
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "raja",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            -2.0,
+            1.2
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            0.0,
+            2.4
+          ],
+          "face": "player"
+        },
+        {
+          "vehicle": "supply_van",
+          "class": "van",
+          "color": "#e8e4d8",
+          "anchor": "GARAGE_JOB_CAR",
+          "on_road": true
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "wide",
+            "anchor": "MAHIM_GARAGE",
+            "dist": 9,
+            "height": 2.3,
+            "yaw": 0.4
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Bhainsa ki gate se Mazgaon aur wapas — yeh beech ka rasta sirf hum chaaron ke paas hai.",
+            "mood": "calm",
+            "gesture": "point"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Aaj maal pahuncha toh kal poori crew ki tankhwaah pakki! Main tempo aage le chalta hoon!",
+            "mood": "happy"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Dhyaan se chalna. Raat ke raaste khali dikhte hain, hote nahi.",
+            "mood": "calm"
+          },
+          "do": [
+            {
+              "despawn": "raja"
+            },
+            {
+              "despawn": "panther"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "retry_at": "MAHIM_GARAGE"
+    },
+    {
+      "type": "objective",
+      "text": "Supply Van mein baitho aur secret shortcut se Chor Bazaar cross karo"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "supply_van"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "sandu",
+          "in": "supply_van"
+        },
+        {
+          "spawn": "dog_don",
+          "anchor": "CHOR_STALL_B",
+          "face": "CHOR_STALL_A"
+        },
+        {
+          "spawn": "dholu",
+          "anchor": "CHOR_STALL_C",
+          "face": "CHOR_STALL_A"
+        }
+      ]
+    },
+    {
+      "type": "goto",
+      "anchor": "CHOR_STALL_B",
+      "radius": 20.0,
+      "text": "Secret gali (Chor Bazaar shortcut) se guzro"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "sandu",
+          "from": "supply_van"
+        },
+        {
+          "teleport": "player",
+          "anchor": "CHOR_STALL_A",
+          "face": "dog_don"
+        },
+        {
+          "teleport": "sandu",
+          "anchor": "CHOR_STALL_A",
+          "offset": [
+            2.0,
+            1.0
+          ],
+          "face": "dog_don"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "two_shot",
+            "a": "player",
+            "b": "dog_don"
+          },
+          "line": {
+            "speaker": "dog_don",
+            "text": "Haan bhai! Naya secret rasta chuna hai na tune? Subah hi kisi ne poochha tha — bhaunkne mein der nahi lagti!",
+            "mood": "smug",
+            "gesture": "open_arms"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "sandu"
+          },
+          "line": {
+            "speaker": "sandu",
+            "text": "Isko is gali ka waqt aur rasta dono kaise pata?! Yeh toh sirf crew mein tha!",
+            "mood": "shocked"
+          }
+        },
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Sawaal baad mein. Pehle ghera todo.",
+            "mood": "calm"
+          },
+          "do": [
+            {
+              "despawn": "dog_don"
+            },
+            {
+              "despawn": "dholu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Ambush karne wale Kutta Gang aur Black Claw gundo ko chit karo"
+    },
+    {
+      "type": "brawl",
+      "enemies": [
+        {
+          "cast": "gang_kutta_gang_0",
+          "anchor": "CHOR_STALL_B",
+          "count": 2,
+          "health": 105,
+          "damage": 15
+        },
+        {
+          "cast": "gang_black_claw_0",
+          "anchor": "CHOR_STALL_C",
+          "count": 2,
+          "health": 110,
+          "damage": 16
+        }
+      ]
+    },
+    {
+      "type": "objective",
+      "text": "Supply Van mein baitho aur maal safe Mahim Garage pahunchao"
+    },
+    {
+      "type": "enter_vehicle",
+      "vehicle": "supply_van"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "seat": "sandu",
+          "in": "supply_van"
+        }
+      ]
+    },
+    {
+      "type": "timer",
+      "time": 160.0,
+      "fail": "Supply delivery late ho gayi!"
+    },
+    {
+      "type": "goto",
+      "anchor": "MAHIM_GARAGE",
+      "radius": 18.0,
+      "text": "Mahim Garage wapas pahuncho"
+    },
+    {
+      "type": "stop_timer"
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "unseat": "sandu",
+          "from": "supply_van"
+        },
+        {
+          "teleport": "player",
+          "anchor": "MAHIM_GARAGE",
+          "face": "sandu"
+        },
+        {
+          "spawn": "panther",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            -2.0,
+            1.4
+          ],
+          "face": "player"
+        },
+        {
+          "spawn": "raja",
+          "anchor": "MAHIM_GARAGE",
+          "offset": [
+            2.2,
+            1.6
+          ],
+          "face": "player"
+        },
+        {
+          "flag": "clue_crew_leak"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "medium",
+            "a": "panther"
+          },
+          "line": {
+            "speaker": "panther",
+            "text": "Woh rasta sirf hum chaaron ke room mein tha. Kisi ke bahar baat gayi hai.",
+            "mood": "serious"
+          }
+        },
+        {
+          "shot": {
+            "type": "medium",
+            "a": "raja"
+          },
+          "line": {
+            "speaker": "raja",
+            "text": "Bheed mein gaddaar dhoondhne se pehle sabko surakshit rakho, {sheru}.",
+            "mood": "calm"
+          }
+        },
+        {
+          "shot": {
+            "type": "low_hero",
+            "a": "player"
+          },
+          "line": {
+            "speaker": "sheru",
+            "text": "Rasta badal sakte ho, niyat nahi. Jisne khabar di, uska hisaab bhi aayega.",
+            "mood": "calm"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "sandu"
+        },
+        {
+          "despawn": "panther"
+        },
+        {
+          "despawn": "raja"
+        },
+        {
+          "despawn": "supply_van"
+        }
+      ]
+    }
+  ],
+  "stinger": [
+    {
+      "type": "act",
+      "do": [
+        {
+          "spawn": "dholu_st",
+          "cast": "dholu",
+          "anchor": "SION_JUNCTION"
+        }
+      ]
+    },
+    {
+      "type": "cutscene",
+      "beats": [
+        {
+          "shot": {
+            "type": "closeup",
+            "a": "dholu_st"
+          },
+          "do": [
+            {
+              "hold": "phone",
+              "actor": "dholu_st"
+            }
+          ],
+          "line": {
+            "speaker": "dholu",
+            "text": "Gadi nikal gayi, boss... par agla plan aur bhi tagda hai. {bagha} ne stand ke driver ko utha liya.",
+            "mood": "angry"
+          }
+        }
+      ]
+    },
+    {
+      "type": "act",
+      "do": [
+        {
+          "despawn": "dholu_st"
+        }
+      ]
+    }
+  ],
+  "teaser": [
+    "Worli Yard mein bandekari",
+    "{bagha} ki khuli chunauti",
+    "Garaj ke bahar bina light ki gaadi"
+  ]
+}
