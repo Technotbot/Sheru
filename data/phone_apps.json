@@ -63,6 +63,20 @@
       "icon_color": "#c0392b",
       "script": "res://ui/phone/apps/news_app.gd",
       "order": 9
+    },
+    {
+      "id": "pay",
+      "title": "PaisaPay",
+      "icon_color": "#1a8f6e",
+      "script": "res://ui/phone/apps/pay_app.gd",
+      "order": 10
+    },
+    {
+      "id": "rides",
+      "title": "Sawari",
+      "icon_color": "#d97b22",
+      "script": "res://ui/phone/apps/rides_app.gd",
+      "order": 11
     }
   ]
 }
