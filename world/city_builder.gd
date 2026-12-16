@@ -1290,6 +1290,8 @@ func _build_anchor_props() -> void:
 			"bench":
 				MeshKit.box(n, Vector3(2.2, 0.15, 0.6), Vector3(0, 0.5, 0), "#6b4a30")
 				MeshKit.box(n, Vector3(2.2, 0.6, 0.12), Vector3(0, 0.85, 0.3), "#6b4a30")
+				for lx: float in [-0.95, 0.95]:   # legs: a bench never floats
+					MeshKit.box(n, Vector3(0.1, 0.45, 0.5), Vector3(lx, 0.22, 0.05), "#3a3a3a")
 			"taxi_stand":
 				MeshKit.box(n, Vector3(0.15, 3.2, 0.15), Vector3(0, 1.6, 0), "#333333")
 				MeshKit.box(n, Vector3(1.6, 0.7, 0.1), Vector3(0, 3.1, 0), "#f2c81a")

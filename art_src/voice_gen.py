@@ -72,12 +72,13 @@ PROFILES = {
     "_default":    {"mix": {"hm_omega": 0.5, "hm_psi": 0.5}, "speed": 1.0, "pitch": 1.0, "fx": []},
 }
 
-MOOD = {  # small acting nudges on top of the locked voice
-    "angry": {"speed": 1.07, "pitch": 1.0},
-    "sad": {"speed": 0.9, "pitch": 0.98},
-    "happy": {"speed": 1.04, "pitch": 1.01},
-    "surprised": {"speed": 1.05, "pitch": 1.03},
-    "smug": {"speed": 0.97, "pitch": 1.0},
+MOOD = {  # acting on top of the locked voice (v0.9: stronger, Hiri found Ch1 flat)
+    "angry": {"speed": 1.1, "pitch": 0.99, "gain": 1.2, "af": "equalizer=f=2500:t=q:w=1:g=3"},
+    "sad": {"speed": 0.86, "pitch": 0.97, "gain": 0.85, "af": "equalizer=f=3500:t=q:w=1.5:g=-3"},
+    "happy": {"speed": 1.07, "pitch": 1.03, "af": "equalizer=f=3000:t=q:w=1.2:g=1.5"},
+    "surprised": {"speed": 1.08, "pitch": 1.05, "gain": 1.1},
+    "smug": {"speed": 0.94, "pitch": 0.99},
+    "calm": {"speed": 0.95, "pitch": 1.0, "gain": 0.92},
 }
 
 FX = {
@@ -138,19 +139,41 @@ def prep(text):
     return chunks or [t]
 
 
+EXCLAIM_SPEED = 1.05   # an exclamation is said a touch quicker...
+EXCLAIM_GAIN = 1.35    # ...and louder, so "!" lines sound shouted, not read out
+BEAT_S = {"!": 0.2, "?": 0.2, "\u0964": 0.14}  # breath between sentences inside a chunk
+
+
+def sentences(chunk):
+    """Split a chunk into sentences at ! ? or danda followed by more words, so each one
+    gets its own intonation and a breath before the next (v0.9 naturalness pass)."""
+    chunk = re.sub(r"\?!|!\?", "?!", re.sub(r"!{2,}", "!", chunk))
+    parts = re.findall(r"[^!?\u0964]+(?:\?!|[!?\u0964]*)", chunk)
+    return [p.strip() for p in parts if re.search(r"\w", p)] or [chunk]
+
+
 def render(k, text, prof, mood):
     m = MOOD.get(mood, {"speed": 1.0, "pitch": 1.0})
     style = voice_vector(k, prof["mix"])
     parts, sr = [], 24000
+    base = float(prof["speed"]) * m["speed"]
     for i, chunk in enumerate(prep(text)):
-        w, sr = k.create(chunk, voice=style, speed=float(prof["speed"]) * m["speed"], lang="hi")
         if i:
             parts.append(np.zeros(int(sr * PAUSE_S), np.float32))
-        parts.append(np.asarray(w, np.float32))
+        for j, sent in enumerate(sentences(chunk)):
+            loud = sent.endswith("!")
+            if sent.endswith("?!"):
+                sent = sent[:-1]   # say it as a question, but shouted
+            w, sr = k.create(sent, voice=style, speed=base * (EXCLAIM_SPEED if loud else 1.0), lang="hi")
+            w = np.asarray(w, np.float32) * (EXCLAIM_GAIN if loud else 1.0) * m.get("gain", 1.0)
+            if j:
+                parts.append(np.zeros(int(sr * BEAT_S.get(prev[-1:], 0.12)), np.float32))
+            parts.append(w)
+            prev = sent
     wav = np.concatenate(parts)
     pitch = float(prof["pitch"]) * m["pitch"]
     chain = [f"rubberband=pitch={pitch:.3f}"] if abs(pitch - 1.0) > 0.005 else []
-    chain += ["highpass=f=70"] + [FX[f] for f in prof.get("fx", [])]
+    chain += ["highpass=f=70"] + [FX[f] for f in prof.get("fx", [])] + ([m["af"]] if m.get("af") else [])
     chain += ["acompressor=threshold=-20dB:ratio=3:attack=5:release=90", "loudnorm=I=-18:TP=-2:LRA=9"]
     with tempfile.TemporaryDirectory() as td:
         a, b = os.path.join(td, "a.wav"), os.path.join(td, "b.wav")

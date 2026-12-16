@@ -839,6 +839,8 @@ func _sense() -> void:
 	var pl := get_tree().get_first_node_in_group("player") as Node3D
 	if pl == null or pl.get("vehicle") != null or Wanted.stars > 0 or Missions.active_id != "":
 		return
+	if not GameState.is_mission_done("M16"):
+		return   # nobody knows poor old Sheru yet: fans only after he becomes the gully's don (M16)
 	if pl.global_position.distance_to(global_position) < 4.5 and rng.randf() < 0.3:
 		_last_fan = now
 		_begin("fan", 5.0)

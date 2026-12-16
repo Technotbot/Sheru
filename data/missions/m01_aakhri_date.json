@@ -31,7 +31,7 @@
       "type": "act",
       "do": [
         {
-          "cash": 347
+          "cash": 47
         },
         {
           "hour": 19.4
@@ -120,7 +120,7 @@
       "anchor": "MARINE_DRIVE_BREAKUP",
       "radius": 3.5,
       "on_foot": true,
-      "text": "Meera se milo (Marine Drive bench)"
+      "text": "Meera se milo (Marine Drive)"
     },
     {
       "type": "cutscene",
@@ -157,7 +157,7 @@
         {
           "do": [
             {
-              "cash": 247
+              "cash": 47
             }
           ],
           "shot": {
@@ -252,13 +252,11 @@
             }
           ],
           "shot": {
-            "type": "wide",
-            "anchor": "MARINE_DRIVE_BREAKUP",
-            "dist": 14,
-            "height": 3,
-            "yaw": 1.2
+            "type": "track",
+            "a": "meera",
+            "offset": [1.0, 1.8, 4.2]
           },
-          "time": 3.5
+          "time": 4.5
         },
         {
           "shot": {
