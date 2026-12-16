@@ -97,6 +97,13 @@
           "do": [
             {
               "sfx": "glass"
+            },
+            {
+              "face": "rich_boy",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme"
             }
           ],
           "line": {
@@ -127,19 +134,21 @@
             "speaker": "town_1",
             "text": "Bhaiya, bat hi toh sab kuch hai humara...",
             "name": "Gully ka ladka",
-            "mood": "sad"
+            "mood": "sad",
+            "gesture": "wipe_tears"
           }
         },
         {
           "shot": {
-            "type": "two_shot",
+            "type": "over_shoulder",
             "a": "player",
             "b": "rich_boy"
           },
           "line": {
             "speaker": "sheru",
             "text": "Ek over. Agar humne match jeeta, sheesha tera, bat humara.",
-            "gesture": "lean_in"
+            "gesture": "lean_in",
+            "mood": "neutral"
           }
         },
         {
@@ -152,8 +161,14 @@
             "speaker": "rich_guest",
             "text": "Aur haare toh? ...Chal. Chhe ball, chhattees run.",
             "name": "Ameer ladka",
-            "mood": "smug"
-          }
+            "mood": "smug",
+            "gesture": "cross_arms"
+          },
+          "do": [
+            {
+              "score_stop": 1.2
+            }
+          ]
         }
       ]
     },
@@ -199,6 +214,17 @@
             },
             {
               "slowmo": 0.6
+            },
+            {
+              "music_sting": "sheru_entrance"
+            },
+            {
+              "pose": "cheer",
+              "actor": "kid_a"
+            },
+            {
+              "pose": "cheer",
+              "actor": "kid_b"
             }
           ],
           "line": {
@@ -221,7 +247,8 @@
             "speaker": "rich_guest",
             "text": "Yeh... yeh fluke tha.",
             "name": "Ameer ladka",
-            "mood": "surprised"
+            "mood": "surprised",
+            "gesture": "shake_head"
           }
         },
         {
@@ -232,8 +259,24 @@
           "line": {
             "speaker": "raja",
             "text": "Fluke ek baar hota hai, bhai. Yeh chhe baar hua.",
-            "gesture": "palm_up"
-          }
+            "gesture": "palm_up",
+            "mood": "smug"
+          },
+          "do": [
+            {
+              "face": "raja",
+              "target": "player"
+            },
+            {
+              "teleport": "raja",
+              "anchor": "MATUNGA_GULLY",
+              "offset": [
+                -2.2,
+                0.8
+              ],
+              "face": "player"
+            }
+          ]
         },
         {
           "shot": {
@@ -243,8 +286,15 @@
           },
           "line": {
             "speaker": "raja",
-            "text": "Raja. Matunga mera hai. Tune akele maara, par jeeti poori gully. Ladai se pehle team banana seekh."
-          }
+            "text": "Raja. Matunga mera hai. Tune akele maara, par jeeti poori gully. Ladai se pehle team banana seekh.",
+            "mood": "happy",
+            "gesture": "palm_up"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ]
         },
         {
           "shot": {
@@ -253,7 +303,9 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Team banane ka shauk hai. Par pehle bharosa."
+            "text": "Team banane ka shauk hai. Par pehle bharosa.",
+            "mood": "neutral",
+            "gesture": "nod"
           }
         },
         {
@@ -265,7 +317,8 @@
           "line": {
             "speaker": "raja",
             "text": "Toh race kar. Matunga ke us chhor tak. Jeeta toh baat karenge.",
-            "gesture": "beckon"
+            "gesture": "beckon",
+            "mood": "smug"
           }
         }
       ]
@@ -283,7 +336,9 @@
         {
           "speaker": "raja",
           "text": "Saans phooli nahi? Theek hai, sher. Mera number rakh.",
-          "via": "phone"
+          "via": "phone",
+          "mood": "happy",
+          "gesture": "nod"
         }
       ]
     },
@@ -328,7 +383,16 @@
             "speaker": "narrator",
             "text": "(Raja ka phone bajta hai. Uski hansi ruk jaati hai.)"
           },
-          "time": 2.6
+          "time": 2.6,
+          "do": [
+            {
+              "face": "raja_s",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme"
+            }
+          ]
         },
         {
           "shot": {
@@ -339,7 +403,8 @@
             "speaker": "raja",
             "text": "Bhainsa ka paisa? Mere bhai ne liya? ...Kitna?",
             "via": "phone",
-            "mood": "sad"
+            "mood": "sad",
+            "gesture": "head_down"
           }
         },
         {
@@ -351,6 +416,9 @@
           "do": [
             {
               "flag": "clue_raja_debt"
+            },
+            {
+              "score_stop": 1.2
             }
           ],
           "line": {

@@ -70,6 +70,14 @@
           ],
           "face": "player",
           "pose": "cheer"
+        },
+        {
+          "pose": "phone_video",
+          "actor": "bettor_b"
+        },
+        {
+          "hold": "phone",
+          "actor": "bettor_b"
         }
       ]
     },
@@ -87,6 +95,21 @@
           "do": [
             {
               "sfx": "crowd_cheer"
+            },
+            {
+              "score": "fight"
+            },
+            {
+              "face": "ring_host",
+              "target": "player"
+            },
+            {
+              "face": "bettor_a",
+              "target": "player"
+            },
+            {
+              "face": "panther",
+              "target": "player"
             }
           ],
           "line": {
@@ -117,18 +140,21 @@
             "speaker": "town_8",
             "text": "Dus pe ek! Panther pe!",
             "name": "Shartbaaz",
-            "mood": "happy"
+            "mood": "happy",
+            "gesture": "open_arms"
           }
         },
         {
           "shot": {
-            "type": "two_shot",
+            "type": "over_shoulder",
             "a": "player",
             "b": "panther"
           },
           "line": {
             "speaker": "panther",
-            "text": "Haar maan le, sher. Kisi ko pata nahi chalega."
+            "text": "Haar maan le, sher. Kisi ko pata nahi chalega.",
+            "mood": "smug",
+            "gesture": "cross_arms"
           }
         },
         {
@@ -139,8 +165,14 @@
           "line": {
             "speaker": "sheru",
             "text": "Mujhe pata chalega.",
-            "gesture": "lean_in"
-          }
+            "gesture": "lean_in",
+            "mood": "angry"
+          },
+          "do": [
+            {
+              "score_stop": 1.0
+            }
+          ]
         }
       ]
     },
@@ -198,6 +230,9 @@
             },
             {
               "sfx": "crowd_gasp"
+            },
+            {
+              "music_sting": "boss_win"
             }
           ],
           "line": {
@@ -238,8 +273,14 @@
           "line": {
             "speaker": "panther",
             "text": "Yeh... yeh gaadi. Yeh number...",
-            "mood": "surprised"
-          }
+            "mood": "surprised",
+            "gesture": "shake_head"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_slowmo"
+            }
+          ]
         },
         {
           "shot": {
@@ -249,7 +290,8 @@
           "line": {
             "speaker": "sheru",
             "text": "Mere Abba ki taxi. Jaante ho?",
-            "gesture": "lean_in"
+            "gesture": "lean_in",
+            "mood": "angry"
           }
         },
         {
@@ -272,7 +314,9 @@
       "lines": [
         {
           "speaker": "panther",
-          "text": "Kala Don ko bol dunga, main haara. Aaj se main tere saath hoon, Sheru."
+          "text": "Kala Don ko bol dunga, main haara. Aaj se main tere saath hoon, Sheru.",
+          "mood": "neutral",
+          "gesture": "nod"
         }
       ]
     }
@@ -305,7 +349,13 @@
             "speaker": "narrator",
             "text": "(Akela Panther. Godown ke bahar. Haath kaanp rahe hain.)"
           },
-          "time": 2.6
+          "time": 2.6,
+          "do": [
+            {
+              "face": "panther_s",
+              "target": "player"
+            }
+          ]
         },
         {
           "shot": {
@@ -315,6 +365,9 @@
           "do": [
             {
               "flag": "clue_panther_photo"
+            },
+            {
+              "music_sting": "sheru_slowmo"
             }
           ],
           "line": {

@@ -103,7 +103,8 @@
           "line": {
             "speaker": "sheru",
             "text": "Pani la. Aur ghabra mat. Engine jala hai, kismat nahi.",
-            "gesture": "palm_up"
+            "gesture": "palm_up",
+            "mood": "neutral"
           }
         },
         {
@@ -115,7 +116,8 @@
           "line": {
             "speaker": "sandu",
             "text": "Aaj Sion mein courier ka interview hai. Scooter ke bina koi rakhega bhi nahi.",
-            "mood": "sad"
+            "mood": "sad",
+            "gesture": "head_down"
           }
         },
         {
@@ -126,8 +128,15 @@
           },
           "line": {
             "speaker": "sheru",
-            "text": "Toh scooter theek karte hain. Do dost, ek scooter."
-          }
+            "text": "Toh scooter theek karte hain. Do dost, ek scooter.",
+            "mood": "happy",
+            "gesture": "nod"
+          },
+          "do": [
+            {
+              "music_sting": "sheru_entrance"
+            }
+          ]
         }
       ]
     },
@@ -190,7 +199,16 @@
             "speaker": "narrator",
             "text": "(Sion. Courier office. Naukri ka pehla din.)"
           },
-          "time": 2.2
+          "time": 2.2,
+          "do": [
+            {
+              "face": "courier_boss",
+              "target": "player"
+            },
+            {
+              "score": "sheru_theme"
+            }
+          ]
         },
         {
           "shot": {
@@ -207,12 +225,15 @@
         },
         {
           "shot": {
-            "type": "closeup",
-            "a": "player"
+            "type": "over_shoulder",
+            "a": "player",
+            "b": "courier_boss"
           },
           "line": {
             "speaker": "sheru",
-            "text": "Main bhaagne nahi aaya. Parcel do."
+            "text": "Main bhaagne nahi aaya. Parcel do.",
+            "mood": "neutral",
+            "gesture": "cross_arms"
           }
         },
         {
@@ -225,8 +246,14 @@
             "speaker": "town_7",
             "text": "Dharavi tak. Bees minute. Ek minute late, ek din ki pagaar kat.",
             "name": "Courier boss",
-            "gesture": "point"
-          }
+            "gesture": "point",
+            "mood": "angry"
+          },
+          "do": [
+            {
+              "score_stop": 1.2
+            }
+          ]
         }
       ]
     },
@@ -253,18 +280,22 @@
           "speaker": "sandu",
           "text": "Bhai! Courier wale ne phone kiya. Kaam pakka! Aur haan, scooter ki EMI maine bhar di.",
           "via": "phone",
-          "mood": "happy"
+          "mood": "happy",
+          "gesture": "nod"
         },
         {
           "speaker": "sheru",
           "text": "Teri saari bachat thi woh, Sandu.",
           "via": "phone",
-          "mood": "sad"
+          "mood": "sad",
+          "gesture": "head_down"
         },
         {
           "speaker": "sandu",
           "text": "Pehli baar bola tha na? Udhaar nahi, dosti hai. Aaj bhi wahi.",
-          "via": "phone"
+          "via": "phone",
+          "mood": "happy",
+          "gesture": "hand_heart"
         }
       ]
     }
@@ -276,18 +307,23 @@
         {
           "speaker": "asha_tai",
           "text": "Sheru, ek lifafa aaya hai, Ammi ke naam. Paanch hazaar rupaye aur ek chitthi.",
-          "via": "phone"
+          "via": "phone",
+          "mood": "surprised",
+          "gesture": "palm_up"
         },
         {
           "speaker": "asha_tai",
           "text": "Likha hai, \"Ammi ki dawai ke liye. Mera naam mat poochhna.\" Likhawat kisi ladki ki hai.",
-          "via": "phone"
+          "via": "phone",
+          "mood": "neutral",
+          "gesture": "lean_in"
         },
         {
           "speaker": "sheru",
           "text": "...Meera.",
           "via": "phone",
-          "mood": "sad"
+          "mood": "sad",
+          "gesture": "head_down"
         }
       ]
     },
