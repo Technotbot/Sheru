@@ -207,6 +207,7 @@ func quit_mission() -> void:
 			world.clear_marker(id)
 	Engine.time_scale = 1.0
 	world.population.enabled = true
+	world.hud.hide_boli_panel()
 	world.hud.fade(false, 0.3)
 	if world.player.vehicle and world.player.vehicle.mission_owned:
 		world.player.exit_vehicle(true)
@@ -219,6 +220,8 @@ func _clear_watchers() -> void:
 	watch_vehicle = null
 	watch_actor = null
 	watch_actor_max = 0.0
+	if is_instance_valid(world) and world.hud:
+		world.hud.hide_boli_panel()
 
 func _wait_until(cond: Callable) -> void:
 	while not failed and not cond.call():
@@ -517,45 +520,80 @@ func _step_timing(st: Dictionary) -> void:
 	world.player.controls_enabled = true
 
 func _step_boli(st: Dictionary) -> void:
-	## Auction battle: each round the rival bids, the player picks a reply.
-	## Runs in cinematic mode with its own shots so it plays like a cutscene.
+	## Auction battle v2: each round a rival AI bidder raises along the Indian
+	## number scale, the player bids or bluffs, and room hype / personalities react.
+	var cfg: Dictionary = st
+	if st.has("preset") and str(st["preset"]) != "":
+		var presets_doc: Dictionary = Registry._read_json("res://data/boli_presets.json")
+		var presets: Dictionary = presets_doc.get("presets", {})
+		var key: String = str(st["preset"])
+		if presets.has(key):
+			cfg = (presets[key] as Dictionary).duplicate(true)
+	var rounds: Array = cfg.get("rounds", [])
+	var state: Dictionary = BoliEngine.new_state(cfg)
+	var v2_ui: bool = str(cfg.get("mode", "")) == "v2" or rounds.size() >= 3
+
 	var cs: CutscenePlayer = world.cutscenes
 	cs.begin_cinematic(false)
 	if st.has("pose"):
 		world.player.model.pose = str(st["pose"])
 		if world.player.model.pose == "sit":
 			world.ensure_seat(world.player)
-	for r in st.get("rounds", []):
+	for r_v: Variant in rounds:
 		if failed:
 			break
+		if typeof(r_v) != TYPE_DICTIONARY:
+			continue
+		var r: Dictionary = r_v as Dictionary
 		var rival := str(r.get("rival", "kala_don"))
+		var rline := str(r.get("rival_line", ""))
+		state = BoliEngine.advance_on_rival_line(state, rival, rline)
+		if v2_ui:
+			world.hud.show_boli_panel(
+				str(state["lot_title"]),
+				rival,
+				int(state["scale_idx"]),
+				int(state["hype"]),
+				str(state["status_note"])
+			)
 		var rival_actor: Node3D = world.get_actor(rival)
 		cs.manual_shot({"type": "closeup", "a": rival} if rival_actor else {"type": "medium", "a": "player"}, 2.6)
-		world.hud.show_subtitle(rival, Registry.format_text(str(r.get("rival_line", ""))))
-		Audio.say(rival, str(r.get("rival_line", "")), "smug", Registry.format_text(str(r.get("rival_line", ""))))
+		world.hud.show_subtitle(rival, Registry.format_text(rline))
+		Audio.say(rival, rline, "smug", Registry.format_text(rline))
 		Audio.play("bid_ding", null, -8.0)
-		await get_tree().create_timer(Audio.line_time(rival, str(r.get("rival_line", "")), 2.4)).timeout
+		await get_tree().create_timer(Audio.line_time(rival, rline, 2.4)).timeout
 		var opts: Array = r.get("options", [])
 		cs.manual_shot({"type": "medium", "a": "player", "side": -1}, 8.0)
 		var choice: int = await world.hud.choose(Registry.format_text(str(r.get("prompt", "Boli lagao!"))), opts.map(func(o): return Registry.format_text(str(o))))
+		var bid_res: Dictionary = BoliEngine.resolve_bid(state, r, choice)
+		if v2_ui:
+			world.hud.show_boli_panel(
+				str(state["lot_title"]),
+				rival,
+				int(bid_res["scale_idx"]),
+				int(bid_res["hype"]),
+				str(bid_res["status_note"])
+			)
 		cs.manual_shot({"type": "low_hero", "a": "player"}, 2.4)
-		world.hud.show_subtitle("sheru", Registry.format_text(str(opts[choice])))
-		Audio.say("sheru", str(opts[choice]), "smug", Registry.format_text(str(opts[choice])))
+		var clean_opt: String = str(opts[choice]).replace("[BLUFF] ", "")
+		world.hud.show_subtitle("sheru", Registry.format_text(clean_opt))
+		Audio.say("sheru", clean_opt, "smug", Registry.format_text(clean_opt))
 		Audio.play("gavel", null, -4.0)
-		cs.shake(0.12)
-		world.camera_rig.shake = 0.2
-		await get_tree().create_timer(Audio.line_time("sheru", str(opts[choice]), 2.2)).timeout
+		cs.shake(0.14 if bool(bid_res["is_bluff"]) else 0.12)
+		world.camera_rig.shake = 0.24 if bool(bid_res["is_bluff"]) else 0.2
+		await get_tree().create_timer(Audio.line_time("sheru", clean_opt, 2.2)).timeout
 		var reactions: Array = r.get("reactions", [])
 		if reactions.size() > choice:
 			var rx: Dictionary = reactions[choice]
 			var who := str(rx.get("speaker", rival))
 			if world.get_actor(who):
 				cs.manual_shot({"type": "closeup", "a": who, "side": -1}, 2.6)
-			elif st.has("crowd_anchor"):
-				cs.manual_shot({"type": "wide", "anchor": str(st["crowd_anchor"]), "dist": 12, "height": 4, "yaw": 3.1}, 2.6)
+			elif cfg.has("crowd_anchor"):
+				cs.manual_shot({"type": "wide", "anchor": str(cfg["crowd_anchor"]), "dist": 12, "height": 4, "yaw": 3.1}, 2.6)
 			world.hud.show_subtitle(who, Registry.format_text(str(rx.get("text", ""))))
 			Audio.say(who, str(rx.get("text", "")), CutscenePlayer.guess_mood(str(rx.get("text", ""))), Registry.format_text(str(rx.get("text", ""))))
 			await get_tree().create_timer(Audio.line_time(who, str(rx.get("text", "")), 2.4)).timeout
+	world.hud.hide_boli_panel()
 	world.hud.hide_subtitle()
 	cs.end_cinematic()
 	if st.has("pose"):

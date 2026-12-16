@@ -272,7 +272,7 @@
           "rival_personality": "ice_cold",
           "prompt": "{kala_don} ko jawab do:",
           "options": [
-            "Pachchees lakh nahi... paanch lakh upar. Paintis lakh.",
+            "Paintis lakh. Seedhi boli.",
             "Chaalis lakh. Haath peeche nahi hatega.",
             "[BLUFF] Pachaas lakh — poori gully saath khadi hai."
           ],
@@ -291,6 +291,35 @@
             {
               "speaker": "fox_seth",
               "text": "Hmm... bluffing with empty pockets? Charming, darling."
+            }
+          ]
+        },
+        {
+          "rival": "fox_seth",
+          "rival_line": "Bahut shor ho raha hai — Sawaattar lakh. Baki sab peeche hato.",
+          "rival_personality": "posh_shark",
+          "prompt": "Room garam hai — kya chaloge?",
+          "options": [
+            "Assi lakh. Aakhri paisa.",
+            "[BLUFF] Nabbe lakh — aaj godown hamare naam hoga.",
+            "[BLUFF] Ek crore! Likh lo!"
+          ],
+          "bluff_indices": [
+            1,
+            2
+          ],
+          "reactions": [
+            {
+              "speaker": "sandu",
+              "text": "(Dheere se) Bhai... itna paisa toh hamare paas..."
+            },
+            {
+              "speaker": "meera",
+              "text": "({meera} {fox_seth} ke haath ki sign ring ko ghaur se dekhti hai...)"
+            },
+            {
+              "speaker": "kala_don",
+              "text": "Crore bolna aasaan hai, ladke. Chukana mushkil."
             }
           ]
         },

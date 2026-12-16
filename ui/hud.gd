@@ -56,6 +56,11 @@ var _cash_shown := 0.0
 var phone: PhoneUI
 var phone_btn: Button
 var tutorial: TutorialOverlay
+var boli_panel: PanelContainer
+var _boli_lot_l: Label
+var _boli_rival_l: Label
+var _boli_scale_l: Label
+var _boli_status_l: Label
 
 func setup(w: Node) -> void:
 	world = w
@@ -850,6 +855,58 @@ func choose(prompt: String, options: Array) -> int:
 		choice_made.disconnect(cb)
 	choice_box.visible = false
 	return result
+
+func _ensure_boli_panel() -> void:
+	if boli_panel != null and is_instance_valid(boli_panel):
+		return
+	boli_panel = PanelContainer.new()
+	UIKit.place(boli_panel, Control.PRESET_CENTER_TOP, Vector2(-460, 14), Vector2(920, 128))
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.08, 0.06, 0.05, 0.9)
+	sb.border_color = UIKit.GOLD
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(12)
+	sb.content_margin_left = 18
+	sb.content_margin_right = 18
+	sb.content_margin_top = 10
+	sb.content_margin_bottom = 10
+	boli_panel.add_theme_stylebox_override("panel", sb)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 4)
+	boli_panel.add_child(col)
+	var top := HBoxContainer.new()
+	col.add_child(top)
+	_boli_lot_l = UIKit.label("🔨 SONE KI BOLI", 20, UIKit.GOLD, 4)
+	_boli_lot_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_boli_lot_l)
+	_boli_rival_l = UIKit.label("", 17, Color(0.95, 0.78, 0.58), 3)
+	top.add_child(_boli_rival_l)
+	_boli_scale_l = UIKit.label("", 15, UIKit.CREAM, 3)
+	_boli_scale_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(_boli_scale_l)
+	_boli_status_l = UIKit.label("", 17, Color(0.62, 1.0, 0.72), 3)
+	col.add_child(_boli_status_l)
+	root.add_child(boli_panel)
+
+func show_boli_panel(lot_title: String, rival_id: String, scale_idx: int, hype: int, status_note: String) -> void:
+	_ensure_boli_panel()
+	boli_panel.visible = true
+	_boli_lot_l.text = "🔨 " + lot_title
+	var rname: String = Registry.char_name(rival_id)
+	var rstyle: String = BoliEngine.bidder_label(rival_id)
+	_boli_rival_l.text = "%s (%s) · Room Hype %d%%" % [rname, rstyle, hype]
+	var rungs: Array[String] = []
+	for i in BoliEngine.SCALES.size():
+		var s: String = BoliEngine.SCALES[i]
+		if i == BoliEngine.SCALES.size() - 1:
+			s = "GHOP GHOP"
+		rungs.append(("[%s]" % s.to_upper()) if i == scale_idx else s)
+	_boli_scale_l.text = "Scale: " + "  ›  ".join(rungs)
+	_boli_status_l.text = status_note if status_note != "" else BoliEngine.scale_text(scale_idx)
+
+func hide_boli_panel() -> void:
+	if boli_panel != null and is_instance_valid(boli_panel):
+		boli_panel.visible = false
 
 func show_meter(t: String, v: float) -> void:
 	meter_l.visible = true
