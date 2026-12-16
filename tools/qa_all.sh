@@ -27,7 +27,7 @@ step "5n. story v3: episode stingers, next-episode card, recap, Abba's tapes, th
 step "5o. PaisaPay ledger & bank check"; timeout 120 "$G" --headless --path . res://tests/pay_check.tscn 2>&1 | grep -E "PAY (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 step "5p. Privacy, consent analytics & ads rules"; timeout 120 "$G" --headless --path . res://tests/ads_check.tscn 2>&1 | grep -E "ADS (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 step "5q. Boli v2 auction, bluff & scale check"; timeout 120 "$G" --headless --path . res://tests/boli_check.tscn 2>&1 | grep -E "BOLI (ok|FAIL)"; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
-step "6. story autoplay P0..M16";   timeout 1800 "$G" --headless --path . res://tests/autoplay.tscn 2>&1 | grep -E "AUTOPLAY|\[bot\] DONE|SCRIPT ERROR" | head -30; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
+step "6. story autoplay P0..M24";   STOP_AFTER=M24 timeout 1800 "$G" --headless --path . res://tests/autoplay.tscn 2>&1 | grep -E "AUTOPLAY|\[bot\] DONE|SCRIPT ERROR" | head -30; [ ${PIPESTATUS[0]} -eq 0 ] || fail=1
 if [ "$1" == "--render" ]; then
   step "7. render every cutscene shot to /tmp/cineqa"
   rm -rf /tmp/cineqa; mkdir -p /tmp/cineqa

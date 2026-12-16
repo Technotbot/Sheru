@@ -96,14 +96,6 @@ func _refresh() -> void:
 		cancel_b.focus_mode = Control.FOCUS_NONE
 		av.add_child(cancel_b)
 
-	# Viral bonus notice from GullyGram if unlocked
-	if bool(GameState.evidence_flags.get("viral_job_unlocked", false)):
-		var vb: PanelContainer = _card(Color(0.16, 0.12, 0.22, 0.95))
-		_list_box.add_child(vb)
-		var vl := UIKit.label("🔥 Viral Bonus Tip: " + str(GameState.evidence_flags.get("viral_job_text", "")), 13, UIKit.CREAM, 0)
-		vl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		vb.add_child(vl)
-
 	var w: Node = Missions.world
 	var veh: Node = w.get("player").get("vehicle") as Node if (w and w.get("player")) else null
 	var cur_cls: String = str(veh.get("class_id")) if veh else ""

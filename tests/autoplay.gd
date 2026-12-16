@@ -1,17 +1,17 @@
 extends Node
-## Bot that plays the story from a new game to the end of Chapter 1, with
+## Bot that plays the story from a new game to the end of Chapter 3 (M24), with
 ## mini-games on auto-win. Catches runtime errors in missions, cutscenes and
 ## the systems they touch. Run:
 ##   godot --headless --path . res://tests/autoplay.tscn
 ## Optional env STOP_AFTER=M03 to stop early.
 
 var world: GameWorld
-var stop_after := "M16"
+var stop_after := "M24"
 var started := {}
 var t0 := 0.0
 var _press := ""
 var log_lines: Array = []
-var timeout_s := 240.0
+var timeout_s := 360.0
 
 func _ready() -> void:
 	if OS.get_environment("STOP_AFTER") != "":
